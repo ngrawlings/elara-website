@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #090e2a;
+  --background: #060a1e;
   --foreground: #f4f6ff;
   --muted: rgba(220, 228, 255, 0.76);
   --faint: rgba(206, 218, 255, 0.68);
@@ -22,10 +22,10 @@ body {
   color: var(--foreground);
   background-color: var(--background);
   background-image:
-    radial-gradient(62rem 40rem at 10% -6%, rgba(124, 92, 255, 0.26), transparent 62%),
-    radial-gradient(56rem 38rem at 94% 4%, rgba(56, 189, 248, 0.18), transparent 62%),
-    radial-gradient(52rem 36rem at 50% 108%, rgba(236, 72, 153, 0.11), transparent 62%),
-    linear-gradient(165deg, #080c24 0%, #0d1438 38%, #102250 70%, #091a36 100%);
+    radial-gradient(62rem 40rem at 10% -6%, rgba(124, 92, 255, 0.17), transparent 62%),
+    radial-gradient(56rem 38rem at 94% 4%, rgba(56, 189, 248, 0.11), transparent 62%),
+    radial-gradient(52rem 36rem at 50% 108%, rgba(236, 72, 153, 0.07), transparent 62%),
+    linear-gradient(165deg, #04071a 0%, #080d28 38%, #0a1740 70%, #050f26 100%);
   background-attachment: fixed;
   min-height: 100vh;
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
