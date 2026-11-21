@@ -1,0 +1,125 @@
+/** How far a capability has actually got, judged from the Elara OS source. */
+export type Status = "working" | "partial" | "planned";
+
+export const STATUS_LABEL: Record<Status, string> = {
+  working: "Working",
+  partial: "Partial",
+  planned: "Planned",
+};
+
+export type Task = {
+  title: string;
+  steps: string[];
+  /** Optional clarification shown under the steps. */
+  note?: string;
+};
+
+export type AppCategory =
+  | "Desktop"
+  | "Everyday"
+  | "Internet"
+  | "Development"
+  | "Security"
+  | "System"
+  | "Creative";
+
+export type App = {
+  slug: string;
+  name: string;
+  category: AppCategory;
+  tagline: string;
+  summary: string;
+  /** Where to find it: Start menu path or launch key. */
+  launch?: string;
+  /** "bundled" ships on the system image; "standalone" is installed as a .eos package. */
+  distribution: "bundled" | "standalone";
+  features: string[];
+  status: Status;
+  statusNote?: string;
+  tasks: Task[];
+  limits?: string[];
+};
+
+export type GuideSection = {
+  heading: string;
+  paragraphs?: string[];
+  steps?: string[];
+  bullets?: string[];
+  callout?: { title: string; body: string };
+};
+
+export type GuideGroup =
+  | "Getting started"
+  | "Desktop"
+  | "Command line"
+  | "Software & updates"
+  | "Security & networking";
+
+export type Guide = {
+  slug: string;
+  title: string;
+  group: GuideGroup;
+  summary: string;
+  sections: GuideSection[];
+  /** Slugs of apps whose pages are relevant. */
+  apps?: string[];
+};
+
+export type FeatureItem = {
+  name: string;
+  description: string;
+  status: Status;
+};
+
+export type FeatureGroup = {
+  slug: string;
+  title: string;
+  summary: string;
+  items: FeatureItem[];
+};
+
+export type PlatformTopic = {
+  slug: string;
+  title: string;
+  summary: string;
+  points: string[];
+  status: Status;
+  /** One-line plain-language analogy. */
+  analogy?: string;
+};
+
+export type Command = {
+  name: string;
+  summary: string;
+  /** Real usage forms, e.g. "eos install <file> --require-signed". */
+  usage?: string[];
+  status: Status;
+  notes?: string;
+};
+
+export type Service = {
+  name: string;
+  summary: string;
+  details: string[];
+  status: Status;
+};
+
+export type Library = { name: string; summary: string };
+
+export const APP_CATEGORIES: AppCategory[] = [
+  "Desktop",
+  "Everyday",
+  "Internet",
+  "Creative",
+  "Development",
+  "Security",
+  "System",
+];
+
+export const GUIDE_GROUPS: GuideGroup[] = [
+  "Getting started",
+  "Desktop",
+  "Command line",
+  "Software & updates",
+  "Security & networking",
+];
