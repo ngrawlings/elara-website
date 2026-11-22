@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { lp, type Lang } from "@/i18n/config";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { MobileMenu } from "./MobileMenu";
 
 const copy = {
   en: {
@@ -13,6 +14,7 @@ const copy = {
       ["Roadmap", "/#roadmap"],
     ],
     status: "In development",
+    menu: { open: "Open menu", close: "Close menu", nav: "Menu" },
   },
   es: {
     home: "Inicio de Elara",
@@ -24,8 +26,9 @@ const copy = {
       ["Hoja de ruta", "/#roadmap"],
     ],
     status: "En desarrollo",
+    menu: { open: "Abrir menú", close: "Cerrar menú", nav: "Menú" },
   },
-} satisfies Record<Lang, { home: string; nav: string; links: string[][]; status: string }>;
+} satisfies Record<Lang, { home: string; nav: string; links: string[][]; status: string; menu: { open: string; close: string; nav: string } }>;
 
 export function Navigation({ lang }: { lang: Lang }) {
   const t = copy[lang];
@@ -53,6 +56,12 @@ export function Navigation({ lang }: { lang: Lang }) {
             <span className="status-dot" />
             {t.status}
           </Link>
+          <MobileMenu
+            links={t.links.map(([label, href]) => [label, lp(lang, href)])}
+            status={t.status}
+            statusHref={lp(lang, "/#roadmap")}
+            label={t.menu}
+          />
         </div>
       </div>
     </header>

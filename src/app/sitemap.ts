@@ -23,10 +23,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/elara-os/platform",
   ];
   // Every page in both languages, each entry pointing at its translation.
-  return paths.flatMap((p) =>
+  const both = paths.flatMap((p) =>
     locales.map((lang) => ({
       url: `${BASE}${lp(lang, p)}`,
       alternates: { languages: { en: `${BASE}${lp("en", p)}`, es: `${BASE}${lp("es", p)}` } },
     })),
   );
+  // The myth slide show is narrated in English only for now.
+  return [...both, { url: `${BASE}/slideshow/elara` }];
 }
