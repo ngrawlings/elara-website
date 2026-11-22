@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { GlassPanel } from "./GlassPanel";
 
 export function SecurityRoadmap() {
@@ -8,9 +9,10 @@ export function SecurityRoadmap() {
           <p className="eyebrow">SECURITY</p>
           <h2>Designed so compromise has less room to exist.</h2>
           <p>
-            Elara's security direction is architectural: constrained execution,
-            explicit authorities, hardware-managed memory boundaries and a
-            deliberately reduced privileged surface.
+            Elara&apos;s security direction is architectural: constrained execution,
+            explicit authorities, memory boundaries enforced by the machine
+            itself, and a deliberately reduced privileged surface. Today the
+            virtual machine enforces them; silicon is the goal.
           </p>
         </div>
 
@@ -50,6 +52,9 @@ export function SecurityRoadmap() {
             <p>First integrated Elara architecture manufactured as dedicated hardware.</p>
           </GlassPanel>
         </div>
+        <p className="section-more">
+          <Link href="/architecture/silicon">See exactly where each stage stands →</Link>
+        </p>
       </section>
     </>
   );

@@ -1,10 +1,11 @@
+import Link from "next/link";
 import { GlassPanel } from "./GlassPanel";
 
 const features = [
   {
     number: "01",
     title: "Massively parallel by default",
-    text: "Thousands of compact execution cores are coordinated as one logical compute fabric rather than treated as isolated CPUs.",
+    text: "Programs are built from many small workers that share nothing by default and are spread across every available core, in a design intended to scale into a compact multi-core fabric.",
   },
   {
     number: "02",
@@ -41,6 +42,9 @@ export function FeatureGrid() {
           </GlassPanel>
         ))}
       </div>
+      <p className="section-more">
+        <Link href="/architecture">Read how it works, and where each part stands →</Link>
+      </p>
     </section>
   );
 }

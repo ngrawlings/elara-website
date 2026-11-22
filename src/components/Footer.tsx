@@ -8,7 +8,7 @@ export function Footer() {
         <p>Computing, rebuilt from the silicon upward.</p>
       </div>
       <div className="footer-links">
-        <Link href="/#architecture">Architecture</Link>
+        <Link href="/architecture">Architecture</Link>
         <Link href="/elara-os">Elara OS</Link>
         <Link href="/elara-os/apps">Apps</Link>
         <Link href="/elara-os/user-guide">User guide</Link>

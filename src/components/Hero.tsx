@@ -27,7 +27,7 @@ export function Hero() {
 
         <div className="hero-notes" aria-label="Project principles">
           <span>Massively parallel</span>
-          <span>Hardware-enforced memory</span>
+          <span>Isolation by design</span>
           <span>AI-native execution</span>
         </div>
       </div>

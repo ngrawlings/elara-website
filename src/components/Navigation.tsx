@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const links = [
-  ["Architecture", "/#architecture"],
+  ["Architecture", "/architecture"],
   ["Elara OS", "/elara-os"],
   ["Security", "/#security"],
   ["Roadmap", "/#roadmap"],
