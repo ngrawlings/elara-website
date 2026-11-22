@@ -79,7 +79,7 @@ export const messaging: ArchPage = {
         {
           title: "Bounded everywhere",
           status: "working",
-          body: "Each worker has a pending queue of 1,024 messages and an inbox ring (256 words by default, roughly 64 small messages). If the pending queue stays full, the sender is blamed: after about 200 ms it faults, so a program that floods another harms itself. A full inbox ring pushes back on the sender instead of dropping messages.",
+          body: "Each worker has a pending queue of 1,024 messages and an inbox ring (256 words by default, which holds a few dozen small messages). A sender that overfills a target is blamed, so a program that floods another harms itself. A hand-over with next into a full inbox faults the sender at once. A signal to another kernel waits up to about 200 ms and then faults, unless the sender chose a try or drop policy, which never waits.",
         },
       ],
     },
@@ -127,7 +127,7 @@ export const messaging: ArchPage = {
       rows: [
         ["Pending messages per worker", "1,024"],
         ["Default inbox ring per worker", "256 words"],
-        ["Wait before a blocked sender faults", "about 200 ms"],
+        ["Wait before a blocked cross-kernel sender faults", "about 200 ms (none for next, none with try or drop)"],
         ["Fault decision deadline", "5,000 ms (configurable)"],
         ["Fault records per process", "32"],
         ["Hypervised process IDs", "2000 to 3999"],

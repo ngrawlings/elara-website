@@ -64,7 +64,7 @@ export const execution: ArchPage = {
         {
           title: "Bounded buffers, not unbounded queues",
           status: "working",
-          body: "Every hop has a fixed-size queue. If a downstream stage cannot keep up, the pressure shows up as a full inbox or a full queue, with a selectable policy of faulting the sender, trying, or dropping. Nothing buffers without limit, and the sender never silently loses a message.",
+          body: "Every hop has a fixed-size inbox, and nothing buffers without limit. A hand-over into a full inbox is a fault for the sender, not a wait, so a pipeline has to be sized and paced for the flow it carries. Signals between kernels differ: they wait briefly and can follow a selectable try or drop policy instead. In both cases a message is never lost silently.",
         },
         {
           title: "Cheap hand-offs",
