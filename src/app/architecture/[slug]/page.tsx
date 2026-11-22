@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArchBlocks } from "@/components/arch/ArchBlocks";
+import { WatchCta } from "@/components/WatchCta";
 import { PageHeader } from "@/components/os/PageHeader";
 import { archPages, getArchPage } from "@/content/architecture";
 
@@ -31,6 +32,7 @@ export default async function ArchitecturePage({
   return (
     <>
       <PageHeader eyebrow={`ELARA · ARCHITECTURE · ${page.nav.toUpperCase()}`} title={page.headline} lede={page.lede} />
+      {slug === "security" ? <WatchCta /> : null}
       <ArchBlocks blocks={page.blocks} />
     </>
   );

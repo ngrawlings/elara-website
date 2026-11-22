@@ -526,3 +526,16 @@ html[data-intro="play"] .hero-strip { animation: intro-rise 1s ease-out 4.1s bot
 @keyframes sc-probe { from { opacity: .15; fill: transparent; } to { opacity: 1; fill: var(--lit, rgba(255,255,255,.1)); } }
 @media (prefers-reduced-motion: reduce) { .show-svg *, .show-title, .show-caption { animation: none !important; } }
 @media (max-width: 720px) { .show-buttons button { min-width: 32px; padding: 0 8px; } .show-mode { display: none; } }
+
+/* ---------- Watch call-to-action ---------- */
+.watch-cta { display: block; max-width: 760px; }
+.watch-panel { display: flex; align-items: center; gap: 18px; padding: 18px 22px; border-radius: 18px; transition: transform .2s ease; }
+.watch-cta:hover .watch-panel { transform: translateY(-2px); }
+.watch-play { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--nav-ink); color: #fff; }
+.watch-play svg { margin-left: 3px; }
+.watch-copy { display: grid; gap: 3px; min-width: 0; }
+.watch-copy strong { font-size: 15px; font-weight: 600; color: var(--nav-ink); }
+.watch-copy span { font-size: 13px; line-height: 1.5; color: rgba(14,23,64,.65); }
+.watch-arrow { margin-left: auto; font-size: 18px; color: var(--nav-ink); }
+.hero-watch { margin-top: 28px; }
+.os-page .watch-cta { margin-bottom: 48px; }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { GlassPanel } from "./GlassPanel";
+import { WatchCta } from "./WatchCta";
 
 export function SecurityRoadmap() {
   return (
@@ -27,6 +28,7 @@ export function SecurityRoadmap() {
             </p>
           </div>
         </GlassPanel>
+        <WatchCta className="security-watch" />
       </section>
 
       <section className="content-section section-shell" id="roadmap">

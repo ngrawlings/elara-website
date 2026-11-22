@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { GlassPanel } from "./GlassPanel";
+import { WatchCta } from "./WatchCta";
 
 export function Hero() {
   return (
@@ -24,6 +25,8 @@ export function Hero() {
             View development status
           </a>
         </div>
+
+        <WatchCta className="hero-watch" />
 
         <div className="hero-notes" aria-label="Project principles">
           <span>Massively parallel</span>

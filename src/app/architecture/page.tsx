@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArchBlocks } from "@/components/arch/ArchBlocks";
 import { GlassPanel } from "@/components/GlassPanel";
+import { WatchCta } from "@/components/WatchCta";
 import { PageHeader } from "@/components/os/PageHeader";
 import { archPages, overviewBlocks } from "@/content/architecture";
 
@@ -12,6 +13,8 @@ export default function ArchitectureOverview() {
         title="A machine designed around isolation and parallelism."
         lede="How the Elara Parallel Assembly (EPA) virtual machine works today, what it is designed to become in silicon, and exactly how far each part has got."
       />
+
+      <WatchCta />
 
       <ArchBlocks blocks={overviewBlocks} />
 
