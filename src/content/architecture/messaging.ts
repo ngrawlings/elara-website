@@ -68,6 +68,11 @@ export const messaging: ArchPage = {
       ],
     },
     {
+      kind: "diagram",
+      heading: "What happens to a message",
+      id: "message-path",
+    },
+    {
       kind: "cards",
       heading: "Queues and backpressure",
       cards: [

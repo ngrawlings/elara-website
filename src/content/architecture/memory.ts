@@ -73,6 +73,18 @@ export const memory: ArchPage = {
       ],
     },
     {
+      kind: "diagram",
+      heading: "Ownership, step by step",
+      intro: "Only the owner may touch an object. Handing it over is one instruction, and the previous owner is refused from then on.",
+      id: "handover",
+    },
+    {
+      kind: "diagram",
+      heading: "Why a stale handle cannot reach a new object",
+      intro: "A handle is a slot and a generation. Freeing a slot bumps its generation, so a retained handle fails even after the slot is reused.",
+      id: "stale-handle",
+    },
+    {
       kind: "cards",
       heading: "Shared records: GSM",
       cards: [

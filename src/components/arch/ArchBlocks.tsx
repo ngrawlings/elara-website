@@ -1,4 +1,5 @@
 import { GlassPanel } from "@/components/GlassPanel";
+import { HandoverDiagram, MessagePathDiagram, PipelineDiagram, StaleHandleDiagram } from "@/components/arch/Diagrams";
 import { StatusBadge } from "@/components/os/StatusBadge";
 import type { Block } from "@/content/architecture/types";
 
@@ -117,6 +118,18 @@ export function ArchBlocks({ blocks }: { blocks: Block[] }) {
                   ))}
                 </div>
                 {b.note ? <p className="table-note">{b.note}</p> : null}
+              </section>
+            );
+
+          case "diagram":
+            return (
+              <section key={i} className="section-block">
+                <Heading heading={b.heading} intro={b.intro} />
+                {b.id === "handover" ? <HandoverDiagram /> : null}
+                {b.id === "stale-handle" ? <StaleHandleDiagram /> : null}
+                {b.id === "message-path" ? <MessagePathDiagram /> : null}
+                {b.id === "pipeline" ? <PipelineDiagram /> : null}
+                {b.caption ? <p className="table-note">{b.caption}</p> : null}
               </section>
             );
 

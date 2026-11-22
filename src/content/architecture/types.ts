@@ -19,7 +19,10 @@ export type Block =
   | { kind: "callout"; title: string; body: string }
   | { kind: "layers"; heading?: string; intro?: string; layers: Layer[]; caption?: string }
   | { kind: "stats"; heading?: string; items: { value: string; label: string }[]; note?: string }
-  | { kind: "list"; heading?: string; intro?: string; items: string[] };
+  | { kind: "list"; heading?: string; intro?: string; items: string[] }
+  | { kind: "diagram"; heading?: string; intro?: string; id: DiagramId; caption?: string };
+
+export type DiagramId = "handover" | "stale-handle" | "message-path" | "pipeline";
 
 export type ArchPage = {
   slug: string;

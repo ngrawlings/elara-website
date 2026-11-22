@@ -52,6 +52,10 @@ export const execution: ArchPage = {
       ],
     },
     {
+      kind: "diagram",
+      id: "pipeline",
+    },
+    {
       kind: "cards",
       heading: "Scheduling",
       intro: "One scheduler is used in production, and a second is used for debugging.",

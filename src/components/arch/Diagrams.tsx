@@ -1,0 +1,237 @@
+import type { ReactNode } from "react";
+
+/*
+ * Procedural SVG diagrams for the Architecture pages. Geometry only: silver-white
+ * strokes on black, one blue accent, one muted red for refusals. Every diagram
+ * describes behavior that exists in the EPA virtual machine today.
+ */
+
+const INK = "#e8edf8";
+const DIM = "#8f9bbd";
+const LINE = "rgba(232,237,248,.55)";
+const ACCENT = "#9db8ff";
+const DENY = "#e58a8a";
+const FILL = "rgba(255,255,255,.04)";
+
+type FrameProps = { title: string; desc: string; width: number; height: number; children: ReactNode };
+
+function Frame({ title, desc, width, height, children }: FrameProps) {
+  const id = title.replace(/\W+/g, "-").toLowerCase();
+  return (
+    <figure className="diagram">
+      <div className="diagram-scroll">
+        <svg
+          viewBox={`0 0 ${width} ${height}`}
+          role="img"
+          aria-labelledby={`${id}-t ${id}-d`}
+          width={width}
+          height={height}
+        >
+          <title id={`${id}-t`}>{title}</title>
+          <desc id={`${id}-d`}>{desc}</desc>
+          <defs>
+            <marker id={`${id}-arrow`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill={ACCENT} />
+            </marker>
+            <marker id={`${id}-arrow-dim`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill={LINE} />
+            </marker>
+          </defs>
+          <g fontFamily="Inter, ui-sans-serif, system-ui, sans-serif" fontSize="13">{children}</g>
+        </svg>
+      </div>
+    </figure>
+  );
+}
+
+function Box({
+  x, y, w, h, title, sub, subColor = DIM, accent = false, dashed = false,
+}: {
+  x: number; y: number; w: number; h: number; title: string; sub?: string; subColor?: string; accent?: boolean; dashed?: boolean;
+}) {
+  return (
+    <g>
+      <rect
+        x={x} y={y} width={w} height={h} rx={10}
+        fill={FILL} stroke={accent ? ACCENT : LINE} strokeWidth={accent ? 1.5 : 1}
+        strokeDasharray={dashed ? "5 4" : undefined}
+      />
+      <text x={x + w / 2} y={y + (sub ? h / 2 - 3 : h / 2 + 4)} textAnchor="middle" fill={INK} fontWeight={560}>{title}</text>
+      {sub ? <text x={x + w / 2} y={y + h / 2 + 15} textAnchor="middle" fill={subColor} fontSize="11.5">{sub}</text> : null}
+    </g>
+  );
+}
+
+function Label({ x, y, children, color = DIM, anchor = "middle", size = 12 }: { x: number; y: number; children: ReactNode; color?: string; anchor?: "start" | "middle" | "end"; size?: number }) {
+  return <text x={x} y={y} textAnchor={anchor} fill={color} fontSize={size}>{children}</text>;
+}
+
+function PanelTitle({ x, n, children }: { x: number; n: number; children: ReactNode }) {
+  return (
+    <g>
+      <circle cx={x + 11} cy={26} r={11} fill="none" stroke={ACCENT} />
+      <text x={x + 11} y={30} textAnchor="middle" fill={ACCENT} fontSize="12" fontWeight={600}>{n}</text>
+      <text x={x + 32} y={31} fill={INK} fontWeight={560}>{children}</text>
+    </g>
+  );
+}
+
+/* ---------------------------------------------------------------- hand-over */
+export function HandoverDiagram() {
+  const id = "ownership-handover";
+  const panel = (ox: number, n: number, title: string, aOwns: boolean, moving: boolean) => (
+    <g key={n}>
+      <PanelTitle x={ox} n={n}>{title}</PanelTitle>
+      <Box x={ox + 20} y={80} w={96} h={44} title="Worker A" accent={aOwns} />
+      <Box x={ox + 20} y={196} w={96} h={44} title="Worker B" accent={!aOwns} />
+      <Box x={ox + 176} y={132} w={104} h={56} title="object" sub="handle 7 · gen 3" />
+      {/* A to object */}
+      <path
+        d={`M${ox + 116} 102 L${ox + 184} 150`}
+        stroke={aOwns ? ACCENT : LINE} strokeWidth={aOwns ? 1.6 : 1}
+        strokeDasharray={aOwns ? undefined : "5 4"} fill="none"
+        opacity={moving ? 0.5 : 1}
+      />
+      {/* B to object */}
+      <path
+        d={`M${ox + 116} 218 L${ox + 184} 172`}
+        stroke={!aOwns || moving ? ACCENT : LINE} strokeWidth={!aOwns ? 1.6 : 1}
+        strokeDasharray={!aOwns ? undefined : "5 4"} fill="none"
+        opacity={moving ? 0.8 : 1}
+      />
+      {n === 1 ? (
+        <>
+          <Label x={ox + 138} y={112} color={ACCENT} anchor="start">owner</Label>
+          <Label x={ox + 120} y={226} color={DENY} anchor="start">✕ refused</Label>
+        </>
+      ) : null}
+      {n === 2 ? (
+        <>
+          <path d={`M${ox + 148} 116 C${ox + 122} 140 ${ox + 122} 180 ${ox + 148} 204`} stroke={ACCENT} strokeWidth={1.6} fill="none" markerEnd={`url(#${id}-arrow)`} />
+          <Label x={ox + 8} y={160} color={ACCENT} anchor="start">next B</Label>
+          <Label x={ox + 8} y={176} color={DIM} anchor="start">no copy</Label>
+        </>
+      ) : null}
+      {n === 3 ? (
+        <>
+          <Label x={ox + 120} y={112} color={DENY} anchor="start">✕ refused</Label>
+          <Label x={ox + 138} y={226} color={ACCENT} anchor="start">owner</Label>
+        </>
+      ) : null}
+    </g>
+  );
+  return (
+    <Frame
+      title="Ownership hand-over"
+      desc="Three panels. Worker A owns an object while Worker B is refused. A hands the object to B with next, without copying it. Now B owns the object and A is refused."
+      width={900}
+      height={270}
+    >
+      <defs><marker id={`${id}-arrow`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill={ACCENT} /></marker></defs>
+      {panel(10, 1, "A owns the object", true, false)}
+      {panel(310, 2, "A hands it over", true, true)}
+      {panel(610, 3, "B owns it; A is refused", false, false)}
+      <path d="M300 60 L300 250 M600 60 L600 250" stroke="rgba(232,237,248,.1)" />
+    </Frame>
+  );
+}
+
+/* ----------------------------------------------------------------- handles */
+export function StaleHandleDiagram() {
+  const panel = (ox: number, n: number, title: string, slotLabel: string, slotSub: string, handles: { text: string; ok: boolean; note: string }[], slotAccent: boolean) => (
+    <g key={n}>
+      <PanelTitle x={ox} n={n}>{title}</PanelTitle>
+      <Box x={ox + 20} y={80} w={150} h={56} title={slotLabel} sub={slotSub} accent={slotAccent} dashed={!slotAccent} />
+      {handles.map((h, i) => {
+        const y = 170 + i * 44;
+        return (
+          <g key={h.text}>
+            <rect x={ox + 20} y={y} width={92} height={28} rx={14} fill="none" stroke={h.ok ? ACCENT : DENY} strokeDasharray={h.ok ? undefined : "4 3"} />
+            <text x={ox + 66} y={y + 18} textAnchor="middle" fill={INK} fontSize="12">{h.text}</text>
+            <text x={ox + 124} y={y + 18} fill={h.ok ? ACCENT : DENY} fontSize="12">{h.ok ? "✓" : "✕"} {h.note}</text>
+          </g>
+        );
+      })}
+    </g>
+  );
+  return (
+    <Frame
+      title="Stale handles are refused"
+      desc="A handle names a slot and a generation. While the slot holds the object at generation 3, the handle works. After the object is freed the generation becomes 4, and the old handle is refused, even after the slot is reused by a new object."
+      width={900}
+      height={270}
+    >
+      {panel(10, 1, "Allocated", "slot 7", "generation 3 · in use", [{ text: "(7, 3)", ok: true, note: "valid" }], true)}
+      {panel(310, 2, "Freed", "slot 7", "generation 4 · free", [{ text: "(7, 3)", ok: false, note: "generation mismatch" }], false)}
+      {panel(610, 3, "Slot reused", "slot 7", "generation 4 · new object", [{ text: "(7, 3)", ok: false, note: "still refused" }, { text: "(7, 4)", ok: true, note: "valid" }], true)}
+      <path d="M300 60 L300 250 M600 60 L600 250" stroke="rgba(232,237,248,.1)" />
+    </Frame>
+  );
+}
+
+/* ------------------------------------------------------------ message path */
+export function MessagePathDiagram() {
+  const id = "message-path";
+  return (
+    <Frame
+      title="The path of a message"
+      desc="A sender worker's message is resolved by name, checked against hypervisor group rules and the target's access list, stamped with the sender's identity, placed in a bounded pending queue and then an inbox ring, and delivered to the receiver. A denied check faults the sender, and so does a pending queue that stays full."
+      width={900}
+      height={330}
+    >
+      <defs><marker id={`${id}-arrow`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill={ACCENT} /></marker></defs>
+      <Label x={10} y={24} color={DIM} anchor="start" size={11}>DONE BY THE VIRTUAL MACHINE, NOT BY THE SENDER</Label>
+      <rect x={176} y={34} width={714} height={100} rx={14} fill="none" stroke="rgba(157,184,255,.35)" strokeDasharray="4 4" />
+
+      <Box x={10} y={54} w={120} h={60} title="Sender" sub="far_signal" accent />
+      <Box x={196} y={48} w={150} h={72} title="1 · Find target" sub="registry, by name" />
+      <Box x={366} y={48} w={150} h={72} title="2 · Group rule" sub="cross-group → fault" subColor={DENY} />
+      <Box x={536} y={48} w={150} h={72} title="3 · Access list" sub="denied → sender faults" subColor={DENY} />
+      <Box x={706} y={48} w={170} h={72} title="4 · Stamp identity" sub="kernel, worker, pid, owner" />
+      {[[130, 84, 196], [346, 84, 366], [516, 84, 536], [686, 84, 706]].map(([x1, y, x2]) => (
+        <path key={x1} d={`M${x1} ${y} L${x2 - 2} ${y}`} stroke={ACCENT} strokeWidth={1.5} markerEnd={`url(#${id}-arrow)`} />
+      ))}
+
+      <path d="M791 120 L791 170 L70 170 L70 206" stroke={ACCENT} strokeWidth={1.5} fill="none" markerEnd={`url(#${id}-arrow)`} />
+
+      <Box x={10} y={210} w={230} h={72} title="Pending queue" sub="1,024 messages · full ~200 ms → fault" subColor={DENY} />
+      <Box x={310} y={210} w={230} h={72} title="Inbox ring" sub="256 words by default · full → wait" />
+      <Box x={610} y={210} w={170} h={72} title="Receiver" sub="copy, never a pointer" accent />
+      <path d="M240 246 L308 246" stroke={ACCENT} strokeWidth={1.5} markerEnd={`url(#${id}-arrow)`} />
+      <path d="M540 246 L608 246" stroke={ACCENT} strokeWidth={1.5} markerEnd={`url(#${id}-arrow)`} />
+      <Label x={10} y={312} color={DIM} anchor="start" size={11.5}>Red text marks where a misbehaving sender is blamed. The receiver is never given a pointer to the sender&apos;s memory.</Label>
+    </Frame>
+  );
+}
+
+/* ----------------------------------------------------------------- pipeline */
+export function PipelineDiagram() {
+  const id = "pipeline";
+  return (
+    <Frame
+      title="Work as a pipeline of workers"
+      desc="A message arrives at stage one in kernel one. The worker hands it to stage two in the same kernel with next, then to stage three in a second kernel with far_next. At every step ownership moves and the data is not copied."
+      width={900}
+      height={250}
+    >
+      <defs><marker id={`${id}-arrow`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill={ACCENT} /></marker></defs>
+      <rect x={150} y={30} width={400} height={160} rx={16} fill="none" stroke={LINE} strokeDasharray="5 4" />
+      <Label x={168} y={52} anchor="start" size={11}>KERNEL 1</Label>
+      <rect x={600} y={30} width={290} height={160} rx={16} fill="none" stroke={LINE} strokeDasharray="5 4" />
+      <Label x={618} y={52} anchor="start" size={11}>KERNEL 2</Label>
+
+      <Box x={10} y={80} w={100} h={60} title="Message" sub="object" />
+      <Box x={176} y={80} w={150} h={60} title="Worker · stage 1" accent />
+      <Box x={376} y={80} w={150} h={60} title="Worker · stage 2" accent />
+      <Box x={650} y={80} w={150} h={60} title="Worker · stage 3" accent />
+
+      <path d="M110 110 L174 110" stroke={ACCENT} strokeWidth={1.5} markerEnd={`url(#${id}-arrow)`} />
+      <path d="M326 110 L374 110" stroke={ACCENT} strokeWidth={1.5} markerEnd={`url(#${id}-arrow)`} />
+      <path d="M526 110 L648 110" stroke={ACCENT} strokeWidth={1.5} markerEnd={`url(#${id}-arrow)`} />
+      <Label x={350} y={102} color={ACCENT} size={11.5}>next</Label>
+      <Label x={587} y={102} color={ACCENT} size={11.5}>far_next</Label>
+
+      <Label x={10} y={226} color={DIM} anchor="start" size={12}>Each hand-over moves ownership of the same bytes. Nothing is copied, and the previous holder loses access.</Label>
+    </Frame>
+  );
+}

@@ -2,9 +2,17 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://elaracore.eu"),
   title: "Elara",
   description:
     "A secure, massively parallel computing architecture designed from the silicon upward.",
+  openGraph: {
+    title: "Elara",
+    description: "Computing, rebuilt from the silicon upward.",
+    siteName: "Elara",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 /*
