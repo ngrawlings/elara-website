@@ -190,7 +190,7 @@ export function Slideshow() {
             <p className="eyebrow">ELARA</p>
             <h1>Why Elara is secure</h1>
             <p className="show-start-sub">
-              {slides.length} slides · about {Math.round(slides.reduce((n, s) => n + s.seconds, 0) / 60)} minutes · draft narration v1
+              {slides.length} slides · about {Math.round(slides.reduce((n, s) => n + s.seconds, 0) / 60)} minutes
             </p>
             <button type="button" className="show-play" onClick={start} aria-label="Play">
               <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
@@ -200,10 +200,10 @@ export function Slideshow() {
               {found === null
                 ? "Checking for narration clips…"
                 : found === slides.length
-                  ? `Narration: all ${slides.length} clips found.`
+                  ? "Narrated."
                   : found === 0
-                    ? "Narration: no clips found yet. Slides will advance on a timer with captions. Add vo1-slide-01.mp3 to vo1-slide-11.mp3 to public/audio/vo1/."
-                    : `Narration: ${found} of ${slides.length} clips found. Missing slides fall back to the timer.`}
+                    ? "Spoken narration is coming soon. For now the slides play with captions."
+                    : "Narration is being added. Slides without audio play with captions."}
             </p>
             <p className="show-start-keys">Space play/pause · ← → slides · C captions · M mute · F fullscreen</p>
           </div>
