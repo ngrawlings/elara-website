@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { lp, type Lang } from "@/i18n/config";
+import { ParallelArt, MemoryArt, IntelligenceArt } from "./CardArt";
 import { GlassPanel } from "./GlassPanel";
+
+const ART = [ParallelArt, MemoryArt, IntelligenceArt];
 
 const copy = {
   en: {
@@ -56,15 +59,19 @@ export function FeatureGrid({ lang }: { lang: Lang }) {
       </div>
 
       <div className="feature-grid">
-        {t.features.map((feature, i) => (
+        {t.features.map((feature, i) => {
+          const Art = ART[i];
+          return (
           <GlassPanel key={i} className="feature-card">
             <div className="feature-number">{String(i + 1).padStart(2, "0")}</div>
+            <Art />
             <div>
               <h3>{feature.title}</h3>
               <p>{feature.text}</p>
             </div>
           </GlassPanel>
-        ))}
+          );
+        })}
       </div>
       <p className="section-more">
         <Link href={lp(lang, "/architecture")}>{t.more}</Link>

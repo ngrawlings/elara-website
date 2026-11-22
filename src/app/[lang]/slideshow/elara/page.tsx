@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       siteName: "Elara",
       type: "website",
       url: lp(lang, "/slideshow/elara"),
-      images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }],
+      images: [{ url: `/og/elara-myth-${lang}.png`, width: 1200, height: 630, alt: t.title }],
     },
   };
 }

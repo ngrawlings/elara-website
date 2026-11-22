@@ -39,21 +39,57 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
  * on a fresh load of the home page ("/" or "/es") with no hash and without
  * reduced-motion. When it ends (or is skipped) the URL gets "#home", so a
  * refresh goes straight to the page. Links to the home page use "#home" for the same reason.
+ *
+ * The intro is a short video when the browser can play H.264 MP4, the visitor has not asked
+ * to save data, and the video actually starts within a few seconds. State: "wait" (black
+ * splash, video loading) -> "play" (the timeline in globals.css; data-intro-video marks the
+ * video version) -> "done". Anything that stops the video from starting falls back to the
+ * original logo animation, so that remains the default everywhere else.
  */
 const introScript = `(function(){
 var d=document.documentElement;
 try{if((location.pathname!=="/"&&location.pathname!=="/es"&&location.pathname!=="/es/")||location.hash||matchMedia("(prefers-reduced-motion: reduce)").matches)return}catch(e){return}
+var useVideo=false;
+try{
+var c=navigator.connection;
+useVideo=!!document.createElement("video").canPlayType('video/mp4; codecs="avc1.640028"')&&!(c&&c.saveData)&&!matchMedia("(prefers-reduced-data: reduce)").matches;
+}catch(e){}
+function video(){return document.getElementById("splash-video")}
+function go(withVideo){
+if(d.getAttribute("data-intro")!=="wait")return;
+var v=video();
+if(withVideo)d.setAttribute("data-intro-video","");
+else if(v){try{v.pause();v.removeAttribute("src");v.load()}catch(e){}}
 d.setAttribute("data-intro","play");
+}
 function finish(){
-if(d.getAttribute("data-intro")!=="play")return;
+var s=d.getAttribute("data-intro");
+if(s!=="play"&&s!=="wait")return;
 d.setAttribute("data-intro","done");
+var v=video();if(v){try{v.pause()}catch(e){}}
 try{if(!location.hash)history.replaceState(null,"","#home")}catch(e){}
 }
+if(useVideo){
+d.setAttribute("data-intro","wait");
+setTimeout(function(){go(false)},6000);
+document.addEventListener("DOMContentLoaded",function(){
+var v=video();
+if(!v){go(false);return}
+var t=setTimeout(function(){go(false)},3000);
+function no(){clearTimeout(t);go(false)}
+v.muted=true;v.playsInline=true;
+v.addEventListener("playing",function(){clearTimeout(t);go(true)},{once:true});
+v.addEventListener("error",no);
+v.src=innerWidth*(devicePixelRatio||1)>1500?"/video/elara-intro-1080.mp4":"/video/elara-intro-720.mp4";
+var p=v.play();
+if(p&&p.catch)p.catch(no);
+});
+}else d.setAttribute("data-intro","play");
 document.addEventListener("animationend",function(e){if(e.animationName==="intro-splash-out")finish()});
 document.addEventListener("click",function(e){var t=e.target;if(!(t&&t.closest&&t.closest(".site-header")))finish()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"||e.key==="Enter"||e.key===" ")finish()});
 addEventListener("hashchange",finish);
-setTimeout(finish,9000);
+setTimeout(finish,14000);
 })();`;
 
 export default async function RootLayout({

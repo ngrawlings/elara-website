@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { lp, type Lang } from "@/i18n/config";
+import { FpgaArt, PlatformArt, SiliconArt } from "./CardArt";
 import { GlassPanel } from "./GlassPanel";
+
+const ART = [PlatformArt, FpgaArt, SiliconArt];
 import { WatchCta } from "./WatchCta";
 
 const copy = {
@@ -67,13 +70,17 @@ export function SecurityRoadmap({ lang }: { lang: Lang }) {
         </div>
 
         <div className="roadmap-grid">
-          {t.cards.map((c, i) => (
+          {t.cards.map((c, i) => {
+            const Art = ART[i];
+            return (
             <GlassPanel key={i} className={i === 0 ? "roadmap-card roadmap-card--active" : "roadmap-card"}>
               <span className="roadmap-state">{c.state}</span>
+              <Art />
               <h3>{c.title}</h3>
               <p>{c.text}</p>
             </GlassPanel>
-          ))}
+            );
+          })}
         </div>
         <p className="section-more">
           <Link href={lp(lang, "/architecture/silicon")}>{t.more}</Link>
