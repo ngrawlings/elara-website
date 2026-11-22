@@ -33,7 +33,7 @@ export const messaging: ArchPage = {
         {
           title: "Blocking calls",
           status: "working",
-          body: "A call waits for a reply. Only the worker that was actually asked can answer, and a call can be answered once. If the callee's process is retired, its waiters are woken. Blocking calls have no timeout of their own.",
+          body: "A call waits for a reply. It is a convenience for code that reads like request and reply, and it is optional: pure pipeline designs avoid it. Only the worker that was actually asked can answer, and a call can be answered once. If the callee's process is retired, its waiters are woken. Blocking calls have no timeout of their own.",
         },
         {
           title: "Who sent it",

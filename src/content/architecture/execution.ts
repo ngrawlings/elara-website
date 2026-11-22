@@ -45,10 +45,37 @@ export const execution: ArchPage = {
     },
     {
       kind: "text",
-      heading: "Work as a pipeline",
+      heading: "Pipeline computing",
       paragraphs: [
-        "Programs are written as chains of workers. A worker that has finished its stage can hand the object it is holding to the next worker with a single instruction, without copying it. The sender gives up ownership as part of the hand-over, so exactly one worker holds the data at any moment. The same hand-over works between kernels.",
-        "The cost of a hand-over is small and measured by the project: a few microseconds between workers in one kernel, and more across kernels (see Verification for the figures and their caveats).",
+        "Elara programs are built as pipelines. A worker that has finished its stage hands the object it holds to the next worker with a single instruction, next within a kernel or far_next across kernels, and goes back to waiting for its next message. The hand-over is zero-copy: ownership of the same bytes moves, and the giver loses access. A chain of these hand-overs is a pipeline, and data flows through it continuously.",
+        "There are no locks in a pipeline, because at every moment exactly one worker owns the data, so there is nothing to contend for. A stage does not wait for the stage after it to finish its work. Each worker is an independent loop, and the machine moves the object between them.",
+        "Blocking calls, which wait for a reply, are in the instruction set for convenience and for code that reads like ordinary request and reply. They are optional. A pure pipeline never uses them, and writing one that way is possible today. It simply takes more care from a human programmer than request-and-reply code does.",
+      ],
+    },
+    {
+      kind: "cards",
+      heading: "What makes the flow safe",
+      cards: [
+        {
+          title: "Ownership instead of locks",
+          status: "working",
+          body: "Mutual exclusion comes from the memory model, not from lock instructions. The instruction set has no mutex, and only the current owner can touch a shared object.",
+        },
+        {
+          title: "Bounded buffers, not unbounded queues",
+          status: "working",
+          body: "Every hop has a fixed-size queue. If a downstream stage cannot keep up, the pressure shows up as a full inbox or a full queue, with a selectable policy of faulting the sender, trying, or dropping. Nothing buffers without limit, and the sender never silently loses a message.",
+        },
+        {
+          title: "Cheap hand-offs",
+          status: "working",
+          body: "The project measures a hand-over between workers in one kernel at a few microseconds on its development machine, and the scheduler can run the receiving worker directly instead of waking another thread. See Verification for the figures and their caveats.",
+        },
+        {
+          title: "Built to carry forward",
+          status: "planned",
+          body: "The design intent is that programs written this way carry forward to future machines that execute pipelines natively, because a program names stages and hand-overs and never threads or cores. The virtual machine implements the model today, and native execution is future work.",
+        },
       ],
     },
     {
