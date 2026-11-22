@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 /** Hamburger button and drop-down panel for the main links, shown where the inline links are hidden. */
-export function MobileMenu({ links, status, statusHref, label }: { links: string[][]; status: string; statusHref: string; label: { open: string; close: string; nav: string } }) {
+export function MobileMenu({ links, label }: { links: string[][]; label: { open: string; close: string; nav: string } }) {
   const pathname = usePathname();
   /* The page the menu was opened on; navigating to another page closes it. */
   const [openOn, setOpenOn] = useState<string | null>(null);
@@ -49,10 +49,6 @@ export function MobileMenu({ links, status, statusHref, label }: { links: string
               {text}
             </Link>
           ))}
-          <Link className="menu-status" href={statusHref}>
-            <span className="status-dot" />
-            {status}
-          </Link>
         </nav>
       ) : null}
     </div>

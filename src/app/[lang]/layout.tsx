@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
  * The intro is a short video when the browser can play H.264 MP4, the visitor has not asked
  * to save data, and the video actually starts within a few seconds. State: "wait" (black
  * splash, video loading) -> "play" (the timeline in globals.css; data-intro-video marks the
- * video version) -> "done". Anything that stops the video from starting falls back to the
+ * video version) -> "done". Once the video can play it is held on its first frame (the face) for 1.3 s, then runs. Anything that stops the video from starting falls back to the
  * original logo animation, so that remains the default everywhere else.
  */
 const introScript = `(function(){
@@ -78,7 +78,7 @@ if(!v){go(false);return}
 var t=setTimeout(function(){go(false)},3000);
 function no(){clearTimeout(t);go(false)}
 v.muted=true;v.playsInline=true;
-v.addEventListener("playing",function(){clearTimeout(t);go(true)},{once:true});
+v.addEventListener("playing",function(){clearTimeout(t);v.pause();try{v.currentTime=0}catch(e){}go(true);setTimeout(function(){if(d.getAttribute("data-intro")==="play"){var q=v.play();if(q&&q.catch)q.catch(function(){})}},1300)},{once:true});
 v.addEventListener("error",no);
 v.src=innerWidth*(devicePixelRatio||1)>1500?"/video/elara-intro-1080.mp4":"/video/elara-intro-720.mp4";
 var p=v.play();
@@ -89,7 +89,7 @@ document.addEventListener("animationend",function(e){if(e.animationName==="intro
 document.addEventListener("click",function(e){var t=e.target;if(!(t&&t.closest&&t.closest(".site-header")))finish()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"||e.key==="Enter"||e.key===" ")finish()});
 addEventListener("hashchange",finish);
-setTimeout(finish,14000);
+setTimeout(finish,16000);
 })();`;
 
 export default async function RootLayout({

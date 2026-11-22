@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { lp, type Lang } from "@/i18n/config";
 import { LanguageSwitcher } from "./LanguageSwitcher";
@@ -13,7 +14,6 @@ const copy = {
       ["Security", "/#security"],
       ["Roadmap", "/#roadmap"],
     ],
-    status: "In development",
     menu: { open: "Open menu", close: "Close menu", nav: "Menu" },
   },
   es: {
@@ -25,10 +25,9 @@ const copy = {
       ["Seguridad", "/#security"],
       ["Hoja de ruta", "/#roadmap"],
     ],
-    status: "En desarrollo",
     menu: { open: "Abrir menú", close: "Cerrar menú", nav: "Menú" },
   },
-} satisfies Record<Lang, { home: string; nav: string; links: string[][]; status: string; menu: { open: string; close: string; nav: string } }>;
+} satisfies Record<Lang, { home: string; nav: string; links: string[][]; menu: { open: string; close: string; nav: string } }>;
 
 export function Navigation({ lang }: { lang: Lang }) {
   const t = copy[lang];
@@ -36,9 +35,7 @@ export function Navigation({ lang }: { lang: Lang }) {
     <header className="site-header">
       <div className="nav-shell">
         <Link className="brand" href={lp(lang, "/#home")} aria-label={t.home}>
-          <span className="brand-mark" aria-hidden="true">
-            <span className="brand-orbit" />
-          </span>
+          <Image className="brand-mark" src="/images/elara-mark.png" alt="" width={240} height={110} priority aria-hidden="true" />
           <span>ELARA</span>
         </Link>
 
@@ -52,14 +49,8 @@ export function Navigation({ lang }: { lang: Lang }) {
 
         <div className="nav-right">
           <LanguageSwitcher lang={lang} />
-          <Link className="nav-status" href={lp(lang, "/#roadmap")}>
-            <span className="status-dot" />
-            {t.status}
-          </Link>
           <MobileMenu
             links={t.links.map(([label, href]) => [label, lp(lang, href)])}
-            status={t.status}
-            statusHref={lp(lang, "/#roadmap")}
             label={t.menu}
           />
         </div>
