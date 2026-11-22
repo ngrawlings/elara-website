@@ -11,6 +11,8 @@ import Image from "next/image";
 export function Splash() {
   return (
     <div className="splash" aria-hidden="true">
+      {/* Filled in by the intro script (layout.tsx) only where the browser can play it; otherwise the logo below is the splash. */}
+      <video id="splash-video" className="splash-video" muted playsInline preload="none" tabIndex={-1} aria-hidden="true" disablePictureInPicture />
       <div className="splash-halo" />
       <Image
         src="/images/elara-dark.png"
