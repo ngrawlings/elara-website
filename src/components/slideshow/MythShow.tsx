@@ -2,7 +2,8 @@
 
 import { Cinzel, Cormorant_Garamond } from "next/font/google";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { MYTH_AUDIO, MYTH_SECONDS, mythChapters } from "@/content/slideshow/elara-myth";
+import { mythFor } from "@/content/slideshow/myth";
+import type { Lang } from "@/i18n/config";
 import { MythScene } from "./MythScenes";
 
 type Phase = "idle" | "playing" | "done";
@@ -12,29 +13,50 @@ const cinzel = Cinzel({ subsets: ["latin"], weight: ["400", "600"], display: "sw
 const cormorant = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500"], style: ["normal", "italic"], display: "swap", variable: "--font-cormorant" });
 
 const copy = {
-  title: "Who was Elara?",
-  sub: "A Greek myth in three minutes",
-  play: "Play",
-  pause: "Pause",
-  prev: "Previous chapter",
-  next: "Next chapter",
-  chapter: "Chapter",
-  chaptersLabel: "Chapters",
-  replay: "Replay",
-  narrated: "Narrated.",
-  rotate: "Best viewed with the phone turned sideways.",
-  keys: "Space play/pause · ← → chapters · C captions · M mute · F fullscreen",
-  sound: "Sound",
-  muted: "Muted",
-  fullscreen: "Fullscreen",
-  error: "The narration could not be loaded. Check your connection and reload the page.",
+  en: {
+    title: "Who was Elara?",
+    sub: "A Greek myth in three minutes",
+    play: "Play",
+    pause: "Pause",
+    prev: "Previous chapter",
+    next: "Next chapter",
+    chapter: "Chapter",
+    chaptersLabel: "Chapters",
+    replay: "Replay",
+    narrated: "Narrated.",
+    rotate: "Best viewed with the phone turned sideways.",
+    keys: "Space play/pause · ← → chapters · C captions · M mute · F fullscreen",
+    sound: "Sound",
+    muted: "Muted",
+    fullscreen: "Fullscreen",
+    error: "The narration could not be loaded. Check your connection and reload the page.",
+  },
+  es: {
+    title: "¿Quién fue Elara?",
+    sub: "Un mito griego en tres minutos",
+    play: "Reproducir",
+    pause: "Pausa",
+    prev: "Capítulo anterior",
+    next: "Capítulo siguiente",
+    chapter: "Capítulo",
+    chaptersLabel: "Capítulos",
+    replay: "Repetir",
+    narrated: "Con narración.",
+    rotate: "Mejor con el móvil girado en horizontal.",
+    keys: "Espacio reproducir/pausa · ← → capítulos · C subtítulos · M silencio · F pantalla completa",
+    sound: "Sonido",
+    muted: "Silenciado",
+    fullscreen: "Pantalla completa",
+    error: "No se pudo cargar la narración. Comprueba tu conexión y recarga la página.",
+  },
 };
 
 /* The scene is drawn once per chapter; this keeps a chapter's drawing from re-rendering every frame. */
 const Scene = memo(MythScene);
 
-export function MythShow() {
-  const t = copy;
+export function MythShow({ lang = "en" }: { lang?: Lang }) {
+  const t = copy[lang];
+  const { audio: MYTH_AUDIO, seconds: MYTH_SECONDS, chapters: mythChapters } = useMemo(() => mythFor(lang), [lang]);
   const [phase, setPhase] = useState<Phase>("idle");
   const [paused, setPaused] = useState(false);
   const [muted, setMuted] = useState(false);
@@ -83,13 +105,13 @@ export function MythShow() {
     return () => {
       cancelled = true;
     };
-  }, [last]);
+  }, [last, mythChapters]);
 
   const chapterAt = useCallback((time: number) => {
     let i = 0;
     while (i < last && mythChapters[i + 1].start <= time + 0.02) i++;
     return i;
-  }, [last]);
+  }, [last, mythChapters]);
 
   /* Show the chapter that matches the audio. A chapter's drawing restarts when the chapter changes. */
   const syncScene = useCallback((time: number) => {
@@ -102,7 +124,7 @@ export function MythShow() {
       setLeaving({ ...prev, id: leaveId.current });
       setScene(next);
     }
-  }, [chapterAt]);
+  }, [chapterAt, mythChapters]);
 
   /* Read the clock while the audio plays. Cheap: state changes only when the time moves a visible step. */
   useEffect(() => {
@@ -226,10 +248,10 @@ export function MythShow() {
           <>
             {leaving ? (
               <div key={`leave${leaving.id}`} className="myth-leave" onAnimationEnd={() => setLeaving((l) => (l && l.id === leaving.id ? null : l))}>
-                <Scene i={leaving.i} offset={leaving.offset} />
+                <Scene i={leaving.i} offset={leaving.offset} lang={lang} />
               </div>
             ) : null}
-            <Scene key={`scene${scene.run}-${phase === "done" ? "d" : "p"}`} i={scene.i} offset={scene.offset} />
+            <Scene key={`scene${scene.run}-${phase === "done" ? "d" : "p"}`} i={scene.i} offset={scene.offset} lang={lang} />
             <div className="show-title" key={`t${scene.i}`}>
               <span>{String(chapter.n).padStart(2, "0")}</span> {chapter.title}
             </div>
@@ -238,7 +260,7 @@ export function MythShow() {
             ) : null}
           </>
         ) : (
-          <MythScene i={-1} offset={0} />
+          <MythScene i={-1} offset={0} lang={lang} />
         )}
 
         {phase === "idle" ? (

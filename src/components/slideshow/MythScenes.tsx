@@ -1,5 +1,8 @@
 import { createContext, useContext, type CSSProperties, type ReactNode } from "react";
-import { mythChapters, type MythChapter } from "@/content/slideshow/elara-myth";
+import type { MythChapter } from "@/content/slideshow/elara-myth";
+import { mythFor } from "@/content/slideshow/myth";
+import type { Lang } from "@/i18n/config";
+import { MYTH_ES } from "./myth-es";
 
 /*
  * Procedural scenes for "Who was Elara?". One scene per chapter, drawn on a 1600x900 stage.
@@ -20,7 +23,13 @@ const RED = "#e0705f";
 const CAPS = 'var(--font-cinzel), "Times New Roman", serif';
 const SOFT = 'var(--font-cormorant), Georgia, serif';
 
-const Ctx = createContext<{ offset: number; ch: MythChapter }>({ offset: 0, ch: mythChapters[0] });
+const Ctx = createContext<{ offset: number; ch: MythChapter; lang: Lang }>({ offset: 0, ch: mythFor("en").chapters[0], lang: "en" });
+
+/* Scene text is written in English; Spanish swaps it by exact string. */
+function useTr() {
+  const { lang } = useContext(Ctx);
+  return (x: ReactNode): ReactNode => (lang === "es" && typeof x === "string" ? MYTH_ES[x] ?? x : x);
+}
 
 function useCue() {
   const { offset, ch } = useContext(Ctx);
@@ -57,9 +66,10 @@ function Draw({ d, k, plus = 0, dur = 1.2, color = GOLD, w = 3, fill = "none", d
 }
 
 function Tx({ x, y, children, size = 30, color = INK, anchor = "middle", weight = 500, spacing, face }: { x: number; y: number; children: ReactNode; size?: number; color?: string; anchor?: "start" | "middle" | "end"; weight?: number; spacing?: number; face?: "caps" | "serif" | "italic" }) {
+  const tr = useTr();
   return (
     <text x={x} y={y} textAnchor={anchor} fill={color} fontSize={size} fontWeight={weight} letterSpacing={spacing} style={face ? { fontFamily: face === "caps" ? CAPS : SOFT, fontStyle: face === "italic" ? "italic" : undefined } : undefined}>
-      {children}
+      {tr(children)}
     </text>
   );
 }
@@ -425,6 +435,7 @@ function Giant() {
 
 function Scene5() {
   const { at, len } = useCue();
+  const tr = useTr();
   return (
     <>
       <Wash id="s5" top="#0b0d26" bottom="#1d1410" glowAt={[800, 640]} glow="#c9893a" />
@@ -457,7 +468,7 @@ function Scene5() {
       <Draw d="M1190 430 L1010 280 L880 190" k={3} plus={3} dur={1.2} color={GOLD_D} w={2} />
       <A k={4} plus={0.3} dur={0.8} cls="myth-flash"><circle cx={800} cy={300} r={420} fill="url(#m-warm)" /></A>
       <A k={5} plus={0.2} dur={1.6}>
-        <text x="800" y="78" textAnchor="middle" fill={GOLD} fontSize="70" style={{ fontFamily: CAPS }} letterSpacing="14" filter="url(#m-glow)">TITYOS</text>
+        <text x="800" y="78" textAnchor="middle" fill={GOLD} fontSize="70" style={{ fontFamily: CAPS }} letterSpacing="14" filter="url(#m-glow)">{tr("TITYOS")}</text>
       </A>
       <A k={5} plus={1.3} dur={1}>
         <Person x={1350} y={650} s={0.7} color={INK} fill="rgba(255,255,255,.08)" />
@@ -698,11 +709,11 @@ const SCENES: Record<number, () => ReactNode> = {
 };
 
 /** One chapter's picture. i = -1 is the start screen backdrop (the sky, without its title). */
-export function MythScene({ i, offset }: { i: number; offset: number }) {
-  const ch = mythChapters[Math.max(0, i)];
+export function MythScene({ i, offset, lang = "en" }: { i: number; offset: number; lang?: Lang }) {
+  const ch = mythFor(lang).chapters[Math.max(0, i)];
   const S = i >= 0 ? SCENES[ch.n] : null;
   return (
-    <Ctx.Provider value={{ offset, ch }}>
+    <Ctx.Provider value={{ offset, ch, lang }}>
       <svg viewBox="0 0 1600 900" className="show-svg" role="img" aria-hidden="true" fontFamily="Inter, ui-sans-serif, system-ui, sans-serif">
         <Defs />
         <rect width="1600" height="900" fill="#02030a" />

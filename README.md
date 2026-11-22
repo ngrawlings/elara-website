@@ -24,9 +24,9 @@ English is served at the root and Spanish under `/es`. Pages live in `src/app/[l
 
 ## Interesting facts: "Who was Elara?"
 
-A narrated three-minute slide show on the Greek myth behind the name, at `/slideshow/elara` and linked from the footer as "Interesting facts". It is English only for now (the Spanish footer link says so and opens the English page).
+A narrated three-minute slide show on the Greek myth behind the name, at `/slideshow/elara` and linked from the footer as "Interesting facts". It is narrated in English and Spanish (`/es/slideshow/elara`, footer link "Curiosidades").
 
-- One audio file, `public/audio/myth/elara-greek-mythology.mp3`; the script is `narration/elara-myth-en.md`.
-- `src/content/slideshow/elara-myth.ts` holds the ten chapters and the start time of every sentence. The pictures in `src/components/slideshow/MythScenes.tsx` are cued to sentence numbers, so re-timing a new recording means editing that one file.
+- One audio file per language, `public/audio/myth/elara-greek-mythology.mp3` and `elara-mitologia-griega.mp3`; the scripts are `narration/elara-myth-en.md` and `elara-myth-es.md` (same 36 sentences, so one set of scene cues serves both).
+- `src/content/slideshow/elara-myth.ts` (English) and `elara-myth-es.ts` hold the ten chapters and the start time of every sentence; on-picture labels are translated in `src/components/slideshow/myth-es.ts`. The pictures in `src/components/slideshow/MythScenes.tsx` are cued to sentence numbers, so re-timing a new recording means editing that one file.
 - The player is `MythShow.tsx`: it follows the audio clock, so seeking by chapter keeps the pictures in step. `?still=<chapter>@<seconds>` freezes one frame for checking a scene without audio.
 - Fonts are Cinzel and Cormorant Garamond through `next/font/google` (downloaded at build time and served from the site).

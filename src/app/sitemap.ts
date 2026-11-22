@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/",
     "/architecture",
     "/slideshow/security",
+    "/slideshow/elara",
     ...archSlugs.map((s) => `/architecture/${s}`),
     "/elara-os",
     "/elara-os/features",
@@ -29,6 +30,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages: { en: `${BASE}${lp("en", p)}`, es: `${BASE}${lp("es", p)}` } },
     })),
   );
-  // The myth slide show is narrated in English only for now.
-  return [...both, { url: `${BASE}/slideshow/elara` }];
+  return both;
 }

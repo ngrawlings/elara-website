@@ -1,34 +1,39 @@
 import type { Metadata } from "next";
 import { MythShow } from "@/components/slideshow/MythShow";
-import { getLang } from "@/i18n/config";
+import { alternates, getLang, lp, type Lang } from "@/i18n/config";
 
-/* The narration is recorded in English only, so this show has no Spanish version yet. */
-export const dynamicParams = false;
-export function generateStaticParams() {
-  return [{ lang: "en" }];
-}
-
-const title = "Who was Elara?";
-const description = "The Greek myth behind the name: a princess hidden from a goddess, a giant born of the earth, and a small moon that carries her name.";
+const copy: Record<Lang, { title: string; description: string; og: string }> = {
+  en: {
+    title: "Who was Elara?",
+    description: "The Greek myth behind the name: a princess hidden from a goddess, a giant born of the earth, and a small moon that carries her name.",
+    og: "A narrated three-minute animation of the Greek myth behind the name Elara.",
+  },
+  es: {
+    title: "¿Quién fue Elara?",
+    description: "El mito griego detrás del nombre: una princesa oculta de una diosa, un gigante nacido de la tierra y una pequeña luna que lleva su nombre.",
+    og: "Una animación narrada de tres minutos sobre el mito griego que hay detrás del nombre Elara.",
+  },
+};
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
-  await getLang(params);
+  const lang = await getLang(params);
+  const t = copy[lang];
   return {
-    title,
-    description,
-    alternates: { canonical: "/slideshow/elara" },
+    title: t.title,
+    description: t.description,
+    alternates: alternates(lang, "/slideshow/elara"),
     openGraph: {
-      title,
-      description: "A narrated three-minute animation of the Greek myth behind the name Elara.",
+      title: t.title,
+      description: t.og,
       siteName: "Elara",
       type: "website",
-      url: "/slideshow/elara",
+      url: lp(lang, "/slideshow/elara"),
       images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }],
     },
   };
 }
 
 export default async function ElaraMythShow({ params }: { params: Promise<{ lang: string }> }) {
-  await getLang(params);
-  return <MythShow />;
+  const lang = await getLang(params);
+  return <MythShow lang={lang} />;
 }
