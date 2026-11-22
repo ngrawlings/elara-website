@@ -1,9 +1,15 @@
 // Generated from infomercials/04-elevenlabs-voiceover-1-prompt.md (narration DRAFT v1).
-// `seconds` is an estimate used only when a clip's audio file is not present;
-// when the real clip exists, the slide advances when the audio ends.
-export type Slide = { n: number; title: string; sentences: string[]; words: number; seconds: number; file: string };
+// `at` is the estimated start (seconds) of each sentence in its clip, and `seconds` the
+// estimated clip length, at about 2.4 words per second plus the clip's <break> tags.
+// The scene animations in Scenes.tsx are cued to the same estimates. When a real clip
+// exists the slide advances when the audio ends, and captions follow `at` scaled to the
+// clip's real length; without audio, `seconds` drives a timer.
+export type Slide = { n: number; title: string; sentences: string[]; at: number[]; words: number; seconds: number; file: string };
 
 export const AUDIO_DIR = "/audio/vo1";
+
+/* Measured length of the recorded clips (seconds), used for the runtime shown on the start screen. */
+export const NARRATED_SECONDS = 28.3 + 31.1 + 30.9 + 20.2 + 28.0 + 23.7 + 23.1 + 28.3 + 35.1 + 28.9 + 30.5;
 
 export const slides: Slide[] = [
   {
@@ -19,8 +25,18 @@ export const slides: Slide[] = [
       "We have become very good at repairing that.",
       "We have never stopped needing to."
     ],
+    "at": [
+      0.3,
+      6.2,
+      12.0,
+      13.3,
+      14.6,
+      19.7,
+      27.6,
+      31.4
+    ],
     "words": 69,
-    "seconds": 33.0,
+    "seconds": 34.4,
     "file": "vo1-slide-01.mp3"
   },
   {
@@ -38,8 +54,20 @@ export const slides: Slide[] = [
       "The separation is not a feature.",
       "It is the shape of the machine."
     ],
+    "at": [
+      0.3,
+      3.1,
+      9.8,
+      17.5,
+      21.3,
+      23.0,
+      24.7,
+      26.4,
+      35.6,
+      38.6
+    ],
     "words": 84,
-    "seconds": 40.2,
+    "seconds": 42.0,
     "file": "vo1-slide-02.mp3"
   },
   {
@@ -54,8 +82,17 @@ export const slides: Slide[] = [
       "An old ticket is refused.",
       "And every access is checked against the object's boundaries, including the tricks designed to slip past the check."
     ],
+    "at": [
+      0.3,
+      10.2,
+      13.5,
+      15.9,
+      25.5,
+      28.0,
+      30.6
+    ],
     "words": 81,
-    "seconds": 37.7,
+    "seconds": 38.5,
     "file": "vo1-slide-03.mp3"
   },
   {
@@ -69,8 +106,16 @@ export const slides: Slide[] = [
       "It is handed over, and the giver loses it.",
       "And new memory always arrives empty."
     ],
+    "at": [
+      0.3,
+      3.7,
+      8.3,
+      11.9,
+      18.6,
+      23.4
+    ],
     "words": 53,
-    "seconds": 25.8,
+    "seconds": 26.4,
     "file": "vo1-slide-04.mp3"
   },
   {
@@ -85,8 +130,17 @@ export const slides: Slide[] = [
       "A program can claim anything inside its message.",
       "It cannot change who the machine says sent it."
     ],
+    "at": [
+      0.3,
+      2.8,
+      5.2,
+      11.5,
+      20.5,
+      25.9,
+      29.7
+    ],
     "words": 70,
-    "seconds": 33.0,
+    "seconds": 33.9,
     "file": "vo1-slide-05.mp3"
   },
   {
@@ -100,8 +154,16 @@ export const slides: Slide[] = [
       "The sender is stopped.",
       "And changing the list is itself a privileged act, one that ordinary programs cannot perform."
     ],
+    "at": [
+      0.3,
+      8.5,
+      13.5,
+      18.6,
+      20.7,
+      23.4
+    ],
     "words": 62,
-    "seconds": 29.6,
+    "seconds": 30.1,
     "file": "vo1-slide-06.mp3"
   },
   {
@@ -115,8 +177,16 @@ export const slides: Slide[] = [
       "A process cannot promote itself.",
       "It can only lower its own rank."
     ],
+    "at": [
+      0.3,
+      3.5,
+      6.0,
+      13.1,
+      23.4,
+      25.9
+    ],
     "words": 60,
-    "seconds": 28.8,
+    "seconds": 29.3,
     "file": "vo1-slide-07.mp3"
   },
   {
@@ -132,8 +202,18 @@ export const slides: Slide[] = [
       "Programs waiting on a recovering program are released with an error, not left to hang.",
       "And a program that floods another with messages harms only itself."
     ],
+    "at": [
+      0.3,
+      2.4,
+      6.9,
+      10.6,
+      16.1,
+      21.1,
+      23.9,
+      30.6
+    ],
     "words": 73,
-    "seconds": 34.3,
+    "seconds": 35.6,
     "file": "vo1-slide-08.mp3"
   },
   {
@@ -151,8 +231,20 @@ export const slides: Slide[] = [
       "It is tested, not proven, and we say so.",
       "But a system that attacks itself, and records what it finds, is one that can keep improving."
     ],
+    "at": [
+      0.3,
+      4.3,
+      7.7,
+      17.3,
+      18.2,
+      19.5,
+      21.4,
+      26.0,
+      28.1,
+      32.3
+    ],
     "words": 81,
-    "seconds": 37.7,
+    "seconds": 39.9,
     "file": "vo1-slide-09.mp3"
   },
   {
@@ -167,8 +259,17 @@ export const slides: Slide[] = [
       "They reach the screen, the file system and the network only by asking the services that own them, and those services see who is really asking.",
       "Even the scripts on a web page run inside the browser's world, not beside it."
     ],
+    "at": [
+      0.3,
+      6.4,
+      7.3,
+      8.1,
+      12.8,
+      18.2,
+      30.1
+    ],
     "words": 77,
-    "seconds": 36.0,
+    "seconds": 36.8,
     "file": "vo1-slide-10.mp3"
   },
   {
@@ -182,8 +283,16 @@ export const slides: Slide[] = [
       "Elara does not simply add security to computing.",
       "It is designed to make security part of computing's foundation."
     ],
+    "at": [
+      0.3,
+      8.2,
+      15.4,
+      19.6,
+      28.7,
+      32.5
+    ],
     "words": 77,
-    "seconds": 36.7,
+    "seconds": 37.1,
     "file": "vo1-slide-11.mp3"
   }
 ];

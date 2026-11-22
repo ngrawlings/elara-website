@@ -1,10 +1,11 @@
 /** How far a capability has actually got, judged from the Elara OS source. */
 export type Status = "working" | "partial" | "planned";
 
-export const STATUS_LABEL: Record<Status, string> = {
-  working: "Working",
-  partial: "Partial",
-  planned: "Planned",
+import type { Lang } from "@/i18n/config";
+
+export const STATUS_LABEL: Record<Lang, Record<Status, string>> = {
+  en: { working: "Working", partial: "Partial", planned: "Planned" },
+  es: { working: "Funciona", partial: "Parcial", planned: "Planificado" },
 };
 
 export type Task = {
@@ -123,3 +124,26 @@ export const GUIDE_GROUPS: GuideGroup[] = [
   "Software & updates",
   "Security & networking",
 ];
+
+/** Display names for the English enum values used as category/group keys. */
+export const CATEGORY_LABEL: Record<Lang, Record<AppCategory, string>> = {
+  en: { Desktop: "Desktop", Everyday: "Everyday", Internet: "Internet", Development: "Development", Security: "Security", System: "System", Creative: "Creative" },
+  es: { Desktop: "Escritorio", Everyday: "Uso diario", Internet: "Internet", Development: "Desarrollo", Security: "Seguridad", System: "Sistema", Creative: "Creatividad" },
+};
+
+export const GROUP_LABEL: Record<Lang, Record<GuideGroup, string>> = {
+  en: {
+    "Getting started": "Getting started",
+    Desktop: "Desktop",
+    "Command line": "Command line",
+    "Software & updates": "Software & updates",
+    "Security & networking": "Security & networking",
+  },
+  es: {
+    "Getting started": "Primeros pasos",
+    Desktop: "Escritorio",
+    "Command line": "Línea de comandos",
+    "Software & updates": "Software y actualizaciones",
+    "Security & networking": "Seguridad y redes",
+  },
+};

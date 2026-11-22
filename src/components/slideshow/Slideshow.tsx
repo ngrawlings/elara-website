@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AUDIO_DIR, slides } from "@/content/slideshow/security-1";
+import { AUDIO_DIR, narratedSeconds, slidesByLang } from "@/content/slideshow";
+import type { Lang } from "@/i18n/config";
 import { Scene } from "./Scenes";
 
 type Phase = "idle" | "playing" | "done";
@@ -9,7 +10,84 @@ type Mode = "audio" | "timer";
 
 const TAIL_MS = 450;
 
-export function Slideshow() {
+const copy = {
+  en: {
+    title: "Why Elara is secure",
+    slides: "slides",
+    about: "about",
+    minutes: "minutes",
+    play: "Play",
+    pause: "Pause",
+    prev: "Previous slide",
+    next: "Next slide",
+    slide: "Slide",
+    slidesLabel: "Slides",
+    checking: "Checking for narration clips…",
+    narrated: "Narrated.",
+    soon: "Spoken narration is coming soon. For now the slides play with captions.",
+    partial: "Narration is being added. Slides without audio play with captions.",
+    rotate: "Best viewed with the phone turned sideways.",
+    keys: "Space play/pause · ← → slides · C captions · M mute · F fullscreen",
+    sound: "Sound",
+    muted: "Muted",
+    fullscreen: "Fullscreen",
+    tapSound: "Tap for sound",
+    replay: "Replay",
+    audio: "audio",
+    timer: "timer",
+  },
+  es: {
+    title: "Por qué Elara es segura",
+    slides: "diapositivas",
+    about: "unos",
+    minutes: "minutos",
+    play: "Reproducir",
+    pause: "Pausar",
+    prev: "Diapositiva anterior",
+    next: "Diapositiva siguiente",
+    slide: "Diapositiva",
+    slidesLabel: "Diapositivas",
+    checking: "Buscando los clips de narración…",
+    narrated: "Con narración.",
+    soon: "La narración hablada llegará pronto. Por ahora, las diapositivas se reproducen con subtítulos.",
+    partial: "Se está añadiendo la narración. Las diapositivas sin audio se reproducen con subtítulos.",
+    rotate: "Se ve mejor con el teléfono en horizontal.",
+    keys: "Espacio reproducir/pausar · ← → diapositivas · C subtítulos · M silenciar · F pantalla completa",
+    sound: "Sonido",
+    muted: "Silenciado",
+    fullscreen: "Pantalla completa",
+    tapSound: "Toca para activar el sonido",
+    replay: "Repetir",
+    audio: "audio",
+    timer: "temporizador",
+  },
+} satisfies Record<Lang, Record<string, string>>;
+
+type Slide = (typeof slidesByLang)["en"][number];
+
+/**
+ * Maps a time in the English scripted narration to the matching time in the clip being played.
+ * English clips are stretched evenly (k). Other languages follow their own sentence timings,
+ * so each picture still lands on the sentence it illustrates.
+ */
+function makeWarp(lang: Lang, index: number, k: number): (d: number) => number {
+  if (lang === "en") return (d) => d * k;
+  const en = slidesByLang.en[index];
+  const to = slidesByLang[lang][index];
+  const from = [0, ...en.at, en.seconds];
+  const target = [0, ...to.at, to.seconds];
+  if (en.at.length !== to.at.length) return (d) => (d * to.seconds) / en.seconds;
+  return (d) => {
+    let i = 0;
+    while (i + 2 < from.length && from[i + 1] <= d) i++;
+    const span = from[i + 1] - from[i] || 1;
+    return target[i] + ((d - from[i]) / span) * (target[i + 1] - target[i]);
+  };
+}
+
+export function Slideshow({ lang }: { lang: Lang }) {
+  const t = copy[lang];
+  const slides: Slide[] = slidesByLang[lang];
   const [phase, setPhase] = useState<Phase>("idle");
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -20,6 +98,11 @@ export function Slideshow() {
   const [found, setFound] = useState<number | null>(null);
   const [uiVisible, setUiVisible] = useState(true);
   const [clean, setClean] = useState(false);
+  /* Scene time scale: real clip length / scripted length. null until known, so the scene starts with the audio. */
+  const [k, setK] = useState<number | null>(null);
+  /* Mobile browsers can refuse to start audio; the viewer then gets a "tap for sound" button. */
+  const [blocked, setBlocked] = useState(false);
+  const [canFs, setCanFs] = useState(false);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
@@ -43,16 +126,18 @@ export function Slideshow() {
       if (cancelled) return;
       setFound(flags.filter(Boolean).length);
       setClean(new URLSearchParams(window.location.search).get("clean") === "1");
+      setCanFs(Boolean(document.fullscreenEnabled));
     });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [slides]);
 
   const goTo = useCallback((i: number) => {
     if (advanceTimer.current) clearTimeout(advanceTimer.current);
     elapsed.current = 0;
     setProgress(0);
+    setK(null);
     setIndex(Math.max(0, Math.min(last, i)));
     setPhase("playing");
     setPaused(false);
@@ -73,11 +158,13 @@ export function Slideshow() {
     const a = audioRef.current;
     if (!a) return;
     elapsed.current = 0;
+    setK(null);
     setMode("audio");
+    setBlocked(false);
     a.src = `${AUDIO_DIR}/${slide.file}`;
     a.muted = muted;
     const p = a.play();
-    if (p) p.catch(() => setMode("timer"));
+    if (p) p.catch(() => { setMode("timer"); setK(1); setBlocked(true); });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index, phase]);
 
@@ -112,11 +199,31 @@ export function Slideshow() {
     const a = audioRef.current;
     if (a && a.duration) setProgress(a.currentTime / a.duration);
   };
+  const onMeta = () => {
+    const a = audioRef.current;
+    if (a && a.duration && Number.isFinite(a.duration)) setK(lang === "en" ? Math.min(1.6, Math.max(0.6, a.duration / slide.seconds)) : 1);
+    else setK(1);
+  };
   const onEnded = () => {
     advanceTimer.current = setTimeout(next, TAIL_MS);
   };
 
   const start = () => goTo(0);
+
+  /* Called from a tap, which mobile browsers accept as permission to play. */
+  const enableSound = () => {
+    const a = audioRef.current;
+    if (!a) return;
+    a.muted = muted;
+    a.play().then(() => {
+      if (a.duration && Number.isFinite(a.duration)) {
+        a.currentTime = Math.min(elapsed.current, Math.max(0, a.duration - 0.5));
+        setK(lang === "en" ? Math.min(1.6, Math.max(0.6, a.duration / slide.seconds)) : 1);
+      }
+      setMode("audio");
+      setBlocked(false);
+    }).catch(() => undefined);
+  };
 
   const toggle = useCallback(() => {
     if (phase === "idle") start();
@@ -155,24 +262,21 @@ export function Slideshow() {
     hideTimer.current = setTimeout(() => setUiVisible(false), 2600);
   };
 
-  /* Which sentence is being spoken: weight by character count against progress. */
+  /* Which sentence is being spoken: the scripted start times, scaled to the clip's real length. */
   const sentence = useMemo(() => {
-    const total = slide.sentences.reduce((n, s) => n + s.length, 0);
-    let acc = 0;
-    for (let i = 0; i < slide.sentences.length; i++) {
-      acc += slide.sentences[i].length;
-      if (progress * total <= acc) return i;
-    }
-    return slide.sentences.length - 1;
+    const t = progress * slide.seconds;
+    let i = 0;
+    while (i + 1 < slide.at.length && slide.at[i + 1] <= t) i++;
+    return i;
   }, [progress, slide]);
 
   const showUi = !clean && (uiVisible || paused || phase !== "playing");
 
   return (
     <div className={`show${paused ? " is-paused" : ""}${showUi ? " ui-on" : ""}`} onMouseMove={poke} onClick={poke}>
-      <audio ref={audioRef} preload="auto" onTimeUpdate={onTimeUpdate} onEnded={onEnded} onError={() => setMode("timer")} />
+      <audio ref={audioRef} preload="auto" onTimeUpdate={onTimeUpdate} onEnded={onEnded} onLoadedMetadata={onMeta} onError={() => { setMode("timer"); setK(1); }} />
       <div className="show-stage" ref={stageRef}>
-        {phase !== "idle" ? <Scene key={`${index}-${phase === "done" ? "d" : "p"}`} n={slide.n} /> : null}
+        {phase !== "idle" && (k !== null || phase === "done") ? <Scene key={`${index}-${phase === "done" ? "d" : "p"}`} n={slide.n} lang={lang} warp={makeWarp(lang, index, k ?? 1)} /> : null}
 
         {phase !== "idle" ? (
           <>
@@ -188,43 +292,48 @@ export function Slideshow() {
         {phase === "idle" ? (
           <div className="show-start">
             <p className="eyebrow">ELARA</p>
-            <h1>Why Elara is secure</h1>
+            <h1>{t.title}</h1>
             <p className="show-start-sub">
-              {slides.length} slides · about {Math.round(slides.reduce((n, s) => n + s.seconds, 0) / 60)} minutes
+              {slides.length} {t.slides} · {t.about} {Math.round(narratedSeconds(lang) / 60)} {t.minutes}
             </p>
-            <button type="button" className="show-play" onClick={start} aria-label="Play">
+            <button type="button" className="show-play" onClick={start} aria-label={t.play}>
               <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
-              Play
+              {t.play}
             </button>
             <p className="show-start-note">
               {found === null
-                ? "Checking for narration clips…"
+                ? t.checking
                 : found === slides.length
-                  ? "Narrated."
+                  ? t.narrated
                   : found === 0
-                    ? "Spoken narration is coming soon. For now the slides play with captions."
-                    : "Narration is being added. Slides without audio play with captions."}
+                    ? t.soon
+                    : t.partial}
             </p>
-            <p className="show-start-keys">Space play/pause · ← → slides · C captions · M mute · F fullscreen</p>
+            <p className="show-start-rotate">{t.rotate}</p>
+            <p className="show-start-keys">{t.keys}</p>
           </div>
+        ) : null}
+
+        {blocked && phase === "playing" && mode === "timer" ? (
+          <button type="button" className="show-sound" onClick={enableSound}>{t.tapSound}</button>
         ) : null}
 
         {phase === "done" ? (
           <div className="show-end">
-            <button type="button" className="show-play" onClick={() => goTo(0)}>Replay</button>
+            <button type="button" className="show-play" onClick={() => goTo(0)}>{t.replay}</button>
           </div>
         ) : null}
 
         {phase !== "idle" ? (
           <div className="show-ui">
-            <div className="show-segments" role="tablist" aria-label="Slides">
+            <div className="show-segments" role="tablist" aria-label={t.slidesLabel}>
               {slides.map((s, i) => (
                 <button
                   key={s.n}
                   type="button"
                   role="tab"
                   aria-selected={i === index}
-                  aria-label={`Slide ${s.n}: ${s.title}`}
+                  aria-label={`${t.slide} ${s.n}: ${s.title}`}
                   className={i < index || phase === "done" ? "seg done" : i === index ? "seg now" : "seg"}
                   onClick={() => goTo(i)}
                 >
@@ -233,13 +342,13 @@ export function Slideshow() {
               ))}
             </div>
             <div className="show-buttons">
-              <button type="button" onClick={() => goTo(index - 1)} aria-label="Previous slide">‹</button>
-              <button type="button" onClick={toggle} aria-label={paused ? "Play" : "Pause"}>{paused ? "▶" : "❚❚"}</button>
-              <button type="button" onClick={() => goTo(index + 1)} aria-label="Next slide">›</button>
-              <span className="show-mode">{mode === "audio" ? "audio" : "timer"}</span>
+              <button type="button" onClick={() => goTo(index - 1)} aria-label={t.prev}>‹</button>
+              <button type="button" onClick={toggle} aria-label={paused ? t.play : t.pause}>{paused ? "▶" : "❚❚"}</button>
+              <button type="button" onClick={() => goTo(index + 1)} aria-label={t.next}>›</button>
+              <span className="show-mode">{mode === "audio" ? t.audio : t.timer}</span>
               <button type="button" onClick={() => setCaptions((c) => !c)} aria-pressed={captions}>CC</button>
-              <button type="button" onClick={() => setMuted((m) => !m)} aria-pressed={muted}>{muted ? "Muted" : "Sound"}</button>
-              <button type="button" onClick={fullscreen}>Fullscreen</button>
+              <button type="button" onClick={() => setMuted((m) => !m)} aria-pressed={muted}>{muted ? t.muted : t.sound}</button>
+              {canFs ? <button type="button" onClick={fullscreen}>{t.fullscreen}</button> : null}
             </div>
           </div>
         ) : null}

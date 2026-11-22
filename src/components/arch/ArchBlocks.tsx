@@ -2,6 +2,7 @@ import { GlassPanel } from "@/components/GlassPanel";
 import { HandoverDiagram, MessagePathDiagram, PipelineDiagram, StaleHandleDiagram } from "@/components/arch/Diagrams";
 import { StatusBadge } from "@/components/os/StatusBadge";
 import type { Block } from "@/content/architecture/types";
+import type { Lang } from "@/i18n/config";
 
 function Heading({ heading, intro }: { heading?: string; intro?: string }) {
   if (!heading && !intro) return null;
@@ -13,7 +14,7 @@ function Heading({ heading, intro }: { heading?: string; intro?: string }) {
   );
 }
 
-export function ArchBlocks({ blocks }: { blocks: Block[] }) {
+export function ArchBlocks({ blocks, lang }: { blocks: Block[]; lang: Lang }) {
   return (
     <>
       {blocks.map((b, i) => {
@@ -35,7 +36,7 @@ export function ArchBlocks({ blocks }: { blocks: Block[] }) {
                     <GlassPanel key={c.title} className="topic-card" variant="subtle">
                       <header>
                         <h3>{c.title}</h3>
-                        {c.status ? <StatusBadge status={c.status} /> : null}
+                        {c.status ? <StatusBadge status={c.status} lang={lang} /> : null}
                       </header>
                       <p>{c.body}</p>
                       {c.points ? (
@@ -125,10 +126,10 @@ export function ArchBlocks({ blocks }: { blocks: Block[] }) {
             return (
               <section key={i} className="section-block">
                 <Heading heading={b.heading} intro={b.intro} />
-                {b.id === "handover" ? <HandoverDiagram /> : null}
-                {b.id === "stale-handle" ? <StaleHandleDiagram /> : null}
-                {b.id === "message-path" ? <MessagePathDiagram /> : null}
-                {b.id === "pipeline" ? <PipelineDiagram /> : null}
+                {b.id === "handover" ? <HandoverDiagram lang={lang} /> : null}
+                {b.id === "stale-handle" ? <StaleHandleDiagram lang={lang} /> : null}
+                {b.id === "message-path" ? <MessagePathDiagram lang={lang} /> : null}
+                {b.id === "pipeline" ? <PipelineDiagram lang={lang} /> : null}
                 {b.caption ? <p className="table-note">{b.caption}</p> : null}
               </section>
             );

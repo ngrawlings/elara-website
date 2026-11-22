@@ -1,8 +1,30 @@
 import type { NextConfig } from "next";
 
+/*
+ * Two languages: English at the root, Spanish under "/es". Pages live in app/[lang].
+ * English URLs are rewritten to "/en/..." internally (after real files and metadata routes
+ * such as /icon.png and /sitemap.xml have had their chance), and a direct "/en/..." address
+ * redirects to the unprefixed one. These are config rewrites rather than a proxy because
+ * behind nginx a proxy rewrite is mistaken for an external request.
+ */
 const nextConfig: NextConfig = {
-  // Hide the Next.js dev-mode badge.
   devIndicators: false,
+  async redirects() {
+    return [
+      { source: "/en", destination: "/", permanent: true },
+      { source: "/en/:path*", destination: "/:path*", permanent: true },
+    ];
+  },
+  async rewrites() {
+    return {
+      beforeFiles: [],
+      afterFiles: [
+        { source: "/", destination: "/en" },
+        { source: "/:path((?!es(?:/|$)).+)", destination: "/en/:path" },
+      ],
+      fallback: [],
+    };
+  },
 };
 
 export default nextConfig;

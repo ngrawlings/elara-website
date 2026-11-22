@@ -2,21 +2,31 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { lp, stripLang, type Lang } from "@/i18n/config";
 
 export type SidebarGroup = {
   title: string;
+  /** Hrefs are unprefixed site paths; this component localises them. */
   links: { label: string; href: string }[];
 };
 
-export function GuideSidebar({ groups }: { groups: SidebarGroup[] }) {
-  const pathname = usePathname();
+const en = { aria: "User guide contents", home: "Guide home" };
+
+const copy = {
+  en,
+  es: { aria: "Contenido de la guía de usuario", home: "Inicio de la guía" },
+} satisfies Record<Lang, typeof en>;
+
+export function GuideSidebar({ groups, lang }: { groups: SidebarGroup[]; lang: Lang }) {
+  const pathname = stripLang(usePathname());
+  const c = copy[lang];
   return (
-    <nav className="guide-sidebar" aria-label="User guide contents">
+    <nav className="guide-sidebar" aria-label={c.aria}>
       <Link
-        href="/elara-os/user-guide"
+        href={lp(lang, "/elara-os/user-guide")}
         className={pathname === "/elara-os/user-guide" ? "guide-home active" : "guide-home"}
       >
-        Guide home
+        {c.home}
       </Link>
       {groups.map((group) => (
         <div key={group.title} className="guide-group">
@@ -24,7 +34,7 @@ export function GuideSidebar({ groups }: { groups: SidebarGroup[] }) {
           {group.links.map((l) => (
             <Link
               key={l.href}
-              href={l.href}
+              href={lp(lang, l.href)}
               className={pathname === l.href ? "active" : undefined}
               aria-current={pathname === l.href ? "page" : undefined}
             >

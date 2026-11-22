@@ -1,40 +1,48 @@
-import { apps } from "./apps";
-import { guides } from "./guides";
-import { APP_CATEGORIES, GUIDE_GROUPS, type App, type Guide } from "./types";
+import type { Lang } from "@/i18n/config";
+import { appsByLang } from "./apps";
+import { commands as commandsEn } from "./commands";
+import { featureGroups as featureGroupsEn } from "./features";
+import { guidesByLang } from "./guides";
+import { platformTopics as topicsEn, services as servicesEn, libraries as librariesEn } from "./platform";
+import { commands as commandsEs } from "./es/commands";
+import { featureGroups as featureGroupsEs } from "./es/features";
+import { platformTopics as topicsEs, services as servicesEs, libraries as librariesEs } from "./es/platform";
+import { APP_CATEGORIES, GUIDE_GROUPS } from "./types";
 
-export { apps } from "./apps";
-export { guides } from "./guides";
-export { featureGroups } from "./features";
-export { commands } from "./commands";
-export { platformTopics, services, libraries } from "./platform";
 export * from "./types";
 
-export const getApp = (slug: string): App | undefined => apps.find((a) => a.slug === slug);
-export const getGuide = (slug: string): Guide | undefined => guides.find((g) => g.slug === slug);
-
-export function appsByCategory() {
-  return APP_CATEGORIES.map((category) => ({
-    category,
-    apps: apps.filter((a) => a.category === category),
-  })).filter((g) => g.apps.length > 0);
+/** Everything the Elara OS section shows, in one language. */
+export function osContent(lang: Lang) {
+  const apps = appsByLang[lang];
+  const guides = guidesByLang[lang];
+  const es = lang === "es";
+  return {
+    apps,
+    guides,
+    featureGroups: es ? featureGroupsEs : featureGroupsEn,
+    commands: es ? commandsEs : commandsEn,
+    platformTopics: es ? topicsEs : topicsEn,
+    services: es ? servicesEs : servicesEn,
+    libraries: es ? librariesEs : librariesEn,
+    getApp: (slug: string) => apps.find((a) => a.slug === slug),
+    getGuide: (slug: string) => guides.find((g) => g.slug === slug),
+    appsByCategory: () =>
+      APP_CATEGORIES.map((category) => ({ category, apps: apps.filter((a) => a.category === category) })).filter((g) => g.apps.length > 0),
+    guidesByGroup: () =>
+      GUIDE_GROUPS.map((group) => ({ group, guides: guides.filter((g) => g.group === group) })).filter((g) => g.guides.length > 0),
+  };
 }
 
-export function guidesByGroup() {
-  return GUIDE_GROUPS.map((group) => ({
-    group,
-    guides: guides.filter((g) => g.group === group),
-  })).filter((g) => g.guides.length > 0);
-}
-
-/** Sidebar model for the user guide. */
-export function guideSidebar() {
+/** Sidebar model for the user guide. Hrefs are unprefixed site paths; callers localise them. */
+export function guideSidebar(lang: Lang) {
+  const { apps, guidesByGroup } = osContent(lang);
   return [
     ...guidesByGroup().map(({ group, guides: gs }) => ({
-      title: group,
+      group,
       links: gs.map((g) => ({ label: g.title, href: `/elara-os/user-guide/${g.slug}` })),
     })),
     {
-      title: "Using the apps",
+      group: null as null,
       links: apps.map((a) => ({ label: a.name, href: `/elara-os/user-guide/apps/${a.slug}` })),
     },
   ];

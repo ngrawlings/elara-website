@@ -2,34 +2,49 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { lp, stripLang, type Lang } from "@/i18n/config";
+
+const copy = {
+  en: {
+    aria: "Architecture sections",
+    title: "ARCHITECTURE",
+    labels: ["Overview", "Execution", "Instruction set", "Memory", "Messaging", "Security", "Language", "Silicon", "Verification"],
+  },
+  es: {
+    aria: "Secciones de arquitectura",
+    title: "ARQUITECTURA",
+    labels: ["Resumen", "Ejecución", "Conjunto de instrucciones", "Memoria", "Mensajería", "Seguridad", "Lenguaje", "Silicio", "Verificación"],
+  },
+} satisfies Record<Lang, { aria: string; title: string; labels: string[] }>;
 
 const items = [
-  { label: "Overview", href: "/architecture", exact: true },
-  { label: "Execution", href: "/architecture/execution" },
-  { label: "Instruction set", href: "/architecture/instruction-set" },
-  { label: "Memory", href: "/architecture/memory" },
-  { label: "Messaging", href: "/architecture/messaging" },
-  { label: "Security", href: "/architecture/security" },
-  { label: "Language", href: "/architecture/language" },
-  { label: "Silicon", href: "/architecture/silicon" },
-  { label: "Verification", href: "/architecture/verification" },
+  { href: "/architecture", exact: true },
+  { href: "/architecture/execution" },
+  { href: "/architecture/instruction-set" },
+  { href: "/architecture/memory" },
+  { href: "/architecture/messaging" },
+  { href: "/architecture/security" },
+  { href: "/architecture/language" },
+  { href: "/architecture/silicon" },
+  { href: "/architecture/verification" },
 ];
 
-export function ArchSubNav() {
-  const pathname = usePathname();
+export function ArchSubNav({ lang }: { lang: Lang }) {
+  const pathname = stripLang(usePathname());
+  const t = copy[lang];
   return (
-    <nav className="os-subnav" aria-label="Architecture sections">
-      <span className="os-subnav-title">ARCHITECTURE</span>
-      {items.map(({ label, href, exact }) => {
+    <nav className="os-subnav" aria-label={t.aria}>
+      <span className="os-subnav-title">{t.title}</span>
+      {items.map(({ href, exact }, i) => {
         const active = exact ? pathname === href : pathname.startsWith(href);
         return (
           <Link
             key={href}
-            href={href}
+            href={lp(lang, href)}
             className={active ? "active" : undefined}
             aria-current={active ? "page" : undefined}
           >
-            {label}
+            {t.labels[i]}
           </Link>
         );
       })}

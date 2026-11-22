@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { Lang } from "@/i18n/config";
 
 /*
  * Procedural SVG diagrams for the Architecture pages. Geometry only: silver-white
@@ -45,9 +46,9 @@ function Frame({ title, desc, width, height, children }: FrameProps) {
 }
 
 function Box({
-  x, y, w, h, title, sub, subColor = DIM, accent = false, dashed = false,
+  x, y, w, h, title, sub, subColor = DIM, subSize = 11.5, accent = false, dashed = false,
 }: {
-  x: number; y: number; w: number; h: number; title: string; sub?: string; subColor?: string; accent?: boolean; dashed?: boolean;
+  x: number; y: number; w: number; h: number; title: string; sub?: string; subColor?: string; subSize?: number; accent?: boolean; dashed?: boolean;
 }) {
   return (
     <g>
@@ -57,7 +58,7 @@ function Box({
         strokeDasharray={dashed ? "5 4" : undefined}
       />
       <text x={x + w / 2} y={y + (sub ? h / 2 - 3 : h / 2 + 4)} textAnchor="middle" fill={INK} fontWeight={560}>{title}</text>
-      {sub ? <text x={x + w / 2} y={y + h / 2 + 15} textAnchor="middle" fill={subColor} fontSize="11.5">{sub}</text> : null}
+      {sub ? <text x={x + w / 2} y={y + h / 2 + 15} textAnchor="middle" fill={subColor} fontSize={subSize}>{sub}</text> : null}
     </g>
   );
 }
@@ -77,14 +78,41 @@ function PanelTitle({ x, n, children }: { x: number; n: number; children: ReactN
 }
 
 /* ---------------------------------------------------------------- hand-over */
-export function HandoverDiagram() {
+const handoverCopyEn = {
+  title: "Ownership hand-over",
+  desc: "Three panels. Worker A owns an object while Worker B is refused. A hands the object to B with next, without copying it. Now B owns the object and A is refused.",
+  panels: ["A owns the object", "A hands it over", "B owns it; A is refused"],
+  object: "object",
+  handle: "handle 7 · gen 3",
+  owner: "owner",
+  refused: "✕ refused",
+  nextB: "next B",
+  noCopy: "no copy",
+};
+const handoverCopy: Record<Lang, typeof handoverCopyEn> = {
+  en: handoverCopyEn,
+  es: {
+    title: "Traspaso de propiedad",
+    desc: "Tres paneles. El Worker A es propietario de un objeto y se rechaza al Worker B. A traspasa el objeto a B con next, sin copiarlo. Ahora B es propietario del objeto y se rechaza a A.",
+    panels: ["A es propietario del objeto", "A lo traspasa", "B es propietario; se rechaza a A"],
+    object: "objeto",
+    handle: "handle 7 · gen 3",
+    owner: "propietario",
+    refused: "✕ rechazado",
+    nextB: "next a B",
+    noCopy: "sin copia",
+  },
+};
+
+export function HandoverDiagram({ lang }: { lang: Lang }) {
+  const t = handoverCopy[lang];
   const id = "ownership-handover";
   const panel = (ox: number, n: number, title: string, aOwns: boolean, moving: boolean) => (
     <g key={n}>
       <PanelTitle x={ox} n={n}>{title}</PanelTitle>
       <Box x={ox + 20} y={80} w={96} h={44} title="Worker A" accent={aOwns} />
       <Box x={ox + 20} y={196} w={96} h={44} title="Worker B" accent={!aOwns} />
-      <Box x={ox + 176} y={132} w={104} h={56} title="object" sub="handle 7 · gen 3" />
+      <Box x={ox + 176} y={132} w={104} h={56} title={t.object} sub={t.handle} />
       {/* A to object */}
       <path
         d={`M${ox + 116} 102 L${ox + 184} 150`}
@@ -101,43 +129,72 @@ export function HandoverDiagram() {
       />
       {n === 1 ? (
         <>
-          <Label x={ox + 138} y={112} color={ACCENT} anchor="start">owner</Label>
-          <Label x={ox + 120} y={226} color={DENY} anchor="start">✕ refused</Label>
+          <Label x={ox + 138} y={112} color={ACCENT} anchor="start">{t.owner}</Label>
+          <Label x={ox + 120} y={226} color={DENY} anchor="start">{t.refused}</Label>
         </>
       ) : null}
       {n === 2 ? (
         <>
           <path d={`M${ox + 148} 116 C${ox + 122} 140 ${ox + 122} 180 ${ox + 148} 204`} stroke={ACCENT} strokeWidth={1.6} fill="none" markerEnd={`url(#${id}-arrow)`} />
-          <Label x={ox + 8} y={160} color={ACCENT} anchor="start">next B</Label>
-          <Label x={ox + 8} y={176} color={DIM} anchor="start">no copy</Label>
+          <Label x={ox + 8} y={160} color={ACCENT} anchor="start">{t.nextB}</Label>
+          <Label x={ox + 8} y={176} color={DIM} anchor="start">{t.noCopy}</Label>
         </>
       ) : null}
       {n === 3 ? (
         <>
-          <Label x={ox + 120} y={112} color={DENY} anchor="start">✕ refused</Label>
-          <Label x={ox + 138} y={226} color={ACCENT} anchor="start">owner</Label>
+          <Label x={ox + 120} y={112} color={DENY} anchor="start">{t.refused}</Label>
+          <Label x={ox + 138} y={226} color={ACCENT} anchor="start">{t.owner}</Label>
         </>
       ) : null}
     </g>
   );
   return (
     <Frame
-      title="Ownership hand-over"
-      desc="Three panels. Worker A owns an object while Worker B is refused. A hands the object to B with next, without copying it. Now B owns the object and A is refused."
+      title={t.title}
+      desc={t.desc}
       width={900}
       height={270}
     >
       <defs><marker id={`${id}-arrow`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill={ACCENT} /></marker></defs>
-      {panel(10, 1, "A owns the object", true, false)}
-      {panel(310, 2, "A hands it over", true, true)}
-      {panel(610, 3, "B owns it; A is refused", false, false)}
+      {panel(10, 1, t.panels[0], true, false)}
+      {panel(310, 2, t.panels[1], true, true)}
+      {panel(610, 3, t.panels[2], false, false)}
       <path d="M300 60 L300 250 M600 60 L600 250" stroke="rgba(232,237,248,.1)" />
     </Frame>
   );
 }
 
 /* ----------------------------------------------------------------- handles */
-export function StaleHandleDiagram() {
+const staleCopyEn = {
+  title: "Stale handles are refused",
+  desc: "A handle names a slot and a generation. While the slot holds the object at generation 3, the handle works. After the object is freed the generation becomes 4, and the old handle is refused, even after the slot is reused by a new object.",
+  panels: ["Allocated", "Freed", "Slot reused"],
+  slot: "slot 7",
+  inUse: "generation 3 · in use",
+  free: "generation 4 · free",
+  reused: "generation 4 · new object",
+  valid: "valid",
+  mismatch: "generation mismatch",
+  stillRefused: "still refused",
+};
+const staleCopy: Record<Lang, typeof staleCopyEn> = {
+  en: staleCopyEn,
+  es: {
+    title: "Los identificadores obsoletos se rechazan",
+    desc: "Un handle indica una ranura y una generación. Mientras la ranura contiene el objeto en la generación 3, el handle funciona. Cuando el objeto se libera, la generación pasa a 4 y el handle antiguo se rechaza, incluso después de que un objeto nuevo reutilice la ranura.",
+    panels: ["Asignada", "Liberada", "Ranura reutilizada"],
+    slot: "ranura 7",
+    inUse: "generación 3 · en uso",
+    free: "generación 4 · libre",
+    reused: "gen. 4 · objeto nuevo",
+    valid: "válido",
+    mismatch: "generación distinta",
+    stillRefused: "sigue rechazado",
+  },
+};
+
+export function StaleHandleDiagram({ lang }: { lang: Lang }) {
+  const t = staleCopy[lang];
   const panel = (ox: number, n: number, title: string, slotLabel: string, slotSub: string, handles: { text: string; ok: boolean; note: string }[], slotAccent: boolean) => (
     <g key={n}>
       <PanelTitle x={ox} n={n}>{title}</PanelTitle>
@@ -156,61 +213,131 @@ export function StaleHandleDiagram() {
   );
   return (
     <Frame
-      title="Stale handles are refused"
-      desc="A handle names a slot and a generation. While the slot holds the object at generation 3, the handle works. After the object is freed the generation becomes 4, and the old handle is refused, even after the slot is reused by a new object."
+      title={t.title}
+      desc={t.desc}
       width={900}
       height={270}
     >
-      {panel(10, 1, "Allocated", "slot 7", "generation 3 · in use", [{ text: "(7, 3)", ok: true, note: "valid" }], true)}
-      {panel(310, 2, "Freed", "slot 7", "generation 4 · free", [{ text: "(7, 3)", ok: false, note: "generation mismatch" }], false)}
-      {panel(610, 3, "Slot reused", "slot 7", "generation 4 · new object", [{ text: "(7, 3)", ok: false, note: "still refused" }, { text: "(7, 4)", ok: true, note: "valid" }], true)}
+      {panel(10, 1, t.panels[0], t.slot, t.inUse, [{ text: "(7, 3)", ok: true, note: t.valid }], true)}
+      {panel(310, 2, t.panels[1], t.slot, t.free, [{ text: "(7, 3)", ok: false, note: t.mismatch }], false)}
+      {panel(610, 3, t.panels[2], t.slot, t.reused, [{ text: "(7, 3)", ok: false, note: t.stillRefused }, { text: "(7, 4)", ok: true, note: t.valid }], true)}
       <path d="M300 60 L300 250 M600 60 L600 250" stroke="rgba(232,237,248,.1)" />
     </Frame>
   );
 }
 
 /* ------------------------------------------------------------ message path */
-export function MessagePathDiagram() {
+const messageCopyEn = {
+  title: "The path of a message",
+  desc: "A sender worker's message is resolved by name, checked against hypervisor group rules and the target's access list, stamped with the sender's identity, placed in a bounded pending queue and then an inbox ring, and delivered to the receiver. A denied check faults the sender, and so does a pending queue that stays full.",
+  banner: "DONE BY THE VIRTUAL MACHINE, NOT BY THE SENDER",
+  sender: "Sender",
+  find: "1 · Find target",
+  findSub: "registry, by name",
+  group: "2 · Group rule",
+  groupSub: "cross-group → fault",
+  acl: "3 · Access list",
+  aclSub: "denied → sender faults",
+  stamp: "4 · Stamp identity",
+  stampSub: "kernel, worker, pid, owner",
+  pending: "Pending queue",
+  pendingSub: "1,024 messages · full ~200 ms → fault",
+  ring: "Inbox ring",
+  ringSub: "256 words by default · full → wait",
+  receiver: "Receiver",
+  receiverSub: "copy, never a pointer",
+  note: "Red text marks where a misbehaving sender is blamed. The receiver is never given a pointer to the sender's memory.",
+  subSize: 11.5,
+};
+const messageCopy: Record<Lang, typeof messageCopyEn> = {
+  en: messageCopyEn,
+  es: {
+    title: "El recorrido de un mensaje",
+    desc: "El mensaje de un worker emisor se resuelve por nombre, se comprueba contra las reglas de grupo del hipervisor y la lista de acceso del destino, se sella con la identidad del emisor, se coloca en una cola de pendientes acotada y luego en un anillo de bandeja de entrada, y se entrega al receptor. Una comprobación denegada provoca un fallo en el emisor, y también una cola de pendientes que sigue llena.",
+    banner: "LO HACE LA MÁQUINA VIRTUAL, NO EL REMITENTE",
+    sender: "Emisor",
+    find: "1 · Buscar destino",
+    findSub: "registro, por nombre",
+    group: "2 · Regla de grupo",
+    groupSub: "entre grupos → fallo",
+    acl: "3 · Lista de acceso",
+    aclSub: "denegado → fallo (emisor)",
+    stamp: "4 · Sellar identidad",
+    stampSub: "kernel, worker, pid, propietario",
+    pending: "Cola de pendientes",
+    pendingSub: "1,024 mensajes · llena ~200 ms → fallo",
+    ring: "Anillo de bandeja de entrada",
+    ringSub: "256 palabras por defecto · llena → espera",
+    receiver: "Receptor",
+    receiverSub: "copia, nunca un puntero",
+    note: "El texto rojo marca dónde se culpa a un emisor que se comporta mal. Al receptor nunca se le da un puntero a la memoria del emisor.",
+    subSize: 10,
+  },
+};
+
+export function MessagePathDiagram({ lang }: { lang: Lang }) {
+  const t = messageCopy[lang];
   const id = "message-path";
   return (
     <Frame
-      title="The path of a message"
-      desc="A sender worker's message is resolved by name, checked against hypervisor group rules and the target's access list, stamped with the sender's identity, placed in a bounded pending queue and then an inbox ring, and delivered to the receiver. A denied check faults the sender, and so does a pending queue that stays full."
+      title={t.title}
+      desc={t.desc}
       width={900}
       height={330}
     >
       <defs><marker id={`${id}-arrow`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill={ACCENT} /></marker></defs>
-      <Label x={10} y={24} color={DIM} anchor="start" size={11}>DONE BY THE VIRTUAL MACHINE, NOT BY THE SENDER</Label>
+      <Label x={10} y={24} color={DIM} anchor="start" size={11}>{t.banner}</Label>
       <rect x={176} y={34} width={714} height={100} rx={14} fill="none" stroke="rgba(157,184,255,.35)" strokeDasharray="4 4" />
 
-      <Box x={10} y={54} w={120} h={60} title="Sender" sub="far_signal" accent />
-      <Box x={196} y={48} w={150} h={72} title="1 · Find target" sub="registry, by name" />
-      <Box x={366} y={48} w={150} h={72} title="2 · Group rule" sub="cross-group → fault" subColor={DENY} />
-      <Box x={536} y={48} w={150} h={72} title="3 · Access list" sub="denied → sender faults" subColor={DENY} />
-      <Box x={706} y={48} w={170} h={72} title="4 · Stamp identity" sub="kernel, worker, pid, owner" />
+      <Box x={10} y={54} w={120} h={60} title={t.sender} sub="far_signal" accent />
+      <Box x={196} y={48} w={150} h={72} title={t.find} sub={t.findSub} subSize={t.subSize} />
+      <Box x={366} y={48} w={150} h={72} title={t.group} sub={t.groupSub} subColor={DENY} subSize={t.subSize} />
+      <Box x={536} y={48} w={150} h={72} title={t.acl} sub={t.aclSub} subColor={DENY} subSize={t.subSize} />
+      <Box x={706} y={48} w={170} h={72} title={t.stamp} sub={t.stampSub} subSize={t.subSize} />
       {[[130, 84, 196], [346, 84, 366], [516, 84, 536], [686, 84, 706]].map(([x1, y, x2]) => (
         <path key={x1} d={`M${x1} ${y} L${x2 - 2} ${y}`} stroke={ACCENT} strokeWidth={1.5} markerEnd={`url(#${id}-arrow)`} />
       ))}
 
       <path d="M791 120 L791 170 L70 170 L70 206" stroke={ACCENT} strokeWidth={1.5} fill="none" markerEnd={`url(#${id}-arrow)`} />
 
-      <Box x={10} y={210} w={230} h={72} title="Pending queue" sub="1,024 messages · full ~200 ms → fault" subColor={DENY} />
-      <Box x={310} y={210} w={230} h={72} title="Inbox ring" sub="256 words by default · full → wait" />
-      <Box x={610} y={210} w={170} h={72} title="Receiver" sub="copy, never a pointer" accent />
+      <Box x={10} y={210} w={230} h={72} title={t.pending} sub={t.pendingSub} subColor={DENY} subSize={t.subSize} />
+      <Box x={310} y={210} w={230} h={72} title={t.ring} sub={t.ringSub} subSize={t.subSize} />
+      <Box x={610} y={210} w={170} h={72} title={t.receiver} sub={t.receiverSub} subSize={t.subSize} accent />
       <path d="M240 246 L308 246" stroke={ACCENT} strokeWidth={1.5} markerEnd={`url(#${id}-arrow)`} />
       <path d="M540 246 L608 246" stroke={ACCENT} strokeWidth={1.5} markerEnd={`url(#${id}-arrow)`} />
-      <Label x={10} y={312} color={DIM} anchor="start" size={11.5}>Red text marks where a misbehaving sender is blamed. The receiver is never given a pointer to the sender&apos;s memory.</Label>
+      <Label x={10} y={312} color={DIM} anchor="start" size={11.5}>{t.note}</Label>
     </Frame>
   );
 }
 
 /* ----------------------------------------------------------------- pipeline */
-export function PipelineDiagram() {
+const pipelineCopyEn = {
+  title: "Work as a pipeline of workers",
+  desc: "A message arrives at stage one in kernel one. The worker hands it to stage two in the same kernel with next, then to stage three in a second kernel with far_next. At every step ownership moves and the data is not copied.",
+  message: "Message",
+  object: "object",
+  stage: (n: number) => `Worker · stage ${n}`,
+  note: "Each hand-over moves ownership of the same bytes. Nothing is copied, and the previous holder loses access.",
+};
+const pipelineCopy: Record<Lang, typeof pipelineCopyEn> = {
+  en: pipelineCopyEn,
+  es: {
+    title: "El trabajo como pipeline de workers",
+    desc: "Un mensaje llega a la etapa uno en el kernel uno. El worker lo traspasa a la etapa dos del mismo kernel con next y luego a la etapa tres en un segundo kernel con far_next. En cada paso la propiedad se mueve y los datos no se copian.",
+    message: "Mensaje",
+    object: "objeto",
+    stage: (n: number) => `Worker · etapa ${n}`,
+    note: "Cada traspaso mueve la propiedad de los mismos bytes. No se copia nada y el propietario anterior pierde el acceso.",
+  },
+};
+
+export function PipelineDiagram({ lang }: { lang: Lang }) {
+  const t = pipelineCopy[lang];
   const id = "pipeline";
   return (
     <Frame
-      title="Work as a pipeline of workers"
-      desc="A message arrives at stage one in kernel one. The worker hands it to stage two in the same kernel with next, then to stage three in a second kernel with far_next. At every step ownership moves and the data is not copied."
+      title={t.title}
+      desc={t.desc}
       width={900}
       height={250}
     >
@@ -220,10 +347,10 @@ export function PipelineDiagram() {
       <rect x={600} y={30} width={290} height={160} rx={16} fill="none" stroke={LINE} strokeDasharray="5 4" />
       <Label x={618} y={52} anchor="start" size={11}>KERNEL 2</Label>
 
-      <Box x={10} y={80} w={100} h={60} title="Message" sub="object" />
-      <Box x={176} y={80} w={150} h={60} title="Worker · stage 1" accent />
-      <Box x={376} y={80} w={150} h={60} title="Worker · stage 2" accent />
-      <Box x={650} y={80} w={150} h={60} title="Worker · stage 3" accent />
+      <Box x={10} y={80} w={100} h={60} title={t.message} sub={t.object} />
+      <Box x={176} y={80} w={150} h={60} title={t.stage(1)} accent />
+      <Box x={376} y={80} w={150} h={60} title={t.stage(2)} accent />
+      <Box x={650} y={80} w={150} h={60} title={t.stage(3)} accent />
 
       <path d="M110 110 L174 110" stroke={ACCENT} strokeWidth={1.5} markerEnd={`url(#${id}-arrow)`} />
       <path d="M326 110 L374 110" stroke={ACCENT} strokeWidth={1.5} markerEnd={`url(#${id}-arrow)`} />
@@ -231,7 +358,7 @@ export function PipelineDiagram() {
       <Label x={350} y={102} color={ACCENT} size={11.5}>next</Label>
       <Label x={587} y={102} color={ACCENT} size={11.5}>far_next</Label>
 
-      <Label x={10} y={226} color={DIM} anchor="start" size={12}>Each hand-over moves ownership of the same bytes. Nothing is copied, and the previous holder loses access.</Label>
+      <Label x={10} y={226} color={DIM} anchor="start" size={12}>{t.note}</Label>
     </Frame>
   );
 }

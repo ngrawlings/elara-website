@@ -2,27 +2,53 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { lp, stripLang, type Lang } from "@/i18n/config";
 
-const items = [
-  { label: "Overview", href: "/elara-os", exact: true },
-  { label: "Features", href: "/elara-os/features" },
-  { label: "Apps", href: "/elara-os/apps" },
-  { label: "User guide", href: "/elara-os/user-guide" },
-  { label: "Command line", href: "/elara-os/commands" },
-  { label: "Platform", href: "/elara-os/platform" },
-];
+const en = {
+  aria: "Elara OS sections",
+  title: "ELARA OS",
+  overview: "Overview",
+  features: "Features",
+  apps: "Apps",
+  userGuide: "User guide",
+  commands: "Command line",
+  platform: "Platform",
+};
 
-export function OsSubNav() {
-  const pathname = usePathname();
+const copy = {
+  en,
+  es: {
+    aria: "Secciones de Elara OS",
+    title: "ELARA OS",
+    overview: "Resumen",
+    features: "Funciones",
+    apps: "Aplicaciones",
+    userGuide: "Guía de usuario",
+    commands: "Línea de comandos",
+    platform: "Plataforma",
+  },
+} satisfies Record<Lang, typeof en>;
+
+export function OsSubNav({ lang }: { lang: Lang }) {
+  const pathname = stripLang(usePathname());
+  const c = copy[lang];
+  const items = [
+    { label: c.overview, href: "/elara-os", exact: true },
+    { label: c.features, href: "/elara-os/features" },
+    { label: c.apps, href: "/elara-os/apps" },
+    { label: c.userGuide, href: "/elara-os/user-guide" },
+    { label: c.commands, href: "/elara-os/commands" },
+    { label: c.platform, href: "/elara-os/platform" },
+  ];
   return (
-    <nav className="os-subnav" aria-label="Elara OS sections">
-      <span className="os-subnav-title">ELARA OS</span>
+    <nav className="os-subnav" aria-label={c.aria}>
+      <span className="os-subnav-title">{c.title}</span>
       {items.map(({ label, href, exact }) => {
         const active = exact ? pathname === href : pathname.startsWith(href);
         return (
           <Link
             key={href}
-            href={href}
+            href={lp(lang, href)}
             className={active ? "active" : undefined}
             aria-current={active ? "page" : undefined}
           >
