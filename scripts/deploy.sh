@@ -7,7 +7,7 @@ DEST=/srv/elara-silicon/app
 cd "$(dirname "$0")/.."
 
 rsync -az --delete \
-  --exclude node_modules --exclude .next --exclude .git \
+  --exclude node_modules --exclude .next --exclude .git --exclude infomercials \
   --exclude 'next-env.d.ts' --exclude '.env*' \
   ./ "$HOST:$DEST/"
 

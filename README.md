@@ -1,25 +1,13 @@
-# Elara Silicon landing page — first draft
+# Elara
 
-This folder contains replacement files for a Next.js App Router project created with Tailwind CSS.
-
-## Install
-
-Create the project if you have not already done so:
+The Elara website: a Next.js (App Router) site with the project overview and the Elara OS section (apps, user guide, commands, platform).
 
 ```bash
-npx create-next-app@latest elara-silicon --ts --tailwind --eslint --src-dir --app --turbopack
+npm install
+npm run dev      # http://localhost:3000
+npm run build
+./scripts/deploy.sh   # sync, build and restart on the server
 ```
 
-Then copy the contents of this folder into the generated project root, replacing matching files.
-
-```bash
-npm run dev
-```
-
-Open http://localhost:3000
-
-## Notes
-
-- No extra runtime dependencies are required.
-- The dark and light Elara logo files are included under `public/images/`.
-- The current page uses the dark identity image and a monochrome glass material system.
+- Logos live in `public/images/`; the favicon and app icons are `src/app/icon.png`, `apple-icon.png` and `favicon.ico`.
+- Elara OS content is data in `src/content/elara-os/`.

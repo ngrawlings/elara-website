@@ -386,3 +386,64 @@ h1 { margin-bottom: 26px; max-width: 740px; font-size: clamp(3.5rem, 7vw, 6.9rem
 .glass-panel.link-card:hover, .glass-panel.app-card:hover, a:hover > .glass-panel { border-color: #fff; }
 /* the mock OS window is a picture of a dark UI: keep it dark inside the light panel */
 .glass-panel .os-window { color: #f4f6ff; --muted: rgba(220,228,255,.76); --faint: rgba(206,218,255,.68); }
+
+/* ---------- Intro splash (home page, first visit to "/") ----------
+   Timeline: logo resolves 0.2-2s, holds, overlay fades 3.1-4.2s while the menu
+   rises from the bottom of the screen to the top, then the hero settles in.
+   Everything keys off html[data-intro="play"], set by the script in layout.tsx;
+   any other state shows the page as normal. */
+.splash { display: none; }
+
+html[data-intro="play"] { overflow: hidden; }
+
+html[data-intro="play"] .splash {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  background: #000;
+  cursor: pointer;
+  animation: intro-splash-out 1.1s cubic-bezier(.4, 0, .2, 1) 3.1s forwards;
+}
+.splash-halo {
+  position: absolute;
+  width: min(900px, 120vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(170,196,255,.16), rgba(170,196,255,0) 62%);
+  animation: intro-halo 2.4s ease-out .1s both;
+}
+.splash-logo {
+  position: relative;
+  width: min(640px, 82vw);
+  height: auto;
+  mix-blend-mode: screen;
+  animation:
+    intro-logo-in 1.9s cubic-bezier(.2, .7, .2, 1) .2s both,
+    intro-logo-out 1.1s ease-in 3.1s forwards;
+}
+
+html[data-intro="play"] .site-header {
+  z-index: 95;
+  animation: intro-nav-rise 1.2s cubic-bezier(.65, 0, .25, 1) 3.1s both;
+}
+html[data-intro="play"] .nav-shell { animation: intro-fade 1s ease .9s both; }
+
+html[data-intro="play"] .hero-copy { animation: intro-rise 1s ease-out 3.7s both; }
+html[data-intro="play"] .hero-visual { animation: intro-rise 1s ease-out 3.9s both; }
+html[data-intro="play"] .hero-strip { animation: intro-rise 1s ease-out 4.1s both; }
+
+@keyframes intro-splash-out { to { opacity: 0; visibility: hidden; } }
+@keyframes intro-halo { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
+@keyframes intro-logo-in {
+  from { opacity: 0; transform: scale(.94); filter: blur(10px); }
+  to { opacity: 1; transform: scale(1); filter: blur(0); }
+}
+@keyframes intro-logo-out { to { transform: scale(1.06); } }
+@keyframes intro-nav-rise {
+  from { transform: translateY(calc(100svh - 100%)); }
+  to { transform: translateY(0); }
+}
+@keyframes intro-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes intro-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }

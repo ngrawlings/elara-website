@@ -11,7 +11,7 @@ export function Navigation() {
   return (
     <header className="site-header">
       <div className="nav-shell">
-        <Link className="brand" href="/" aria-label="Elara home">
+        <Link className="brand" href="/#home" aria-label="Elara home">
           <span className="brand-mark" aria-hidden="true">
             <span className="brand-orbit" />
           </span>
