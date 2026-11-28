@@ -705,3 +705,25 @@ html[data-intro="play"] .hero-strip { animation: intro-rise 1s ease-out 4.1s bot
 .watch-arrow { margin-left: auto; font-size: 18px; color: var(--nav-ink); }
 .hero-watch { margin-top: 28px; }
 .os-page .watch-cta { margin-bottom: 48px; }
+
+/* ---------- Hardware-security show ("Beyond Hardware Trust") ---------- */
+.hw-dot { stroke-dasharray: 3 97; animation: hw-run 2.6s linear infinite; }
+.hw-packets { stroke-dasharray: 2 3; animation: hw-run 2.4s linear infinite; }
+.hw-blocks { stroke-dasharray: 2.5 2.5; animation: hw-run 4s linear infinite; }
+.hw-off { animation: hw-off .9s ease forwards; }
+.hw-move { animation: hw-move 1.8s ease-in-out both; }
+.hw-spin { transform-box: fill-box; transform-origin: 50% 50%; animation: hw-spin 40s linear infinite; }
+.hw-blink-slow { animation: hw-blink 1.6s ease-in-out infinite alternate; }
+.hw-in-scale { transform-box: fill-box; transform-origin: 50% 50%; animation: hw-scale 1.6s ease-out both; }
+.hw-drift { animation: hw-drift 8s linear infinite; }
+.hw-drift--b { animation-direction: reverse; }
+.hw-scroll { animation: hw-scroll 26s linear infinite; }
+.hw-scroll--even { animation-duration: 20s; }
+@keyframes hw-run { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes hw-off { to { opacity: .12; } }
+@keyframes hw-move { from { transform: translate(0, 0); } to { transform: translate(var(--dx, 0px), var(--dy, 0px)); } }
+@keyframes hw-spin { to { transform: rotate(360deg); } }
+@keyframes hw-blink { from { opacity: .35; } to { opacity: 1; } }
+@keyframes hw-scale { from { transform: scale(.82); } to { transform: scale(1); } }
+@keyframes hw-drift { from { transform: translateY(0); } to { transform: translateY(-520px); } }
+@keyframes hw-scroll { from { transform: translateX(0); } to { transform: translateX(-2400px); } }

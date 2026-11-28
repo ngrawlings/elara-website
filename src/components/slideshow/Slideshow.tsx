@@ -1,9 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AUDIO_DIR, narratedSeconds, slidesByLang } from "@/content/slideshow";
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from "react";
+import { AUDIO_DIR, narratedSeconds, slidesByLang, type Slide } from "@/content/slideshow";
 import type { Lang } from "@/i18n/config";
-import { Scene } from "./Scenes";
+import { Scene as SecurityScene } from "./Scenes";
 
 type Phase = "idle" | "playing" | "done";
 type Mode = "audio" | "timer";
@@ -35,6 +35,7 @@ const copy = {
     replay: "Replay",
     audio: "audio",
     timer: "timer",
+    english: "",
   },
   es: {
     title: "Por qué Elara es segura",
@@ -60,20 +61,40 @@ const copy = {
     replay: "Repetir",
     audio: "audio",
     timer: "temporizador",
+    english: "Algunas partes se narran en inglés hasta que esté lista la versión española.",
   },
 } satisfies Record<Lang, Record<string, string>>;
 
-type Slide = (typeof slidesByLang)["en"][number];
+type SceneProps = { n: number; lang?: Lang; warp: (d: number) => number };
+
+/** One narrated show: its slides, where its clips live, and the scenes that illustrate them. */
+export type ShowConfig = {
+  title?: string;
+  slides: Slide[];
+  /** English slides, used to map scene cues onto other languages' sentence timings. */
+  enSlides: Slide[];
+  audioDir: string;
+  seconds: number;
+  Scene: ComponentType<SceneProps>;
+};
+
+const securityShow = (lang: Lang): ShowConfig => ({
+  slides: slidesByLang[lang],
+  enSlides: slidesByLang.en,
+  audioDir: AUDIO_DIR,
+  seconds: narratedSeconds(lang),
+  Scene: SecurityScene,
+});
 
 /**
  * Maps a time in the English scripted narration to the matching time in the clip being played.
  * English clips are stretched evenly (k). Other languages follow their own sentence timings,
  * so each picture still lands on the sentence it illustrates.
  */
-function makeWarp(lang: Lang, index: number, k: number): (d: number) => number {
+function makeWarp(show: ShowConfig, lang: Lang, index: number, k: number): (d: number) => number {
   if (lang === "en") return (d) => d * k;
-  const en = slidesByLang.en[index];
-  const to = slidesByLang[lang][index];
+  const en = show.enSlides[index];
+  const to = show.slides[index];
   const from = [0, ...en.at, en.seconds];
   const target = [0, ...to.at, to.seconds];
   if (en.at.length !== to.at.length) return (d) => (d * to.seconds) / en.seconds;
@@ -85,9 +106,10 @@ function makeWarp(lang: Lang, index: number, k: number): (d: number) => number {
   };
 }
 
-export function Slideshow({ lang }: { lang: Lang }) {
+export function Slideshow({ lang, show: given }: { lang: Lang; show?: ShowConfig }) {
   const t = copy[lang];
-  const slides: Slide[] = slidesByLang[lang];
+  const show = given ?? securityShow(lang);
+  const { slides, audioDir: AUDIO, Scene } = show;
   const [phase, setPhase] = useState<Phase>("idle");
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -95,7 +117,8 @@ export function Slideshow({ lang }: { lang: Lang }) {
   const [captions, setCaptions] = useState(true);
   const [progress, setProgress] = useState(0);
   const [mode, setMode] = useState<Mode>("audio");
-  const [found, setFound] = useState<number | null>(null);
+  /* Per slide: the clip to play (own language first, then English), or null when neither exists. */
+  const [srcs, setSrcs] = useState<(string | null)[] | null>(null);
   const [uiVisible, setUiVisible] = useState(true);
   const [clean, setClean] = useState(false);
   /* Scene time scale: real clip length / scripted length. null until known, so the scene starts with the audio. */
@@ -103,6 +126,8 @@ export function Slideshow({ lang }: { lang: Lang }) {
   /* Mobile browsers can refuse to start audio; the viewer then gets a "tap for sound" button. */
   const [blocked, setBlocked] = useState(false);
   const [canFs, setCanFs] = useState(false);
+  /* Bumped on every jump, so choosing the slide already showing restarts it instead of blanking it. */
+  const [run, setRun] = useState(0);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
@@ -112,26 +137,38 @@ export function Slideshow({ lang }: { lang: Lang }) {
 
   const slide = slides[index];
   const last = slides.length - 1;
+  /* The clip actually used speaks this language: our own, or English standing in for it. */
+  const enUrl = show.enSlides[index] ? `${AUDIO}/${show.enSlides[index].file}` : null;
+  const voice: Lang = lang !== "en" && srcs?.[index] && srcs[index] === enUrl && enUrl !== `${AUDIO}/${slide.file}` ? "en" : lang;
+  const found = srcs ? srcs.filter(Boolean).length : null;
+  const englishStandIn = lang !== "en" && !!srcs && srcs.some((u, i) => u && u === `${AUDIO}/${show.enSlides[i]?.file}` && u !== `${AUDIO}/${slides[i].file}`);
 
   /* Which narration clips exist? Shown on the start screen so hooking up audio is easy to verify. */
   useEffect(() => {
     let cancelled = false;
+    const exists = (url: string) =>
+      fetch(url, { method: "HEAD" })
+        .then((r) => r.ok && (r.headers.get("content-type") ?? "").startsWith("audio"))
+        .catch(() => false);
     Promise.all(
-      slides.map((s) =>
-        fetch(`${AUDIO_DIR}/${s.file}`, { method: "HEAD" })
-          .then((r) => r.ok && (r.headers.get("content-type") ?? "").startsWith("audio"))
-          .catch(() => false),
-      ),
-    ).then((flags) => {
+      slides.map(async (s, i) => {
+        const own = `${AUDIO}/${s.file}`;
+        if (await exists(own)) return own;
+        const en = show.enSlides[i] ? `${AUDIO}/${show.enSlides[i].file}` : null;
+        if (en && en !== own && (await exists(en))) return en;
+        return null;
+      }),
+    ).then((found) => {
       if (cancelled) return;
-      setFound(flags.filter(Boolean).length);
+      setSrcs(found);
       setClean(new URLSearchParams(window.location.search).get("clean") === "1");
       setCanFs(Boolean(document.fullscreenEnabled));
     });
     return () => {
       cancelled = true;
     };
-  }, [slides]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [slides, AUDIO]);
 
   const goTo = useCallback((i: number) => {
     if (advanceTimer.current) clearTimeout(advanceTimer.current);
@@ -139,6 +176,7 @@ export function Slideshow({ lang }: { lang: Lang }) {
     setProgress(0);
     setK(null);
     setIndex(Math.max(0, Math.min(last, i)));
+    setRun((r) => r + 1);
     setPhase("playing");
     setPaused(false);
   }, [last]);
@@ -161,12 +199,19 @@ export function Slideshow({ lang }: { lang: Lang }) {
     setK(null);
     setMode("audio");
     setBlocked(false);
-    a.src = `${AUDIO_DIR}/${slide.file}`;
+    const src = srcs ? srcs[index] : `${AUDIO}/${slide.file}`;
+    if (!src) {
+      a.removeAttribute("src");
+      /* No clip in this language or in English: captions on a timer. */
+      void Promise.resolve().then(() => { setMode("timer"); setK(1); });
+      return;
+    }
+    a.src = src;
     a.muted = muted;
     const p = a.play();
     if (p) p.catch(() => { setMode("timer"); setK(1); setBlocked(true); });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index, phase]);
+  }, [index, phase, run]);
 
   useEffect(() => {
     const a = audioRef.current;
@@ -201,7 +246,7 @@ export function Slideshow({ lang }: { lang: Lang }) {
   };
   const onMeta = () => {
     const a = audioRef.current;
-    if (a && a.duration && Number.isFinite(a.duration)) setK(lang === "en" ? Math.min(1.6, Math.max(0.6, a.duration / slide.seconds)) : 1);
+    if (a && a.duration && Number.isFinite(a.duration)) setK(voice === "en" ? Math.min(1.6, Math.max(0.6, a.duration / (voice === lang ? slide.seconds : show.enSlides[index].seconds))) : 1);
     else setK(1);
   };
   const onEnded = () => {
@@ -218,7 +263,7 @@ export function Slideshow({ lang }: { lang: Lang }) {
     a.play().then(() => {
       if (a.duration && Number.isFinite(a.duration)) {
         a.currentTime = Math.min(elapsed.current, Math.max(0, a.duration - 0.5));
-        setK(lang === "en" ? Math.min(1.6, Math.max(0.6, a.duration / slide.seconds)) : 1);
+        setK(voice === "en" ? Math.min(1.6, Math.max(0.6, a.duration / (voice === lang ? slide.seconds : show.enSlides[index].seconds))) : 1);
       }
       setMode("audio");
       setBlocked(false);
@@ -276,7 +321,7 @@ export function Slideshow({ lang }: { lang: Lang }) {
     <div className={`show${paused ? " is-paused" : ""}${showUi ? " ui-on" : ""}`} onMouseMove={poke} onClick={poke}>
       <audio ref={audioRef} preload="auto" onTimeUpdate={onTimeUpdate} onEnded={onEnded} onLoadedMetadata={onMeta} onError={() => { setMode("timer"); setK(1); }} />
       <div className="show-stage" ref={stageRef}>
-        {phase !== "idle" && (k !== null || phase === "done") ? <Scene key={`${index}-${phase === "done" ? "d" : "p"}`} n={slide.n} lang={lang} warp={makeWarp(lang, index, k ?? 1)} /> : null}
+        {phase !== "idle" && (k !== null || phase === "done") ? <Scene key={`${index}-${run}-${phase === "done" ? "d" : "p"}`} n={slide.n} lang={lang} warp={makeWarp(show, voice, index, k ?? 1)} /> : null}
 
         {phase !== "idle" ? (
           <>
@@ -292,9 +337,9 @@ export function Slideshow({ lang }: { lang: Lang }) {
         {phase === "idle" ? (
           <div className="show-start">
             <p className="eyebrow">ELARA</p>
-            <h1>{t.title}</h1>
+            <h1>{show.title ?? t.title}</h1>
             <p className="show-start-sub">
-              {slides.length} {t.slides} · {t.about} {Math.round(narratedSeconds(lang) / 60)} {t.minutes}
+              {slides.length} {t.slides} · {t.about} {Math.round(show.seconds / 60)} {t.minutes}
             </p>
             <button type="button" className="show-play" onClick={start} aria-label={t.play}>
               <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
@@ -308,6 +353,7 @@ export function Slideshow({ lang }: { lang: Lang }) {
                   : found === 0
                     ? t.soon
                     : t.partial}
+              {englishStandIn ? ` ${t.english}` : null}
             </p>
             <p className="show-start-rotate">{t.rotate}</p>
             <p className="show-start-keys">{t.keys}</p>

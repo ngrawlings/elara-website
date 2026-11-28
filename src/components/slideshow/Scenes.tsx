@@ -9,37 +9,38 @@ import { SCENE_ES } from "./scenes-es";
  * Scenes show behavior the EPA virtual machine implements today.
  */
 
-const INK = "#eef2fb";
-const DIM = "rgba(238,242,251,.42)";
-const LINE = "rgba(238,242,251,.7)";
-const FAINT = "rgba(238,242,251,.18)";
-const ACCENT = "#9db8ff";
-const FILL = "rgba(255,255,255,.035)";
+export const INK = "#eef2fb";
+export const DIM = "rgba(238,242,251,.42)";
+export const LINE = "rgba(238,242,251,.7)";
+export const FAINT = "rgba(238,242,251,.18)";
+export const ACCENT = "#9db8ff";
+export const FILL = "rgba(255,255,255,.035)";
 
 /* Cue times are in seconds of the English scripted narration. The player supplies `warp`, which turns
  * a scripted time into the matching time in the clip actually playing (a stretch for English, a
  * sentence-by-sentence map for other languages), so the pictures stay on their words. */
-type Warp = (scriptedSeconds: number) => number;
-const SceneCtx = createContext<{ lang: Lang; warp: Warp }>({ lang: "en", warp: (d) => d });
-const useCue = () => {
+export type Warp = (scriptedSeconds: number) => number;
+/* `dict` swaps scene text for non-English pages (exact string match); defaults to this show's table. */
+export const SceneCtx = createContext<{ lang: Lang; warp: Warp; dict?: Record<string, string> }>({ lang: "en", warp: (d) => d });
+export const useCue = () => {
   const { warp } = useContext(SceneCtx);
   return (d: number) => `${warp(d).toFixed(3)}s`;
 };
 
 /* Scene text is written in English; other languages swap it by exact string. */
-function tr(lang: Lang, node: ReactNode): ReactNode {
+function tr(lang: Lang, node: ReactNode, dict: Record<string, string> = SCENE_ES): ReactNode {
   if (lang === "en") return node;
-  if (typeof node === "string") return SCENE_ES[node] ?? node;
-  if (Array.isArray(node)) return node.map((n, i) => (typeof n === "string" ? <span key={i}>{SCENE_ES[n] ?? n}</span> : n));
+  if (typeof node === "string") return dict[node] ?? node;
+  if (Array.isArray(node)) return node.map((n, i) => (typeof n === "string" ? <span key={i}>{dict[n] ?? n}</span> : n));
   return node;
 }
 
-function In({ d = 0, dur = 0.9, children, cls = "sc-in" }: { d?: number; dur?: number; children: ReactNode; cls?: string }) {
+export function In({ d = 0, dur = 0.9, children, cls = "sc-in" }: { d?: number; dur?: number; children: ReactNode; cls?: string }) {
   const at = useCue();
   return <g className={cls} style={{ animationDelay: at(d), animationDuration: `${dur}s` }}>{children}</g>;
 }
 
-function Line({ x1, y1, x2, y2, d = 0, dur = 1, color = LINE, w = 2, dash }: { x1: number; y1: number; x2: number; y2: number; d?: number; dur?: number; color?: string; w?: number; dash?: string }) {
+export function Line({ x1, y1, x2, y2, d = 0, dur = 1, color = LINE, w = 2, dash }: { x1: number; y1: number; x2: number; y2: number; d?: number; dur?: number; color?: string; w?: number; dash?: string }) {
   const at = useCue();
   return (
     <path
@@ -55,13 +56,13 @@ function Line({ x1, y1, x2, y2, d = 0, dur = 1, color = LINE, w = 2, dash }: { x
   );
 }
 
-function Rect({ x, y, w, h, r = 18, stroke = LINE, fill = FILL, sw = 2, dash }: { x: number; y: number; w: number; h: number; r?: number; stroke?: string; fill?: string; sw?: number; dash?: string }) {
+export function Rect({ x, y, w, h, r = 18, stroke = LINE, fill = FILL, sw = 2, dash }: { x: number; y: number; w: number; h: number; r?: number; stroke?: string; fill?: string; sw?: number; dash?: string }) {
   return <rect x={x} y={y} width={w} height={h} rx={r} fill={fill} stroke={stroke} strokeWidth={sw} strokeDasharray={dash} />;
 }
 
-function T({ x, y, children, size = 30, color = INK, anchor = "middle", weight = 500, spacing }: { x: number; y: number; children: ReactNode; size?: number; color?: string; anchor?: "start" | "middle" | "end"; weight?: number; spacing?: number }) {
-  const { lang } = useContext(SceneCtx);
-  return <text x={x} y={y} textAnchor={anchor} fill={color} fontSize={size} fontWeight={weight} letterSpacing={spacing}>{tr(lang, children)}</text>;
+export function T({ x, y, children, size = 30, color = INK, anchor = "middle", weight = 500, spacing }: { x: number; y: number; children: ReactNode; size?: number; color?: string; anchor?: "start" | "middle" | "end"; weight?: number; spacing?: number }) {
+  const { lang, dict } = useContext(SceneCtx);
+  return <text x={x} y={y} textAnchor={anchor} fill={color} fontSize={size} fontWeight={weight} letterSpacing={spacing}>{tr(lang, children, dict)}</text>;
 }
 
 /* 1 -------------------------------------------------------- shared trust */
