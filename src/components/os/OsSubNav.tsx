@@ -13,6 +13,7 @@ const en = {
   userGuide: "User guide",
   commands: "Command line",
   platform: "Platform",
+  developers: "Developers",
 };
 
 const copy = {
@@ -26,6 +27,7 @@ const copy = {
     userGuide: "Guía de usuario",
     commands: "Línea de comandos",
     platform: "Plataforma",
+    developers: "Desarrolladores",
   },
   de: {
     aria: "Bereiche von Elara OS",
@@ -36,6 +38,7 @@ const copy = {
     userGuide: "Handbuch",
     commands: "Kommandozeile",
     platform: "Plattform",
+    developers: "Entwickler",
   },
 } satisfies Record<Lang, typeof en>;
 
@@ -49,6 +52,7 @@ export function OsSubNav({ lang }: { lang: Lang }) {
     { label: c.userGuide, href: "/elara-os/user-guide" },
     { label: c.commands, href: "/elara-os/commands" },
     { label: c.platform, href: "/elara-os/platform" },
+    { label: c.developers, href: "/elara-os/developer" },
   ];
   return (
     <nav className="os-subnav" aria-label={c.aria}>

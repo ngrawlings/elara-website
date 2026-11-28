@@ -15,7 +15,8 @@ export type Block =
   | { kind: "text"; heading?: string; paragraphs: string[] }
   | { kind: "cards"; heading?: string; intro?: string; cards: Card[] }
   | { kind: "table"; heading?: string; intro?: string; columns: string[]; rows: string[][]; note?: string }
-  | { kind: "code"; heading?: string; intro?: string; title: string; code: string; caption?: string }
+  | { kind: "code"; heading?: string; intro?: string; title: string; code: string; caption?: string; lang?: "e" | "text" }
+  | { kind: "steps"; heading?: string; intro?: string; steps: string[] }
   | { kind: "callout"; title: string; body: string }
   | { kind: "layers"; heading?: string; intro?: string; layers: Layer[]; caption?: string }
   | { kind: "stats"; heading?: string; items: { value: string; label: string }[]; note?: string }

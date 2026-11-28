@@ -12,6 +12,7 @@ npm run build
 - Logos live in `public/images/`; the favicon and app icons are `src/app/icon.png`, `apple-icon.png` and `favicon.ico`.
 - Elara OS content is data in `src/content/elara-os/`.
 - Architecture content is data in `src/content/architecture/`.
+- The developer guide (`/elara-os/developer`) is data in `src/content/developer/`; see below.
 
 ## Languages
 
@@ -24,6 +25,14 @@ English is served at the root, Spanish under `/es` and German under `/de`. Pages
 - The Spanish is written for Spain (ordenador, «tú»); the German is standard German with «du» (style guide and glossary: `research/i18n/german-style.md`). Text the real Elara OS interface shows (app names, menu labels, commands) stays in English.
 - Narration voices (ElevenLabs, model Eleven v4): English Imogen, Spanish Heidicheeks, German Sarah - Storyteller. Eleven v4 takes `[pause]` / `[short pause]` instead of `<break>` tags.
 - German narration data is built from the text and the clips: `python3 scripts/build-narrated-shows.py de` reads `infomercials/narration-de/` (`security-1-de.json`, `elara-myth-de.json`, `myth/chapter-NN.mp3`) and the vo1 clips, measures every sentence start with `scripts/align_sentences.py`, and writes `security-1-de.ts`, `elara-myth-de.ts` and the joined `public/audio/myth/elara-myth-de.mp3`.
+
+## Developer guide
+
+`/elara-os/developer` is the Elara OS developer guide: an introduction to E, build and install, a Hello, world for each program type (command, GUI app, service, Control Panel plugin) plus packaging, the E language in four pages, and reference pages (OS types, standard library, examples, common mistakes).
+
+- Pages are `DevPage` objects (architecture-style blocks plus a sidebar `group`) in `src/content/developer/*.ts`, with translations in `es/` and `de/`. Page order in `index.ts` is the sidebar and previous/next order and must stay grouped.
+- Code blocks with `lang: "e"` are syntax-highlighted by `src/components/dev/HighlightE.tsx`. Every E snippet was compiled with `e2epa` (toolchain build 61) on 28 November 2026; recompile them after any change. Excerpts from real OS code in Examples are labelled with their source file.
+- Research notes with citations into the elara.cpp source are in `research/developer/` (not deployed).
 
 ## Slide shows
 

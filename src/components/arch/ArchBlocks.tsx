@@ -1,5 +1,6 @@
 import { GlassPanel } from "@/components/GlassPanel";
 import { HandoverDiagram, MessagePathDiagram, PipelineDiagram, StaleHandleDiagram } from "@/components/arch/Diagrams";
+import { HighlightE } from "@/components/dev/HighlightE";
 import { StatusBadge } from "@/components/os/StatusBadge";
 import type { Block } from "@/content/architecture/types";
 import type { Lang } from "@/i18n/config";
@@ -74,7 +75,7 @@ export function ArchBlocks({ blocks, lang }: { blocks: Block[]; lang: Lang }) {
                 <Heading heading={b.heading} intro={b.intro} />
                 <figure className="code-block">
                   <figcaption>{b.title}</figcaption>
-                  <pre><code>{b.code}</code></pre>
+                  <pre><code>{b.lang === "e" ? <HighlightE code={b.code} /> : b.code}</code></pre>
                 </figure>
                 {b.caption ? <p className="table-note">{b.caption}</p> : null}
               </section>
@@ -131,6 +132,14 @@ export function ArchBlocks({ blocks, lang }: { blocks: Block[]; lang: Lang }) {
                 {b.id === "message-path" ? <MessagePathDiagram lang={lang} /> : null}
                 {b.id === "pipeline" ? <PipelineDiagram lang={lang} /> : null}
                 {b.caption ? <p className="table-note">{b.caption}</p> : null}
+              </section>
+            );
+
+          case "steps":
+            return (
+              <section key={i} className="section-block">
+                <Heading heading={b.heading} intro={b.intro} />
+                <ol className="dev-steps">{b.steps.map((t, k) => <li key={k}>{t}</li>)}</ol>
               </section>
             );
 

@@ -31,6 +31,7 @@ const en = {
     { href: "/elara-os/user-guide", title: "User guide", text: "Step-by-step guides for getting started, the desktop and every app.", more: "Open the guide" },
     { href: "/elara-os/commands", title: "Command line", text: "The shell, the built-in commands and how to use them from the Terminal.", more: "Command reference" },
     { href: "/elara-os/platform", title: "Platform", text: "Authorities, services, packages and how the OS is built and runs today.", more: "How it works" },
+    { href: "/elara-os/developer", title: "Developers", text: "An introduction to E, a Hello, world for every kind of program, the standard library and the OS types.", more: "Open the developer guide" },
   ],
 };
 
@@ -60,6 +61,7 @@ const copy = {
       { href: "/elara-os/user-guide", title: "Guía de usuario", text: "Guías paso a paso para empezar, usar el escritorio y cada aplicación.", more: "Abrir la guía" },
       { href: "/elara-os/commands", title: "Línea de comandos", text: "La shell, los comandos integrados y cómo usarlos desde el Terminal.", more: "Referencia de comandos" },
       { href: "/elara-os/platform", title: "Plataforma", text: "Autoridades, servicios, paquetes y cómo se construye y funciona hoy el sistema operativo.", more: "Cómo funciona" },
+      { href: "/elara-os/developer", title: "Desarrolladores", text: "Una introducción a E, un «Hola, mundo» para cada tipo de programa, la biblioteca estándar y los tipos del sistema.", more: "Abrir la guía para desarrolladores" },
     ],
   },
   de: {
@@ -86,6 +88,7 @@ const copy = {
       { href: "/elara-os/user-guide", title: "Benutzerhandbuch", text: "Schritt-für-Schritt-Anleitungen für den Einstieg, den Desktop und jede App.", more: "Handbuch öffnen" },
       { href: "/elara-os/commands", title: "Kommandozeile", text: "Die Shell, die eingebauten Befehle und wie du sie im Terminal nutzt.", more: "Befehlsreferenz" },
       { href: "/elara-os/platform", title: "Plattform", text: "Befugnisse, Dienste, Pakete – und wie das Betriebssystem heute gebaut wird und läuft.", more: "So funktioniert’s" },
+      { href: "/elara-os/developer", title: "Entwickler", text: "Eine Einführung in E, ein „Hallo, Welt“ für jede Art von Programm, die Standardbibliothek und die Typen des Systems.", more: "Zum Entwicklerhandbuch" },
     ],
   },
 } satisfies Record<Lang, typeof en>;

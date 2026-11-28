@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { archSlugs } from "@/content/architecture";
+import { devSlugs } from "@/content/developer";
 import { osContent } from "@/content/elara-os";
 import { locales, lp } from "@/i18n/config";
 
@@ -25,6 +26,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...apps.map((a) => `/elara-os/user-guide/apps/${a.slug}`),
     "/elara-os/commands",
     "/elara-os/platform",
+    "/elara-os/developer",
+    ...devSlugs.map((s) => `/elara-os/developer/${s}`),
   ];
   // Every page in every language, each entry pointing at its translation.
   const both = paths.flatMap((p) =>

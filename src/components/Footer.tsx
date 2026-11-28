@@ -55,6 +55,7 @@ export function Footer({ lang }: { lang: Lang }) {
         {t.links.map(([label, href]) => (
           <Link key={href} href={lp(lang, href)}>{label}</Link>
         ))}
+        <a href="mailto:info@elaracore.eu">info@elaracore.eu</a>
       </div>
       <span className="footer-note">{t.note}</span>
     </footer>
