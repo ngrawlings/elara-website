@@ -29,6 +29,8 @@ English is served at the root, Spanish under `/es` and German under `/de`. Pages
 
 `/slideshow` lists every narrated show (linked in the footer as "Slide shows" / "Presentaciones" / "Diashows"). Add a new show to the list in `src/app/[lang]/slideshow/page.tsx`.
 
+The investor show (`/slideshow/investors`, 22 slides, English, Spanish and German) is built by `python3 scripts/gen-investor-slides.py` from `infomercials/07-investor-narration{,-es,-de}.md`; clips in `public/audio/vo3/`, scenes in `InvestorScenes.tsx`, translated scene text in `investors-es.ts` / `investors-de.ts`.
+
 ## Hardware security show: "Beyond Hardware Trust"
 
 A narrated 29-slide show at `/slideshow/hardware` (Spanish: `/es/slideshow/hardware`, German: `/de/slideshow/hardware`). Linked from the slide-show index and next to the security show's link on the home page and the architecture pages; in the sitemap.

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Generate the "Investor & Partnership Information" slide data and its ElevenLabs prompts (English).
+"""Generate the "Investor & Partnership Information" slide data and its ElevenLabs prompts (English, Spanish, German).
 
-Reads infomercials/07-investor-narration.md (same format as the hardware show) and writes
-src/content/slideshow/investors-1.ts and infomercials/Investors/prompts-v4.json. Sentence starts are
-estimated until every clip public/audio/vo3/vo3-slide-NN.mp3 is installed; then they are measured
-from the recordings (scripts/align_sentences.py).
+Reads infomercials/07-investor-narration{,-es,-de}.md (same format as the hardware show) and writes
+src/content/slideshow/investors-1.ts and infomercials/Investors/prompts-v4[-es|-de].json. A language's
+sentence starts are estimated until every one of its clips (public/audio/vo3/vo3[-es|-de]-slide-NN.mp3)
+is installed; then they are measured from the recordings (scripts/align_sentences.py).
 
 Run from the repo root:  python3 scripts/gen-investor-slides.py
 """
@@ -17,89 +17,110 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from align_sentences import align, duration  # noqa: E402
 
-SRC = ROOT / "infomercials/07-investor-narration.md"
 OUT = ROOT / "src/content/slideshow/investors-1.ts"
-PROMPTS = ROOT / "infomercials/Investors/prompts-v4.json"
 AUDIO = ROOT / "public/audio/vo3"
-WPS, LEAD, GAP, PAUSE, TAIL = 2.4, 0.4, 0.35, 1.0, 1.4
+LEAD, GAP, PAUSE, TAIL = 0.4, 0.35, 1.0, 1.4
 
 # Spoken forms for the voice (Eleven v4 reads IPA between slashes). Captions keep the written form.
-SAY = [
-    (r"\bElara\b", "/ɛˈlɑːrə/"),
-    (r"\b60%", "sixty percent"),
-    (r"\b40%", "forty percent"),
-    (r"\bERAM\b", "E-RAM"),
-    (r"\bIBIC\b", "I-B-I-C"),
-    (r"\bFPGA\b", "F-P-G-A"),
-]
+COMMON = [(r"\bERAM\b", "E-RAM"), (r"\bIBIC\b", "I-B-I-C"), (r"\bFPGA\b", "F-P-G-A")]
+LANGS = {
+    "en": dict(src="infomercials/07-investor-narration.md", prefix="vo3-slide-", wps=2.4, suffix="",
+               say=[(r"\bElara\b", "/ɛˈlɑːrə/"), (r"\b60%", "sixty percent"), (r"\b40%", "forty percent")] + COMMON),
+    "es": dict(src="infomercials/07-investor-narration-es.md", prefix="vo3-es-slide-", wps=2.6, suffix="Es", say=COMMON),
+    "de": dict(src="infomercials/07-investor-narration-de.md", prefix="vo3-de-slide-", wps=2.2, suffix="De", say=COMMON),
+}
 
 
 def short(a: str, b: str) -> bool:
     return len(a.split()) <= 5 and len(b.split()) <= 5
 
 
-def spoken(text: str) -> str:
-    for pat, rep in SAY:
+def spoken(text: str, say) -> str:
+    for pat, rep in say:
         text = re.sub(pat, rep, text)
     return text
 
 
-slides = []
-text = SRC.read_text(encoding="utf-8")
-sections = re.split(r"^## Slide (\d+) — (.+)$", text, flags=re.M)
-for i in range(1, len(sections), 3):
-    n, title, body = int(sections[i]), sections[i + 1].strip(), sections[i + 2]
-    parts = re.split(r"^### (.+)$", body, flags=re.M)
-    blocks = {parts[j].strip(): parts[j + 1] for j in range(1, len(parts), 2)}
-    head = re.search(r"\*\*(.+?)\*\*", blocks.get("On-screen text", ""), flags=re.S)
-    paras = []
-    for p in re.split(r"\n\s*\n", blocks.get("Narration", "")):
-        sents = [x for x in re.split(r"(?<=[.?!])\s+", " ".join(p.split())) if re.search(r"[.?!]$", x)]
-        if sents:
-            paras.append(sents)
-    sentences, at, t, prompt = [], [], LEAD, []
-    for pi, para in enumerate(paras):
-        for x in para:
-            sentences.append(x)
-            at.append(round(t, 1))
-            t += len(x.split()) / WPS + GAP
-        joined = " ".join(para)
-        if pi + 1 < len(paras):
-            nxt = " ".join(paras[pi + 1])
-            prompt.append(spoken(joined) + (" [short pause] " if short(joined, nxt) else " [pause]\n\n"))
-            t += (0.6 if short(joined, nxt) else PAUSE)
-        else:
-            prompt.append(spoken(joined))
-    slides.append({
-        "n": n, "title": title, "headline": " ".join(head.group(1).split()) if head else "",
-        "sentences": sentences, "at": at, "words": sum(len(x.split()) for x in sentences),
-        "seconds": round(t - GAP + TAIL, 1), "file": f"vo3-slide-{n:02d}.mp3", "_prompt": "".join(prompt),
-    })
+def build(cfg):
+  slides = []
+  text = (ROOT / cfg["src"]).read_text(encoding="utf-8")
+  sections = re.split(r"^## Slide (\d+) — (.+)$", text, flags=re.M)
+  for i in range(1, len(sections), 3):
+      n, title, body = int(sections[i]), sections[i + 1].strip(), sections[i + 2]
+      parts = re.split(r"^### (.+)$", body, flags=re.M)
+      blocks = {parts[j].strip(): parts[j + 1] for j in range(1, len(parts), 2)}
+      head = re.search(r"\*\*(.+?)\*\*", blocks.get("On-screen text", ""), flags=re.S)
+      paras = []
+      for p in re.split(r"\n\s*\n", blocks.get("Narration", "")):
+          sents = [x for x in re.split(r"(?<=[.?!])\s+", " ".join(p.split())) if re.search(r"[.?!]$", x)]
+          if sents:
+              paras.append(sents)
+      sentences, at, t, prompt = [], [], LEAD, []
+      for pi, para in enumerate(paras):
+          for x in para:
+              sentences.append(x)
+              at.append(round(t, 1))
+              t += len(x.split()) / cfg["wps"] + GAP
+          joined = " ".join(para)
+          if pi + 1 < len(paras):
+              nxt = " ".join(paras[pi + 1])
+              prompt.append(spoken(joined, cfg["say"]) + (" [short pause] " if short(joined, nxt) else " [pause]\n\n"))
+              t += (0.6 if short(joined, nxt) else PAUSE)
+          else:
+              prompt.append(spoken(joined, cfg["say"]))
+      slides.append({
+          "n": n, "title": title, "headline": " ".join(head.group(1).split()) if head else "",
+          "sentences": sentences, "at": at, "words": sum(len(x.split()) for x in sentences),
+          "seconds": round(t - GAP + TAIL, 1), "file": f"{cfg['prefix']}{n:02d}.mp3", "_prompt": "".join(prompt),
+      })
 
-measured = all((AUDIO / s["file"]).exists() for s in slides)
-if measured:
+  measured = all((AUDIO / s["file"]).exists() for s in slides)
+  if measured:
     for s in slides:
-        a, secs = align(str(AUDIO / s["file"]), s["sentences"])
-        s["seconds"] = secs
-        if a is None:
-            print(f"NOTE slide {s['n']}: could not place every sentence; estimate scaled to the clip")
-            k = secs / (s["at"][-1] + 1.5)
-            s["at"] = [round(x * k, 2) for x in s["at"]]
-        else:
-            s["at"] = a
-total = round(sum(s["seconds"] for s in slides), 1)
+      a, secs = align(str(AUDIO / s["file"]), s["sentences"])
+      s["seconds"] = secs
+      if a is None:
+        print(f"NOTE {cfg['prefix']}{s['n']:02d}: could not place every sentence; estimate scaled to the clip")
+        k = secs / (s["at"][-1] + 1.5)
+        s["at"] = [round(x * k, 2) for x in s["at"]]
+      else:
+        s["at"] = a
+  return slides, measured
 
-data = json.dumps([{k: v for k, v in s.items() if not k.startswith("_")} for s in slides], indent=2, ensure_ascii=False)
-OUT.write_text(
-    "// Generated by scripts/gen-investor-slides.py from infomercials/07-investor-narration.md. Do not edit by hand.\n"
-    f"// `at` = sentence starts (s) and `seconds` = clip length, {'measured from the clips' if measured else 'estimated (no clips yet)'}.\n"
-    'import type { HwSlide } from "./hardware-1";\n\n'
-    'export const INV_AUDIO_DIR = "/audio/vo3";\n\n'
-    f"export const INV_SECONDS = {total};\n\n"
-    f"export const invSlides: HwSlide[] = {data};\n",
-    encoding="utf-8",
-)
-PROMPTS.parent.mkdir(parents=True, exist_ok=True)
-PROMPTS.write_text(json.dumps({f"{s['n']:02d}": s["_prompt"] for s in slides}, indent=1, ensure_ascii=False), encoding="utf-8")
-print(f"{len(slides)} slides, {sum(len(s['sentences']) for s in slides)} sentences, {total / 60:.1f} min ({'measured' if measured else 'estimated'}),"
-      f" {sum(len(s['_prompt']) for s in slides)} prompt characters")
+
+data = {}
+for lang, cfg in LANGS.items():
+    if not (ROOT / cfg["src"]).exists():
+        continue
+    data[lang] = build(cfg)
+    if lang != "en":
+        for a, b in zip(data["en"][0], data[lang][0]):
+            if len(a["sentences"]) != len(b["sentences"]):
+                print(f"WARNING {lang} slide {a['n']}: {len(a['sentences'])} English vs {len(b['sentences'])} sentences")
+
+
+def ts(slides):
+    return json.dumps([{k: v for k, v in s.items() if not k.startswith("_")} for s in slides], indent=2, ensure_ascii=False)
+
+
+out = ["// Generated by scripts/gen-investor-slides.py from infomercials/07-investor-narration*.md. Do not edit by hand.",
+       "// `at` = sentence starts (s) and `seconds` = clip length: measured from the clips for "
+       + (", ".join(l for l in data if data[l][1]) or "no language") + ", estimated for the rest.",
+       'import type { HwSlide } from "./hardware-1";', "", 'export const INV_AUDIO_DIR = "/audio/vo3";', ""]
+for lang, cfg in LANGS.items():
+    suf = cfg["suffix"]
+    if lang in data:
+        sl = data[lang][0]
+        out.append(f"export const INV_SECONDS{'_' + suf.upper() if suf else ''} = {round(sum(x['seconds'] for x in sl), 1)};")
+    else:
+        out.append(f"export const INV_SECONDS{'_' + suf.upper() if suf else ''} = INV_SECONDS;")
+out.append("")
+for lang, cfg in LANGS.items():
+    out.append(f"export const invSlides{cfg['suffix']}: HwSlide[] = {ts(data[lang][0]) if lang in data else 'invSlides'};\n")
+OUT.write_text("\n".join(out), encoding="utf-8")
+for lang, (sl, measured) in data.items():
+    pf = ROOT / f"infomercials/Investors/prompts-v4{'' if lang == 'en' else '-' + lang}.json"
+    pf.parent.mkdir(parents=True, exist_ok=True)
+    pf.write_text(json.dumps({f"{x['n']:02d}": x["_prompt"] for x in sl}, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(f"{lang}: {len(sl)} slides, {sum(len(x['sentences']) for x in sl)} sentences, {sum(x['seconds'] for x in sl) / 60:.1f} min"
+          f" ({'measured' if measured else 'estimated'}), {sum(len(x['_prompt']) for x in sl)} prompt characters")

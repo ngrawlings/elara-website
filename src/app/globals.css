@@ -711,7 +711,8 @@ html[data-intro="play"] .hero-strip { animation: intro-rise 1s ease-out 4.1s bot
 .watch-pair .watch-cta { max-width: none; margin-bottom: 0; }
 .os-page .watch-pair { margin-bottom: 48px; }
 .watch-pair .watch-panel { height: 100%; }
-.show-index { margin-top: 30px; }
+.show-index { margin-top: 30px; grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 760px) { .show-index { grid-template-columns: 1fr; } }
 .show-index > a { display: flex; }
 .show-card { flex: 1; min-height: 230px; }
 .show-card .show-meta { display: block; margin-bottom: 12px; font-size: 11px; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; color: var(--nav-ink); opacity: .7; }

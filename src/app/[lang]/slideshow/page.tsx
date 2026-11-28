@@ -6,6 +6,7 @@ import { Navigation } from "@/components/Navigation";
 import { PageHeader } from "@/components/os/PageHeader";
 import { narratedSeconds } from "@/content/slideshow";
 import { HW_SECONDS, HW_SECONDS_DE, HW_SECONDS_ES } from "@/content/slideshow/hardware-1";
+import { INV_SECONDS, INV_SECONDS_DE, INV_SECONDS_ES } from "@/content/slideshow/investors-1";
 import { mythFor } from "@/content/slideshow/myth";
 import { alternates, getLang, lp, type Lang } from "@/i18n/config";
 
@@ -21,6 +22,7 @@ const copy = {
     shows: [
       ["/slideshow/security", "Why Elara is secure", "How programs are isolated by design: private worlds, tickets instead of addresses, one owner per object and messages the machine signs."],
       ["/slideshow/hardware", "Beyond Hardware Trust", "What if the hardware itself cannot be trusted? How Elara separates computation from communication and limits what a compromised component can do."],
+      ["/slideshow/investors", "Investor & Partnership Information", "The Elara ecosystem of four cooperating enterprises, the risk and reward of each, and the current opportunity to partner with Elara Computers."],
       ["/slideshow/elara", "Who was Elara?", "The Greek myth behind the name: a princess hidden from a goddess, a giant born of the earth, and a small moon of Jupiter."],
     ],
   },
@@ -33,6 +35,7 @@ const copy = {
     shows: [
       ["/slideshow/security", "Por qué Elara es segura", "Cómo se aíslan los programas por diseño: mundos privados, tickets en lugar de direcciones, un solo dueño por objeto y mensajes que firma la máquina."],
       ["/slideshow/hardware", "Más allá de la confianza en el hardware", "¿Y si no se puede confiar en el propio hardware? Cómo Elara separa el cálculo de la comunicación y limita lo que puede hacer un componente comprometido."],
+      ["/slideshow/investors", "Información para inversores y socios", "El ecosistema Elara de cuatro empresas que cooperan, el riesgo y la recompensa de cada una y la oportunidad actual de colaborar con Elara Computers."],
       ["/slideshow/elara", "¿Quién fue Elara?", "El mito griego detrás del nombre: una princesa oculta de una diosa, un gigante nacido de la tierra y una pequeña luna de Júpiter."],
     ],
   },
@@ -45,6 +48,7 @@ const copy = {
     shows: [
       ["/slideshow/security", "Warum Elara sicher ist", "Wie Programme von Grund auf isoliert werden: private Welten, Tickets statt Adressen, ein Besitzer pro Objekt und Nachrichten, die die Maschine stempelt."],
       ["/slideshow/hardware", "Jenseits des Hardware-Vertrauens", "Was, wenn man der Hardware selbst nicht vertrauen kann? Wie Elara Berechnung und Kommunikation trennt und begrenzt, was eine kompromittierte Komponente tun kann."],
+      ["/slideshow/investors", "Informationen für Investoren und Partner", "Das Elara-Ökosystem aus vier kooperierenden Unternehmen, Risiko und Chancen jedes einzelnen und die aktuelle Möglichkeit, Partner von Elara Computers zu werden."],
       ["/slideshow/elara", "Wer war Elara?", "Der griechische Mythos hinter dem Namen: eine Prinzessin, vor einer Göttin versteckt, ein Riese aus der Erde und ein kleiner Mond des Jupiter."],
     ],
   },
@@ -54,6 +58,7 @@ const copy = {
 const SECONDS: Record<string, (lang: Lang) => number> = {
   "/slideshow/security": (lang) => narratedSeconds(lang),
   "/slideshow/hardware": (lang) => ({ en: HW_SECONDS, es: HW_SECONDS_ES, de: HW_SECONDS_DE })[lang],
+  "/slideshow/investors": (lang) => ({ en: INV_SECONDS, es: INV_SECONDS_ES, de: INV_SECONDS_DE })[lang],
   "/slideshow/elara": (lang) => mythFor(lang).seconds,
 };
 

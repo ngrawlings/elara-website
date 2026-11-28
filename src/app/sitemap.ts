@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/slideshow",
     "/slideshow/security",
     "/slideshow/hardware",
+    "/slideshow/investors",
     "/slideshow/elara",
     ...archSlugs.map((s) => `/architecture/${s}`),
     "/elara-os",

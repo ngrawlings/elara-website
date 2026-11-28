@@ -1,13 +1,15 @@
-import type { ReactNode } from "react";
+import { useContext, type ReactNode } from "react";
 import type { Lang } from "@/i18n/config";
-import { invSlides } from "@/content/slideshow/investors-1";
+import { invSlides, invSlidesDe, invSlidesEs } from "@/content/slideshow/investors-1";
+import { INV_DE } from "./investors-de";
+import { INV_ES } from "./investors-es";
 import { ACCENT, DIM, FAINT, FILL, INK, LINE, In, Line, Rect, SceneCtx, T, useCue, type Warp } from "./Scenes";
 
 /*
  * Scenes for "Investor & Partnership Information". Same stage and palette as the other shows
  * (1600 x 900, black, silver-white, one blue accent). Cues come from the sentence starts of the
  * narration: s[i] is when sentence i of the slide begins, so a new recording only needs new timings.
- * English only for now; scene text is drawn as written.
+ * Scene text is written in English and swapped for Spanish or German by exact string (investors-es/de.ts).
  */
 
 const starts = (n: number) => invSlides[n - 1]?.at ?? [];
@@ -23,7 +25,8 @@ const beat = (n: number, i: number, k: number, count: number) => {
 /* -------------------------------------------------------------- vocabulary */
 
 function Headline({ n }: { n: number }) {
-  const line = invSlides[n - 1]?.headline ?? "";
+  const { lang } = useContext(SceneCtx);
+  const line = { en: invSlides, es: invSlidesEs, de: invSlidesDe }[lang][n - 1]?.headline ?? "";
   return (
     <In d={0.1} dur={1.2}>
       <text x={800} y={118} textAnchor="middle" fill={INK} fontSize={line.length > 62 ? 30 : 36} fontWeight={500}>{line}</text>
@@ -85,9 +88,16 @@ function EcoMap({ d = 0, hi = [], stagger = 0.35, links = true, dimOthers = fals
 
 const textWidth = (t: string, size: number) => t.length * size * 0.56;
 
+/** The string as it will be drawn in the page language (scene text is swapped by exact English string). */
+function useShown() {
+  const { lang, dict } = useContext(SceneCtx);
+  return (t: string) => (lang === "en" ? t : (dict?.[t] ?? t));
+}
+
 /** A rounded label; centred on x. */
 function Tag({ x, y, children, size = 20, color = INK, stroke = LINE, fill = FILL }: { x: number; y: number; children: string; size?: number; color?: string; stroke?: string; fill?: string }) {
-  const w = textWidth(children, size) + 44;
+  const shown = useShown();
+  const w = textWidth(shown(children), size) + 44;
   const h = size + 26;
   return (
     <g>
@@ -99,7 +109,8 @@ function Tag({ x, y, children, size = 20, color = INK, stroke = LINE, fill = FIL
 
 /** A row of tags, centred on the stage, each appearing at its own cue. */
 function TagRow({ y, items, ds, size = 19, color = INK, stroke = LINE, gap = 18 }: { y: number; items: string[]; ds: number[]; size?: number; color?: string; stroke?: string; gap?: number }) {
-  const ws = items.map((t) => textWidth(t, size) + 44);
+  const shown = useShown();
+  const ws = items.map((t) => textWidth(shown(t), size) + 44);
   const total = ws.reduce((a, b) => a + b, 0) + gap * (items.length - 1);
   const x0 = 800 - total / 2;
   const centres = ws.map((w, i) => x0 + ws.slice(0, i).reduce((a, b) => a + b + gap, 0) + w / 2);
@@ -129,7 +140,8 @@ function Items({ x, y, items, ds, size = 24, gap = 52, color = INK }: { x: numbe
 
 /** Investment status: open (accent) or closed (dim, with a bar). */
 function Status({ x, y, open, children }: { x: number; y: number; open: boolean; children: string }) {
-  const w = children.length * 14.2 + 110; // uppercase, letter-spaced, semi-bold
+  const shown = useShown();
+  const w = shown(children).length * 14.2 + 110; // uppercase, letter-spaced, semi-bold
   return (
     <g>
       <rect x={x - w / 2} y={y - 30} width={w} height={60} rx={30} fill={open ? "rgba(157,184,255,.12)" : "rgba(255,255,255,.03)"} stroke={open ? ACCENT : DIM} strokeWidth={2} />
@@ -765,7 +777,7 @@ const SCENES: Record<number, () => ReactNode> = {
 export function InvestorScene({ n, lang = "en", warp }: { n: number; lang?: Lang; warp: Warp }) {
   const S = SCENES[n];
   return (
-    <SceneCtx.Provider value={{ lang, warp }}>
+    <SceneCtx.Provider value={{ lang, warp, dict: lang === "de" ? INV_DE : INV_ES }}>
       <svg viewBox="0 0 1600 900" className="show-svg" role="img" aria-hidden="true" fontFamily="Inter, ui-sans-serif, system-ui, sans-serif">
         {S ? <S /> : null}
       </svg>
