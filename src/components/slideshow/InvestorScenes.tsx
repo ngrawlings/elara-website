@@ -759,7 +759,7 @@ function Scene22() {
       <In d={s[3] + 1}><T x={800} y={490} size={22} spacing={6} color={INK}>ELARA COMPUTERS</T></In>
       <In d={s[4]}>
         <Status x={800} y={560} open>EXPRESS YOUR INTEREST</Status>
-        <T x={800} y={625} size={22} spacing={2} color={ACCENT}>elaracore.eu</T>
+        <T x={800} y={628} size={26} spacing={1} weight={600} color={ACCENT}>info@elaracore.eu</T>
       </In>
       <In d={s[4] + 0.5}>
         <T x={800} y={680} size={14} color={DIM}>This information is provided for preliminary commercial discussion and does not constitute a formal offer of securities.</T>
