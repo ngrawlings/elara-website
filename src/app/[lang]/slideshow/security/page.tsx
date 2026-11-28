@@ -13,6 +13,11 @@ const copy: Record<Lang, { title: string; description: string; og: string }> = {
     description: "Una breve explicación animada de cómo Elara aísla los programas por diseño.",
     og: "Una animación narrada de cinco minutos: cómo Elara mantiene los programas aislados por diseño.",
   },
+  de: {
+    title: "Warum Elara sicher ist",
+    description: "Eine kurze animierte Erklärung, wie Elara Programme von Grund auf isoliert.",
+    og: "Eine fünfminütige Animation mit Erzählstimme: wie Elara Programme von Grund auf voneinander isoliert hält.",
+  },
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -28,7 +33,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       siteName: "Elara",
       type: "website",
       url: lp(lang, "/slideshow/security"),
-      images: [{ url: `/og/security-${lang}.png`, width: 1200, height: 630, alt: t.title }],
+      /* No German share image yet, so German uses the English one. */
+      images: [{ url: `/og/security-${lang === "de" ? "en" : lang}.png`, width: 1200, height: 630, alt: t.title }],
     },
   };
 }

@@ -10,6 +10,7 @@ const copy = {
       ["Apps", "/elara-os/apps"],
       ["User guide", "/elara-os/user-guide"],
       ["Development", "/#roadmap"],
+      ["Slide shows", "/slideshow"],
       ["Interesting facts", "/slideshow/elara"],
     ],
     note: "Genesis · In development",
@@ -22,9 +23,23 @@ const copy = {
       ["Aplicaciones", "/elara-os/apps"],
       ["Guía de usuario", "/elara-os/user-guide"],
       ["Desarrollo", "/#roadmap"],
+      ["Presentaciones", "/slideshow"],
       ["Curiosidades", "/slideshow/elara"],
     ],
     note: "Genesis · En desarrollo",
+  },
+  de: {
+    tagline: "Computing, vom Silizium aufwärts neu gebaut.",
+    links: [
+      ["Architektur", "/architecture"],
+      ["Elara OS", "/elara-os"],
+      ["Apps", "/elara-os/apps"],
+      ["Benutzerhandbuch", "/elara-os/user-guide"],
+      ["Entwicklung", "/#roadmap"],
+      ["Diashows", "/slideshow"],
+      ["Wissenswertes", "/slideshow/elara"],
+    ],
+    note: "Genesis · In Entwicklung",
   },
 } satisfies Record<Lang, { tagline: string; links: string[][]; note: string }>;
 

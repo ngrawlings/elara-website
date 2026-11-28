@@ -7,6 +7,7 @@ const en = { usingApps: "Using the apps" };
 const copy = {
   en,
   es: { usingApps: "Usar las aplicaciones" },
+  de: { usingApps: "Apps nutzen" },
 } satisfies Record<Lang, typeof en>;
 
 export default async function UserGuideLayout({

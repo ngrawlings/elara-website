@@ -39,6 +39,17 @@ const copy = {
     noGuide: "Todavía se está escribiendo una guía paso a paso para esta aplicación.",
     goodToKnow: "Conviene saber",
   },
+  de: {
+    using: (name: string) => `${name} nutzen`,
+    breadcrumbAria: "Brotkrümelnavigation",
+    userGuide: "Benutzerhandbuch",
+    usingApps: "Apps nutzen",
+    eyebrow: "BENUTZERHANDBUCH · APPS",
+    findIt: "Zu finden unter:",
+    about: (name: string) => `Über ${name} →`,
+    noGuide: "Eine Schritt-für-Schritt-Anleitung für diese App wird noch geschrieben.",
+    goodToKnow: "Gut zu wissen",
+  },
 } satisfies Record<Lang, typeof en>;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

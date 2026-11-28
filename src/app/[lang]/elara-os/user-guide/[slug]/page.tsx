@@ -29,6 +29,12 @@ const copy = {
     eyebrow: "GUÍA DE USUARIO",
     related: "Aplicaciones relacionadas",
   },
+  de: {
+    breadcrumbAria: "Brotkrümelnavigation",
+    userGuide: "Benutzerhandbuch",
+    eyebrow: "BENUTZERHANDBUCH",
+    related: "Passende Apps",
+  },
 } satisfies Record<Lang, typeof en>;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

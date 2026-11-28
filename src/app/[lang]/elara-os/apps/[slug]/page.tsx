@@ -43,6 +43,19 @@ const copy = {
     stepByStep: "Guía paso a paso →",
     limits: "Límites conocidos",
   },
+  de: {
+    breadcrumbAria: "Brotkrümelnavigation",
+    apps: "Apps",
+    eyebrow: "ELARA OS",
+    bundled: "Mit Elara OS mitgeliefert",
+    standalone: "Eigenständiges .eos-Paket",
+    overview: "Überblick",
+    status: "Status",
+    features: "Funktionen",
+    howTo: "So geht’s",
+    stepByStep: "Schritt-für-Schritt-Anleitung →",
+    limits: "Bekannte Grenzen",
+  },
 } satisfies Record<Lang, typeof en>;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

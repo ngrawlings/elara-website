@@ -31,6 +31,16 @@ const copy = {
     standalone: "Independiente",
     details: "Detalles →",
   },
+  de: {
+    title: "Apps",
+    eyebrow: "ELARA OS · APPS",
+    heading: "Apps für den Elara-Desktop.",
+    lede: "Mitgelieferte Apps sind im System-Image enthalten. Eigenständige Apps sind signierte .eos-Pakete, die du über das Software Centre installierst.",
+    categoriesAria: "App-Kategorien",
+    bundled: "Mitgeliefert",
+    standalone: "Eigenständig",
+    details: "Details →",
+  },
 } satisfies Record<Lang, typeof en>;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

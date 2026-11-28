@@ -15,6 +15,12 @@ const copy = {
     explore: "Explora Elara OS",
     guide: "Lee la guía de usuario",
   },
+  de: {
+    title: "Das Betriebssystem ist Teil der Architektur.",
+    text: "Sicherheit über Befugnisse, ein nativer Desktop, ein vollständiges App-Angebot und eine Kommandozeile – alles auf demselben Worker-Modell aufgebaut wie das Silizium darunter.",
+    explore: "Elara OS erkunden",
+    guide: "Zum Benutzerhandbuch",
+  },
 } satisfies Record<Lang, Record<string, string>>;
 
 export function OsTeaser({ lang }: { lang: Lang }) {

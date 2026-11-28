@@ -10,7 +10,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     "/",
     "/architecture",
+    "/slideshow",
     "/slideshow/security",
+    "/slideshow/hardware",
     "/slideshow/elara",
     ...archSlugs.map((s) => `/architecture/${s}`),
     "/elara-os",
@@ -23,11 +25,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/elara-os/commands",
     "/elara-os/platform",
   ];
-  // Every page in both languages, each entry pointing at its translation.
+  // Every page in every language, each entry pointing at its translation.
   const both = paths.flatMap((p) =>
     locales.map((lang) => ({
       url: `${BASE}${lp(lang, p)}`,
-      alternates: { languages: { en: `${BASE}${lp("en", p)}`, es: `${BASE}${lp("es", p)}` } },
+      alternates: { languages: Object.fromEntries(locales.map((l) => [l, `${BASE}${lp(l, p)}`])) },
     })),
   );
   return both;

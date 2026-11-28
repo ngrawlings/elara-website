@@ -13,6 +13,11 @@ const copy: Record<Lang, { title: string; description: string; og: string }> = {
     description: "El mito griego detrás del nombre: una princesa oculta de una diosa, un gigante nacido de la tierra y una pequeña luna que lleva su nombre.",
     og: "Una animación narrada de tres minutos sobre el mito griego que hay detrás del nombre Elara.",
   },
+  de: {
+    title: "Wer war Elara?",
+    description: "Der griechische Mythos hinter dem Namen: eine Prinzessin, vor einer Göttin versteckt, ein Riese, aus der Erde geboren, und ein kleiner Mond, der ihren Namen trägt.",
+    og: "Eine dreiminütige Animation mit Erzählstimme über den griechischen Mythos hinter dem Namen Elara.",
+  },
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -28,7 +33,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
       siteName: "Elara",
       type: "website",
       url: lp(lang, "/slideshow/elara"),
-      images: [{ url: `/og/elara-myth-${lang}.png`, width: 1200, height: 630, alt: t.title }],
+      /* No German share image yet, so German uses the English one. */
+      images: [{ url: `/og/elara-myth-${lang === "de" ? "en" : lang}.png`, width: 1200, height: 630, alt: t.title }],
     },
   };
 }

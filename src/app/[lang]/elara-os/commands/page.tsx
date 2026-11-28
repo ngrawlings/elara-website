@@ -30,6 +30,16 @@ const copy = {
     colUsage: "Uso",
     colStatus: "Estado",
   },
+  de: {
+    title: "Kommandozeile",
+    eyebrow: "ELARA OS · KOMMANDOZEILE",
+    heading: "Die Kommandozeile von Elara OS.",
+    lede: "Führe Befehle in der App Terminal aus. Diese Referenz listet die eingebauten Befehle und die Aufrufformen, die es im Quellcode gibt.",
+    colCommand: "Befehl",
+    colWhat: "Was er tut",
+    colUsage: "Aufruf",
+    colStatus: "Status",
+  },
 } satisfies Record<Lang, typeof en>;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

@@ -1,5 +1,6 @@
 import { createContext, useContext, type ReactNode } from "react";
 import type { Lang } from "@/i18n/config";
+import { SCENE_DE } from "./scenes-de";
 import { SCENE_ES } from "./scenes-es";
 
 /*
@@ -28,7 +29,7 @@ export const useCue = () => {
 };
 
 /* Scene text is written in English; other languages swap it by exact string. */
-function tr(lang: Lang, node: ReactNode, dict: Record<string, string> = SCENE_ES): ReactNode {
+function tr(lang: Lang, node: ReactNode, dict: Record<string, string> = lang === "de" ? SCENE_DE : SCENE_ES): ReactNode {
   if (lang === "en") return node;
   if (typeof node === "string") return dict[node] ?? node;
   if (Array.isArray(node)) return node.map((n, i) => (typeof n === "string" ? <span key={i}>{dict[n] ?? n}</span> : n));

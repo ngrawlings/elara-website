@@ -15,6 +15,11 @@ const copy = {
     title: "ARQUITECTURA",
     labels: ["Resumen", "Ejecución", "Conjunto de instrucciones", "Memoria", "Mensajería", "Seguridad", "Lenguaje", "Silicio", "Verificación"],
   },
+  de: {
+    aria: "Architekturbereiche",
+    title: "ARCHITEKTUR",
+    labels: ["Überblick", "Ausführung", "Befehlssatz", "Speicher", "Nachrichten", "Sicherheit", "Sprache", "Silizium", "Verifikation"],
+  },
 } satisfies Record<Lang, { aria: string; title: string; labels: string[] }>;
 
 const items = [

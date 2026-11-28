@@ -15,6 +15,7 @@ const en = { aria: "User guide contents", home: "Guide home" };
 const copy = {
   en,
   es: { aria: "Contenido de la guía de usuario", home: "Inicio de la guía" },
+  de: { aria: "Inhalt des Benutzerhandbuchs", home: "Handbuch-Übersicht" },
 } satisfies Record<Lang, typeof en>;
 
 export function GuideSidebar({ groups, lang }: { groups: SidebarGroup[]; lang: Lang }) {

@@ -40,6 +40,24 @@ const copy = {
     stripTitle: "Procesador, sistema operativo y lenguaje diseñados juntos.",
     stripText: "Elara elimina los supuestos heredados en el nivel más bajo, para que la seguridad, la concurrencia y la orquestación del sistema se construyan dentro de la máquina.",
   },
+  de: {
+    eyebrow: "ELARA · GENESIS",
+    title: "Computing, vom Silizium aufwärts neu gebaut.",
+    lede: "Eine sichere, massiv parallele Architektur, gemeinsam mit ihrem Betriebssystem, ihrem Ausführungsmodell und ihrem KI-nativen Software-Stack entworfen.",
+    explore: "Architektur erkunden",
+    status: "Entwicklungsstand ansehen",
+    principles: "Projektprinzipien",
+    notes: ["Massiv parallel", "Isolation als Prinzip", "KI-native Ausführung"],
+    visual: "Elara-Ereignishorizont-Identität",
+    logoAlt: "Elara-Logo mit Ereignishorizont",
+    specLeftLabel: "Ausführungsmodell",
+    specLeft: "Worker-native Parallelität",
+    specRightLabel: "Systemdesign",
+    specRight: "Silizium + OS als eine Architektur",
+    kicker: "Eine Plattform von Grund auf",
+    stripTitle: "Prozessor, Betriebssystem und Sprache gemeinsam entworfen.",
+    stripText: "Elara räumt auf der untersten Ebene mit Altlasten auf, damit Sicherheit, Nebenläufigkeit und Systemorchestrierung in die Maschine selbst eingebaut werden können.",
+  },
 } satisfies Record<Lang, Record<string, unknown>>;
 
 export function Hero({ lang }: { lang: Lang }) {

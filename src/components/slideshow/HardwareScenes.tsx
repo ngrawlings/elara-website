@@ -1,6 +1,7 @@
 import { useContext, type CSSProperties, type ReactNode } from "react";
 import type { Lang } from "@/i18n/config";
-import { hwSlides, hwSlidesEs } from "@/content/slideshow/hardware-1";
+import { hwSlides, hwSlidesDe, hwSlidesEs } from "@/content/slideshow/hardware-1";
+import { HW_DE } from "./hardware-de";
 import { HW_ES } from "./hardware-es";
 import { ACCENT, DIM, FAINT, FILL, INK, LINE, In, Line, Rect, SceneCtx, T, useCue, type Warp } from "./Scenes";
 
@@ -21,7 +22,7 @@ const sentenceStarts = (n: number) => hwSlides[n - 1]?.at ?? [];
 /* The slide's on-screen line from the script, in the page language (already translated: drawn as is). */
 function Headline({ n }: { n: number }) {
   const { lang } = useContext(SceneCtx);
-  const line = (lang === "es" ? hwSlidesEs : hwSlides)[n - 1]?.headline ?? "";
+  const line = { en: hwSlides, es: hwSlidesEs, de: hwSlidesDe }[lang][n - 1]?.headline ?? "";
   return (
     <In d={0.1} dur={1.2}>
       <text x={800} y={118} textAnchor="middle" fill={INK} fontSize={line.length > 70 ? 30 : 36} fontWeight={500}>{line}</text>
@@ -87,12 +88,21 @@ function Core({ x, y, r = 44, label = "ELARA CORE" }: { x: number; y: number; r?
 
 /** The trusted hardware adapter: a small, plain device with one port and a lock. */
 function Adapter({ x, y, w = 150, h = 86, label = "TRUSTED ADAPTER" }: { x: number; y: number; w?: number; h?: number; label?: string | null }) {
+  const { lang, dict } = useContext(SceneCtx);
+  const shown = label && lang !== "en" ? (dict?.[label] ?? label) : label;
+  const bw = Math.min(400, (shown?.length ?? 0) * 14 + 24); // backing sized to the label as drawn, in any language
   return (
     <g>
       <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={16} fill="rgba(157,184,255,.08)" stroke={ACCENT} strokeWidth={3} />
       <rect x={x + w / 2} y={y - 12} width={22} height={24} rx={4} fill="none" stroke={ACCENT} strokeWidth={2} />
       <Lock x={x} y={y + 4} s={0.9} color={INK} />
-      {label ? <T x={x} y={y + h / 2 + 34} size={17} color={ACCENT} spacing={3}>{label}</T> : null}
+      {label ? (
+        <>
+          {/* Black backing so lines running into the adapter never cut through a long (translated) label. */}
+          <rect x={x - bw / 2} y={y + h / 2 + 18} width={bw} height={22} fill="#000" />
+          <T x={x} y={y + h / 2 + 34} size={17} color={ACCENT} spacing={3}>{label}</T>
+        </>
+      ) : null}
     </g>
   );
 }
@@ -587,8 +597,9 @@ function Scene12() {
       <Headline n={12} />
       {dev.map((d, i) => <In key={i} d={s[0] + i * 1.0}>{d.el}</In>)}
       <In d={s[3]}>
-        <Adapter x={530} y={450} label="TRUSTED BRIDGE" />
         {dev.map((d) => <Line key={d.y} x1={275} y1={d.y} x2={455} y2={450} d={s[3]} color={LINE} w={2} />)}
+        <Adapter x={530} y={450} label="TRUSTED BRIDGE" />
+
       </In>
       <In d={s[4]}>
         <Host x={760} y={240} w={720} h={440} label="CONVENTIONAL HOST" />
@@ -1269,7 +1280,7 @@ function Scene29() {
 
 function Headline29() {
   const { lang } = useContext(SceneCtx);
-  const line = (lang === "es" ? hwSlidesEs : hwSlides)[28]?.headline ?? "";
+  const line = { en: hwSlides, es: hwSlidesEs, de: hwSlidesDe }[lang][28]?.headline ?? "";
   return <text x={800} y={672} textAnchor="middle" fill={INK} fontSize={28}>{line}</text>;
 }
 
@@ -1283,7 +1294,7 @@ const SCENES: Record<number, () => ReactNode> = {
 export function HardwareScene({ n, lang = "en", warp }: { n: number; lang?: Lang; warp: Warp }) {
   const S = SCENES[n];
   return (
-    <SceneCtx.Provider value={{ lang, warp, dict: HW_ES }}>
+    <SceneCtx.Provider value={{ lang, warp, dict: lang === "de" ? HW_DE : HW_ES }}>
       <svg viewBox="0 0 1600 900" className="show-svg" role="img" aria-hidden="true" fontFamily="Inter, ui-sans-serif, system-ui, sans-serif">
         {S ? <S /> : null}
       </svg>

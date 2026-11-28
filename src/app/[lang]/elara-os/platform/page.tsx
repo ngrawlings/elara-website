@@ -36,6 +36,19 @@ const copy = {
     librariesHeading: "Bibliotecas de runtime",
     librariesSub: "Capacidades que el sistema ofrece como bibliotecas para aplicaciones y comandos.",
   },
+  de: {
+    title: "Plattform",
+    eyebrow: "ELARA OS · PLATTFORM",
+    heading: "Wie Elara OS aufgebaut ist.",
+    lede: "Elara OS besteht aus kleinen Befugnissen, die jeweils genau eine Sache besitzen: Anzeige, Eingabe, Speicher, Netzwerk, Benutzer, Prozesse. Apps und Dienste sprechen über typisierte Nachrichten mit ihnen statt über einen gemeinsamen Kernel.",
+    topicsAria: "Plattformthemen",
+    services: "Dienste",
+    libraries: "Bibliotheken",
+    servicesHeading: "Systemdienste",
+    servicesSub: "Langlebige Komponenten, die der Dienstmanager verwaltet.",
+    librariesHeading: "Laufzeitbibliotheken",
+    librariesSub: "Fähigkeiten, die das Betriebssystem als Bibliotheken für Apps und Befehle mitliefert.",
+  },
 } satisfies Record<Lang, typeof en>;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

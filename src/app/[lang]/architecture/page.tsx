@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArchBlocks } from "@/components/arch/ArchBlocks";
 import { GlassPanel } from "@/components/GlassPanel";
-import { WatchCta } from "@/components/WatchCta";
+import { WatchPair } from "@/components/WatchCta";
 import { PageHeader } from "@/components/os/PageHeader";
 import { archContent } from "@/content/architecture";
 import { alternates, getLang, lp, type Lang } from "@/i18n/config";
@@ -24,6 +24,14 @@ const copy = {
     readMore: "Leer más →",
     note: "Escrito a partir del código fuente del proyecto en la compilación 61 del toolchain (22 de noviembre de 2026). Los estados son conservadores: «funciona» significa que se ejecuta y está probado en la máquina virtual.",
   },
+  de: {
+    eyebrow: "ELARA · ARCHITEKTUR",
+    title: "Eine Maschine, rund um Isolation und Parallelität entworfen.",
+    lede: "Wie die virtuelle Maschine Elara Parallel Assembly (EPA) heute funktioniert, was sie in Silizium werden soll und wie weit jeder Teil genau gekommen ist.",
+    explore: "Die Architektur erkunden",
+    readMore: "Weiterlesen →",
+    note: "Auf Grundlage des Projektquellcodes beim Toolchain-Build 61 (22. November 2026) geschrieben. Die Statusangaben sind zurückhaltend: „funktioniert“ heißt, dass es in der virtuellen Maschine läuft und getestet ist.",
+  },
 } satisfies Record<Lang, Record<string, string>>;
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -39,7 +47,7 @@ export default async function ArchitectureOverview({ params }: { params: Promise
     <>
       <PageHeader eyebrow={t.eyebrow} title={t.title} lede={t.lede} />
 
-      <WatchCta lang={lang} />
+      <WatchPair lang={lang} />
 
       <ArchBlocks blocks={overviewBlocks} lang={lang} />
 

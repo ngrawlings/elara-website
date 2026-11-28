@@ -17,6 +17,12 @@ const copy = {
     description:
       "Cómo funciona la máquina virtual Elara Parallel Assembly (EPA): modelo de ejecución, conjunto de instrucciones, memoria, mensajería, seguridad, lenguaje y estado del silicio.",
   },
+  de: {
+    title: "Architektur",
+    template: "%s · Elara-Architektur",
+    description:
+      "Wie die virtuelle Maschine Elara Parallel Assembly (EPA) funktioniert: Ausführungsmodell, Befehlssatz, Speicher, Nachrichten, Sicherheit, Sprache und Stand des Siliziums.",
+  },
 } satisfies Record<Lang, { title: string; template: string; description: string }>;
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {

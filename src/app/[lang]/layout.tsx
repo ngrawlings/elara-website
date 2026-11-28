@@ -19,6 +19,11 @@ const META: Record<Lang, { description: string; og: string; locale: string }> = 
     og: "La computación, reconstruida desde el silicio hacia arriba.",
     locale: "es_ES",
   },
+  de: {
+    description: "Eine sichere, massiv parallele Rechenarchitektur, vom Silizium aufwärts entworfen.",
+    og: "Computing, vom Silizium aufwärts neu gebaut.",
+    locale: "de_DE",
+  },
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -36,7 +41,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 
 /*
  * Decides, before first paint, whether the home-page intro plays. It plays only
- * on a fresh load of the home page ("/" or "/es") with no hash and without
+ * on a fresh load of the home page ("/", "/es" or "/de") with no hash and without
  * reduced-motion. When it ends (or is skipped) the URL gets "#home", so a
  * refresh goes straight to the page. Links to the home page use "#home" for the same reason.
  *
@@ -48,7 +53,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
  */
 const introScript = `(function(){
 var d=document.documentElement;
-try{if((location.pathname!=="/"&&location.pathname!=="/es"&&location.pathname!=="/es/")||location.hash||matchMedia("(prefers-reduced-motion: reduce)").matches)return}catch(e){return}
+try{if(!/^\/((es|de)\/?)?$/.test(location.pathname)||location.hash||matchMedia("(prefers-reduced-motion: reduce)").matches)return}catch(e){return}
 var useVideo=false;
 try{
 var c=navigator.connection;

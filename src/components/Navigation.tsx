@@ -27,6 +27,17 @@ const copy = {
     ],
     menu: { open: "Abrir menú", close: "Cerrar menú", nav: "Menú" },
   },
+  de: {
+    home: "Elara-Startseite",
+    nav: "Hauptnavigation",
+    links: [
+      ["Architektur", "/architecture"],
+      ["Elara OS", "/elara-os"],
+      ["Sicherheit", "/#security"],
+      ["Roadmap", "/#roadmap"],
+    ],
+    menu: { open: "Menü öffnen", close: "Menü schließen", nav: "Menü" },
+  },
 } satisfies Record<Lang, { home: string; nav: string; links: string[][]; menu: { open: string; close: string; nav: string } }>;
 
 export function Navigation({ lang }: { lang: Lang }) {

@@ -7,6 +7,9 @@ import { platformTopics as topicsEn, services as servicesEn, libraries as librar
 import { commands as commandsEs } from "./es/commands";
 import { featureGroups as featureGroupsEs } from "./es/features";
 import { platformTopics as topicsEs, services as servicesEs, libraries as librariesEs } from "./es/platform";
+import { commands as commandsDe } from "./de/commands";
+import { featureGroups as featureGroupsDe } from "./de/features";
+import { platformTopics as topicsDe, services as servicesDe, libraries as librariesDe } from "./de/platform";
 import { APP_CATEGORIES, GUIDE_GROUPS } from "./types";
 
 export * from "./types";
@@ -15,15 +18,15 @@ export * from "./types";
 export function osContent(lang: Lang) {
   const apps = appsByLang[lang];
   const guides = guidesByLang[lang];
-  const es = lang === "es";
+  const by = <T,>(en: T, es: T, de: T): T => ({ en, es, de })[lang];
   return {
     apps,
     guides,
-    featureGroups: es ? featureGroupsEs : featureGroupsEn,
-    commands: es ? commandsEs : commandsEn,
-    platformTopics: es ? topicsEs : topicsEn,
-    services: es ? servicesEs : servicesEn,
-    libraries: es ? librariesEs : librariesEn,
+    featureGroups: by(featureGroupsEn, featureGroupsEs, featureGroupsDe),
+    commands: by(commandsEn, commandsEs, commandsDe),
+    platformTopics: by(topicsEn, topicsEs, topicsDe),
+    services: by(servicesEn, servicesEs, servicesDe),
+    libraries: by(librariesEn, librariesEs, librariesDe),
     getApp: (slug: string) => apps.find((a) => a.slug === slug),
     getGuide: (slug: string) => guides.find((g) => g.slug === slug),
     appsByCategory: () =>

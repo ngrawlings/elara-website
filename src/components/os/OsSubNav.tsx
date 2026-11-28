@@ -27,6 +27,16 @@ const copy = {
     commands: "Línea de comandos",
     platform: "Plataforma",
   },
+  de: {
+    aria: "Bereiche von Elara OS",
+    title: "ELARA OS",
+    overview: "Überblick",
+    features: "Funktionen",
+    apps: "Apps",
+    userGuide: "Handbuch",
+    commands: "Kommandozeile",
+    platform: "Plattform",
+  },
 } satisfies Record<Lang, typeof en>;
 
 export function OsSubNav({ lang }: { lang: Lang }) {

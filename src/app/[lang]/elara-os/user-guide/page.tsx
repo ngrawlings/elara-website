@@ -30,6 +30,16 @@ const copy = {
     usingApps: "Usar las aplicaciones",
     usingAppsSub: "Una guía práctica para cada aplicación, agrupada por categoría.",
   },
+  de: {
+    title: "Benutzerhandbuch",
+    eyebrow: "ELARA OS · BENUTZERHANDBUCH",
+    heading: "Elara OS nutzen.",
+    lede: "Wie du in Elara OS Dinge erledigst: anmelden, auf dem Desktop arbeiten, jede App nutzen und Befehle ausführen. Die Schritte verwenden die Beschriftungen, die die Apps selbst anzeigen.",
+    draftNote: "Vorläufig: Als unverifiziert markierte Schritte müssen noch auf einem laufenden System geprüft werden.",
+    read: "Lesen →",
+    usingApps: "Apps nutzen",
+    usingAppsSub: "Eine Anleitung für jede App, nach Kategorie gruppiert.",
+  },
 } satisfies Record<Lang, typeof en>;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

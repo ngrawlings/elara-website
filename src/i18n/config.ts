@@ -1,22 +1,22 @@
 import { notFound } from "next/navigation";
 
-export const locales = ["en", "es"] as const;
+export const locales = ["en", "es", "de"] as const;
 export type Lang = (typeof locales)[number];
 export const defaultLocale: Lang = "en";
 
 export const isLang = (v: string): v is Lang => (locales as readonly string[]).includes(v);
 
-export const LANG_NAME: Record<Lang, string> = { en: "English", es: "Español" };
+export const LANG_NAME: Record<Lang, string> = { en: "English", es: "Español", de: "Deutsch" };
 
 /**
  * Public URL for a site path in a language. English lives at the root ("/architecture"),
- * Spanish under "/es" ("/es/architecture"). Accepts a trailing "#hash" or "?query".
+ * other languages under their prefix ("/es/architecture", "/de/architecture"). Accepts a trailing "#hash" or "?query".
  */
 export function lp(lang: Lang, href: string): string {
   if (lang === defaultLocale || !href.startsWith("/")) return href;
-  if (href === "/") return "/es";
-  if (href.startsWith("/#") || href.startsWith("/?")) return `/es${href.slice(1)}`;
-  return `/es${href}`;
+  if (href === "/") return `/${lang}`;
+  if (href.startsWith("/#") || href.startsWith("/?")) return `/${lang}${href.slice(1)}`;
+  return `/${lang}${href}`;
 }
 
 /** Pick the string for a language from a pair. */
@@ -33,17 +33,17 @@ export async function getLang(params: Promise<{ lang: string }>): Promise<Lang> 
 export function alternates(lang: Lang, path: string) {
   return {
     canonical: lp(lang, path),
-    languages: { en: lp("en", path), es: lp("es", path), "x-default": lp("en", path) },
+    languages: { ...Object.fromEntries(locales.map((l) => [l, lp(l, path)])), "x-default": lp("en", path) },
   };
 }
 
 /**
- * The unprefixed site path for a pathname ("/es/architecture" -> "/architecture", "/es" -> "/").
+ * The unprefixed site path for a pathname ("/es/architecture" -> "/architecture", "/de" -> "/").
  * Server rendering sees the internal "/en/..." path that the proxy rewrites English URLs to,
  * so that prefix is stripped too.
  */
 export function stripLang(pathname: string): string {
-  for (const l of ["es", "en"]) {
+  for (const l of locales) {
     if (pathname === `/${l}`) return "/";
     if (pathname.startsWith(`/${l}/`)) return pathname.slice(l.length + 1);
   }
@@ -51,4 +51,5 @@ export function stripLang(pathname: string): string {
 }
 
 /** The language a pathname is in. */
-export const langOfPath = (pathname: string): Lang => (pathname === "/es" || pathname.startsWith("/es/") ? "es" : "en");
+export const langOfPath = (pathname: string): Lang =>
+  locales.find((l) => l !== defaultLocale && (pathname === `/${l}` || pathname.startsWith(`/${l}/`))) ?? defaultLocale;

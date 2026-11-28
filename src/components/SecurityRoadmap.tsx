@@ -4,7 +4,7 @@ import { FpgaArt, PlatformArt, SiliconArt } from "./CardArt";
 import { GlassPanel } from "./GlassPanel";
 
 const ART = [PlatformArt, FpgaArt, SiliconArt];
-import { WatchCta } from "./WatchCta";
+import { WatchPair } from "./WatchCta";
 
 const copy = {
   en: {
@@ -39,6 +39,22 @@ const copy = {
     ],
     more: "Mira exactamente en qué punto está cada etapa →",
   },
+  de: {
+    eyebrow: "SICHERHEIT",
+    title: "So entworfen, dass eine Kompromittierung weniger Raum hat.",
+    lede: "Elaras Sicherheitsansatz ist architektonisch: eingeschränkte Ausführung, explizite Befugnisse, Speichergrenzen, die die Maschine selbst durchsetzt, und eine bewusst verkleinerte privilegierte Angriffsfläche. Heute setzt die virtuelle Maschine sie durch; Silizium ist das Ziel.",
+    principle: "DESIGNPRINZIP",
+    principleTitle: "Sicherheit sollte das physische Standardverhalten sein.",
+    principleText: "Software-Richtlinien bleiben wichtig, aber die Maschine sollte die Grenzen durchsetzen, auf die sich die Software verlässt.",
+    roadmapEyebrow: "ENTWICKLUNGS-ROADMAP",
+    roadmapTitle: "Von der virtuellen Maschine zum physischen Silizium.",
+    cards: [
+      { state: "AKTUELL", title: "Virtuelle Plattform", text: "Ausführungsmodell, Betriebssystem und Werkzeuge in Software validiert." },
+      { state: "ALS NÄCHSTES", title: "FPGA-Prototyp", text: "Physische Umsetzung des Prozessor-, Speicher- und Routing-Modells." },
+      { state: "ZIEL", title: "Genesis-Silizium", text: "Erste integrierte Elara-Architektur, als dedizierte Hardware gefertigt." },
+    ],
+    more: "Sieh genau, wo jede Etappe steht →",
+  },
 } satisfies Record<Lang, { eyebrow: string; title: string; lede: string; principle: string; principleTitle: string; principleText: string; roadmapEyebrow: string; roadmapTitle: string; cards: { state: string; title: string; text: string }[]; more: string }>;
 
 export function SecurityRoadmap({ lang }: { lang: Lang }) {
@@ -60,7 +76,7 @@ export function SecurityRoadmap({ lang }: { lang: Lang }) {
             <p>{t.principleText}</p>
           </div>
         </GlassPanel>
-        <WatchCta lang={lang} className="security-watch" />
+        <WatchPair lang={lang} className="security-watch" />
       </section>
 
       <section className="content-section section-shell" id="roadmap">

@@ -21,6 +21,12 @@ const copy = {
     description:
       "Elara OS: un sistema operativo basado en autoridades, con un escritorio de cristal nativo, un conjunto completo de aplicaciones y una línea de comandos, construido sobre el modelo de workers de Elara.",
   },
+  de: {
+    title: "Elara OS",
+    template: "%s · Elara OS",
+    description:
+      "Elara OS: ein befugnisbasiertes Betriebssystem mit nativem Glas-Desktop, vollständigem App-Angebot und Kommandozeile, aufgebaut auf dem Worker-Modell von Elara.",
+  },
 } satisfies Record<Lang, typeof en>;
 
 export async function generateMetadata({ params }: Pick<Props, "params">): Promise<Metadata> {

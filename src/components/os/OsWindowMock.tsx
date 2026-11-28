@@ -37,6 +37,23 @@ const copy = {
     memoryModel: "Modelo de memoria",
     protectedLabel: "Protegido",
   },
+  de: {
+    aria: "Konzeptentwurf der Glasoberfläche von Elara OS",
+    bar: "ELARA OS · SYSTEMÜBERSICHT",
+    overview: "Überblick",
+    fabricNav: "Rechen-Fabric",
+    authorities: "Befugnisse",
+    memory: "Speicher",
+    network: "Netzwerk",
+    systemState: "Systemzustand",
+    nominal: "Alle Dienste im Normalbetrieb",
+    workers: "Worker",
+    isolated: "Isoliert",
+    fabric: "Fabric",
+    online: "Online",
+    memoryModel: "Speichermodell",
+    protectedLabel: "Geschützt",
+  },
 } satisfies Record<Lang, typeof en>;
 
 export function OsWindowMock({ lang }: { lang: Lang }) {

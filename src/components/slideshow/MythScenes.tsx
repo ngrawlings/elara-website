@@ -2,6 +2,7 @@ import { createContext, useContext, type CSSProperties, type ReactNode } from "r
 import type { MythChapter } from "@/content/slideshow/elara-myth";
 import { mythFor } from "@/content/slideshow/myth";
 import type { Lang } from "@/i18n/config";
+import { MYTH_DE } from "./myth-de";
 import { MYTH_ES } from "./myth-es";
 
 /*
@@ -28,7 +29,7 @@ const Ctx = createContext<{ offset: number; ch: MythChapter; lang: Lang }>({ off
 /* Scene text is written in English; Spanish swaps it by exact string. */
 function useTr() {
   const { lang } = useContext(Ctx);
-  return (x: ReactNode): ReactNode => (lang === "es" && typeof x === "string" ? MYTH_ES[x] ?? x : x);
+  return (x: ReactNode): ReactNode => (lang !== "en" && typeof x === "string" ? (lang === "de" ? MYTH_DE : MYTH_ES)[x] ?? x : x);
 }
 
 function useCue() {

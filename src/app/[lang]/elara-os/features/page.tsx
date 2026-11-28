@@ -24,6 +24,13 @@ const copy = {
     lede: "Un catálogo de las capacidades de Elara OS, agrupadas por área. Cada una está marcada como Funciona, Parcial o Planificado según lo que existe hoy en el código fuente.",
     areasAria: "Áreas de funciones",
   },
+  de: {
+    title: "Funktionen",
+    eyebrow: "ELARA OS · FUNKTIONEN",
+    heading: "Was Elara OS kann.",
+    lede: "Ein Katalog der Fähigkeiten von Elara OS, nach Bereichen gruppiert. Jede ist als „Funktioniert“, „Teilweise“ oder „Geplant“ markiert – je nachdem, was heute im Quellcode existiert.",
+    areasAria: "Funktionsbereiche",
+  },
 } satisfies Record<Lang, typeof en>;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

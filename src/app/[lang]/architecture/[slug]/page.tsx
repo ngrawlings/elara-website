@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArchBlocks } from "@/components/arch/ArchBlocks";
-import { WatchCta } from "@/components/WatchCta";
+import { WatchPair } from "@/components/WatchCta";
 import { PageHeader } from "@/components/os/PageHeader";
 import { archContent, archSlugs } from "@/content/architecture";
 import { alternates, getLang, locales, type Lang } from "@/i18n/config";
@@ -12,7 +12,7 @@ export function generateStaticParams() {
   return locales.flatMap((lang) => archSlugs.map((slug) => ({ lang, slug })));
 }
 
-const eyebrow: Record<Lang, string> = { en: "ELARA · ARCHITECTURE", es: "ELARA · ARQUITECTURA" };
+const eyebrow: Record<Lang, string> = { en: "ELARA · ARCHITECTURE", es: "ELARA · ARQUITECTURA", de: "ELARA · ARCHITEKTUR" };
 
 export async function generateMetadata({
   params,
@@ -39,7 +39,7 @@ export default async function ArchitecturePage({
   return (
     <>
       <PageHeader eyebrow={`${eyebrow[lang]} · ${page.nav.toUpperCase()}`} title={page.headline} lede={page.lede} />
-      {slug === "security" ? <WatchCta lang={lang} /> : null}
+      {slug === "security" ? <WatchPair lang={lang} /> : null}
       <ArchBlocks blocks={page.blocks} lang={lang} />
     </>
   );

@@ -102,6 +102,17 @@ const handoverCopy: Record<Lang, typeof handoverCopyEn> = {
     nextB: "next a B",
     noCopy: "sin copia",
   },
+  de: {
+    title: "Übergabe des Besitzes",
+    desc: "Drei Felder. Worker A besitzt ein Objekt, Worker B wird abgewiesen. A übergibt das Objekt mit next an B, ohne es zu kopieren. Jetzt besitzt B das Objekt, und A wird abgewiesen.",
+    panels: ["A besitzt das Objekt", "A übergibt es", "B besitzt es; A abgewiesen"],
+    object: "Objekt",
+    handle: "Handle 7 · Gen. 3",
+    owner: "Besitzer",
+    refused: "✕ abgewiesen",
+    nextB: "next an B",
+    noCopy: "keine Kopie",
+  },
 };
 
 export function HandoverDiagram({ lang }: { lang: Lang }) {
@@ -191,6 +202,18 @@ const staleCopy: Record<Lang, typeof staleCopyEn> = {
     mismatch: "generación distinta",
     stillRefused: "sigue rechazado",
   },
+  de: {
+    title: "Veraltete Handles werden abgewiesen",
+    desc: "Ein Handle bezeichnet einen Slot und eine Generation. Solange der Slot das Objekt in Generation 3 enthält, funktioniert das Handle. Wird das Objekt freigegeben, wechselt die Generation auf 4, und das alte Handle wird abgewiesen – auch dann, wenn ein neues Objekt den Slot wiederverwendet.",
+    panels: ["Zugewiesen", "Freigegeben", "Slot wiederverwendet"],
+    slot: "Slot 7",
+    inUse: "Generation 3 · belegt",
+    free: "Generation 4 · frei",
+    reused: "Gen. 4 · neues Objekt",
+    valid: "gültig",
+    mismatch: "falsche Generation",
+    stillRefused: "weiter abgewiesen",
+  },
 };
 
 export function StaleHandleDiagram({ lang }: { lang: Lang }) {
@@ -273,6 +296,28 @@ const messageCopy: Record<Lang, typeof messageCopyEn> = {
     note: "El texto rojo marca dónde se culpa a un emisor que se comporta mal. Al receptor nunca se le da un puntero a la memoria del emisor.",
     subSize: 10,
   },
+  de: {
+    title: "Der Weg einer Nachricht",
+    desc: "Die Nachricht eines sendenden Workers wird über den Namen aufgelöst, gegen die Gruppenregeln des Hypervisors und die Zugriffsliste des Ziels geprüft, mit der Identität des Senders gestempelt, in eine begrenzte Pending-Warteschlange und dann in einen Posteingangsring gelegt und an den Empfänger zugestellt. Eine abgelehnte Prüfung löst beim Sender einen Fehler aus, ebenso eine Pending-Warteschlange, die voll bleibt.",
+    banner: "ERLEDIGT DIE VIRTUELLE MASCHINE, NICHT DER SENDER",
+    sender: "Sender",
+    find: "1 · Ziel finden",
+    findSub: "Registry, nach Name",
+    group: "2 · Gruppenregel",
+    groupSub: "andere Gruppe → Fehler",
+    acl: "3 · Zugriffsliste",
+    aclSub: "abgelehnt → Sender-Fehler",
+    stamp: "4 · Identität stempeln",
+    stampSub: "Kernel, Worker, PID, Besitzer",
+    pending: "Pending-Warteschlange",
+    pendingSub: "1.024 Nachr. · ~200 ms voll → Fehler",
+    ring: "Posteingangsring",
+    ringSub: "Standard 256 Wörter · voll → warten",
+    receiver: "Empfänger",
+    receiverSub: "Kopie, nie ein Zeiger",
+    note: "Roter Text zeigt, wo ein fehlerhafter Sender belangt wird. Der Empfänger erhält nie einen Zeiger auf den Speicher des Senders.",
+    subSize: 10,
+  },
 };
 
 export function MessagePathDiagram({ lang }: { lang: Lang }) {
@@ -328,6 +373,14 @@ const pipelineCopy: Record<Lang, typeof pipelineCopyEn> = {
     object: "objeto",
     stage: (n: number) => `Worker · etapa ${n}`,
     note: "Cada traspaso mueve la propiedad de los mismos bytes. No se copia nada y el propietario anterior pierde el acceso.",
+  },
+  de: {
+    title: "Arbeit als Pipeline von Workern",
+    desc: "Eine Nachricht erreicht Stufe eins in Kernel eins. Der Worker übergibt sie mit next an Stufe zwei im selben Kernel und dann mit far_next an Stufe drei in einem zweiten Kernel. Bei jedem Schritt wandert der Besitz, und die Daten werden nicht kopiert.",
+    message: "Nachricht",
+    object: "Objekt",
+    stage: (n: number) => `Worker · Stufe ${n}`,
+    note: "Jede Übergabe verschiebt den Besitz derselben Bytes. Nichts wird kopiert, und der vorherige Besitzer verliert den Zugriff.",
   },
 };
 

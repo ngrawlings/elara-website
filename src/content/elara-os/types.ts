@@ -6,6 +6,7 @@ import type { Lang } from "@/i18n/config";
 export const STATUS_LABEL: Record<Lang, Record<Status, string>> = {
   en: { working: "Working", partial: "Partial", planned: "Planned" },
   es: { working: "Funciona", partial: "Parcial", planned: "Planificado" },
+  de: { working: "Funktioniert", partial: "Teilweise", planned: "Geplant" },
 };
 
 export type Task = {
@@ -129,6 +130,7 @@ export const GUIDE_GROUPS: GuideGroup[] = [
 export const CATEGORY_LABEL: Record<Lang, Record<AppCategory, string>> = {
   en: { Desktop: "Desktop", Everyday: "Everyday", Internet: "Internet", Development: "Development", Security: "Security", System: "System", Creative: "Creative" },
   es: { Desktop: "Escritorio", Everyday: "Uso diario", Internet: "Internet", Development: "Desarrollo", Security: "Seguridad", System: "Sistema", Creative: "Creatividad" },
+  de: { Desktop: "Desktop", Everyday: "Alltag", Internet: "Internet", Development: "Entwicklung", Security: "Sicherheit", System: "System", Creative: "Kreativ" },
 };
 
 export const GROUP_LABEL: Record<Lang, Record<GuideGroup, string>> = {
@@ -145,5 +147,12 @@ export const GROUP_LABEL: Record<Lang, Record<GuideGroup, string>> = {
     "Command line": "Línea de comandos",
     "Software & updates": "Software y actualizaciones",
     "Security & networking": "Seguridad y redes",
+  },
+  de: {
+    "Getting started": "Erste Schritte",
+    Desktop: "Desktop",
+    "Command line": "Kommandozeile",
+    "Software & updates": "Software & Updates",
+    "Security & networking": "Sicherheit & Netzwerk",
   },
 };

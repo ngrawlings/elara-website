@@ -49,6 +49,24 @@ const copy = {
     fullscreen: "Pantalla completa",
     error: "No se pudo cargar la narración. Comprueba tu conexión y recarga la página.",
   },
+  de: {
+    title: "Wer war Elara?",
+    sub: "Ein griechischer Mythos in drei Minuten",
+    play: "Abspielen",
+    pause: "Pause",
+    prev: "Vorheriges Kapitel",
+    next: "Nächstes Kapitel",
+    chapter: "Kapitel",
+    chaptersLabel: "Kapitel",
+    replay: "Nochmal",
+    narrated: "Mit Erzählstimme.",
+    rotate: "Am besten mit quer gehaltenem Handy ansehen.",
+    keys: "Leertaste Abspielen/Pause · ← → Kapitel · C Untertitel · M Ton aus · F Vollbild",
+    sound: "Ton",
+    muted: "Stumm",
+    fullscreen: "Vollbild",
+    error: "Die Erzählung konnte nicht geladen werden. Prüfe deine Verbindung und lade die Seite neu.",
+  },
 };
 
 /* The scene is drawn once per chapter; this keeps a chapter's drawing from re-rendering every frame. */

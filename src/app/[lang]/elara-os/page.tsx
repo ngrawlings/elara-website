@@ -62,6 +62,32 @@ const copy = {
       { href: "/elara-os/platform", title: "Plataforma", text: "Autoridades, servicios, paquetes y cómo se construye y funciona hoy el sistema operativo.", more: "Cómo funciona" },
     ],
   },
+  de: {
+    eyebrow: "ELARA OS",
+    heading: "Das Betriebssystem ist Teil der Architektur.",
+    intro:
+      "Elara OS ist um dasselbe Modell aus Workern, Befugnissen und Speicher herum entworfen wie das Silizium darunter. Das Sicherheitsmodell bleibt von der Hardware bis zu den Apps auf dem Desktop sichtbar.",
+    pillars: [
+      { title: "Sicherheit über Befugnisse", text: "Fähigkeiten sind explizit und von vornherein eingeschränkt." },
+      { title: "Ein nativer Glas-Desktop", text: "Login screen, Taskleiste, Start-Menü und Fenster werden vom Betriebssystem selbst gezeichnet." },
+      { title: "Sauberes User-Space-Modell", text: "Moderne Dienste ohne jahrzehntealte, geerbte Kernel-Angriffsfläche." },
+    ],
+    draftNote: "Vorläufiger Inhalt: Dieser Bereich wird anhand des Quellcodes von Elara OS erweitert.",
+    statApps: "Dokumentierte Apps",
+    statCommands: "Dokumentierte Befehle",
+    statServices: "Systemdienste",
+    statGuides: "Anleitungen",
+    summary: (working: number, apps: number, groups: number) =>
+      `${working} von ${apps} Apps sind als „funktioniert“ markiert; ${groups} Funktionsbereiche sind erfasst. Jeder Eintrag trägt einen ehrlichen Status: funktioniert, teilweise oder geplant.`,
+    explore: "Elara OS erkunden",
+    sections: [
+      { href: "/elara-os/features", title: "Funktionen", text: "Alles, was Elara OS heute kann – nach Bereichen gruppiert und danach markiert, wie weit jede Fähigkeit tatsächlich gekommen ist.", more: "Funktionen ansehen" },
+      { href: "/elara-os/apps", title: "Apps", text: "Die mitgelieferten Desktop-Apps und die eigenständigen Apps, die du über das Software Centre installierst.", more: "Alle Apps ansehen" },
+      { href: "/elara-os/user-guide", title: "Benutzerhandbuch", text: "Schritt-für-Schritt-Anleitungen für den Einstieg, den Desktop und jede App.", more: "Handbuch öffnen" },
+      { href: "/elara-os/commands", title: "Kommandozeile", text: "Die Shell, die eingebauten Befehle und wie du sie im Terminal nutzt.", more: "Befehlsreferenz" },
+      { href: "/elara-os/platform", title: "Plattform", text: "Befugnisse, Dienste, Pakete – und wie das Betriebssystem heute gebaut wird und läuft.", more: "So funktioniert’s" },
+    ],
+  },
 } satisfies Record<Lang, typeof en>;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

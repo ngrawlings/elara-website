@@ -17,14 +17,24 @@ import { overviewBlocks as overviewEs } from "./es/overview";
 import { security as securityEs } from "./es/security";
 import { silicon as siliconEs } from "./es/silicon";
 import { verification as verificationEs } from "./es/verification";
+import { execution as executionDe } from "./de/execution";
+import { instructionSet as instructionSetDe } from "./de/instruction-set";
+import { language as languageDe } from "./de/language";
+import { memory as memoryDe } from "./de/memory";
+import { messaging as messagingDe } from "./de/messaging";
+import { overviewBlocks as overviewDe } from "./de/overview";
+import { security as securityDe } from "./de/security";
+import { silicon as siliconDe } from "./de/silicon";
+import { verification as verificationDe } from "./de/verification";
 import type { ArchPage } from "./types";
 
 export type { ArchPage } from "./types";
 
 const en: ArchPage[] = [execution, instructionSet, memory, messaging, security, language, silicon, verification];
 const es: ArchPage[] = [executionEs, instructionSetEs, memoryEs, messagingEs, securityEs, languageEs, siliconEs, verificationEs];
+const de: ArchPage[] = [executionDe, instructionSetDe, memoryDe, messagingDe, securityDe, languageDe, siliconDe, verificationDe];
 
-for (const list of [en, es]) {
+for (const list of [en, es, de]) {
   const slugs = new Set<string>();
   for (const p of list) {
     if (slugs.has(p.slug)) throw new Error(`Duplicate architecture slug: ${p.slug}`);
@@ -32,13 +42,14 @@ for (const list of [en, es]) {
   }
 }
 if (en.map((p) => p.slug).join() !== es.map((p) => p.slug).join()) throw new Error("Spanish architecture pages do not match the English ones");
+if (en.map((p) => p.slug).join() !== de.map((p) => p.slug).join()) throw new Error("German architecture pages do not match the English ones");
 
 /** The architecture pages in one language. */
 export function archContent(lang: Lang) {
-  const archPages = lang === "es" ? es : en;
+  const archPages = { en, es, de }[lang];
   return {
     archPages,
-    overviewBlocks: lang === "es" ? overviewEs : overviewEn,
+    overviewBlocks: { en: overviewEn, es: overviewEs, de: overviewDe }[lang],
     getArchPage: (slug: string) => archPages.find((p) => p.slug === slug),
   };
 }

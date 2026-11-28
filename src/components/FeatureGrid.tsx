@@ -46,6 +46,26 @@ const copy = {
       },
     ],
   },
+  de: {
+    eyebrow: "ARCHITEKTUR",
+    title: "Ein anderes Fundament für modernes Computing.",
+    lede: "Elara Silicon wird als vollständige Rechenplattform entwickelt – nicht als weitere Kompatibilitätsschicht über veraltetem Prozessordesign.",
+    more: "Lies, wie es funktioniert und wo jeder Teil steht →",
+    features: [
+      {
+        title: "Von Haus aus massiv parallel",
+        text: "Programme bestehen aus vielen kleinen Workern, die standardmäßig nichts teilen und über alle verfügbaren Kerne verteilt werden – in einem Design, das auf ein kompaktes Mehrkern-Fabric skalieren soll.",
+      },
+      {
+        title: "Speichersicherheit unterhalb der Software",
+        text: "Grenzen, Besitz und Prozessisolation sind in die Architektur eingebaut, statt ganz den Konventionen der Programmiersprache überlassen zu bleiben.",
+      },
+      {
+        title: "Gebaut für Systemintelligenz",
+        text: "Das Ausführungsmodell ist für ereignisgesteuerte Dienste, Orchestrierung im großen Maßstab und dauerhaft residente intelligente Workloads ausgelegt.",
+      },
+    ],
+  },
 } satisfies Record<Lang, { eyebrow: string; title: string; lede: string; more: string; features: { title: string; text: string }[] }>;
 
 export function FeatureGrid({ lang }: { lang: Lang }) {

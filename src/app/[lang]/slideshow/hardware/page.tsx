@@ -11,6 +11,10 @@ const copy: Record<Lang, { title: string; description: string }> = {
     title: "Más allá de la confianza en el hardware",
     description: "Una presentación narrada sobre la seguridad del hardware y la soberanía de las comunicaciones en Elara.",
   },
+  de: {
+    title: "Jenseits des Hardware-Vertrauens",
+    description: "Eine Diashow mit Erzählstimme über Hardware-Sicherheit und die Souveränität der Kommunikation in Elara.",
+  },
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -20,8 +24,6 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     title: t.title,
     description: t.description,
     alternates: alternates(lang, "/slideshow/hardware"),
-    /* Unlisted until the narration is approved and recorded. */
-    robots: { index: false, follow: false },
     openGraph: { title: t.title, description: t.description, siteName: "Elara", type: "website", url: lp(lang, "/slideshow/hardware") },
   };
 }

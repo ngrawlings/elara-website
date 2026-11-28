@@ -5,7 +5,7 @@ One slide = one clip.
 
 ## 1. Voice
 
-Use the same voice as voice-over 1 (`Elara Narrator`), so the series sounds like one narrator. If you need to make it again, paste this into ElevenLabs > Voices > Voice Design:
+Voice: **Imogen** (ElevenLabs library), model **Eleven v4**. All English Elara narration uses Imogen so the series sounds like one narrator. If Imogen is ever unavailable, a fallback brief for Voices > Voice Design:
 
 ```
 A calm, mature narrator with a low, warm voice and a neutral international English accent. Measured and unhurried, like a premium engineering documentary: confident without selling, precise without sounding technical, with clean diction and natural pauses. Close-microphone studio recording, no reverb, no background noise, no music.
@@ -692,342 +692,342 @@ Expected total: about 21.3 minutes (2325 words).
 
 The slide show cues its pictures to these sentence starts; a real clip stretches them to its own length, so small differences do not matter.
 
-### 01. The Uncomfortable Question (38.1 s)
+### 01. The Uncomfortable Question (32.91 s)
 
-- `0:00.4` Every computer in the world is built upon an assumption.
-- `0:05.9` That the hardware beneath its operating system will behave exactly as its manufacturer intended.
-- `0:13.0` Billions of transistors.
-- `0:14.6` Billions of microscopic connections.
-- `0:16.6` Proprietary firmware.
-- `0:17.8` Undocumented internal mechanisms.
-- `0:20.4` And somewhere beneath everything we see, an enormous foundation of implicit trust.
-- `0:26.7` But what happens when that trust is misplaced?
-- `0:31.3` What happens when the vulnerability is not inside your software, but beneath it?
+- `0:00.0` Every computer in the world is built upon an assumption.
+- `0:03.9` That the hardware beneath its operating system will behave exactly as its manufacturer intended.
+- `0:09.9` Billions of transistors.
+- `0:11.8` Billions of microscopic connections.
+- `0:14.6` Proprietary firmware.
+- `0:16.4` Undocumented internal mechanisms.
+- `0:19.1` And somewhere beneath everything we see, an enormous foundation of implicit trust.
+- `0:24.9` But what happens when that trust is misplaced?
+- `0:27.9` What happens when the vulnerability is not inside your software, but beneath it?
 
-### 02. The Invisible Foundation (37.2 s)
+### 02. The Invisible Foundation (34.69 s)
 
-- `0:00.4` Modern computing depends upon components that operate beyond the visibility of their users.
-- `0:07.1` Management processors.
-- `0:08.3` Embedded controllers.
-- `0:09.5` Firmware.
-- `0:10.2` Peripheral interfaces.
-- `0:11.4` Internal communication mechanisms.
-- `0:14.0` Many of these components operate independently of the operating system.
-- `0:19.4` Some possess capabilities that the operating system cannot fully inspect or control.
-- `0:25.7` This creates an uncomfortable reality.
-- `0:29.1` The security software protecting your computer may itself depend upon components it is incapable of policing.
+- `0:00.0` Modern computing depends upon components that operate beyond the visibility of their users.
+- `0:05.9` Management processors.
+- `0:07.5` Embedded controllers.
+- `0:09.1` Firmware.
+- `0:10.1` Peripheral interfaces.
+- `0:11.8` Internal communication mechanisms.
+- `0:14.5` Many of these components operate independently of the operating system.
+- `0:18.9` Some possess capabilities that the operating system cannot fully inspect or control.
+- `0:24.4` This creates an uncomfortable reality.
+- `0:27.3` The security software protecting your computer may itself depend upon components it is incapable of policing.
 
-### 03. The Limits of Conventional Security (38.5 s)
+### 03. The Limits of Conventional Security (34.69 s)
 
-- `0:00.4` Firewalls.
-- `0:01.2` Antivirus systems.
-- `0:02.3` Sandboxes.
-- `0:03.1` Access permissions.
-- `0:05.2` Conventional security mechanisms protect computing environments from threats they are positioned to observe.
-- `0:12.0` But a compromise beneath those mechanisms presents a fundamentally different challenge.
-- `0:17.8` Adding another layer of software does not necessarily remove the privileges of the hardware underneath it.
-- `0:25.8` Elara approaches this problem from a different direction.
-- `0:30.4` Rather than simply strengthening the walls, Elara seeks to change the architecture of the building itself.
+- `0:00.0` Firewalls.
+- `0:01.3` Antivirus systems.
+- `0:03.0` Sandboxes.
+- `0:04.4` Access permissions.
+- `0:06.1` Conventional security mechanisms protect computing environments from threats they are positioned to observe.
+- `0:12.6` But a compromise beneath those mechanisms presents a fundamentally different challenge.
+- `0:18.2` Adding another layer of software does not necessarily remove the privileges of the hardware underneath it.
+- `0:24.7` Elara approaches this problem from a different direction.
+- `0:28.2` Rather than simply strengthening the walls, Elara seeks to change the architecture of the building itself.
 
-### 04. A Different Security Philosophy (46.7 s)
+### 04. A Different Security Philosophy (38.43 s)
 
-- `0:00.4` What if security did not depend entirely upon proving that every component was trustworthy?
-- `0:07.5` What if a potentially compromised component could be deprived of the capabilities that make its compromise valuable?
-- `0:15.9` A backdoor is not useful merely because it exists.
-- `0:21.0` Its usefulness depends upon what it can observe, what it can influence, and what it can communicate.
-- `0:29.3` Elara seeks to systematically restrict those opportunities.
-- `0:33.6` Not by assuming that every threat can be discovered.
-- `0:38.6` But by designing an environment in which entire categories of threats have fewer opportunities to function.
+- `0:00.0` What if security did not depend entirely upon proving that every component was trustworthy?
+- `0:06.5` What if a potentially compromised component could be deprived of the capabilities that make its compromise valuable?
+- `0:13.9` A backdoor is not useful merely because it exists.
+- `0:17.8` Its usefulness depends upon what it can observe, what it can influence, and what it can communicate.
+- `0:24.5` Elara seeks to systematically restrict those opportunities.
+- `0:28.7` Not by assuming that every threat can be discovered.
+- `0:31.9` But by designing an environment in which entire categories of threats have fewer opportunities to function.
 
-### 05. Computational Sovereignty (34.2 s)
+### 05. Computational Sovereignty (31.63 s)
 
-- `0:00.4` In conventional computing, computation and communication are deeply intertwined.
-- `0:05.5` The same foundational environment that executes applications may also provide access to networks, peripherals and external services.
-- `0:13.8` Elara separates these responsibilities.
-- `0:16.4` Computation is one capability.
-- `0:19.0` Communication is another.
-- `0:21.5` And the authority to perform one should never automatically grant the authority to perform the other.
-- `0:29.5` This separation is a foundational principle of Elara.
+- `0:00.0` In conventional computing, computation and communication are deeply intertwined.
+- `0:05.8` The same foundational environment that executes applications may also provide access to networks, peripherals and external services.
+- `0:14.7` Elara separates these responsibilities.
+- `0:17.6` Computation is one capability.
+- `0:20.1` Communication is another.
+- `0:22.2` And the authority to perform one should never automatically grant the authority to perform the other.
+- `0:28.0` This separation is a foundational principle of Elara.
 
-### 06. The Isolated Foundation (45.1 s)
+### 06. The Isolated Foundation (41.64 s)
 
-- `0:00.4` At the heart of Elara's virtual architecture lies an isolated computational environment.
-- `0:06.7` The foundational host substrate is intentionally deprived of direct internet connectivity.
-- `0:12.6` It does not require an ordinary network connection to fulfil its computational responsibilities.
-- `0:19.3` Within this environment, the Elara virtual machine establishes its own controlled communication architecture.
-- `0:26.0` The underlying substrate provides computational resources.
-- `0:29.8` But external communication is routed through a separately established boundary.
-- `0:35.3` The objective is simple.
-- `0:38.2` The foundation should not possess an independent, unrestricted channel to the outside world.
+- `0:00.0` At the heart of Elara's virtual architecture lies an isolated computational environment.
+- `0:06.2` The foundational host substrate is intentionally deprived of direct internet connectivity.
+- `0:12.1` It does not require an ordinary network connection to fulfil its computational responsibilities.
+- `0:18.3` Within this environment, the Elara virtual machine establishes its own controlled communication architecture.
+- `0:25.5` The underlying substrate provides computational resources.
+- `0:29.3` But external communication is routed through a separately established boundary.
+- `0:34.0` The objective is simple.
+- `0:36.0` The foundation should not possess an independent, unrestricted channel to the outside world.
 
-### 07. Introducing the Trusted Hardware Adapter (38.8 s)
+### 07. Introducing the Trusted Hardware Adapter (35.0 s)
 
-- `0:00.4` Elara introduces an independently trusted hardware adapter.
-- `0:04.6` A physical device designed to establish a protected communication boundary between the Elara core and the world beyond it.
-- `0:13.8` Rather than allowing the foundational substrate to manage ordinary external communications, Elara uses a dedicated interface.
-- `0:21.8` The adapter becomes a controlled entry and exit point for protected information.
-- `0:28.1` A physical component with a deliberately narrow responsibility.
-- `0:32.7` Less functionality.
-- `0:34.5` Less complexity.
-- `0:36.2` Less unnecessary authority.
+- `0:00.0` Elara introduces an independently trusted hardware adapter.
+- `0:04.5` A physical device designed to establish a protected communication boundary between the Elara core and the world beyond it.
+- `0:12.0` Rather than allowing the foundational substrate to manage ordinary external communications, Elara uses a dedicated interface.
+- `0:20.4` The adapter becomes a controlled entry and exit point for protected information.
+- `0:25.6` A physical component with a deliberately narrow responsibility.
+- `0:29.6` Less functionality.
+- `0:31.1` Less complexity.
+- `0:32.6` Less unnecessary authority.
 
-### 08. Establishing Trust (48.8 s)
+### 08. Establishing Trust (44.43 s)
 
-- `0:00.4` Before protected communication can begin, the Elara core and its trusted hardware adapter must establish a cryptographic relationship.
-- `0:09.2` Elara introduces a human-directed pairing mechanism.
-- `0:13.0` Rather than simply entering an ordinary password through a conventional keyboard, the user interacts with dynamically moving numerical values.
-- `0:22.2` This creates an additional separation between traditional input events and the information they represent.
-- `0:29.3` Combined with a protected pairing environment, this interaction establishes the basis for an encrypted communication tunnel.
-- `0:37.3` Trust is no longer merely an invisible assumption inherited from the computer.
-- `0:43.6` It becomes a deliberate action performed by the individual.
+- `0:00.0` Before protected communication can begin, the Elara core and its trusted hardware adapter must establish a cryptographic relationship.
+- `0:08.9` Elara introduces a human-directed pairing mechanism.
+- `0:12.7` Rather than simply entering an ordinary password through a conventional keyboard, the user interacts with dynamically moving numerical values.
+- `0:21.4` This creates an additional separation between traditional input events and the information they represent.
+- `0:27.9` Combined with a protected pairing environment, this interaction establishes the basis for an encrypted communication tunnel.
+- `0:35.4` Trust is no longer merely an invisible assumption inherited from the computer.
+- `0:40.6` It becomes a deliberate action performed by the individual.
 
-### 09. The Tunnel Within the Machine (43.3 s)
+### 09. The Tunnel Within the Machine (38.19 s)
 
-- `0:00.4` Once the cryptographic relationship has been established, information can travel between the Elara core and its trusted hardware adapter through an encrypted tunnel.
-- `0:11.3` The foundational substrate may participate in transporting that information.
-- `0:16.3` But the architecture is designed to avoid making that substrate an authorised recipient of the protected communication.
-- `0:24.7` There is a fundamental difference between carrying information and understanding it.
-- `0:30.6` A component can provide transportation without being deliberately entrusted with the meaning of what it transports.
-- `0:38.6` Elara turns that distinction into an architectural principle.
+- `0:00.0` Once the cryptographic relationship has been established, information can travel between the Elara core and its trusted hardware adapter through an encrypted tunnel.
+- `0:10.0` The foundational substrate may participate in transporting that information.
+- `0:14.9` But the architecture is designed to avoid making that substrate an authorised recipient of the protected communication.
+- `0:22.0` There is a fundamental difference between carrying information and understanding it.
+- `0:27.4` A component can provide transportation without being deliberately entrusted with the meaning of what it transports.
+- `0:34.2` Elara turns that distinction into an architectural principle.
 
-### 10. Making Information Unpredictable (43.3 s)
+### 10. Making Information Unpredictable (43.23 s)
 
-- `0:00.4` A protected communication system should do more than conceal the obvious contents of a message.
-- `0:08.0` Repeated actions should not necessarily produce recognisable patterns in the encrypted data.
-- `0:14.2` Modern cryptographic mechanisms can ensure that identical information produces different encrypted representations across successive transmissions.
-- `0:21.8` Authentication can additionally prevent unauthorised modifications from being accepted.
-- `0:26.8` The ambition is to make the communication stream increasingly unsuitable for observation, prediction, manipulation and impersonation.
-- `0:34.8` The foundational substrate becomes a carrier of authenticated ciphertext rather than an intended participant in the conversation.
+- `0:00.0` A protected communication system should do more than conceal the obvious contents of a message.
+- `0:06.1` Repeated actions should not necessarily produce recognisable patterns in the encrypted data.
+- `0:11.9` Modern cryptographic mechanisms can ensure that identical information produces different encrypted representations across successive transmissions.
+- `0:21.1` Authentication can additionally prevent unauthorised modifications from being accepted.
+- `0:26.6` The ambition is to make the communication stream increasingly unsuitable for observation, prediction, manipulation and impersonation.
+- `0:35.5` The foundational substrate becomes a carrier of authenticated ciphertext rather than an intended participant in the conversation.
 
-### 11. Beyond Encryption (43.8 s)
+### 11. Beyond Encryption (38.84 s)
 
-- `0:00.4` Encryption protects the contents of communication.
-- `0:04.2` But communication patterns can themselves reveal information.
-- `0:08.4` The size of a message.
-- `0:10.8` The timing of a transmission.
-- `0:13.3` The frequency of activity.
-- `0:16.2` Elara's architecture provides a foundation upon which further traffic protection mechanisms can be developed.
-- `0:23.4` Fixed-size transmission units.
-- `0:25.0` Padding.
-- `0:25.8` Controlled timing.
-- `0:26.9` Cryptographically protected session sequences.
-- `0:29.9` These mechanisms can reduce the amount of meaningful information exposed through observable communication patterns.
-- `0:37.0` Because protecting what is said is only one part of protecting a conversation.
+- `0:00.0` Encryption protects the contents of communication.
+- `0:03.3` But communication patterns can themselves reveal information.
+- `0:07.5` The size of a message.
+- `0:09.0` The timing of a transmission.
+- `0:10.9` The frequency of activity.
+- `0:13.0` Elara's architecture provides a foundation upon which further traffic protection mechanisms can be developed.
+- `0:19.5` Fixed-size transmission units.
+- `0:21.7` Padding.
+- `0:22.5` Controlled timing.
+- `0:24.1` Cryptographically protected session sequences.
+- `0:27.1` These mechanisms can reduce the amount of meaningful information exposed through observable communication patterns.
+- `0:34.0` Because protecting what is said is only one part of protecting a conversation.
 
-### 12. Securing the Human Interface (50.2 s)
+### 12. Securing the Human Interface (45.95 s)
 
-- `0:00.4` The keyboard.
-- `0:01.6` The mouse.
-- `0:02.8` The microphone.
-- `0:04.0` The camera.
-- `0:06.1` These are the points at which human activity becomes digital information.
-- `0:12.0` Traditional architectures may expose this information to multiple intermediary components before it reaches its intended destination.
-- `0:19.9` Elara's trusted device bridge concept seeks to protect supported peripheral communications closer to their physical origin.
-- `0:27.9` Information can be encrypted before entering the conventional host environment and routed towards its authorised destination inside Elara.
-- `0:36.7` The intermediary environment need not be deliberately provided with the original input.
-- `0:43.0` The protection of information should begin before that information travels through potentially untrusted infrastructure.
+- `0:00.0` The keyboard.
+- `0:01.2` The mouse.
+- `0:02.3` The microphone.
+- `0:03.5` The camera.
+- `0:04.6` These are the points at which human activity becomes digital information.
+- `0:09.0` Traditional architectures may expose this information to multiple intermediary components before it reaches its intended destination.
+- `0:17.5` Elara's trusted device bridge concept seeks to protect supported peripheral communications closer to their physical origin.
+- `0:25.4` Information can be encrypted before entering the conventional host environment and routed towards its authorised destination inside Elara.
+- `0:34.3` The intermediary environment need not be deliberately provided with the original input.
+- `0:39.4` The protection of information should begin before that information travels through potentially untrusted infrastructure.
 
-### 13. Physical Authority (44.5 s)
+### 13. Physical Authority (41.56 s)
 
-- `0:00.4` Software permissions are only as trustworthy as the environment responsible for enforcing them.
-- `0:07.1` Elara's broader hardware security philosophy introduces the possibility of independently enforced physical authority.
-- `0:13.8` A dedicated hardware component can participate in determining whether a communication interface or sensitive peripheral is available at all.
-- `0:23.1` A camera that is physically disconnected cannot be activated through an ordinary software command.
-- `0:30.2` A microphone without electrical power cannot record sound.
-- `0:34.8` By moving selected security decisions outside the main computational environment, Elara seeks to reduce its dependence upon software policing itself.
+- `0:00.0` Software permissions are only as trustworthy as the environment responsible for enforcing them.
+- `0:05.8` Elara's broader hardware security philosophy introduces the possibility of independently enforced physical authority.
+- `0:13.4` A dedicated hardware component can participate in determining whether a communication interface or sensitive peripheral is available at all.
+- `0:22.2` A camera that is physically disconnected cannot be activated through an ordinary software command.
+- `0:28.0` A microphone without electrical power cannot record sound.
+- `0:32.0` By moving selected security decisions outside the main computational environment, Elara seeks to reduce its dependence upon software policing itself.
 
-### 14. Physical Revocation (47.6 s)
+### 14. Physical Revocation (43.47 s)
 
-- `0:00.4` A trusted communication adapter introduces something that purely software-defined security cannot always provide.
-- `0:07.1` A tangible point of control.
-- `0:10.5` Removing or disabling the trusted communication interface can revoke the protected external connection.
-- `0:17.2` The isolated computational environment may continue operating locally.
-- `0:21.8` But its designated communication pathway is no longer available.
-- `0:26.9` No complicated firewall configuration.
-- `0:29.9` No dependence upon an application correctly interpreting a permission change.
-- `0:35.3` A physical action with a directly observable consequence.
-- `0:40.0` Subject to the isolation of other external interfaces, the individual retains the authority to disconnect.
+- `0:00.0` A trusted communication adapter introduces something that purely software-defined security cannot always provide.
+- `0:07.5` A tangible point of control.
+- `0:09.9` Removing or disabling the trusted communication interface can revoke the protected external connection.
+- `0:16.2` The isolated computational environment may continue operating locally.
+- `0:21.0` But its designated communication pathway is no longer available.
+- `0:25.2` No complicated firewall configuration.
+- `0:28.0` No dependence upon an application correctly interpreting a permission change.
+- `0:32.7` A physical action with a directly observable consequence.
+- `0:36.8` Subject to the isolation of other external interfaces, the individual retains the authority to disconnect.
 
-### 15. Connecting the Isolated (42.1 s)
+### 15. Connecting the Isolated (37.64 s)
 
-- `0:00.4` An isolated computer is valuable.
-- `0:03.8` But the modern world depends upon cooperation.
-- `0:08.0` Elara extends its protected communication architecture beyond the individual machine.
-- `0:13.5` Through independently authenticated and encrypted internet tunnels, separate Elara environments can establish communication with one another.
-- `0:21.4` Each environment maintains its own security boundary.
-- `0:25.6` Each retains its own communication authority.
-- `0:29.4` The internet becomes the transportation infrastructure connecting these isolated computational domains.
-- `0:35.3` It does not need to become an unrestricted extension of their foundational substrates.
+- `0:00.0` An isolated computer is valuable.
+- `0:03.0` But the modern world depends upon cooperation.
+- `0:06.0` Elara extends its protected communication architecture beyond the individual machine.
+- `0:11.7` Through independently authenticated and encrypted internet tunnels, separate Elara environments can establish communication with one another.
+- `0:19.9` Each environment maintains its own security boundary.
+- `0:23.3` Each retains its own communication authority.
+- `0:26.3` The internet becomes the transportation infrastructure connecting these isolated computational domains.
+- `0:32.6` It does not need to become an unrestricted extension of their foundational substrates.
 
-### 16. Independent Trust Domains (41.5 s)
+### 16. Independent Trust Domains (38.35 s)
 
-- `0:00.4` Imagine thousands of Elara environments.
-- `0:03.8` Homes.
-- `0:04.6` Businesses.
-- `0:05.3` Research institutions.
-- `0:06.5` Data centres.
-- `0:07.7` Industrial systems.
+- `0:00.0` Imagine thousands of Elara environments.
+- `0:03.2` Homes.
+- `0:04.1` Businesses.
+- `0:05.1` Research institutions.
+- `0:06.8` Data centres.
+- `0:08.0` Industrial systems.
 - `0:09.8` Each independently establishing its own protected communication boundaries.
-- `0:14.4` Instead of treating connectivity as a reason to abandon isolation, Elara treats controlled connectivity as a means of extending it.
-- `0:24.1` A network of individually governed computational environments.
-- `0:28.3` Each capable of communicating.
-- `0:31.3` Each capable of independently determining which communications it will accept.
-- `0:36.7` And each designed to preserve its own boundaries.
+- `0:15.0` Instead of treating connectivity as a reason to abandon isolation, Elara treats controlled connectivity as a means of extending it.
+- `0:23.7` A network of individually governed computational environments.
+- `0:27.7` Each capable of communicating.
+- `0:30.0` Each capable of independently determining which communications it will accept.
+- `0:35.0` And each designed to preserve its own boundaries.
 
-### 17. Identity Before Connectivity (41.7 s)
+### 17. Identity Before Connectivity (38.27 s)
 
-- `0:00.4` The ability to reach another computer should not automatically grant the authority to communicate with its protected environment.
-- `0:09.2` Authenticated device identities can allow Elara environments to establish precisely which endpoints they intend to communicate with.
-- `0:17.6` A connection can be encrypted and still be connected to the wrong party.
-- `0:24.3` Identity must therefore accompany confidentiality.
-- `0:27.7` Every protected relationship should have an identifiable origin, an authorised destination and an explicitly established cryptographic basis.
-- `0:36.1` The network provides reachability.
-- `0:38.6` The endpoints establish trust.
+- `0:00.0` The ability to reach another computer should not automatically grant the authority to communicate with its protected environment.
+- `0:07.8` Authenticated device identities can allow Elara environments to establish precisely which endpoints they intend to communicate with.
+- `0:15.9` A connection can be encrypted and still be connected to the wrong party.
+- `0:20.3` Identity must therefore accompany confidentiality.
+- `0:24.1` Every protected relationship should have an identifiable origin, an authorised destination and an explicitly established cryptographic basis.
+- `0:33.4` The network provides reachability.
+- `0:35.9` The endpoints establish trust.
 
-### 18. The Principle of Minimum Exposure (44.7 s)
+### 18. The Principle of Minimum Exposure (41.95 s)
 
-- `0:00.4` Modern computing frequently concentrates information, privileges and responsibilities inside highly complex environments.
-- `0:06.7` Elara's philosophy moves in the opposite direction.
-- `0:10.9` A computational component should receive the information required to perform its task.
-- `0:17.2` A transportation component should receive the information required to deliver its packets.
-- `0:23.5` A peripheral controller should receive only the authority necessary to operate its designated device.
-- `0:30.6` Responsibilities should be explicit.
-- `0:33.2` Privileges should be limited.
-- `0:36.2` And unnecessary exposure should be treated as an architectural defect rather than an unavoidable feature of computing.
+- `0:00.0` Modern computing frequently concentrates information, privileges and responsibilities inside highly complex environments.
+- `0:08.7` Elara's philosophy moves in the opposite direction.
+- `0:12.2` A computational component should receive the information required to perform its task.
+- `0:17.6` A transportation component should receive the information required to deliver its packets.
+- `0:23.0` A peripheral controller should receive only the authority necessary to operate its designated device.
+- `0:29.4` Responsibilities should be explicit.
+- `0:32.2` Privileges should be limited.
+- `0:34.3` And unnecessary exposure should be treated as an architectural defect rather than an unavoidable feature of computing.
 
-### 19. Neutralising the Communication Pathway (55.5 s)
+### 19. Neutralising the Communication Pathway (51.96 s)
 
-- `0:00.4` Elara does not claim that every hidden hardware mechanism can be identified.
-- `0:06.7` Nor does it claim that software can physically remove malicious circuitry from an existing processor.
-- `0:14.2` Instead, Elara addresses one of the fundamental requirements of many externally controlled compromises.
-- `0:21.0` Communication.
-- `0:22.7` A mechanism designed to transmit information requires a usable transmission pathway.
-- `0:28.6` A mechanism designed to receive external instructions requires a usable reception pathway.
-- `0:34.9` By removing ordinary communication access and introducing independently controlled, authenticated channels, Elara seeks to make those mechanisms substantially more difficult to exploit.
-- `0:45.3` The potential backdoor may still exist.
-- `0:49.1` But its ability to participate in externally coordinated activity can be constrained.
+- `0:00.0` Elara does not claim that every hidden hardware mechanism can be identified.
+- `0:05.0` Nor does it claim that software can physically remove malicious circuitry from an existing processor.
+- `0:11.3` Instead, Elara addresses one of the fundamental requirements of many externally controlled compromises.
+- `0:18.4` Communication.
+- `0:20.0` A mechanism designed to transmit information requires a usable transmission pathway.
+- `0:25.8` A mechanism designed to receive external instructions requires a usable reception pathway.
+- `0:31.8` By removing ordinary communication access and introducing independently controlled, authenticated channels, Elara seeks to make those mechanisms substantially more difficult to exploit.
+- `0:43.9` The potential backdoor may still exist.
+- `0:46.8` But its ability to participate in externally coordinated activity can be constrained.
 
-### 20. Breaking the Attack Chain (52.1 s)
+### 20. Breaking the Attack Chain (46.92 s)
 
-- `0:00.4` A successful remote hardware compromise may require a sequence of capabilities.
-- `0:06.3` Access to information.
-- `0:08.4` An ability to interpret it.
-- `0:11.4` An ability to communicate it.
-- `0:14.8` A destination capable of receiving it.
-- `0:18.6` And, in some cases, an external mechanism capable of returning instructions.
-- `0:24.5` Elara seeks to introduce independent barriers across that sequence.
-- `0:29.5` Removing unnecessary communication authority.
-- `0:32.1` Protecting designated data streams.
-- `0:34.7` Authenticating endpoints.
-- `0:36.4` Constraining external interfaces.
-- `0:38.9` The objective is not to rely upon a single perfect defence.
-- `0:44.8` It is to make a successful attack dependent upon overcoming multiple independently designed boundaries.
+- `0:00.0` A successful remote hardware compromise may require a sequence of capabilities.
+- `0:05.6` Access to information.
+- `0:07.4` An ability to interpret it.
+- `0:09.6` An ability to communicate it.
+- `0:11.8` A destination capable of receiving it.
+- `0:14.8` And, in some cases, an external mechanism capable of returning instructions.
+- `0:20.4` Elara seeks to introduce independent barriers across that sequence.
+- `0:25.2` Removing unnecessary communication authority.
+- `0:28.4` Protecting designated data streams.
+- `0:31.1` Authenticating endpoints.
+- `0:33.2` Constraining external interfaces.
+- `0:36.0` The objective is not to rely upon a single perfect defence.
+- `0:40.3` It is to make a successful attack dependent upon overcoming multiple independently designed boundaries.
 
-### 21. Compromise Containment (50.1 s)
+### 21. Compromise Containment (45.01 s)
 
-- `0:00.4` No serious security architecture should depend upon the assumption that every component will remain uncompromised forever.
-- `0:08.4` The consequences of a failure matter as much as its probability.
-- `0:14.2` Elara's philosophy is to contain responsibilities within explicitly defined domains.
-- `0:19.7` A failure within one component should not automatically grant unrestricted access to every other component.
-- `0:27.3` A compromised communication endpoint should not automatically establish new trusted relationships.
-- `0:33.1` A failed authentication should not automatically fall back to an unprotected connection.
-- `0:39.5` Security is not merely the prevention of failure.
-- `0:44.1` It is the management of what failure is allowed to become.
+- `0:00.0` No serious security architecture should depend upon the assumption that every component will remain uncompromised forever.
+- `0:08.1` The consequences of a failure matter as much as its probability.
+- `0:12.7` Elara's philosophy is to contain responsibilities within explicitly defined domains.
+- `0:18.6` A failure within one component should not automatically grant unrestricted access to every other component.
+- `0:25.6` A compromised communication endpoint should not automatically establish new trusted relationships.
+- `0:31.9` A failed authentication should not automatically fall back to an unprotected connection.
+- `0:37.8` Security is not merely the prevention of failure.
+- `0:41.5` It is the management of what failure is allowed to become.
 
-### 22. Fail Closed (48.2 s)
+### 22. Fail Closed (43.47 s)
 
-- `0:00.4` Many systems are designed to prioritise uninterrupted availability.
-- `0:05.0` When one mechanism fails, another takes its place.
-- `0:09.7` But in a security-critical environment, an unprotected fallback may undermine the very protection the system was designed to provide.
-- `0:18.9` Elara's proposed protected communication mechanisms should fail closed.
-- `0:23.5` An invalid identity.
-- `0:25.7` An authentication failure.
-- `0:27.8` An unexpected communication sequence.
-- `0:30.4` A lost trusted hardware connection.
-- `0:33.8` These conditions should terminate or suspend the affected communication rather than silently downgrade its protection.
-- `0:41.3` Availability is valuable.
-- `0:43.9` But it should not silently override security.
+- `0:00.0` Many systems are designed to prioritise uninterrupted availability.
+- `0:04.5` When one mechanism fails, another takes its place.
+- `0:08.2` But in a security-critical environment, an unprotected fallback may undermine the very protection the system was designed to provide.
+- `0:16.9` Elara's proposed protected communication mechanisms should fail closed.
+- `0:21.9` An invalid identity.
+- `0:23.7` An authentication failure.
+- `0:25.4` An unexpected communication sequence.
+- `0:28.1` A lost trusted hardware connection.
+- `0:30.7` These conditions should terminate or suspend the affected communication rather than silently downgrade its protection.
+- `0:38.1` Availability is valuable.
+- `0:40.3` But it should not silently override security.
 
-### 23. Reducing the Trusted Computing Base (47.7 s)
+### 23. Reducing the Trusted Computing Base (45.71 s)
 
-- `0:00.4` Every additional component entrusted with sensitive information increases the complexity of establishing security.
-- `0:07.1` Every unnecessary privilege introduces another potential opportunity for compromise.
-- `0:12.2` Elara seeks to minimise the number of components that must be explicitly trusted.
-- `0:18.9` Dedicated adapters with narrow responsibilities.
-- `0:21.9` Controlled communication interfaces.
-- `0:24.0` Independent authentication.
-- `0:25.8` Clearly defined execution boundaries.
-- `0:28.7` The objective is not simply to create more security software.
-- `0:34.2` It is to reduce the amount of machinery upon which security must depend.
-- `0:40.9` And to make that machinery increasingly suitable for inspection, verification and independent auditing.
+- `0:00.0` Every additional component entrusted with sensitive information increases the complexity of establishing security.
+- `0:07.6` Every unnecessary privilege introduces another potential opportunity for compromise.
+- `0:13.6` Elara seeks to minimise the number of components that must be explicitly trusted.
+- `0:19.1` Dedicated adapters with narrow responsibilities.
+- `0:22.4` Controlled communication interfaces.
+- `0:24.9` Independent authentication.
+- `0:26.9` Clearly defined execution boundaries.
+- `0:29.9` The objective is not simply to create more security software.
+- `0:34.1` It is to reduce the amount of machinery upon which security must depend.
+- `0:38.9` And to make that machinery increasingly suitable for inspection, verification and independent auditing.
 
-### 24. Security Through Architectural Transparency (49.5 s)
+### 24. Security Through Architectural Transparency (44.04 s)
 
-- `0:00.4` A security architecture must ultimately be capable of answering difficult questions.
-- `0:06.3` Which components can access information?
-- `0:09.3` Which components can initiate communication?
-- `0:12.3` Which interfaces can transmit data?
-- `0:15.2` Where are cryptographic identities established?
-- `0:18.2` What happens when authentication fails?
-- `0:21.6` Elara's architectural boundaries are intended to make these questions increasingly explicit.
-- `0:27.5` The ambition is to move away from security that depends upon broad assurances and towards security that can be described through concrete, independently testable properties.
-- `0:39.2` Trust should have a location.
-- `0:42.2` Authority should have a boundary.
-- `0:45.6` And both should have a justification.
+- `0:00.0` A security architecture must ultimately be capable of answering difficult questions.
+- `0:05.6` Which components can access information?
+- `0:08.4` Which components can initiate communication?
+- `0:11.3` Which interfaces can transmit data?
+- `0:14.0` Where are cryptographic identities established?
+- `0:17.1` What happens when authentication fails?
+- `0:20.1` Elara's architectural boundaries are intended to make these questions increasingly explicit.
+- `0:25.9` The ambition is to move away from security that depends upon broad assurances and towards security that can be described through concrete, independently testable properties.
+- `0:37.0` Trust should have a location.
+- `0:39.2` Authority should have a boundary.
+- `0:41.4` And both should have a justification.
 
-### 25. From Virtual Architecture to Native Silicon (53.5 s)
+### 25. From Virtual Architecture to Native Silicon (53.08 s)
 
-- `0:00.4` Elara's virtual architecture represents the beginning of a broader technological progression.
-- `0:06.3` Today, Elara can develop and demonstrate its execution and communication model upon existing computational infrastructure.
-- `0:13.8` Through dedicated hardware interfaces and FPGA implementations, additional responsibilities can progressively move into independently controlled circuitry.
-- `0:21.8` The ultimate ambition is to implement these architectural principles directly within native Elara silicon.
-- `0:28.9` Reducing the dependency upon conventional processors.
-- `0:32.7` Reducing the need to inherit opaque execution mechanisms.
-- `0:37.4` And making security boundaries part of the physical architecture of computation itself.
-- `0:43.7` Elara is not merely developing another layer upon conventional computing.
-- `0:49.1` It is developing an alternative computational foundation.
+- `0:00.0` Elara's virtual architecture represents the beginning of a broader technological progression.
+- `0:06.0` Today, Elara can develop and demonstrate its execution and communication model upon existing computational infrastructure.
+- `0:14.4` Through dedicated hardware interfaces and FPGA implementations, additional responsibilities can progressively move into independently controlled circuitry.
+- `0:24.6` The ultimate ambition is to implement these architectural principles directly within native Elara silicon.
+- `0:31.3` Reducing the dependency upon conventional processors.
+- `0:34.7` Reducing the need to inherit opaque execution mechanisms.
+- `0:38.7` And making security boundaries part of the physical architecture of computation itself.
+- `0:44.4` Elara is not merely developing another layer upon conventional computing.
+- `0:49.4` It is developing an alternative computational foundation.
 
-### 26. Beyond the Conventional Computer (40.9 s)
+### 26. Beyond the Conventional Computer (37.64 s)
 
-- `0:00.4` Security should not require an entirely different philosophy for every computing environment.
-- `0:06.7` From a virtual workstation to a dedicated hardware appliance.
-- `0:11.8` From a personal computer to an enterprise server.
-- `0:16.4` From isolated edge devices to large-scale computational infrastructure.
-- `0:21.0` Elara's ambition is to carry the same foundational execution and communication principles across different physical implementations.
-- `0:29.0` The hardware may evolve.
-- `0:31.5` The performance may scale.
-- `0:34.5` But the architectural principles governing authority, communication and isolation should remain consistent.
+- `0:00.0` Security should not require an entirely different philosophy for every computing environment.
+- `0:06.1` From a virtual workstation to a dedicated hardware appliance.
+- `0:10.2` From a personal computer to an enterprise server.
+- `0:13.4` From isolated edge devices to large-scale computational infrastructure.
+- `0:18.5` Elara's ambition is to carry the same foundational execution and communication principles across different physical implementations.
+- `0:27.1` The hardware may evolve.
+- `0:28.8` The performance may scale.
+- `0:30.8` But the architectural principles governing authority, communication and isolation should remain consistent.
 
-### 27. Digital Sovereignty (42.6 s)
+### 27. Digital Sovereignty (36.36 s)
 
-- `0:00.4` Digital sovereignty means more than owning a computer.
-- `0:05.0` It means having meaningful authority over what that computer communicates.
-- `0:10.5` It means understanding where information travels.
-- `0:14.3` It means determining which devices participate in its operation.
-- `0:19.3` And it means retaining the ability to withdraw that authority.
-- `0:24.8` Elara seeks to establish these capabilities as architectural properties rather than optional software features.
-- `0:31.9` Because the individual should not merely be a user of computational infrastructure.
-- `0:38.2` The individual should be its governing authority.
+- `0:00.0` Digital sovereignty means more than owning a computer.
+- `0:03.8` It means having meaningful authority over what that computer communicates.
+- `0:08.7` It means understanding where information travels.
+- `0:12.3` It means determining which devices participate in its operation.
+- `0:16.7` And it means retaining the ability to withdraw that authority.
+- `0:21.0` Elara seeks to establish these capabilities as architectural properties rather than optional software features.
+- `0:28.2` Because the individual should not merely be a user of computational infrastructure.
+- `0:33.4` The individual should be its governing authority.
 
-### 28. A New Foundation of Trust (52.4 s)
+### 28. A New Foundation of Trust (49.71 s)
 
-- `0:00.4` The future of secure computing cannot depend entirely upon the hope that every manufacturer, every firmware component and every transistor will remain trustworthy.
-- `0:11.3` We must develop architectures that account for the possibility of compromise.
-- `0:17.2` Architectures that separate computation from communication.
-- `0:21.0` Architectures that reduce unnecessary authority.
-- `0:24.4` Architectures that establish deliberate, independently controlled boundaries.
-- `0:28.6` Elara seeks to transform security from an assumption about the underlying machine into a property of how the computing environment is constructed.
-- `0:39.0` Not perfect trust.
-- `0:41.2` Controlled trust.
-- `0:42.9` Not unrestricted connectivity.
-- `0:45.1` Authorised communication.
-- `0:46.8` Not security as an afterthought.
-- `0:49.8` Security as architecture.
+- `0:00.0` The future of secure computing cannot depend entirely upon the hope that every manufacturer, every firmware component and every transistor will remain trustworthy.
+- `0:11.2` We must develop architectures that account for the possibility of compromise.
+- `0:15.9` Architectures that separate computation from communication.
+- `0:19.8` Architectures that reduce unnecessary authority.
+- `0:23.4` Architectures that establish deliberate, independently controlled boundaries.
+- `0:28.4` Elara seeks to transform security from an assumption about the underlying machine into a property of how the computing environment is constructed.
+- `0:37.6` Not perfect trust.
+- `0:39.3` Controlled trust.
+- `0:40.9` Not unrestricted connectivity.
+- `0:43.2` Authorised communication.
+- `0:45.2` Not security as an afterthought.
+- `0:47.6` Security as architecture.
 
-### 29. ELARA (16.2 s)
+### 29. ELARA (12.67 s)
 
-- `0:00.4` Elara.
-- `0:01.7` A different foundation for computing.
-- `0:04.7` A different relationship with hardware.
-- `0:07.7` A different understanding of trust.
-- `0:11.1` The future of digital sovereignty begins at the architecture.
+- `0:00.0` Elara.
+- `0:01.1` A different foundation for computing.
+- `0:03.6` A different relationship with hardware.
+- `0:06.0` A different understanding of trust.
+- `0:08.7` The future of digital sovereignty begins at the architecture.
