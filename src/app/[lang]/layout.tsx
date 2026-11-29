@@ -53,7 +53,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
  */
 const introScript = `(function(){
 var d=document.documentElement;
-try{if(!/^\/((es|de)\/?)?$/.test(location.pathname)||location.hash||matchMedia("(prefers-reduced-motion: reduce)").matches)return}catch(e){return}
+try{if(!/^\\/((es|de)\\/?)?$/.test(location.pathname)||location.hash||matchMedia("(prefers-reduced-motion: reduce)").matches)return}catch(e){return}
 var useVideo=false;
 try{
 var c=navigator.connection;
