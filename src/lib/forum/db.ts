@@ -109,6 +109,57 @@ CREATE TABLE IF NOT EXISTS pending_signups (
   expires_at INTEGER NOT NULL
 );
 
+-- Internal project tracker (visible only to internal developers).
+CREATE TABLE IF NOT EXISTS pm_projects (
+  id         INTEGER PRIMARY KEY,
+  slug       TEXT NOT NULL UNIQUE,
+  name       TEXT NOT NULL,
+  kind       TEXT NOT NULL,
+  summary    TEXT NOT NULL DEFAULT '',
+  repo_path  TEXT NOT NULL DEFAULT '',
+  status     TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active','archived')),
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS pm_items (
+  id          INTEGER PRIMARY KEY,
+  project_id  INTEGER NOT NULL REFERENCES pm_projects(id),
+  type        TEXT NOT NULL,
+  title       TEXT NOT NULL,
+  body        TEXT NOT NULL DEFAULT '',
+  state       TEXT NOT NULL,
+  priority    TEXT NOT NULL DEFAULT 'normal',
+  assignee_id INTEGER REFERENCES users(id),
+  created_by  INTEGER NOT NULL REFERENCES users(id),
+  created_at  INTEGER NOT NULL,
+  updated_at  INTEGER NOT NULL,
+  closed_at   INTEGER
+);
+CREATE INDEX IF NOT EXISTS pm_items_project ON pm_items(project_id, state, updated_at DESC);
+CREATE INDEX IF NOT EXISTS pm_items_assignee ON pm_items(assignee_id, state);
+
+CREATE TABLE IF NOT EXISTS pm_comments (
+  id         INTEGER PRIMARY KEY,
+  item_id    INTEGER NOT NULL REFERENCES pm_items(id) ON DELETE CASCADE,
+  user_id    INTEGER NOT NULL REFERENCES users(id),
+  body       TEXT NOT NULL,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS pm_comments_item ON pm_comments(item_id, created_at);
+
+-- What changed on an item, for its history: kind is created/state/priority/assignee/title/body/moved/type.
+CREATE TABLE IF NOT EXISTS pm_events (
+  id         INTEGER PRIMARY KEY,
+  item_id    INTEGER NOT NULL REFERENCES pm_items(id) ON DELETE CASCADE,
+  user_id    INTEGER NOT NULL REFERENCES users(id),
+  kind       TEXT NOT NULL,
+  from_value TEXT,
+  to_value   TEXT,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS pm_events_item ON pm_events(item_id, created_at);
+
 CREATE TABLE IF NOT EXISTS polls (
   id        INTEGER PRIMARY KEY,
   topic_id  INTEGER NOT NULL UNIQUE REFERENCES topics(id) ON DELETE CASCADE,
@@ -140,6 +191,7 @@ function migrate(d: Database.Database) {
   const cols = (table: string) => (d.prepare(`PRAGMA table_info(${table})`).all() as { name: string }[]).map((c) => c.name);
   const userCols = cols("users");
   if (!userCols.includes("google_sub")) d.exec("ALTER TABLE users ADD COLUMN google_sub TEXT");
+  if (!userCols.includes("is_internal")) d.exec("ALTER TABLE users ADD COLUMN is_internal INTEGER NOT NULL DEFAULT 0");
   if (!userCols.includes("email_verified_at")) d.exec("ALTER TABLE users ADD COLUMN email_verified_at INTEGER");
   d.exec("CREATE UNIQUE INDEX IF NOT EXISTS users_google ON users(google_sub) WHERE google_sub IS NOT NULL");
   if (!cols("topics").includes("lang")) d.exec("ALTER TABLE topics ADD COLUMN lang TEXT NOT NULL DEFAULT 'en'");
@@ -151,6 +203,8 @@ function migrate(d: Database.Database) {
      SELECT 'Elara', 'elara@elaracore.eu', '', 'admin', @now, @now
       WHERE NOT EXISTS (SELECT 1 FROM users WHERE username = 'Elara')`,
   ).run({ now: Date.now() });
+  // Elara manages the internal project tracker.
+  d.prepare("UPDATE users SET is_internal = 1 WHERE username = 'Elara' AND is_internal = 0").run();
 }
 
 export function forumDbPath(): string {

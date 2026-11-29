@@ -9,6 +9,8 @@
  *   node scripts/forum-admin.mjs create-assistant [name] [email]
  *                                                          create the assistant account (default "Elara",
  *                                                          elara@elaracore.eu) and print an API token for it
+ *   node scripts/forum-admin.mjs internal <username>       give an account the internal project tracker (/projects)
+ *   node scripts/forum-admin.mjs external <username>       take it away again
  *   node scripts/forum-admin.mjs users                     list members
  *   node scripts/forum-admin.mjs verify <username>         mark a member's email as verified by hand
  *   node scripts/forum-admin.mjs outbox [--all]            mail waiting for delivery (or all mail)
@@ -74,12 +76,18 @@ switch (cmd) {
   }
   case "users": {
     const rows = db
-      .prepare("SELECT username, email, role, status, created_at, email_verified_at, google_sub IS NOT NULL AS google FROM users ORDER BY id")
+      .prepare("SELECT username, email, role, status, created_at, email_verified_at, google_sub IS NOT NULL AS google, is_internal FROM users ORDER BY id")
       .all();
     for (const u of rows) {
       const verified = u.email_verified_at ? "verified" : "unverified";
-      console.log(`${u.username}\t${u.email}\t${u.role}\t${u.status}\t${verified}${u.google ? "\tgoogle" : ""}\t${new Date(u.created_at).toISOString().slice(0, 10)}`);
+      console.log(`${u.username}\t${u.email}\t${u.role}\t${u.status}\t${verified}${u.google ? "\tgoogle" : ""}${u.is_internal ? "\tinternal" : ""}\t${new Date(u.created_at).toISOString().slice(0, 10)}`);
     }
+    break;
+  }
+  case "internal":
+  case "external": {
+    const r = db.prepare("UPDATE users SET is_internal = ? WHERE username = ?").run(cmd === "internal" ? 1 : 0, name);
+    console.log(r.changes ? `${name} is now ${cmd === "internal" ? "an internal developer" : "not an internal developer"}` : `no member called ${name}`);
     break;
   }
   case "verify": {

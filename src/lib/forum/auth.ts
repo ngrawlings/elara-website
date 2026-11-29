@@ -13,6 +13,7 @@ export type ForumUser = {
   email_verified_at: number | null;
   has_password: number;
   has_google: number;
+  is_internal: number;
 };
 
 const SESSION_COOKIE = "elara_forum";
@@ -74,7 +75,7 @@ export async function endSession(): Promise<void> {
 }
 
 const USER_COLS =
-  "u.id, u.username, u.email, u.role, u.status, u.created_at, u.email_verified_at, (u.password_hash <> '') AS has_password, (u.google_sub IS NOT NULL) AS has_google";
+  "u.id, u.username, u.email, u.role, u.status, u.created_at, u.email_verified_at, (u.password_hash <> '') AS has_password, (u.google_sub IS NOT NULL) AS has_google, u.is_internal";
 
 /** The signed-in user, or null. Banned users count as signed out. */
 export async function currentUser(): Promise<ForumUser | null> {
@@ -98,6 +99,19 @@ export function adminForApiToken(authorization: string | null): ForumUser | null
     .prepare(`SELECT ${USER_COLS} FROM api_tokens t JOIN users u ON u.id = t.user_id WHERE t.token_hash = ?`)
     .get(hash) as ForumUser | undefined;
   if (!user || user.role !== "admin" || user.status !== "active") return null;
+  db().prepare("UPDATE api_tokens SET last_used = ? WHERE token_hash = ?").run(Date.now(), hash);
+  return user;
+}
+
+/** The internal developer that an "Authorization: Bearer <token>" header belongs to, or null. */
+export function internalForApiToken(authorization: string | null): ForumUser | null {
+  const m = authorization?.match(/^Bearer\s+(\S+)$/i);
+  if (!m) return null;
+  const hash = sha256(m[1]);
+  const user = db()
+    .prepare(`SELECT ${USER_COLS} FROM api_tokens t JOIN users u ON u.id = t.user_id WHERE t.token_hash = ?`)
+    .get(hash) as ForumUser | undefined;
+  if (!user || !user.is_internal || user.status !== "active") return null;
   db().prepare("UPDATE api_tokens SET last_used = ? WHERE token_hash = ?").run(Date.now(), hash);
   return user;
 }

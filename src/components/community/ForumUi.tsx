@@ -29,6 +29,11 @@ export function ForumBar({ lang, user, next = BASE, pendingCount }: { lang: Lang
                 </Link>
               )}
             </span>
+            {user.is_internal ? (
+              <Link href={lp(lang, "/projects")} className="forum-bar-link">
+                Projects
+              </Link>
+            ) : null}
             {user.role === "admin" ? (
               <Link href={lp(lang, `${BASE}/admin`)} className="forum-bar-link">
                 {t.moderation}

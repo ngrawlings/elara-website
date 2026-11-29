@@ -65,6 +65,22 @@ for the pages, a Route Handler admin API at `/api/forum/*`, and SQLite via bette
   `~/.config/elara-forum/token`; the Claude Code skill `.claude/skills/forum-support` describes the workflow.
   Answers posted through the API are labelled "AI-assisted" unless `--human` is given.
 
+## Internal project tracker
+
+`/projects` (internal only): every part of Elara (Elara OS core, the E cross compiler, the E native compiler,
+each app, more as added) with its bugs, features, tasks and discussions, comments and a history of every change.
+Code: `src/lib/pm/`, pages under `src/app/[lang]/projects/`, API at `/api/pm/*` (`src/app/api/pm/`). It shares the
+forum's database and accounts.
+
+- Only accounts with the internal flag can see it; everyone else, including admins without the flag, gets 404,
+  and it is in no menu (internal users get a "Projects" link in the forum bar) and not in the sitemap.
+- Grant or remove access on the server: `node scripts/forum-admin.mjs internal <username>` / `external <username>`.
+  The Elara account is internal from the start.
+- The CLI `node scripts/pm.mjs` (same token as `forum.mjs`) and the Claude Code skill
+  `.claude/skills/project-tracker` let the Elara account manage it.
+- The starting projects are created on first use: the three above plus one per app in `src/content/elara-os`.
+- The interface is English only.
+
 ## Slide shows
 
 `/slideshow` lists every narrated show (linked in the footer as "Slide shows" / "Presentaciones" / "Diashows"). Add a new show to the list in `src/app/[lang]/slideshow/page.tsx`.
