@@ -34,6 +34,37 @@ English is served at the root, Spanish under `/es` and German under `/de`. Pages
 - Code blocks with `lang: "e"` are syntax-highlighted by `src/components/dev/HighlightE.tsx`. Every E snippet was compiled with `e2epa` (toolchain build 61) on 28 November 2026; recompile them after any change. Excerpts from real OS code in Examples are labelled with their source file.
 - Research notes with citations into the elara.cpp source are in `research/developer/` (not deployed).
 
+## Community forum
+
+`/elara-os/community`, `/es/elara-os/community`, `/de/elara-os/community`: a separate forum per language (no
+automatic translation; a topic opened under another language redirects to its own). Admins can attach polls
+(single or multiple choice, optional closing date) to a topic, typically in the "Polls and roadmap" category. The backend is part of this Next.js app: Server Actions
+for the pages, a Route Handler admin API at `/api/forum/*`, and SQLite via better-sqlite3 (`src/lib/forum/`).
+
+- Database: `FORUM_DB`, default `.data/forum.db`. In production `/srv/elara-silicon/data/forum.db`, outside the
+  app folder; `scripts/deploy.sh` creates the folder and a systemd drop-in that sets `FORUM_DB`.
+- Members register with a username, email and password (scrypt), or with Google (OpenID Connect + PKCE, no
+  library: `src/lib/forum/google.ts`). Password accounts start with an unverified email; a confirmation link is
+  generated on registration and Google accounts arrive verified. Mail goes to the `mail_outbox` table
+  (`src/lib/forum/mail.ts`); no delivery transport is configured yet, so `forum-admin.mjs outbox` shows what
+  would have been sent. If someone signs in with Google using the address of an *unverified* password account,
+  the account becomes theirs and that unproven password is disabled.
+- Google setup: an OAuth client (Web application) with redirect URI
+  `https://elaracore.eu/api/auth/google/callback`; put `GOOGLE_CLIENT_ID=` and `GOOGLE_CLIENT_SECRET=` in
+  `/etc/elara-silicon/forum.env` (root, mode 600; loaded by the systemd drop-in) and restart the service.
+  Without them the Google button is hidden.
+- "Elara" is the AI helper's team account. The site creates it in the database, already verified, the first time
+  it opens the database (no password, no Google, so no web sign-in); `forum-admin.mjs create-assistant` prints
+  an API token for it. "Elara", "admin", "support" and similar names are reserved.
+- A member's first 10 topics and replies wait
+  for an admin; after that they publish directly. Admins always publish directly.
+- First admin: register on the site, then on the server
+  `cd /srv/elara-silicon/app && runuser -u web -- env FORUM_DB=/srv/elara-silicon/data/forum.db node scripts/forum-admin.mjs promote <username>`.
+- Moderation page: `/elara-os/community/admin` (queue, topics waiting for an answer, API tokens).
+- AI helper: `node scripts/forum.mjs` (queue, approve, reject, awaiting, show, reply, solve, ...) with a token in
+  `~/.config/elara-forum/token`; the Claude Code skill `.claude/skills/forum-support` describes the workflow.
+  Answers posted through the API are labelled "AI-assisted" unless `--human` is given.
+
 ## Slide shows
 
 `/slideshow` lists every narrated show (linked in the footer as "Slide shows" / "Presentaciones" / "Diashows"). Add a new show to the list in `src/app/[lang]/slideshow/page.tsx`.

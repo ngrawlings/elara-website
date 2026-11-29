@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 /*
  * Three languages: English at the root, Spanish under "/es", German under "/de". Pages live in app/[lang].
- * English URLs are rewritten to "/en/..." internally (after real files and metadata routes
+ * English URLs (everything but /api) are rewritten to "/en/..." internally (after real files and metadata routes
  * such as /icon.png and /sitemap.xml have had their chance), and a direct "/en/..." address
  * redirects to the unprefixed one. These are config rewrites rather than a proxy because
  * behind nginx a proxy rewrite is mistaken for an external request.
@@ -20,7 +20,7 @@ const nextConfig: NextConfig = {
       beforeFiles: [],
       afterFiles: [
         { source: "/", destination: "/en" },
-        { source: "/:path((?!(?:es|de)(?:/|$)).+)", destination: "/en/:path" },
+        { source: "/:path((?!(?:es|de|api)(?:/|$)).+)", destination: "/en/:path" },
       ],
       fallback: [],
     };

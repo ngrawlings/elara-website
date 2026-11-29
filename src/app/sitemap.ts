@@ -28,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/elara-os/platform",
     "/elara-os/developer",
     ...devSlugs.map((s) => `/elara-os/developer/${s}`),
+    "/elara-os/community",
   ];
   // Every page in every language, each entry pointing at its translation.
   const both = paths.flatMap((p) =>
