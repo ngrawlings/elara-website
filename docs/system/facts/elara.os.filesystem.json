@@ -1,0 +1,3773 @@
+{
+ "kernel": "elara.os.filesystem",
+ "entry": "elara-os/epa/io/filesystem/filesystem_authority.e",
+ "kernelAt": "elara-os/epa/io/filesystem/filesystem_authority.e:1363",
+ "images": [
+  "firmware",
+  "kernel"
+ ],
+ "files": 4,
+ "lines": 14524,
+ "builtFrom": [
+  "std/common"
+ ],
+ "workers": [
+  {
+   "name": "filesystem_posix_open_ingress",
+   "id": 1,
+   "accepts": [
+    "FilePosixPathRequest"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:1607",
+   "mailbox": 2048
+  },
+  {
+   "name": "filesystem_posix_read_ingress",
+   "id": 2,
+   "accepts": [
+    "FileIoRequest"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:1790",
+   "mailbox": 2048
+  },
+  {
+   "name": "filesystem_posix_write_ingress",
+   "id": 3,
+   "accepts": [
+    "FileIoWriteRequest"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:1799"
+  },
+  {
+   "name": "filesystem_posix_close_ingress",
+   "id": 4,
+   "accepts": [
+    "FileIoRequest"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:1808"
+  },
+  {
+   "name": "filesystem_shutdown_authority_ingress",
+   "id": 5,
+   "accepts": [
+    "FileSystemShutdownRequest",
+    "Ext4ShutdownResult"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:1834",
+   "mailbox": 256
+  },
+  {
+   "name": "file_io_open_ingress",
+   "id": 6,
+   "accepts": [
+    "FileIoOpenRequest",
+    "FileNodeInfo",
+    "Ext4PathLookupResult",
+    "UserGroupMembershipResult",
+    "FileIoCreateOwnedRequest",
+    "FileIoDirOpOwnedRequest",
+    "FileIoWriteOwnerRequest",
+    "FileIoTruncateOwnerRequest",
+    "FileIoAsyncResponse",
+    "Ext4FileNodeUnregister",
+    "Ext4FileNodeRehash",
+    "FileNodeOwnerQuery",
+    "FileSymlinkInfo",
+    "FileIoOwnerTerminated"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:2364"
+  },
+  {
+   "name": "file_io_read_ingress",
+   "id": 7,
+   "accepts": [
+    "FileIoRequest"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:4359"
+  },
+  {
+   "name": "file_io_close_ingress",
+   "id": 8,
+   "accepts": [
+    "FileIoRequest"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:4445"
+  },
+  {
+   "name": "file_io_write_ingress",
+   "id": 9,
+   "accepts": [
+    "FileIoWriteRequest"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:4646",
+   "mailbox": 1024
+  },
+  {
+   "name": "file_io_truncate_ingress",
+   "id": 10,
+   "accepts": [
+    "FileIoTruncateRequest"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:4809"
+  },
+  {
+   "name": "file_io_async_result_ingress",
+   "id": 11,
+   "accepts": [
+    "FileIoAsyncResponse"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:4985"
+  },
+  {
+   "name": "kernel_chunk_ingress",
+   "id": 12,
+   "accepts": [
+    "KernelFileChunk"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:5040",
+   "mailbox": 256
+  },
+  {
+   "name": "file_io_node_register_ingress",
+   "id": 13,
+   "accepts": [
+    "FileNodeInfo"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:5552"
+  },
+  {
+   "name": "file_io_path_lookup_result_ingress",
+   "id": 14,
+   "accepts": [
+    "Ext4PathLookupResult"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:5577"
+  },
+  {
+   "name": "file_io_node_unregister_ingress",
+   "id": 15,
+   "accepts": [
+    "Ext4FileNodeUnregister"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:5586"
+  },
+  {
+   "name": "file_io_node_rehash_ingress",
+   "id": 16,
+   "accepts": [
+    "Ext4FileNodeRehash"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:5596"
+  },
+  {
+   "name": "file_io_symlink_register_ingress",
+   "id": 17,
+   "accepts": [
+    "FileSymlinkInfo"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:5624"
+  },
+  {
+   "name": "file_io_data_ingress",
+   "id": 18,
+   "accepts": [
+    "BlockIoReadResult"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:5724",
+   "mailbox": 1100
+  },
+  {
+   "name": "file_io_large_data_ingress",
+   "id": 19,
+   "accepts": [
+    "BlockIoReadResult"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:5901",
+   "mailbox": 600
+  },
+  {
+   "name": "file_io_zero_data_ingress",
+   "id": 20,
+   "accepts": [
+    "FileIoRequest"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:6038"
+  },
+  {
+   "name": "file_io_mkdir_ingress",
+   "id": 21,
+   "accepts": [
+    "FileIoMkdirRequest"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:6125"
+  },
+  {
+   "name": "file_io_mkdir_result_ingress",
+   "id": 22,
+   "accepts": [
+    "Ext4DirectoryCreateResult"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:6163"
+  },
+  {
+   "name": "file_io_create_ingress",
+   "id": 23,
+   "accepts": [
+    "FileIoCreateRequest"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:6222"
+  },
+  {
+   "name": "file_io_create_result_ingress",
+   "id": 24,
+   "accepts": [
+    "Ext4DirectoryCreateResult"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:6258"
+  },
+  {
+   "name": "file_io_xattr_get_ingress",
+   "id": 25,
+   "accepts": [
+    "FileIoXattrGetRequest"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:6317"
+  },
+  {
+   "name": "file_io_xattr_get_result_ingress",
+   "id": 26,
+   "accepts": [
+    "Ext4XattrValueReadResult"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:6333"
+  },
+  {
+   "name": "file_io_acl_get_ingress",
+   "id": 27,
+   "accepts": [
+    "FileIoAclGetRequest"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:6371"
+  },
+  {
+   "name": "file_io_acl_get_result_ingress",
+   "id": 28,
+   "accepts": [
+    "Ext4PosixAclReadResult"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:6388"
+  },
+  {
+   "name": "file_io_xattr_set_ingress",
+   "id": 29,
+   "accepts": [
+    "FileIoXattrSetRequest"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:6485"
+  },
+  {
+   "name": "file_io_xattr_set_result_ingress",
+   "id": 30,
+   "accepts": [
+    "Ext4XattrValueWriteResult"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:6511"
+  },
+  {
+   "name": "file_io_xattr_list_ingress",
+   "id": 31,
+   "accepts": [
+    "FileIoXattrListRequest"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:6532"
+  },
+  {
+   "name": "file_io_xattr_list_result_ingress",
+   "id": 32,
+   "accepts": [
+    "Ext4XattrEnumerateResult"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:6549"
+  },
+  {
+   "name": "file_io_unlink_ingress",
+   "id": 33,
+   "accepts": [
+    "FileIoUnlinkRequest"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:6616"
+  },
+  {
+   "name": "file_io_unlink_result_ingress",
+   "id": 34,
+   "accepts": [
+    "Ext4UnlinkResult"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:6642"
+  },
+  {
+   "name": "file_io_rename_ingress",
+   "id": 35,
+   "accepts": [
+    "FileIoRenameRequest"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:6706"
+  },
+  {
+   "name": "file_io_rename_result_ingress",
+   "id": 36,
+   "accepts": [
+    "Ext4RenameResult"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:6727"
+  },
+  {
+   "name": "file_io_rmdir_ingress",
+   "id": 37,
+   "accepts": [
+    "FileIoRmdirRequest"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:6789"
+  },
+  {
+   "name": "file_io_rmdir_result_ingress",
+   "id": 38,
+   "accepts": [
+    "Ext4RmdirResult"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:6809"
+  },
+  {
+   "name": "file_io_link_ingress",
+   "id": 39,
+   "accepts": [
+    "FileIoLinkRequest"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:6867"
+  },
+  {
+   "name": "file_io_link_result_ingress",
+   "id": 40,
+   "accepts": [
+    "Ext4LinkResult"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:6903"
+  },
+  {
+   "name": "file_io_metadata_change_ingress",
+   "id": 41,
+   "accepts": [
+    "FileIoMetadataChangeRequest"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:6937"
+  },
+  {
+   "name": "file_io_metadata_change_result_ingress",
+   "id": 42,
+   "accepts": [
+    "Ext4FileMetadataChangeResult"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:7152"
+  },
+  {
+   "name": "firmware_boot_file_resolve_ingress",
+   "id": 43,
+   "accepts": [
+    "FirmwareBootFileRequest"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:7188"
+  },
+  {
+   "name": "firmware_boot_file_pending_ingress",
+   "id": 44,
+   "accepts": [
+    "FirmwareBootFilePendingAlloc",
+    "FirmwareBootFilePendingMatch"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:7383"
+  },
+  {
+   "name": "file_io_routed_data_response_ingress",
+   "id": 45,
+   "accepts": [
+    "FileIoRoutedDataResponse"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:7443"
+  },
+  {
+   "name": "file_io_direct_data_response_ingress",
+   "id": 46,
+   "accepts": [
+    "FileIoDataResponse"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:7535"
+  },
+  {
+   "name": "filesystem_group_membership_result_ingress",
+   "id": 47,
+   "accepts": [
+    "UserGroupMembershipResult"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:7733"
+  },
+  {
+   "name": "file_io_pending_dir_ops_ingress",
+   "id": 48,
+   "accepts": [
+    "FileIoPendingDirOp"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:7759"
+  },
+  {
+   "name": "process_lifecycle_ingress",
+   "id": 49,
+   "accepts": [
+    "ProcessLifecycleEvent"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:7934"
+  },
+  {
+   "name": "filesystem_entry_ready_wait_ingress",
+   "id": 50,
+   "accepts": [
+    "FileSystemEntryReadyWaitTick",
+    "ElaraEntryReady"
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:7949"
+  }
+ ],
+ "types": {
+  "BlockIoReadResult": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 5
+    },
+    {
+     "name": "drive_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "lba",
+     "type": "int"
+    },
+    {
+     "name": "block_count",
+     "type": "int",
+     "min": 0,
+     "max": 8192
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 4194304
+    },
+    {
+     "name": "phase",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "target_inode",
+     "type": "int"
+    },
+    {
+     "name": "block_size",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "inode_table_block",
+     "type": "int"
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "arg2",
+     "type": "int"
+    },
+    {
+     "name": "payload",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/io/block/storage_protocol.em:226"
+  },
+  "ElaraEntryReady": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 7357101,
+     "max": 7357101
+    },
+    {
+     "name": "generation",
+     "type": "int",
+     "min": 1,
+     "max": 1
+    }
+   ],
+   "at": "elara-os/epa/boot_protocol.em:452"
+  },
+  "Ext4DirectoryCreateResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "session_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "new_inode",
+     "type": "int"
+    },
+    {
+     "name": "new_path_hash",
+     "type": "int"
+    },
+    {
+     "name": "file_type",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "mode",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "uid",
+     "type": "int"
+    },
+    {
+     "name": "gid",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_protocol.em:3407"
+  },
+  "Ext4FileMetadataChangeResult": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "session_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "mode",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "uid",
+     "type": "int"
+    },
+    {
+     "name": "gid",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_protocol.em:1173"
+  },
+  "Ext4FileNodeRehash": {
+   "fields": [
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "old_path_hash",
+     "type": "int"
+    },
+    {
+     "name": "new_path_hash",
+     "type": "int"
+    },
+    {
+     "name": "old_path_check",
+     "type": "int"
+    },
+    {
+     "name": "new_path_check",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_protocol.em:1305"
+  },
+  "Ext4FileNodeUnregister": {
+   "fields": [
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "path_check",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_protocol.em:1265"
+  },
+  "Ext4LinkResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_protocol.em:3364"
+  },
+  "Ext4PathLookupResult": {
+   "fields": [
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "target_path_hash",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_protocol.em:2252"
+  },
+  "Ext4PosixAclReadResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "entry_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "entry_tag",
+     "type": "int[6]"
+    },
+    {
+     "name": "entry_perm",
+     "type": "int[6]"
+    },
+    {
+     "name": "entry_id",
+     "type": "int[6]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_protocol.em:2716"
+  },
+  "Ext4RenameResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_protocol.em:3129"
+  },
+  "Ext4RmdirResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_protocol.em:3241"
+  },
+  "Ext4ShutdownResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "retired_hint",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_protocol.em:1721"
+  },
+  "Ext4UnlinkResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_protocol.em:2968"
+  },
+  "Ext4XattrEnumerateResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "match_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "name_index",
+     "type": "int[4]"
+    },
+    {
+     "name": "name_hash",
+     "type": "int[4]"
+    },
+    {
+     "name": "value_size",
+     "type": "int[4]"
+    },
+    {
+     "name": "has_ea_inode",
+     "type": "int[4]"
+    },
+    {
+     "name": "name_bytes_len",
+     "type": "int[4]"
+    },
+    {
+     "name": "name_bytes",
+     "type": "byte[128]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_protocol.em:2489"
+  },
+  "Ext4XattrValueReadResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "value_size",
+     "type": "int"
+    },
+    {
+     "name": "data",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_protocol.em:2607"
+  },
+  "Ext4XattrValueWriteResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_protocol.em:2857"
+  },
+  "FileIoAclGetRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "session_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "is_default",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:2240"
+  },
+  "FileIoAsyncResponse": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "session_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "byte_count",
+     "type": "int"
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "arg2",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:496"
+  },
+  "FileIoCreateOwnedRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "session_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "parent_path_hash",
+     "type": "int"
+    },
+    {
+     "name": "new_path_hash",
+     "type": "int"
+    },
+    {
+     "name": "mode",
+     "type": "int",
+     "min": 0,
+     "max": 131071
+    },
+    {
+     "name": "uid",
+     "type": "int"
+    },
+    {
+     "name": "gid",
+     "type": "int"
+    },
+    {
+     "name": "name_len",
+     "type": "int",
+     "min": 0,
+     "max": 64
+    },
+    {
+     "name": "name",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_protocol.em:2094"
+  },
+  "FileIoCreateRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "session_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "parent_path_hash",
+     "type": "int"
+    },
+    {
+     "name": "new_path_hash",
+     "type": "int"
+    },
+    {
+     "name": "mode",
+     "type": "int",
+     "min": 0,
+     "max": 131071
+    },
+    {
+     "name": "name_len",
+     "type": "int",
+     "min": 0,
+     "max": 64
+    },
+    {
+     "name": "name",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:1690"
+  },
+  "FileIoDataResponse": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 512
+    },
+    {
+     "name": "data",
+     "type": "int[128]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:1153"
+  },
+  "FileIoDirOpOwnedRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "session_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "caller_uid",
+     "type": "int"
+    },
+    {
+     "name": "parent_path_hash",
+     "type": "int"
+    },
+    {
+     "name": "new_parent_path_hash",
+     "type": "int"
+    },
+    {
+     "name": "old_path_hash",
+     "type": "int"
+    },
+    {
+     "name": "new_path_hash",
+     "type": "int"
+    },
+    {
+     "name": "old_name_len",
+     "type": "int",
+     "min": 0,
+     "max": 64
+    },
+    {
+     "name": "old_name",
+     "type": "byte[64]"
+    },
+    {
+     "name": "new_name_len",
+     "type": "int",
+     "min": 0,
+     "max": 64
+    },
+    {
+     "name": "new_name",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_protocol.em:1999"
+  },
+  "FileIoLargeDataResponse": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 65536
+    },
+    {
+     "name": "data",
+     "type": "int[16384]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:1280"
+  },
+  "FileIoLinkRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "session_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "parent_path_hash",
+     "type": "int"
+    },
+    {
+     "name": "target_path_hash",
+     "type": "int"
+    },
+    {
+     "name": "new_path_hash",
+     "type": "int"
+    },
+    {
+     "name": "name_len",
+     "type": "int",
+     "min": 0,
+     "max": 64
+    },
+    {
+     "name": "name",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:1930"
+  },
+  "FileIoMetadataChangeRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int"
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "session_id",
+     "type": "int"
+    },
+    {
+     "name": "mount_id",
+     "type": "int"
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "change_mask",
+     "type": "int"
+    },
+    {
+     "name": "mode",
+     "type": "int"
+    },
+    {
+     "name": "uid",
+     "type": "int"
+    },
+    {
+     "name": "gid",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:1780"
+  },
+  "FileIoMkdirRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "session_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "parent_path_hash",
+     "type": "int"
+    },
+    {
+     "name": "new_path_hash",
+     "type": "int"
+    },
+    {
+     "name": "name_len",
+     "type": "int",
+     "min": 0,
+     "max": 64
+    },
+    {
+     "name": "name",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:2412"
+  },
+  "FileIoOpenRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "session_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "offset",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "path_len",
+     "type": "int",
+     "min": 0,
+     "max": 120
+    },
+    {
+     "name": "path",
+     "type": "byte[120]"
+    },
+    {
+     "name": "credential_valid",
+     "type": "int",
+     "min": 0,
+     "max": 2
+    },
+    {
+     "name": "credential_uid",
+     "type": "int",
+     "min": -2,
+     "max": 2147483647
+    },
+    {
+     "name": "credential_group_member",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:137"
+  },
+  "FileIoOwnerTerminated": {
+   "fields": [
+    {
+     "name": "pid",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:2304"
+  },
+  "FileIoPendingDirOp": {
+   "fields": [
+    {
+     "name": "call",
+     "type": "int",
+     "min": 1,
+     "max": 3
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "session_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "result",
+     "type": "int",
+     "min": -1,
+     "max": 2147483647
+    },
+    {
+     "name": "kind",
+     "type": "int"
+    },
+    {
+     "name": "owned_opcode",
+     "type": "int"
+    },
+    {
+     "name": "mount_id",
+     "type": "int"
+    },
+    {
+     "name": "lock_a",
+     "type": "int"
+    },
+    {
+     "name": "lock_b",
+     "type": "int"
+    },
+    {
+     "name": "caller_uid",
+     "type": "int"
+    },
+    {
+     "name": "gid",
+     "type": "int"
+    },
+    {
+     "name": "mode",
+     "type": "int"
+    },
+    {
+     "name": "parent_hash",
+     "type": "int"
+    },
+    {
+     "name": "new_parent_hash",
+     "type": "int"
+    },
+    {
+     "name": "old_hash",
+     "type": "int"
+    },
+    {
+     "name": "new_hash",
+     "type": "int"
+    },
+    {
+     "name": "old_len",
+     "type": "int"
+    },
+    {
+     "name": "old_name",
+     "type": "byte[64]"
+    },
+    {
+     "name": "new_len",
+     "type": "int"
+    },
+    {
+     "name": "new_name",
+     "type": "byte[64]"
+    },
+    {
+     "name": "check_a",
+     "type": "int"
+    },
+    {
+     "name": "check_b",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:568"
+  },
+  "FileIoRenameRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "session_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "parent_path_hash",
+     "type": "int"
+    },
+    {
+     "name": "new_parent_path_hash",
+     "type": "int"
+    },
+    {
+     "name": "old_path_hash",
+     "type": "int"
+    },
+    {
+     "name": "new_path_hash",
+     "type": "int"
+    },
+    {
+     "name": "old_name_len",
+     "type": "int",
+     "min": 0,
+     "max": 64
+    },
+    {
+     "name": "old_name",
+     "type": "byte[64]"
+    },
+    {
+     "name": "new_name_len",
+     "type": "int",
+     "min": 0,
+     "max": 64
+    },
+    {
+     "name": "new_name",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:2020"
+  },
+  "FileIoRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "session_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "offset",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "inode_number",
+     "type": "int"
+    },
+    {
+     "name": "path_check",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:24"
+  },
+  "FileIoResponse": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "arg2",
+     "type": "int"
+    },
+    {
+     "name": "inode_number",
+     "type": "int"
+    },
+    {
+     "name": "file_type",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "uid",
+     "type": "int"
+    },
+    {
+     "name": "gid",
+     "type": "int"
+    },
+    {
+     "name": "mode",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "link_count",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "mtime",
+     "type": "int"
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "block_count_512",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:364"
+  },
+  "FileIoRmdirRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "session_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "parent_path_hash",
+     "type": "int"
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "name_len",
+     "type": "int",
+     "min": 0,
+     "max": 64
+    },
+    {
+     "name": "name",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:1862"
+  },
+  "FileIoRoutedDataResponse": {
+   "fields": [
+    {
+     "name": "session_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "handle_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 512
+    },
+    {
+     "name": "data",
+     "type": "int[128]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:1215"
+  },
+  "FileIoTruncateOwnerRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "session_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "target_size",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "caller_pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:371"
+  },
+  "FileIoTruncateRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "session_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "target_size",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:1498"
+  },
+  "FileIoUnlinkRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "session_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "parent_path_hash",
+     "type": "int"
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "name_len",
+     "type": "int",
+     "min": 0,
+     "max": 64
+    },
+    {
+     "name": "name",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:1602"
+  },
+  "FileIoWriteOwnerRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "session_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "offset",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "caller_pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "payload",
+     "type": "byte[4096]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:280"
+  },
+  "FileIoWriteRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "session_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "offset",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "payload",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:1417"
+  },
+  "FileIoXattrGetRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "session_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "name_index",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "name_hash",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:2173"
+  },
+  "FileIoXattrListRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "session_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:2122"
+  },
+  "FileIoXattrSetRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "session_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "name_index",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "name_hash",
+     "type": "int"
+    },
+    {
+     "name": "name_len",
+     "type": "int",
+     "min": 0,
+     "max": 32
+    },
+    {
+     "name": "name",
+     "type": "byte[32]"
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 64
+    },
+    {
+     "name": "data",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:2302"
+  },
+  "FileNodeInfo": {
+   "fields": [
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "inode_number",
+     "type": "int"
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "file_type",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "size",
+     "type": "int"
+    },
+    {
+     "name": "block_size",
+     "type": "int",
+     "min": 0,
+     "max": 65536
+    },
+    {
+     "name": "first_lba",
+     "type": "int"
+    },
+    {
+     "name": "first_lba_hi",
+     "type": "int"
+    },
+    {
+     "name": "first_block_lo",
+     "type": "int"
+    },
+    {
+     "name": "first_block_hi",
+     "type": "int"
+    },
+    {
+     "name": "inode_lba",
+     "type": "int"
+    },
+    {
+     "name": "inode_lba_hi",
+     "type": "int"
+    },
+    {
+     "name": "inode_offset",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "extent_block_count",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "extent_depth",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "inode_generation",
+     "type": "int"
+    },
+    {
+     "name": "uid",
+     "type": "int"
+    },
+    {
+     "name": "gid",
+     "type": "int"
+    },
+    {
+     "name": "mode",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "link_count",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "mtime",
+     "type": "int"
+    },
+    {
+     "name": "block_count_512",
+     "type": "int"
+    },
+    {
+     "name": "slot",
+     "type": "int",
+     "min": -1,
+     "max": 2147483647
+    },
+    {
+     "name": "path_check",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_protocol.em:117"
+  },
+  "FileNodeOwnerQuery": {
+   "fields": [
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "found",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "uid",
+     "type": "int"
+    },
+    {
+     "name": "gid",
+     "type": "int"
+    },
+    {
+     "name": "size",
+     "type": "int"
+    },
+    {
+     "name": "path_check",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:2078"
+  },
+  "FilePosixPathRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "mode",
+     "type": "int",
+     "min": 0,
+     "max": 4095
+    },
+    {
+     "name": "path_len",
+     "type": "int",
+     "min": 0,
+     "max": 120
+    },
+    {
+     "name": "path",
+     "type": "byte[120]"
+    },
+    {
+     "name": "session_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:272"
+  },
+  "FileSymlinkInfo": {
+   "fields": [
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "target_path_hash",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "target_path_check",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_protocol.em:1361"
+  },
+  "FileSystemEntryReadyWaitTick": {
+   "fields": [
+    {
+     "name": "attempt",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:7919"
+  },
+  "FileSystemShutdownRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "reply_pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "arg2",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_protocol.em:1546"
+  },
+  "FirmwareBootFilePendingAlloc": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "role",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "slot",
+     "type": "int",
+     "min": -1,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:7278"
+  },
+  "FirmwareBootFilePendingMatch": {
+   "fields": [
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "found",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "role",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:7329"
+  },
+  "FirmwareBootFileRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "role",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "path_len",
+     "type": "int",
+     "min": 0,
+     "max": 120
+    },
+    {
+     "name": "path",
+     "type": "byte[120]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_protocol.em:2309"
+  },
+  "KernelFileChunk": {
+   "fields": [
+    {
+     "name": "chunk_index",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "chunk_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "chunk_bytes",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "file_size",
+     "type": "int"
+    },
+    {
+     "name": "drive_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "block_size",
+     "type": "int",
+     "min": 0,
+     "max": 65536
+    },
+    {
+     "name": "first_lba",
+     "type": "int"
+    },
+    {
+     "name": "first_lba_hi",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_protocol.em:3794"
+  },
+  "ProcessLifecycleEvent": {
+   "fields": [
+    {
+     "name": "event_kind",
+     "type": "int",
+     "min": 1,
+     "max": 2
+    },
+    {
+     "name": "pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "app_id",
+     "type": "int",
+     "min": 0,
+     "max": 0
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 0
+    }
+   ],
+   "at": "elara-os/epa/registry/process/process_lifecycle_protocol.em:19"
+  },
+  "UserGroupMembershipResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "uid",
+     "type": "int",
+     "min": -2,
+     "max": 2147483647
+    },
+    {
+     "name": "gid",
+     "type": "int"
+    },
+    {
+     "name": "found",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "member",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "kind",
+     "type": "int"
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "arg2",
+     "type": "int"
+    },
+    {
+     "name": "arg3",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/registry/user/user_protocol.em:102"
+  }
+ },
+ "acl": [
+  {
+   "from": "elara.os.entry",
+   "worker": "process_lifecycle_ingress"
+  },
+  {
+   "from": "elara.os.filesystem",
+   "worker": "filesystem_entry_ready_wait_ingress"
+  },
+  {
+   "from": "elara.os.entry",
+   "worker": "filesystem_entry_ready_wait_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "filesystem_posix_open_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "filesystem_posix_read_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "filesystem_posix_close_ingress"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "filesystem_posix_open_ingress"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "filesystem_posix_read_ingress"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "filesystem_posix_write_ingress"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "filesystem_posix_close_ingress"
+  },
+  {
+   "from": "elara.os.system_logger",
+   "worker": "filesystem_posix_open_ingress"
+  },
+  {
+   "from": "elara.os.system_logger",
+   "worker": "filesystem_posix_write_ingress"
+  },
+  {
+   "from": "elara.os.system_logger",
+   "worker": "filesystem_posix_close_ingress"
+  },
+  {
+   "from": "elara.os.graphics_probe",
+   "worker": "filesystem_posix_open_ingress"
+  },
+  {
+   "from": "elara.os.graphics_probe",
+   "worker": "filesystem_posix_read_ingress"
+  },
+  {
+   "from": "elara.os.graphics_probe",
+   "worker": "filesystem_posix_close_ingress"
+  },
+  {
+   "from": "elara.os.window_manager",
+   "worker": "filesystem_posix_open_ingress"
+  },
+  {
+   "from": "elara.os.window_manager",
+   "worker": "filesystem_posix_read_ingress"
+  },
+  {
+   "from": "elara.os.window_manager",
+   "worker": "filesystem_posix_close_ingress"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "file_io_open_ingress"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "file_io_read_ingress"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "file_io_close_ingress"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "file_io_write_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "file_io_open_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "file_io_read_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "file_io_close_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "file_io_write_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "file_io_truncate_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "file_io_metadata_change_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "file_io_create_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "file_io_mkdir_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "file_io_unlink_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "file_io_rmdir_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "file_io_rename_ingress"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "file_io_mkdir_ingress"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "file_io_xattr_get_ingress"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "file_io_xattr_set_ingress"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "file_io_xattr_list_ingress"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "file_io_acl_get_ingress"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "file_io_unlink_ingress"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "file_io_rename_ingress"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "file_io_rmdir_ingress"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "file_io_link_ingress"
+  },
+  {
+   "from": "elara.os.system_logger",
+   "worker": "file_io_open_ingress"
+  },
+  {
+   "from": "elara.os.system_logger",
+   "worker": "file_io_write_ingress"
+  },
+  {
+   "from": "elara.os.user",
+   "worker": "file_io_open_ingress"
+  },
+  {
+   "from": "elara.os.user",
+   "worker": "file_io_read_ingress"
+  },
+  {
+   "from": "elara.os.user",
+   "worker": "file_io_close_ingress"
+  },
+  {
+   "from": "elara.os.user",
+   "worker": "file_io_write_ingress"
+  },
+  {
+   "from": "elara.os.process",
+   "worker": "file_io_open_ingress"
+  },
+  {
+   "from": "elara.os.process",
+   "worker": "file_io_read_ingress"
+  },
+  {
+   "from": "elara.os.process",
+   "worker": "file_io_close_ingress"
+  },
+  {
+   "from": "elara.service.network_manager",
+   "worker": "file_io_open_ingress"
+  },
+  {
+   "from": "elara.service.network_manager",
+   "worker": "file_io_read_ingress"
+  },
+  {
+   "from": "elara.service.network_manager",
+   "worker": "file_io_close_ingress"
+  },
+  {
+   "from": "elara.service.network_manager",
+   "worker": "file_io_write_ingress"
+  },
+  {
+   "from": "elara.service.network_manager",
+   "worker": "file_io_truncate_ingress"
+  },
+  {
+   "from": "elara.service.provisioning",
+   "worker": "file_io_rename_ingress"
+  },
+  {
+   "from": "elara.bin.e2epa",
+   "worker": "file_io_rename_ingress"
+  },
+  {
+   "from": "elara.service.service_manager",
+   "worker": "file_io_open_ingress"
+  },
+  {
+   "from": "elara.service.service_manager",
+   "worker": "file_io_read_ingress"
+  },
+  {
+   "from": "elara.service.service_manager",
+   "worker": "file_io_close_ingress"
+  },
+  {
+   "from": "elara.os.ext4_driver",
+   "worker": "kernel_chunk_ingress"
+  },
+  {
+   "from": "elara.os.ext4_driver",
+   "worker": "file_io_node_register_ingress"
+  },
+  {
+   "from": "elara.os.ext4_driver",
+   "worker": "file_io_path_lookup_result_ingress"
+  },
+  {
+   "from": "elara.os.ext4_driver",
+   "worker": "file_io_symlink_register_ingress"
+  },
+  {
+   "from": "elara.os.ext4_driver",
+   "worker": "file_io_data_ingress"
+  },
+  {
+   "from": "elara.os.ext4_driver",
+   "worker": "file_io_large_data_ingress"
+  },
+  {
+   "from": "elara.os.ext4_driver",
+   "worker": "file_io_routed_data_response_ingress"
+  },
+  {
+   "from": "elara.os.ext4_driver",
+   "worker": "file_io_direct_data_response_ingress"
+  },
+  {
+   "from": "elara.os.ext4_driver",
+   "worker": "file_io_zero_data_ingress"
+  },
+  {
+   "from": "elara.os.ext4_driver",
+   "worker": "file_io_async_result_ingress"
+  },
+  {
+   "from": "elara.os.ext4_driver",
+   "worker": "file_io_mkdir_result_ingress"
+  },
+  {
+   "from": "elara.os.ext4_driver",
+   "worker": "file_io_create_result_ingress"
+  },
+  {
+   "from": "elara.os.ext4_driver",
+   "worker": "file_io_xattr_get_result_ingress"
+  },
+  {
+   "from": "elara.os.ext4_driver",
+   "worker": "file_io_xattr_set_result_ingress"
+  },
+  {
+   "from": "elara.os.ext4_driver",
+   "worker": "file_io_xattr_list_result_ingress"
+  },
+  {
+   "from": "elara.os.ext4_driver",
+   "worker": "file_io_acl_get_result_ingress"
+  },
+  {
+   "from": "elara.os.ext4_driver",
+   "worker": "file_io_node_unregister_ingress"
+  },
+  {
+   "from": "elara.os.ext4_driver",
+   "worker": "file_io_node_rehash_ingress"
+  },
+  {
+   "from": "elara.os.ext4_driver",
+   "worker": "file_io_unlink_result_ingress"
+  },
+  {
+   "from": "elara.os.ext4_driver",
+   "worker": "file_io_rename_result_ingress"
+  },
+  {
+   "from": "elara.os.ext4_driver",
+   "worker": "file_io_rmdir_result_ingress"
+  },
+  {
+   "from": "elara.os.ext4_driver",
+   "worker": "file_io_link_result_ingress"
+  },
+  {
+   "from": "elara.os.ext4_driver",
+   "worker": "file_io_metadata_change_result_ingress"
+  },
+  {
+   "from": "elara.os.user",
+   "worker": "filesystem_group_membership_result_ingress"
+  },
+  {
+   "from": "elara.os.filesystem",
+   "worker": "file_io_open_ingress"
+  },
+  {
+   "from": "elara.os.filesystem",
+   "worker": "file_io_read_ingress"
+  },
+  {
+   "from": "elara.os.filesystem",
+   "worker": "file_io_close_ingress"
+  },
+  {
+   "from": "elara.os.filesystem",
+   "worker": "file_io_write_ingress"
+  },
+  {
+   "from": "elara.os.filesystem",
+   "worker": "file_io_truncate_ingress"
+  },
+  {
+   "from": "elara.os.boot",
+   "worker": "firmware_boot_file_resolve_ingress"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "filesystem_shutdown_authority_ingress"
+  },
+  {
+   "from": "elara.os.filesystem",
+   "worker": "filesystem_shutdown_authority_ingress"
+  },
+  {
+   "from": "elara.os.ext4_driver",
+   "worker": "filesystem_shutdown_authority_ingress"
+  }
+ ],
+ "gsm": [
+  {
+   "key": "elara.os.filesystem.shutdown.internal",
+   "who": "elara.os.filesystem.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.fs.boot.pending",
+   "who": "elara.os.filesystem.*",
+   "mode": "r"
+  }
+ ],
+ "gsmReads": [
+  "elara.ext4.mount.live.0",
+  "elara.ext4.mount.live.1",
+  "elara.ext4.mount.live.2",
+  "elara.ext4.mount.live.3",
+  "elara.ext4.mount.root",
+  "elara.fs.boot.pending",
+  "elara.os.entry.ready",
+  "elara.os.exlog.config",
+  "elara.os.filesystem.shutdown.internal",
+  "elara.registry.mount.0",
+  "elara.registry.mount.1",
+  "elara.registry.mount.2",
+  "elara.registry.mount.3",
+  "elara.registry.mount.4",
+  "elara.registry.mount.5",
+  "elara.registry.mount.6",
+  "elara.registry.mount.7"
+ ],
+ "sends": {
+  "elara.os.boot": [
+   {
+    "worker": "boot_kernel_node_ingress",
+    "type": "FileNodeInfo",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5510",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5525"
+    ]
+   },
+   {
+    "worker": "boot_kernel_read_result_ingress",
+    "type": "FileIoDataResponse",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:4303",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5784",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:6075",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7468",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7570"
+    ]
+   }
+  ],
+  "elara.os.entropy": [
+   {
+    "worker": "entropy_authority_ingress",
+    "type": "FileIoDataResponse",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:4309",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5796",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5853",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:6081",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7474",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7500",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7576",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7602"
+    ]
+   },
+   {
+    "worker": "entropy_authority_ingress",
+    "type": "FileIoLargeDataResponse",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:6005"
+    ]
+   },
+   {
+    "worker": "entropy_authority_ingress",
+    "type": "FileIoResponse",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:1290"
+    ]
+   }
+  ],
+  "elara.os.entry": [
+   {
+    "worker": "process_lifecycle_authority",
+    "type": "ProcessLifecycleSubscription",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7973"
+    ]
+   }
+  ],
+  "elara.os.ext4_driver": [
+   {
+    "worker": "directory_create_ingress",
+    "type": "Ext4DirectoryCreateRequest",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:3134"
+    ]
+   },
+   {
+    "worker": "ext4_file_metadata_change_ingress",
+    "type": "Ext4FileMetadataChangeRequest",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7091"
+    ]
+   },
+   {
+    "worker": "ext4_generic_path_lookup_ingress",
+    "type": "Ext4PathLookupRequest",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:3849",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5494",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7249"
+    ]
+   },
+   {
+    "worker": "ext4_link_ingress",
+    "type": "Ext4LinkRequest",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:716"
+    ]
+   },
+   {
+    "worker": "ext4_posix_acl_read_ingress",
+    "type": "Ext4PosixAclReadRequest",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:6379"
+    ]
+   },
+   {
+    "worker": "ext4_rename_ingress",
+    "type": "Ext4RenameRequest",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:2975"
+    ]
+   },
+   {
+    "worker": "ext4_rmdir_ingress",
+    "type": "Ext4RmdirRequest",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:2952"
+    ]
+   },
+   {
+    "worker": "ext4_shutdown_ingress",
+    "type": "Ext4ShutdownRequest",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:2030"
+    ]
+   },
+   {
+    "worker": "ext4_unlink_ingress",
+    "type": "Ext4UnlinkRequest",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:2940"
+    ]
+   },
+   {
+    "worker": "ext4_xattr_enumerate_ingress",
+    "type": "Ext4XattrEnumerateRequest",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:6538"
+    ]
+   },
+   {
+    "worker": "ext4_xattr_value_read_ingress",
+    "type": "Ext4XattrValueReadRequest",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:6326"
+    ]
+   },
+   {
+    "worker": "ext4_xattr_value_write_ingress",
+    "type": "Ext4XattrValueWriteRequest",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:6505"
+    ]
+   },
+   {
+    "worker": "file_read_ingress",
+    "type": "FileIoRequest",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:4263"
+    ]
+   },
+   {
+    "worker": "file_truncate_ingress",
+    "type": "Ext4ResolvedFileTruncateRequest",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:4765"
+    ]
+   },
+   {
+    "worker": "file_truncate_zero_ingress",
+    "type": "Ext4ResolvedFileTruncateRequest",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:4763"
+    ]
+   },
+   {
+    "worker": "file_write_ingress",
+    "type": "Ext4ResolvedFileWriteRequest",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:4603"
+    ]
+   }
+  ],
+  "elara.os.filesystem": [
+   {
+    "worker": "file_io_open_ingress",
+    "type": "Ext4FileNodeRehash",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5604"
+    ]
+   },
+   {
+    "worker": "file_io_open_ingress",
+    "type": "Ext4FileNodeUnregister",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5592"
+    ]
+   },
+   {
+    "worker": "file_io_open_ingress",
+    "type": "Ext4PathLookupResult",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5582"
+    ]
+   },
+   {
+    "worker": "file_io_open_ingress",
+    "type": "FileIoAsyncResponse",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5022"
+    ]
+   },
+   {
+    "worker": "file_io_open_ingress",
+    "type": "FileIoCreateOwnedRequest",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:771",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:6154",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:6253"
+    ]
+   },
+   {
+    "worker": "file_io_open_ingress",
+    "type": "FileIoDirOpOwnedRequest",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:758",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:6633",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:6723",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:6805"
+    ]
+   },
+   {
+    "worker": "file_io_open_ingress",
+    "type": "FileIoOpenRequest",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:1683",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:1725",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5244",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5696",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7723"
+    ]
+   },
+   {
+    "worker": "file_io_open_ingress",
+    "type": "FileIoOwnerTerminated",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7940"
+    ]
+   },
+   {
+    "worker": "file_io_open_ingress",
+    "type": "FileIoTruncateOwnerRequest",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:4820"
+    ]
+   },
+   {
+    "worker": "file_io_open_ingress",
+    "type": "FileIoWriteOwnerRequest",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:1773"
+    ]
+   },
+   {
+    "worker": "file_io_open_ingress",
+    "type": "FileNodeInfo",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5559"
+    ]
+   },
+   {
+    "worker": "file_io_open_ingress",
+    "type": "FileSymlinkInfo",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5631"
+    ]
+   },
+   {
+    "worker": "file_io_open_ingress",
+    "type": "UserGroupMembershipResult",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7745"
+    ]
+   },
+   {
+    "worker": "filesystem_entry_ready_wait_ingress",
+    "type": "FileSystemEntryReadyWaitTick",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:1420"
+    ]
+   },
+   {
+    "worker": "filesystem_shutdown_authority_ingress",
+    "type": "FileSystemShutdownRequest",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:1156"
+    ]
+   }
+  ],
+  "elara.os.graphics_probe": [
+   {
+    "worker": "graphics_probe_file_io_data_response_ingress",
+    "type": "FileIoDataResponse",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:4315",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5814",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5863",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:6087",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7480",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7506",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7582",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7608"
+    ]
+   },
+   {
+    "worker": "graphics_probe_file_io_open_result_ingress",
+    "type": "FileIoResponse",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:2702",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:4086",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5391"
+    ]
+   }
+  ],
+  "elara.os.io_chipset.block": [
+   {
+    "worker": "block_io_ingress",
+    "type": "BlockIoRequest",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:4245"
+    ]
+   }
+  ],
+  "elara.os.process": [
+   {
+    "worker": "process_authority_ingress",
+    "type": "FileIoDataResponse",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:4307",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5794",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5851",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:6079",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7472",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7498",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7574",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7600"
+    ]
+   },
+   {
+    "worker": "process_authority_ingress",
+    "type": "FileIoLargeDataResponse",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:6003"
+    ]
+   },
+   {
+    "worker": "process_authority_ingress",
+    "type": "FileIoResponse",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:2696",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:4080",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5385"
+    ]
+   }
+  ],
+  "elara.os.shell": [
+   {
+    "worker": "denied_worker",
+    "type": "FileSystemShutdownResult",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:1177"
+    ]
+   },
+   {
+    "worker": "shell_os_message_dispatch_ingress",
+    "type": "FileIoDataResponse",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:4297",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:4313",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:4328",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5802",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5810",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5829",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5839",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5859",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5878",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:6069",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:6085",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:6100",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:6351",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:6412",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:6595",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7478",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7493",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7504",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7519",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7580",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7595",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7606",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7621"
+    ]
+   },
+   {
+    "worker": "shell_os_message_dispatch_ingress",
+    "type": "FileIoResponse",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:2700",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:4084",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5389"
+    ]
+   },
+   {
+    "worker": "shutdown_reply_worker",
+    "type": "FileSystemShutdownResult",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:2049"
+    ]
+   },
+   {
+    "worker": "start_menu_shell_file_data_ingress",
+    "type": "FileIoDataResponse",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:4299",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5806",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5843",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:6071"
+    ]
+   },
+   {
+    "worker": "start_menu_shell_file_open_ingress",
+    "type": "FileIoResponse",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:2690",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:4074",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5379"
+    ]
+   },
+   {
+    "worker": "theme_shell_file_open_ingress",
+    "type": "FileIoResponse",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:2688",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:4072",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5377"
+    ]
+   }
+  ],
+  "elara.os.system_logger": [
+   {
+    "worker": "system_log_append_ingress",
+    "workerId": 1,
+    "type": "FileIoResponse",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:2698",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:4082",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:4610",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:4958",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5387"
+    ]
+   },
+   {
+    "worker": "system_log_append_ingress",
+    "workerId": 1,
+    "type": "SystemLogAppendRequest",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/exlog.em:411"
+    ]
+   }
+  ],
+  "elara.os.user": [
+   {
+    "worker": "user_file_data_response_ingress",
+    "workerId": 3,
+    "type": "FileIoDataResponse",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:4305",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5790",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5847",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:6077",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7470",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7496",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7572",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7598"
+    ]
+   },
+   {
+    "worker": "user_file_data_response_ingress",
+    "workerId": 3,
+    "type": "FileIoResponse",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:4618",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:4964"
+    ]
+   },
+   {
+    "worker": "user_file_open_result_ingress",
+    "workerId": 2,
+    "type": "FileIoResponse",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:2694",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:4078",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5383"
+    ]
+   },
+   {
+    "worker": "user_group_membership_query_ingress",
+    "workerId": 5,
+    "type": "UserGroupMembershipQueryRequest",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:3959"
+    ]
+   }
+  ],
+  "elara.os.window_manager": [
+   {
+    "worker": "window_manager_font_file_data_ingress",
+    "type": "FileIoDataResponse",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:4301",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5835",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:6073",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7465",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7567"
+    ]
+   },
+   {
+    "worker": "window_manager_font_file_open_ingress",
+    "type": "FileIoResponse",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:2692",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:4076",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:4434",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5381"
+    ]
+   },
+   {
+    "worker": "window_manager_state",
+    "type": "FileIoLargeDataResponse",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:6001"
+    ]
+   },
+   {
+    "worker": "window_manager_wallpaper_ingress",
+    "type": "FileIoLargeDataResponse",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5997"
+    ]
+   }
+  ],
+  "elara.service.desktop_manager_registry": [
+   {
+    "worker": "desktop_manager_registry_ingress",
+    "type": "FileIoDataResponse",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:4311",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5798",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:5855",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:6083",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7476",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7502",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7578",
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7604"
+    ]
+   },
+   {
+    "worker": "desktop_manager_registry_ingress",
+    "type": "FileIoLargeDataResponse",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:6007"
+    ]
+   },
+   {
+    "worker": "desktop_manager_registry_ingress",
+    "type": "FileIoResponse",
+    "at": [
+     "elara-os/epa/io/filesystem/filesystem_authority.e:1295"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 10,
+ "replies": [
+  {
+   "type": "FileIoDataResponse",
+   "at": [
+    "elara-os/epa/io/filesystem/filesystem_authority.e:4322",
+    "elara-os/epa/io/filesystem/filesystem_authority.e:5821",
+    "elara-os/epa/io/filesystem/filesystem_authority.e:5870",
+    "elara-os/epa/io/filesystem/filesystem_authority.e:6094",
+    "elara-os/epa/io/filesystem/filesystem_authority.e:7487",
+    "elara-os/epa/io/filesystem/filesystem_authority.e:7513",
+    "elara-os/epa/io/filesystem/filesystem_authority.e:7589",
+    "elara-os/epa/io/filesystem/filesystem_authority.e:7615"
+   ]
+  },
+  {
+   "type": "FileIoLargeDataResponse",
+   "at": [
+    "elara-os/epa/io/filesystem/filesystem_authority.e:6015"
+   ]
+  },
+  {
+   "type": "FileIoResponse",
+   "at": [
+    "elara-os/epa/io/filesystem/filesystem_authority.e:1307"
+   ]
+  }
+ ]
+}

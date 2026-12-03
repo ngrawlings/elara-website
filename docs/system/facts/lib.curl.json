@@ -1,0 +1,367 @@
+{
+ "library": "lib/curl",
+ "entry": "elara-os/epa/lib/curl",
+ "functionCount": 59,
+ "files": [
+  {
+   "file": "elara-os/epa/lib/curl/curl_client.em",
+   "lines": 2150,
+   "functions": [
+    {
+     "name": "curl_recv_byte_from_word",
+     "line": 101,
+     "params": "int word_val, int byte_in_word",
+     "returns": "int"
+    },
+    {
+     "name": "curl_bytes_are_https_scheme",
+     "line": 117,
+     "params": "int b0, int b1, int b2, int b3, int b4, int b5, int b6, int b7",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_local_text_into",
+     "line": 140,
+     "params": "local_ref out, int pos, int cap, local_ref text, int text_len",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_ghs_copy_into_local",
+     "line": 148,
+     "params": "local_ref out, int pos, int cap, int idx, int gen, int len",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_build_http_get_request_ghs",
+     "line": 159,
+     "params": "local_ref out, int cap, int host_idx, int host_gen, int host_len, int path_idx, int path_gen, int path_len",
+     "returns": "int"
+    },
+    {
+     "name": "curl_tls_wrap_plaintext_record",
+     "line": 181,
+     "params": "int record_type, local_ref msg, int msg_len, local_ref record_out",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_state_get",
+     "line": 202,
+     "params": "int state_idx, int state_gen, int field_offset",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_state_put",
+     "line": 206,
+     "params": "int state_idx, int state_gen, int field_offset, int value",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_state_value",
+     "line": 211,
+     "params": "int state_idx, int state_gen",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_error_code",
+     "line": 215,
+     "params": "int state_idx, int state_gen",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_state_is_established",
+     "line": 219,
+     "params": "int state",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_is_established",
+     "line": 225,
+     "params": "int state_idx, int state_gen",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_fail",
+     "line": 229,
+     "params": "int state_idx, int state_gen, int error_code",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_result_clear",
+     "line": 235,
+     "params": "local_ref result",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_result_fail",
+     "line": 246,
+     "params": "local_ref result, int error_code",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_reset",
+     "line": 266,
+     "params": "int state_idx, int state_gen, int rx_idx, int rx_gen, int hash_idx, int hash_gen, int sess_idx, int sess_gen",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_host_is_ip_literal",
+     "line": 328,
+     "params": "int host_idx, int host_gen, int host_len",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_set_tls13",
+     "line": 345,
+     "params": "int state_idx, int state_gen, int on",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_build_client_hello_record_seeded",
+     "line": 354,
+     "params": "int state_idx, int state_gen, int hash_idx, int hash_gen, int sess_idx, int sess_gen, int host_idx, int host_gen, int host_len, local_ref eph, local_ref record_out",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_build_client_hello_record",
+     "line": 389,
+     "params": "int state_idx, int state_gen, int hash_idx, int hash_gen, int sess_idx, int sess_gen, int host_idx, int host_gen, int host_len, local_ref record_out",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_append_send",
+     "line": 413,
+     "params": "local_ref send_out, int send_cap, int send_len, local_ref src, int src_len, local_ref result",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_append_app",
+     "line": 427,
+     "params": "local_ref app_out, int app_cap, int app_len, local_ref src, int src_len",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_append_rx",
+     "line": 439,
+     "params": "int state_idx, int state_gen, int rx_idx, int rx_gen, local_ref incoming, int incoming_len, local_ref result",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_shift_rx",
+     "line": 454,
+     "params": "int state_idx, int state_gen, int rx_idx, int rx_gen, int consumed_total",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_build_client_key_flight",
+     "line": 494,
+     "params": "int state_idx, int state_gen, int hash_idx, int hash_gen, int sess_idx, int sess_gen, local_ref send_out, int send_cap, local_ref result",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_encrypt_application_data",
+     "line": 657,
+     "params": "int state_idx, int state_gen, int sess_idx, int sess_gen, local_ref plaintext, int plaintext_len, local_ref record_out",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_encrypt_application_data_ghs",
+     "line": 691,
+     "params": "int state_idx, int state_gen, int sess_idx, int sess_gen, int pi, int pg, int poff, int plaintext_len, int ri, int rg, int roff",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_set_trust",
+     "line": 757,
+     "params": "int state_idx, int state_gen, int mode, int host_idx, int host_gen, int host_len, int anchor_idx, int anchor_gen, int anchor_count, int now_date, int now_time",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_set_store",
+     "line": 776,
+     "params": "int state_idx, int state_gen, int store_idx, int store_gen",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_wall_clock_now",
+     "line": 796,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_ghs_move",
+     "line": 825,
+     "params": "int si, int sg, int soff, int di, int dg, int doff, int n",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_ghs_to_local_at",
+     "line": 840,
+     "params": "int gi, int gg, int goff, local_ref dst, int dst_off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_hash_ghs",
+     "line": 850,
+     "params": "int hash_idx, int hash_gen, int gi, int gg, int goff, int n",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_open_record",
+     "line": 886,
+     "params": "int state_idx, int state_gen, int rx_idx, int rx_gen, int sess_idx, int sess_gen, int rec_type, int rec_len",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_verify_chain",
+     "line": 938,
+     "params": "int state_idx, int state_gen, int rx_idx, int rx_gen, int body_off, int body_len",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_handle_server_hello",
+     "line": 974,
+     "params": "int state_idx, int state_gen, int rx_idx, int rx_gen, int sess_idx, int sess_gen, int body_off, int body_len, local_ref result",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_handle_certificate",
+     "line": 1048,
+     "params": "int state_idx, int state_gen, int rx_idx, int rx_gen, int sess_idx, int sess_gen, int body_off, int body_len, local_ref result",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_handle_rsa_server_key_exchange",
+     "line": 1156,
+     "params": "int state_idx, int state_gen, int rx_idx, int rx_gen, int sess_idx, int sess_gen, int body_off, int body_len, local_ref result",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_peer_cert_sha256",
+     "line": 1203,
+     "params": "int sess_idx, int sess_gen, local_ref out32",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_handle_server_key_exchange",
+     "line": 1219,
+     "params": "int state_idx, int state_gen, int rx_idx, int rx_gen, int sess_idx, int sess_gen, int body_off, int body_len, local_ref result",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_handle_finished",
+     "line": 1294,
+     "params": "int state_idx, int state_gen, int rx_idx, int rx_gen, int hash_idx, int hash_gen, int sess_idx, int sess_gen, int body_off, int initial_state, local_ref result",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_th",
+     "line": 1351,
+     "params": "int hash_idx, int hash_gen, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_g16",
+     "line": 1360,
+     "params": "int gi, int gg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_t13_sh_ext",
+     "line": 1366,
+     "params": "int rx_idx, int rx_gen, int body_off, int body_len, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_t13_handshake_keys",
+     "line": 1399,
+     "params": "int state_idx, int state_gen, int hash_idx, int hash_gen, int sess_idx, int sess_gen",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_t13_certificate",
+     "line": 1463,
+     "params": "int state_idx, int state_gen, int rx_idx, int rx_gen, int sess_idx, int sess_gen, int body_off, int body_len, local_ref result",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_t13_certificate_verify",
+     "line": 1496,
+     "params": "int state_idx, int state_gen, int rx_idx, int rx_gen, int hash_idx, int hash_gen, int sess_idx, int sess_gen, int body_off, int body_len, local_ref result",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_t13_server_finished",
+     "line": 1545,
+     "params": "int state_idx, int state_gen, int rx_idx, int rx_gen, int hash_idx, int hash_gen, int sess_idx, int sess_gen, int body_off, int body_len, local_ref result",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_t13_after_server_finished",
+     "line": 1572,
+     "params": "int state_idx, int state_gen, int hash_idx, int hash_gen, int sess_idx, int sess_gen",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_t13_message",
+     "line": 1609,
+     "params": "int state_idx, int state_gen, int rx_idx, int rx_gen, int hash_idx, int hash_gen, int sess_idx, int sess_gen, int hs_type, int body_off, int body_len, local_ref result",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_t13_open",
+     "line": 1671,
+     "params": "int state_idx, int state_gen, int rx_idx, int rx_gen, int sess_idx, int sess_gen, int rec_len",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_t13_seal",
+     "line": 1704,
+     "params": "int state_idx, int state_gen, int sess_idx, int sess_gen, int ctype, local_ref data, int len, local_ref out, int out_off",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_t13_seal_ghs",
+     "line": 1735,
+     "params": "int state_idx, int state_gen, int sess_idx, int sess_gen, int pi, int pg, int poff, int len, int ri, int rg, int roff",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_t13_client_finished",
+     "line": 1773,
+     "params": "int state_idx, int state_gen, int sess_idx, int sess_gen, local_ref send_out, int send_cap, int initial_state, local_ref result",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls12_message_allowed",
+     "line": 1823,
+     "params": "int state_idx, int state_gen, int hs_type, int msg_len",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_hs_pump",
+     "line": 1855,
+     "params": "int state_idx, int state_gen, int rx_idx, int rx_gen, int hash_idx, int hash_gen, int sess_idx, int sess_gen, int initial_state, local_ref result",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_deliver_pending",
+     "line": 1949,
+     "params": "int state_idx, int state_gen, int rx_idx, int rx_gen, local_ref app_out, int app_cap, int app_len, local_ref result",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_process_record",
+     "line": 1966,
+     "params": "int state_idx, int state_gen, int rx_idx, int rx_gen, int hash_idx, int hash_gen, int sess_idx, int sess_gen, int rec_type, int rec_len, int initial_state, local_ref app_out, int app_cap, int app_len, local_ref result",
+     "returns": "int"
+    },
+    {
+     "name": "curl_client_tls_receive",
+     "line": 2069,
+     "params": "int state_idx, int state_gen, int rx_idx, int rx_gen, int hash_idx, int hash_gen, int sess_idx, int sess_gen, local_ref incoming, int incoming_len, local_ref send_out, int send_cap, local_ref app_out, int app_cap, local_ref result",
+     "returns": "int"
+    }
+   ]
+  }
+ ]
+}

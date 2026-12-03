@@ -1,0 +1,259 @@
+{
+ "library": "lib/edit",
+ "entry": "elara-os/epa/lib/edit",
+ "functionCount": 39,
+ "files": [
+  {
+   "file": "elara-os/epa/lib/edit/clipboard.em",
+   "lines": 213,
+   "functions": [
+    {
+     "name": "clipboard_clear",
+     "line": 76,
+     "params": "local_ref clipboard",
+     "returns": "int"
+    },
+    {
+     "name": "clipboard_store_byte",
+     "line": 85,
+     "params": "local_ref clipboard, int index, int value",
+     "returns": "int"
+    },
+    {
+     "name": "clipboard_publish",
+     "line": 99,
+     "params": "local_ref clipboard",
+     "returns": "int"
+    },
+    {
+     "name": "clipboard_copy_ghs",
+     "line": 118,
+     "params": "int buf_idx, int buf_gen, int start, int end",
+     "returns": "int"
+    },
+    {
+     "name": "clipboard_request_paste",
+     "line": 136,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "clipboard_notify_host_copy",
+     "line": 150,
+     "params": "int len",
+     "returns": "int"
+    },
+    {
+     "name": "clipboard_host_request_paste",
+     "line": 159,
+     "params": "int reply_worker",
+     "returns": "int"
+    },
+    {
+     "name": "clipboard_byte",
+     "line": 168,
+     "params": "gsm_ref clipboard_ref, int index",
+     "returns": "int"
+    },
+    {
+     "name": "clipboard_paste_len",
+     "line": 179,
+     "params": "",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/edit/text_buffer.em",
+   "lines": 240,
+   "functions": [
+    {
+     "name": "text_buffer_insert",
+     "line": 24,
+     "params": "int buf_idx, int buf_gen, int buffer_len, int buffer_cap, int cursor, int ch",
+     "returns": "int"
+    },
+    {
+     "name": "text_buffer_delete_at",
+     "line": 39,
+     "params": "int buf_idx, int buf_gen, int buffer_len, int cursor",
+     "returns": "int"
+    },
+    {
+     "name": "text_buffer_visual_line_count",
+     "line": 51,
+     "params": "int buf_idx, int buf_gen, int buffer_len, int line_width",
+     "returns": "int"
+    },
+    {
+     "name": "text_buffer_cursor_visual_line",
+     "line": 75,
+     "params": "int buf_idx, int buf_gen, int buffer_len, int cursor, int line_width",
+     "returns": "int"
+    },
+    {
+     "name": "text_buffer_cursor_visual_col",
+     "line": 98,
+     "params": "int buf_idx, int buf_gen, int buffer_len, int cursor, int line_width",
+     "returns": "int"
+    },
+    {
+     "name": "text_buffer_cursor_for_visual_position",
+     "line": 118,
+     "params": "int buf_idx, int buf_gen, int buffer_len, int target_line, int target_col, int line_width",
+     "returns": "int"
+    },
+    {
+     "name": "text_buffer_line_char",
+     "line": 156,
+     "params": "int buf_idx, int buf_gen, int buffer_len, int cursor, int target_line, int target_col, int line_width",
+     "returns": "int"
+    },
+    {
+     "name": "text_buffer_line_word",
+     "line": 212,
+     "params": "int buf_idx, int buf_gen, int buffer_len, int cursor, int line_index, int word_index, int line_width",
+     "returns": "int"
+    },
+    {
+     "name": "text_buffer_clamp_scroll",
+     "line": 226,
+     "params": "int scroll_line, int cursor_line, int visible_rows",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/edit/text_buffer_utf8.em",
+   "lines": 396,
+   "functions": [
+    {
+     "name": "tbu_prewrap",
+     "line": 35,
+     "params": "int idx, int gen, int len, int width, int budget, local_ref st",
+     "returns": "int"
+    },
+    {
+     "name": "tbu_place",
+     "line": 53,
+     "params": "int idx, int gen, int len, int width, int budget, local_ref st",
+     "returns": "int"
+    },
+    {
+     "name": "tbu_reset",
+     "line": 80,
+     "params": "local_ref st",
+     "returns": "int"
+    },
+    {
+     "name": "tbu_visual_line_count",
+     "line": 88,
+     "params": "int idx, int gen, int len, int width, int budget",
+     "returns": "int"
+    },
+    {
+     "name": "tbu_lay_mark",
+     "line": 110,
+     "params": "local_ref lay, int line, int i",
+     "returns": "int"
+    },
+    {
+     "name": "tbu_layout",
+     "line": 120,
+     "params": "int idx, int gen, int len, int cursor, int width, int budget, local_ref lay",
+     "returns": "int"
+    },
+    {
+     "name": "tbu_layout_seek",
+     "line": 183,
+     "params": "local_ref lay, int first_line, local_ref st",
+     "returns": "int"
+    },
+    {
+     "name": "tbu_cursor_position",
+     "line": 196,
+     "params": "int idx, int gen, int len, int cursor, int width, int budget, int which",
+     "returns": "int"
+    },
+    {
+     "name": "tbu_cursor_visual_line",
+     "line": 209,
+     "params": "int idx, int gen, int len, int cursor, int width, int budget",
+     "returns": "int"
+    },
+    {
+     "name": "tbu_cursor_visual_col",
+     "line": 213,
+     "params": "int idx, int gen, int len, int cursor, int width, int budget",
+     "returns": "int"
+    },
+    {
+     "name": "tbu_cursor_for_visual_position_from",
+     "line": 219,
+     "params": "int idx, int gen, int len, int target_line, int target_col, int width, int budget, local_ref st",
+     "returns": "int"
+    },
+    {
+     "name": "tbu_cursor_for_visual_position",
+     "line": 240,
+     "params": "int idx, int gen, int len, int target_line, int target_col, int width, int budget",
+     "returns": "int"
+    },
+    {
+     "name": "tbu_layout_cursor_for",
+     "line": 248,
+     "params": "int idx, int gen, int len, local_ref lay, int target_line, int target_col, int width, int budget",
+     "returns": "int"
+    },
+    {
+     "name": "tbu_line_bytes",
+     "line": 257,
+     "params": "int idx, int gen, int len, int cursor, int target_line, int width, int budget, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "tbu_line_word",
+     "line": 304,
+     "params": "int idx, int gen, int len, int cursor, int line_index, int word_index, int width, int budget",
+     "returns": "int"
+    },
+    {
+     "name": "tbu_insert_cp",
+     "line": 323,
+     "params": "int idx, int gen, int len, int cap, int cursor, int cp",
+     "returns": "int"
+    },
+    {
+     "name": "tbu_delete_forward",
+     "line": 339,
+     "params": "int idx, int gen, int len, int cursor",
+     "returns": "int"
+    },
+    {
+     "name": "tbu_delete_range",
+     "line": 357,
+     "params": "int idx, int gen, int len, int start, int end",
+     "returns": "int"
+    },
+    {
+     "name": "tbu_open_gap",
+     "line": 374,
+     "params": "int idx, int gen, int len, int cap, int cursor, int n",
+     "returns": "int"
+    },
+    {
+     "name": "tbu_prev",
+     "line": 387,
+     "params": "int idx, int gen, int len, int cursor",
+     "returns": "int"
+    },
+    {
+     "name": "tbu_next",
+     "line": 391,
+     "params": "int idx, int gen, int len, int cursor",
+     "returns": "int"
+    }
+   ]
+  }
+ ]
+}

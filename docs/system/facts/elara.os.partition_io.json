@@ -1,0 +1,233 @@
+{
+ "kernel": "elara.os.partition_io",
+ "entry": "elara-os/epa/io/block/partition/partition_io_authority.e",
+ "kernelAt": "elara-os/epa/io/block/partition/partition_io_authority.e:107",
+ "images": [
+  "firmware",
+  "kernel"
+ ],
+ "files": 2,
+ "lines": 770,
+ "builtFrom": [
+  "std/common"
+ ],
+ "workers": [
+  {
+   "name": "scan_partition_table",
+   "id": 1,
+   "accepts": [
+    "PartitionScanRequest"
+   ],
+   "at": "elara-os/epa/io/block/partition/partition_io_authority.e:139",
+   "mailbox": 64
+  },
+  {
+   "name": "register_partition",
+   "id": 2,
+   "accepts": [
+    "PartitionRegistration"
+   ],
+   "at": "elara-os/epa/io/block/partition/partition_io_authority.e:183"
+  },
+  {
+   "name": "release_partitions",
+   "id": 3,
+   "accepts": [
+    "PartitionRelease"
+   ],
+   "at": "elara-os/epa/io/block/partition/partition_io_authority.e:496",
+   "mailbox": 16
+  }
+ ],
+ "types": {
+  "PartitionRegistration": {
+   "fields": [
+    {
+     "name": "drive_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "partition_drive_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "partition_index",
+     "type": "int",
+     "min": 0,
+     "max": 128
+    },
+    {
+     "name": "first_lba",
+     "type": "int"
+    },
+    {
+     "name": "first_lba_hi",
+     "type": "int"
+    },
+    {
+     "name": "last_lba",
+     "type": "int"
+    },
+    {
+     "name": "last_lba_hi",
+     "type": "int"
+    },
+    {
+     "name": "fs_kind",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    }
+   ],
+   "at": "elara-os/epa/io/block/partition/partition_io_protocol.em:112"
+  },
+  "PartitionRelease": {
+   "fields": [
+    {
+     "name": "drive_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    }
+   ],
+   "at": "elara-os/epa/io/block/partition/partition_io_protocol.em:211"
+  },
+  "PartitionScanRequest": {
+   "fields": [
+    {
+     "name": "drive_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "block_size",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "block_count",
+     "type": "int"
+    },
+    {
+     "name": "block_count_hi",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/block/partition/partition_io_protocol.em:16"
+  }
+ },
+ "acl": [
+  {
+   "from": "elara.os.boot",
+   "worker": "scan_partition_table"
+  },
+  {
+   "from": "elara.os.host",
+   "worker": "register_partition"
+  },
+  {
+   "from": "elara.os.entry",
+   "worker": "register_partition"
+  },
+  {
+   "from": "elara.os.partition_io",
+   "worker": "register_partition"
+  },
+  {
+   "from": "elara.os.host",
+   "worker": "release_partitions"
+  }
+ ],
+ "gsm": [
+  {
+   "key": "elara.gpt.partition.0",
+   "who": "elara.os.io_chipset.block.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.gpt.partition.1",
+   "who": "elara.os.io_chipset.block.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.gpt.partition.2",
+   "who": "elara.os.io_chipset.block.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.gpt.partition.3",
+   "who": "elara.os.io_chipset.block.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.gpt.partition.4",
+   "who": "elara.os.io_chipset.block.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.gpt.partition.5",
+   "who": "elara.os.io_chipset.block.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.gpt.partition.6",
+   "who": "elara.os.io_chipset.block.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.gpt.partition.7",
+   "who": "elara.os.io_chipset.block.*",
+   "mode": "r"
+  }
+ ],
+ "gsmReads": [],
+ "sends": {
+  "elara.os.entry": [
+   {
+    "worker": "dynamic_acl_authority",
+    "type": "DynamicACLRequest",
+    "at": [
+     "elara-os/epa/io/block/partition/partition_io_authority.e:153"
+    ]
+   }
+  ],
+  "elara.os.ext4_driver": [
+   {
+    "worker": "filesystem_boot_assets_ingress",
+    "type": "FileSystemBootAssetRequest",
+    "at": [
+     "elara-os/epa/io/block/partition/partition_io_authority.e:476"
+    ]
+   }
+  ],
+  "elara.os.partition_io": [
+   {
+    "worker": "register_partition",
+    "type": "PartitionRegistration",
+    "at": [
+     "elara-os/epa/io/block/partition/partition_io_authority.e:508"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 0,
+ "replies": []
+}

@@ -1,0 +1,1153 @@
+{
+ "library": "lib/http",
+ "entry": "elara-os/epa/lib/http",
+ "functionCount": 187,
+ "files": [
+  {
+   "file": "elara-os/epa/lib/http/http_message.em",
+   "lines": 702,
+   "functions": [
+    {
+     "name": "http_put_text",
+     "line": 93,
+     "params": "int bi, int bg, int off, local_ref text, int n",
+     "returns": "int"
+    },
+    {
+     "name": "http_put_ghs",
+     "line": 103,
+     "params": "int bi, int bg, int off, int si, int sg, int soff, int n",
+     "returns": "int"
+    },
+    {
+     "name": "http_put_int",
+     "line": 113,
+     "params": "int bi, int bg, int off, int value",
+     "returns": "int"
+    },
+    {
+     "name": "http_req_line",
+     "line": 134,
+     "params": "int bi, int bg, int off, local_ref method, int method_len, int pi, int pg, int poff, int plen",
+     "returns": "int"
+    },
+    {
+     "name": "http_put_header",
+     "line": 142,
+     "params": "int bi, int bg, int off, local_ref name, int name_len, int vi, int vg, int voff, int vlen",
+     "returns": "int"
+    },
+    {
+     "name": "http_put_header_text",
+     "line": 150,
+     "params": "int bi, int bg, int off, local_ref name, int name_len, local_ref value, int value_len",
+     "returns": "int"
+    },
+    {
+     "name": "http_put_content_length",
+     "line": 158,
+     "params": "int bi, int bg, int off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "http_req_end",
+     "line": 165,
+     "params": "int bi, int bg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "http_resp_create",
+     "line": 186,
+     "params": "local_ref out_ctx",
+     "returns": "int"
+    },
+    {
+     "name": "http_resp_free",
+     "line": 196,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "http_get",
+     "line": 201,
+     "params": "int ci, int cg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "http_set",
+     "line": 205,
+     "params": "int ci, int cg, int off, int value",
+     "returns": "int"
+    },
+    {
+     "name": "http_resp_reset",
+     "line": 212,
+     "params": "int ci, int cg, int head_only",
+     "returns": "int"
+    },
+    {
+     "name": "http_lower",
+     "line": 240,
+     "params": "int b",
+     "returns": "int"
+    },
+    {
+     "name": "http_hdr_eq",
+     "line": 248,
+     "params": "int ci, int cg, int hoff, local_ref text, int n",
+     "returns": "int"
+    },
+    {
+     "name": "http_hdr_value_contains",
+     "line": 259,
+     "params": "int ci, int cg, int vs, int vl, local_ref text, int n",
+     "returns": "int"
+    },
+    {
+     "name": "http_hdr_find_n",
+     "line": 271,
+     "params": "int ci, int cg, local_ref name, int name_len, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "http_resp_header",
+     "line": 322,
+     "params": "int ci, int cg, local_ref name, int name_len, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "http_resp_header_copy",
+     "line": 327,
+     "params": "int ci, int cg, int start, int n, int di, int dg, int doff",
+     "returns": "int"
+    },
+    {
+     "name": "http_hdr_int",
+     "line": 337,
+     "params": "int ci, int cg, int vs, int vl",
+     "returns": "int"
+    },
+    {
+     "name": "http_parse_head",
+     "line": 369,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "http_resp_feed",
+     "line": 469,
+     "params": "int ci, int cg, int bi, int bg, int off, int len",
+     "returns": "int"
+    },
+    {
+     "name": "http_resp_eof",
+     "line": 675,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "http_resp_consumed",
+     "line": 687,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "http_resp_status",
+     "line": 688,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "http_resp_content_length",
+     "line": 690,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "http_resp_body_mode",
+     "line": 691,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "http_resp_body_off",
+     "line": 692,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "http_resp_body_len",
+     "line": 693,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "http_resp_keep_alive",
+     "line": 694,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "http_resp_minor",
+     "line": 695,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "http_resp_is_chunked",
+     "line": 696,
+     "params": "int ci, int cg",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/http/http_server_core.em",
+   "lines": 2282,
+   "functions": [
+    {
+     "name": "hsc_sb",
+     "line": 254,
+     "params": "int k",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_get",
+     "line": 258,
+     "params": "int si, int sg, int k, int f",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_set",
+     "line": 262,
+     "params": "int si, int sg, int k, int f, int v",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_gget",
+     "line": 267,
+     "params": "int si, int sg, int f",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_gset",
+     "line": 271,
+     "params": "int si, int sg, int f, int v",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_u8",
+     "line": 277,
+     "params": "int bi, int bg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_is_tchar",
+     "line": 284,
+     "params": "int b",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_span_eq",
+     "line": 294,
+     "params": "int bi, int bg, int off, int n, local_ref text, int tn",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_span_eq_ci",
+     "line": 305,
+     "params": "int bi, int bg, int off, int n, local_ref text, int tn",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_span_has_token",
+     "line": 316,
+     "params": "int bi, int bg, int off, int n, local_ref text, int tn",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_span_int",
+     "line": 337,
+     "params": "int bi, int bg, int off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_reason_put",
+     "line": 354,
+     "params": "int bi, int bg, int off, int status",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_slot_clear",
+     "line": 401,
+     "params": "int si, int sg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_init",
+     "line": 418,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_set_max_body",
+     "line": 438,
+     "params": "int si, int sg, int n",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_set_send_window",
+     "line": 439,
+     "params": "int si, int sg, int n",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_set_send_id_base",
+     "line": 440,
+     "params": "int si, int sg, int n",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_set_keep_alive",
+     "line": 441,
+     "params": "int si, int sg, int on",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_set_max_header",
+     "line": 443,
+     "params": "int si, int sg, int n",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_slot_of",
+     "line": 463,
+     "params": "int si, int sg, int conn",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_conn_count",
+     "line": 475,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_accept",
+     "line": 486,
+     "params": "int si, int sg, int conn",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_in_make_room",
+     "line": 518,
+     "params": "int si, int sg, int k, int n",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_recv_prepare",
+     "line": 536,
+     "params": "int si, int sg, int conn, int n",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_on_recv",
+     "line": 552,
+     "params": "int si, int sg, int conn, int bi, int bg, int off, int len",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_on_recv_local",
+     "line": 570,
+     "params": "int si, int sg, int conn, local_ref data, int len",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_on_recv_current",
+     "line": 589,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_on_closed",
+     "line": 631,
+     "params": "int si, int sg, int conn",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_on_send_result",
+     "line": 639,
+     "params": "int si, int sg, int request_id, int status",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_method_code",
+     "line": 673,
+     "params": "int si, int sg, int off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_head_feed",
+     "line": 685,
+     "params": "int si, int sg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_parse_head",
+     "line": 745,
+     "params": "int si, int sg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_req_method",
+     "line": 972,
+     "params": "int si, int sg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_req_minor",
+     "line": 974,
+     "params": "int si, int sg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_req_path_off",
+     "line": 976,
+     "params": "int si, int sg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_req_path_len",
+     "line": 977,
+     "params": "int si, int sg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_req_query_off",
+     "line": 979,
+     "params": "int si, int sg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_req_query_len",
+     "line": 980,
+     "params": "int si, int sg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_req_content_length",
+     "line": 982,
+     "params": "int si, int sg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_req_host_off",
+     "line": 983,
+     "params": "int si, int sg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_req_host_len",
+     "line": 984,
+     "params": "int si, int sg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_req_content_type_off",
+     "line": 985,
+     "params": "int si, int sg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_req_content_type_len",
+     "line": 986,
+     "params": "int si, int sg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_req_keep_alive",
+     "line": 987,
+     "params": "int si, int sg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_req_expect_continue",
+     "line": 988,
+     "params": "int si, int sg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_req_header_count",
+     "line": 989,
+     "params": "int si, int sg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_req_conn",
+     "line": 990,
+     "params": "int si, int sg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_req_seq",
+     "line": 992,
+     "params": "int si, int sg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_req_path_is",
+     "line": 995,
+     "params": "int si, int sg, int k, local_ref text, int n",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_req_header",
+     "line": 1001,
+     "params": "int si, int sg, int k, local_ref name, int n, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_copy_span_local",
+     "line": 1047,
+     "params": "int si, int sg, int off, int n, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_out_text",
+     "line": 1073,
+     "params": "int si, int sg, int k, local_ref text, int n",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_out_ghs",
+     "line": 1084,
+     "params": "int si, int sg, int k, int bi, int bg, int off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_out_int",
+     "line": 1095,
+     "params": "int si, int sg, int k, int v",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_out_status_line",
+     "line": 1108,
+     "params": "int si, int sg, int k, int status",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_resp_allowed",
+     "line": 1125,
+     "params": "int si, int sg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_resp_begin",
+     "line": 1136,
+     "params": "int si, int sg, int k, int status",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_text_clean",
+     "line": 1162,
+     "params": "local_ref text, int n",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_ghs_clean",
+     "line": 1173,
+     "params": "int bi, int bg, int off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_resp_header",
+     "line": 1185,
+     "params": "int si, int sg, int k, local_ref name, int nn, local_ref value, int vn",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_resp_header_ghs",
+     "line": 1196,
+     "params": "int si, int sg, int k, local_ref name, int nn, int vi, int vg, int voff, int vn",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_resp_header_int",
+     "line": 1207,
+     "params": "int si, int sg, int k, local_ref name, int nn, int value",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_resp_set_close",
+     "line": 1222,
+     "params": "int si, int sg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_status_bodyless",
+     "line": 1225,
+     "params": "int status",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_resp_finish_head",
+     "line": 1244,
+     "params": "int si, int sg, int k, int declared",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_resp_overflow_fallback",
+     "line": 1276,
+     "params": "int si, int sg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_resp_send_text",
+     "line": 1305,
+     "params": "int si, int sg, int k, local_ref body, int n",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_resp_send_empty",
+     "line": 1317,
+     "params": "int si, int sg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_resp_send_ghs",
+     "line": 1328,
+     "params": "int si, int sg, int k, int bi, int bg, int off, int len, int free_after",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_resp_send_stream",
+     "line": 1346,
+     "params": "int si, int sg, int k, int total",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_resp_stream_room",
+     "line": 1372,
+     "params": "int si, int sg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_resp_write",
+     "line": 1385,
+     "params": "int si, int sg, int k, int bi, int bg, int off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_resp_write_local",
+     "line": 1398,
+     "params": "int si, int sg, int k, local_ref data, int n",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_respond",
+     "line": 1428,
+     "params": "int si, int sg, int k, int status, local_ref ctype, int cn, local_ref body, int bn",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_resp_canned",
+     "line": 1436,
+     "params": "int si, int sg, int k, int status",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_fx_slot",
+     "line": 1470,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_fx_conn",
+     "line": 1471,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_fx_off",
+     "line": 1473,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_fx_len",
+     "line": 1475,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_fx_status",
+     "line": 1477,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_fx_req_id",
+     "line": 1479,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_fx_kind",
+     "line": 1480,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_fx_copy",
+     "line": 1483,
+     "params": "int si, int sg, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_fx_set",
+     "line": 1487,
+     "params": "int si, int sg, int kind, int k, int off, int len, int status",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_window_open",
+     "line": 1498,
+     "params": "int si, int sg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_emit_send",
+     "line": 1506,
+     "params": "int si, int sg, int k, int n",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_fill_segment",
+     "line": 1517,
+     "params": "int si, int sg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_slot_release",
+     "line": 1559,
+     "params": "int si, int sg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_slot_next_request",
+     "line": 1568,
+     "params": "int si, int sg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_slot_step",
+     "line": 1598,
+     "params": "int si, int sg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_step",
+     "line": 1767,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_route_add",
+     "line": 1805,
+     "params": "int si, int sg, int method, local_ref pattern, int n, int route_id",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_route_match_entry",
+     "line": 1821,
+     "params": "int si, int sg, int e, int bi, int bg, int po, int pl, local_ref caps",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_route_path",
+     "line": 1891,
+     "params": "int si, int sg, int method, int bi, int bg, int po, int pl, local_ref caps",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_route",
+     "line": 1914,
+     "params": "int si, int sg, int k, local_ref caps",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_cap_count",
+     "line": 1919,
+     "params": "local_ref caps",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_cap_off",
+     "line": 1920,
+     "params": "local_ref caps, int i",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_cap_len",
+     "line": 1921,
+     "params": "local_ref caps, int i",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_hexval",
+     "line": 1936,
+     "params": "int c",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_pct_decode",
+     "line": 1946,
+     "params": "int bi, int bg, int off, int n, int di, int dg, int doff, int cap, int plus_space",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_pct_decode_local",
+     "line": 1974,
+     "params": "int bi, int bg, int off, int n, local_ref out, int cap, int plus_space",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_query_find",
+     "line": 2013,
+     "params": "int bi, int bg, int qo, int ql, local_ref name, int n, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_req_query_param",
+     "line": 2042,
+     "params": "int si, int sg, int k, local_ref name, int n, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_jw_init",
+     "line": 2072,
+     "params": "local_ref w, int bi, int bg, int off, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_jw_byte",
+     "line": 2086,
+     "params": "local_ref w, int b",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_jw_raw",
+     "line": 2097,
+     "params": "local_ref w, local_ref text, int n",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_jw_sep",
+     "line": 2107,
+     "params": "local_ref w",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_jw_open",
+     "line": 2123,
+     "params": "local_ref w, int b",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_jw_close",
+     "line": 2136,
+     "params": "local_ref w, int b",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_jw_obj",
+     "line": 2147,
+     "params": "local_ref w",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_jw_obj_end",
+     "line": 2148,
+     "params": "local_ref w",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_jw_arr",
+     "line": 2149,
+     "params": "local_ref w",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_jw_arr_end",
+     "line": 2150,
+     "params": "local_ref w",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_jw_esc",
+     "line": 2166,
+     "params": "local_ref w, int b",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_jw_str",
+     "line": 2188,
+     "params": "local_ref w, local_ref s, int n",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_jw_str_ghs",
+     "line": 2200,
+     "params": "local_ref w, int bi, int bg, int off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_jw_key",
+     "line": 2212,
+     "params": "local_ref w, local_ref name, int n",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_jw_key_ghs",
+     "line": 2219,
+     "params": "local_ref w, int bi, int bg, int off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_jw_int",
+     "line": 2226,
+     "params": "local_ref w, int v",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_jw_bool",
+     "line": 2251,
+     "params": "local_ref w, int v",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_jw_null",
+     "line": 2257,
+     "params": "local_ref w",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_jw_value_raw",
+     "line": 2263,
+     "params": "local_ref w, local_ref text, int n",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_jw_len",
+     "line": 2269,
+     "params": "local_ref w",
+     "returns": "int"
+    },
+    {
+     "name": "hsc_jw_complete",
+     "line": 2275,
+     "params": "local_ref w",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/http/https_client.em",
+   "lines": 515,
+   "functions": [
+    {
+     "name": "https_hv",
+     "line": 78,
+     "params": "local_ref h, int off",
+     "returns": "int"
+    },
+    {
+     "name": "https_hput",
+     "line": 82,
+     "params": "local_ref h, int off, int value",
+     "returns": "int"
+    },
+    {
+     "name": "https_is_plain",
+     "line": 87,
+     "params": "local_ref h",
+     "returns": "int"
+    },
+    {
+     "name": "https_out_idx",
+     "line": 88,
+     "params": "local_ref h",
+     "returns": "int"
+    },
+    {
+     "name": "https_out_gen",
+     "line": 89,
+     "params": "local_ref h",
+     "returns": "int"
+    },
+    {
+     "name": "https_body_idx",
+     "line": 90,
+     "params": "local_ref h",
+     "returns": "int"
+    },
+    {
+     "name": "https_body_gen",
+     "line": 91,
+     "params": "local_ref h",
+     "returns": "int"
+    },
+    {
+     "name": "https_status",
+     "line": 92,
+     "params": "local_ref h",
+     "returns": "int"
+    },
+    {
+     "name": "https_headers_done",
+     "line": 93,
+     "params": "local_ref h",
+     "returns": "int"
+    },
+    {
+     "name": "https_done",
+     "line": 94,
+     "params": "local_ref h",
+     "returns": "int"
+    },
+    {
+     "name": "https_error",
+     "line": 95,
+     "params": "local_ref h",
+     "returns": "int"
+    },
+    {
+     "name": "https_established",
+     "line": 96,
+     "params": "local_ref h",
+     "returns": "int"
+    },
+    {
+     "name": "https_closed",
+     "line": 97,
+     "params": "local_ref h",
+     "returns": "int"
+    },
+    {
+     "name": "https_http_idx",
+     "line": 98,
+     "params": "local_ref h",
+     "returns": "int"
+    },
+    {
+     "name": "https_http_gen",
+     "line": 99,
+     "params": "local_ref h",
+     "returns": "int"
+    },
+    {
+     "name": "https_alloc",
+     "line": 113,
+     "params": "local_ref h",
+     "returns": "int"
+    },
+    {
+     "name": "https_free",
+     "line": 146,
+     "params": "local_ref h",
+     "returns": "int"
+    },
+    {
+     "name": "https_start",
+     "line": 175,
+     "params": "local_ref h, int host_idx, int host_gen, int host_len, int trust_mode, int anchor_idx, int anchor_gen, int anchor_count, int now_date, int now_time, int req_idx, int req_gen, int req_len",
+     "returns": "int"
+    },
+    {
+     "name": "https_start_plain",
+     "line": 224,
+     "params": "local_ref h, int req_idx, int req_gen, int req_len",
+     "returns": "int"
+    },
+    {
+     "name": "https_begin_plain",
+     "line": 247,
+     "params": "local_ref h, local_ref ev",
+     "returns": "int"
+    },
+    {
+     "name": "https_use_store",
+     "line": 270,
+     "params": "local_ref h, int host_idx, int host_gen, int host_len, int store_idx, int store_gen, int now_date, int now_time",
+     "returns": "int"
+    },
+    {
+     "name": "https_hello",
+     "line": 280,
+     "params": "local_ref h, int host_idx, int host_gen, int host_len, local_ref hello_out",
+     "returns": "int"
+    },
+    {
+     "name": "https_queue_request",
+     "line": 301,
+     "params": "local_ref h, int out_len",
+     "returns": "int"
+    },
+    {
+     "name": "https_http_feed",
+     "line": 336,
+     "params": "local_ref h, int len, int body_len",
+     "returns": "int"
+    },
+    {
+     "name": "https_feed",
+     "line": 412,
+     "params": "local_ref h, local_ref ev, local_ref chunk, int n",
+     "returns": "int"
+    },
+    {
+     "name": "https_eof",
+     "line": 504,
+     "params": "local_ref h",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/http/url.em",
+   "lines": 227,
+   "functions": [
+    {
+     "name": "url_lower",
+     "line": 35,
+     "params": "int b",
+     "returns": "int"
+    },
+    {
+     "name": "url_match_at",
+     "line": 43,
+     "params": "int bi, int bg, int off, int len, local_ref text, int n",
+     "returns": "int"
+    },
+    {
+     "name": "url_parse",
+     "line": 54,
+     "params": "int bi, int bg, int off, int len, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "url_ipv4",
+     "line": 157,
+     "params": "int bi, int bg, int off, int len, local_ref ip",
+     "returns": "int"
+    },
+    {
+     "name": "cmd_next_token",
+     "line": 191,
+     "params": "int bi, int bg, int pos, int end, local_ref out",
+     "returns": "int"
+    }
+   ]
+  }
+ ]
+}

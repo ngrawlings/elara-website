@@ -1,0 +1,267 @@
+{
+ "kernel": "elara.service.desktop_manager_registry",
+ "entry": "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e",
+ "kernelAt": "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:303",
+ "images": [
+  "firmware",
+  "kernel"
+ ],
+ "files": 2,
+ "lines": 1322,
+ "builtFrom": [
+  "std/common"
+ ],
+ "workers": [
+  {
+   "name": "desktop_manager_registry_ingress",
+   "id": 1,
+   "accepts": [
+    "DesktopManagerRegistryBoot",
+    "FileIoResponse",
+    "FileIoDataResponse",
+    "FileIoLargeDataResponse"
+   ],
+   "at": "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:391",
+   "mailbox": 1024
+  }
+ ],
+ "types": {
+  "DesktopManagerRegistryBoot": {
+   "fields": [
+    {
+     "name": "value",
+     "type": "int",
+     "min": 1,
+     "max": 1
+    }
+   ],
+   "at": "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:49"
+  },
+  "FileIoDataResponse": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 512
+    },
+    {
+     "name": "data",
+     "type": "int[128]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:1153"
+  },
+  "FileIoLargeDataResponse": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 65536
+    },
+    {
+     "name": "data",
+     "type": "int[16384]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:1280"
+  },
+  "FileIoResponse": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "arg2",
+     "type": "int"
+    },
+    {
+     "name": "inode_number",
+     "type": "int"
+    },
+    {
+     "name": "file_type",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "uid",
+     "type": "int"
+    },
+    {
+     "name": "gid",
+     "type": "int"
+    },
+    {
+     "name": "mode",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "link_count",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "mtime",
+     "type": "int"
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "block_count_512",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:364"
+  }
+ },
+ "acl": [
+  {
+   "from": "elara.service.desktop_manager_registry",
+   "worker": "desktop_manager_registry_ingress"
+  },
+  {
+   "from": "elara.os.filesystem",
+   "worker": "desktop_manager_registry_ingress"
+  }
+ ],
+ "gsm": [
+  {
+   "key": "elara.os.desktop_manager_registry.active_pair",
+   "who": "*.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.desktop_manager_registry.routes",
+   "who": "*.*",
+   "mode": "r"
+  }
+ ],
+ "gsmReads": [],
+ "sends": {
+  "elara.os.filesystem": [
+   {
+    "worker": "file_io_close_ingress",
+    "type": "FileIoRequest",
+    "at": [
+     "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:542",
+     "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:801",
+     "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:1037"
+    ]
+   },
+   {
+    "worker": "file_io_open_ingress",
+    "type": "FileIoOpenRequest",
+    "at": [
+     "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:501",
+     "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:613"
+    ]
+   },
+   {
+    "worker": "file_io_read_ingress",
+    "type": "FileIoRequest",
+    "at": [
+     "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:558",
+     "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:654",
+     "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:721",
+     "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:860"
+    ]
+   }
+  ],
+  "elara.service.desktop_manager_registry": [
+   {
+    "worker": "desktop_manager_registry_ingress",
+    "type": "DesktopManagerRegistryBoot",
+    "at": [
+     "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:309"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 0,
+ "replies": []
+}

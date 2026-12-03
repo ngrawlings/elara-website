@@ -1,0 +1,133 @@
+{
+ "library": "lib/pki",
+ "entry": "elara-os/epa/lib/pki",
+ "functionCount": 20,
+ "files": [
+  {
+   "file": "elara-os/epa/lib/pki/dev_pki.em",
+   "lines": 571,
+   "functions": [
+    {
+     "name": "dpki_put_lit",
+     "line": 82,
+     "params": "local_ref out, int pos, local_ref lit, int n",
+     "returns": "int"
+    },
+    {
+     "name": "dpki_put_bytes",
+     "line": 93,
+     "params": "local_ref out, int pos, local_ref src, int off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "dpki_put_hex",
+     "line": 104,
+     "params": "local_ref out, int pos, local_ref src, int n",
+     "returns": "int"
+    },
+    {
+     "name": "dpki_put_uint",
+     "line": 111,
+     "params": "local_ref out, int pos, int v",
+     "returns": "int"
+    },
+    {
+     "name": "dpki_put_nl",
+     "line": 118,
+     "params": "local_ref out, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "dpki_printable",
+     "line": 126,
+     "params": "local_ref src, int off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "dpki_ca_seed",
+     "line": 149,
+     "params": "local_ref seed32",
+     "returns": "int"
+    },
+    {
+     "name": "dpki_ca_public",
+     "line": 156,
+     "params": "local_ref pub32",
+     "returns": "int"
+    },
+    {
+     "name": "dpki_day_text",
+     "line": 164,
+     "params": "local_ref out, int pos, int z",
+     "returns": "int"
+    },
+    {
+     "name": "dpki_make_request",
+     "line": 207,
+     "params": "local_ref name, int nlen, local_ref vendor, int vlen, local_ref seed32, int days, int today, local_ref nonce16, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "dpki_expect_line",
+     "line": 249,
+     "params": "local_ref text, int len, int pos, local_ref key, int klen, local_ref info, int slot",
+     "returns": "int"
+    },
+    {
+     "name": "dpki_request_check",
+     "line": 273,
+     "params": "local_ref csr, int len, local_ref pub_out, local_ref info",
+     "returns": "int"
+    },
+    {
+     "name": "dpki_ca_issue",
+     "line": 366,
+     "params": "local_ref csr, int len, int issuer, int today, local_ref serial_hex16, int ki, int kg, int klen, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "dpki_fingerprint_hex",
+     "line": 432,
+     "params": "local_ref cert, int clen, local_ref hex64",
+     "returns": "int"
+    },
+    {
+     "name": "dpki_cert_check",
+     "line": 439,
+     "params": "local_ref cert, int clen, int today, int ri, int rg, int rlen, local_ref pub_out, local_ref meta, local_ref name_out",
+     "returns": "int"
+    },
+    {
+     "name": "dpki_put_reason",
+     "line": 458,
+     "params": "local_ref out, int pos, int reason",
+     "returns": "int"
+    },
+    {
+     "name": "dpki_reason_code",
+     "line": 465,
+     "params": "local_ref text, int pos, int n",
+     "returns": "int"
+    },
+    {
+     "name": "dpki_make_revreq",
+     "line": 472,
+     "params": "local_ref cert, int clen, local_ref seed32, int reason, int today, local_ref nonce16, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "dpki_revreq_check",
+     "line": 506,
+     "params": "local_ref req, int len, local_ref cert_out, local_ref info",
+     "returns": "int"
+    },
+    {
+     "name": "dpki_crl_line",
+     "line": 554,
+     "params": "local_ref cert, int clen, int today, int reason, local_ref out",
+     "returns": "int"
+    }
+   ]
+  }
+ ]
+}

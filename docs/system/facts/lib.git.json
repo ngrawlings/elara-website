@@ -1,0 +1,1183 @@
+{
+ "library": "lib/git",
+ "entry": "elara-os/epa/lib/git",
+ "functionCount": 178,
+ "files": [
+  {
+   "file": "elara-os/epa/lib/git/git_ancestry.em",
+   "lines": 505,
+   "functions": [
+    {
+     "name": "git_idset_slots",
+     "line": 39,
+     "params": "int cap",
+     "returns": "int"
+    },
+    {
+     "name": "git_idset_alloc",
+     "line": 45,
+     "params": "int cap, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "git_idset_find",
+     "line": 60,
+     "params": "int si, int sg, int gi, int gg, int goff, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "git_idset_has",
+     "line": 85,
+     "params": "int si, int sg, int gi, int gg, int goff",
+     "returns": "int"
+    },
+    {
+     "name": "git_idset_add",
+     "line": 92,
+     "params": "int si, int sg, int gi, int gg, int goff",
+     "returns": "int"
+    },
+    {
+     "name": "git_commit_parents",
+     "line": 123,
+     "params": "int si, int sg, int ii, int ig, int ioff, int oi, int og",
+     "returns": "int"
+    },
+    {
+     "name": "git_commit_time",
+     "line": 162,
+     "params": "int si, int sg, int ii, int ig, int ioff",
+     "returns": "int"
+    },
+    {
+     "name": "git_ancestors",
+     "line": 227,
+     "params": "int si, int sg, int ti, int tg, int toff, int xi, int xg",
+     "returns": "int"
+    },
+    {
+     "name": "git_count_ab",
+     "line": 288,
+     "params": "int si, int sg, int ai, int ag, int aoff, int bi, int bg, int boff, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "git_is_ancestor",
+     "line": 331,
+     "params": "int si, int sg, int xi, int xg, int xoff, int yi, int yg, int yoff",
+     "returns": "int"
+    },
+    {
+     "name": "git_merge_base_prune",
+     "line": 370,
+     "params": "int si, int sg, int ci, int cg, int ncand, local_ref keep",
+     "returns": "int"
+    },
+    {
+     "name": "git_merge_base",
+     "line": 410,
+     "params": "int si, int sg, int ai, int ag, int aoff, int bi, int bg, int boff, int oi, int og, int ooff",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/git/git_config.em",
+   "lines": 177,
+   "functions": [
+    {
+     "name": "git_config_line_end",
+     "line": 18,
+     "params": "int bi, int bg, int len, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "git_config_find",
+     "line": 31,
+     "params": "int bi, int bg, int len, int hi, int hg, int hlen, local_ref key, int klen, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "git_config_set",
+     "line": 112,
+     "params": "int bi, int bg, int len, int hi, int hg, int hlen, local_ref key, int klen, int vi, int vg, int vlen, int di, int dg, int dcap",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/git/git_delta.em",
+   "lines": 132,
+   "functions": [
+    {
+     "name": "git_delta_varint",
+     "line": 32,
+     "params": "int di, int dg, int dlen, int pos, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "git_delta_result_size",
+     "line": 53,
+     "params": "int di, int dg, int dlen",
+     "returns": "int"
+    },
+    {
+     "name": "git_delta_apply",
+     "line": 62,
+     "params": "int bi, int bg, int blen, int di, int dg, int dlen, int oi, int og, int ooff, int ocap",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/git/git_diff.em",
+   "lines": 742,
+   "functions": [
+    {
+     "name": "git_diff_split",
+     "line": 38,
+     "params": "int bi, int bg, int blen, int ti, int tg, int tcap",
+     "returns": "int"
+    },
+    {
+     "name": "git_diff_eq",
+     "line": 62,
+     "params": "int ai, int ag, int ati, int atg, int x, int bi, int bg, int bti, int btg, int y",
+     "returns": "int"
+    },
+    {
+     "name": "git_diff_myers",
+     "line": 84,
+     "params": "int ai, int ag, int ati, int atg, int a0, int n, int bi, int bg, int bti, int btg, int b0, int m, int dai, int dag, int ibi, int ibg, int dmax",
+     "returns": "int"
+    },
+    {
+     "name": "git_diff_room",
+     "line": 206,
+     "params": "int at, int cap, int need",
+     "returns": "int"
+    },
+    {
+     "name": "git_diff_put_line",
+     "line": 212,
+     "params": "int oi, int og, int at, int cap, int pre, int bi, int bg, int off, int len",
+     "returns": "int"
+    },
+    {
+     "name": "git_diff_range",
+     "line": 234,
+     "params": "int oi, int og, int at, int sign, int start, int count",
+     "returns": "int"
+    },
+    {
+     "name": "git_diff_is_func_start",
+     "line": 260,
+     "params": "int c",
+     "returns": "int"
+    },
+    {
+     "name": "git_diff_is_binary",
+     "line": 269,
+     "params": "int bi, int bg, int blen",
+     "returns": "int"
+    },
+    {
+     "name": "git_diff_qp_len",
+     "line": 292,
+     "params": "int pi, int pg, int poff, int plen",
+     "returns": "int"
+    },
+    {
+     "name": "git_diff_put_path",
+     "line": 315,
+     "params": "int oi, int og, int at, int side, int pi, int pg, int poff, int plen",
+     "returns": "int"
+    },
+    {
+     "name": "git_diff_file",
+     "line": 372,
+     "params": "int ai, int ag, int alen, int bi, int bg, int blen, int pi, int pg, int poff, int plen, int mode, int kind, int oi, int og, int at, int cap, int idi, int idg",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/git/git_http.em",
+   "lines": 164,
+   "functions": [
+    {
+     "name": "git_http_post_request",
+     "line": 21,
+     "params": "int ri, int rg, int hi, int hg, int host_len, int pi, int pg, int path_len, int bi, int bg, int body_len",
+     "returns": "int"
+    },
+    {
+     "name": "git_http_request_cap",
+     "line": 37,
+     "params": "int path_len, int host_len, int body_len",
+     "returns": "int"
+    },
+    {
+     "name": "git_basic_auth",
+     "line": 54,
+     "params": "int ui, int ug, int ulen, int ti, int tg, int tlen, int di, int dg, int doff",
+     "returns": "int"
+    },
+    {
+     "name": "git_auth_byte",
+     "line": 82,
+     "params": "int ui, int ug, int ulen, int ti, int tg, int i",
+     "returns": "int"
+    },
+    {
+     "name": "git_b64_char",
+     "line": 88,
+     "params": "int v",
+     "returns": "int"
+    },
+    {
+     "name": "git_http_receive_info_request",
+     "line": 109,
+     "params": "int ri, int rg, int hi, int hg, int host_len, int pi, int pg, int path_len, int ai, int ag, int alen",
+     "returns": "int"
+    },
+    {
+     "name": "git_http_receive_post_request",
+     "line": 126,
+     "params": "int ri, int rg, int hi, int hg, int host_len, int pi, int pg, int path_len, int ai, int ag, int alen, int bi, int bg, int body_len",
+     "returns": "int"
+    },
+    {
+     "name": "git_http_upload_request",
+     "line": 145,
+     "params": "int ri, int rg, int hi, int hg, int host_len, int pi, int pg, int path_len, int ai, int ag, int alen, int bi, int bg, int body_len",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/git/git_ignore.em",
+   "lines": 158,
+   "functions": [
+    {
+     "name": "git_glob",
+     "line": 19,
+     "params": "int pi, int pg, int po, int pl, int ti, int tg, int to, int tl",
+     "returns": "int"
+    },
+    {
+     "name": "git_ignored",
+     "line": 88,
+     "params": "int ti, int tg, int tlen, int pi, int pg, int poff, int plen",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/git/git_log.em",
+   "lines": 441,
+   "functions": [
+    {
+     "name": "git_log_put",
+     "line": 32,
+     "params": "int di, int dg, int at, local_ref text, int n",
+     "returns": "int"
+    },
+    {
+     "name": "git_put_dec",
+     "line": 42,
+     "params": "int di, int dg, int at, int v, int width",
+     "returns": "int"
+    },
+    {
+     "name": "git_put_weekday",
+     "line": 69,
+     "params": "int di, int dg, int at, int d",
+     "returns": "int"
+    },
+    {
+     "name": "git_put_month",
+     "line": 79,
+     "params": "int di, int dg, int at, int m",
+     "returns": "int"
+    },
+    {
+     "name": "git_fmt_date",
+     "line": 108,
+     "params": "int ts, int tz_sign, int tz_hh, int tz_mm, int di, int dg, int at",
+     "returns": "int"
+    },
+    {
+     "name": "git_epoch_from_wall",
+     "line": 168,
+     "params": "int date, int time",
+     "returns": "int"
+    },
+    {
+     "name": "git_parse_dec",
+     "line": 197,
+     "params": "int gi, int gg, int at, int end, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "git_log_commit",
+     "line": 230,
+     "params": "int si, int sg, int oi, int og, int ooff, int di, int dg, int dat, int dcap, int pi, int pg, local_ref res",
+     "returns": "int"
+    },
+    {
+     "name": "git_log_oneline",
+     "line": 381,
+     "params": "int si, int sg, int oi, int og, int ooff, int di, int dg, int dat, int dcap, int pi, int pg, local_ref res",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/git/git_merge.em",
+   "lines": 733,
+   "functions": [
+    {
+     "name": "git_merge_count_lines",
+     "line": 42,
+     "params": "int bi, int bg, int blen",
+     "returns": "int"
+    },
+    {
+     "name": "git_merge_hunks",
+     "line": 59,
+     "params": "int ai, int ag, int ati, int atg, int a0, int an, int bi, int bg, int bti, int btg, int b0, int bn, int hi, int hg, int hcap",
+     "returns": "int"
+    },
+    {
+     "name": "git_merge_put_seg",
+     "line": 212,
+     "params": "int si, int sg, int at, int mode, int i0, int c0, int i1, int c1, int i2, int c2",
+     "returns": "int"
+    },
+    {
+     "name": "git_merge_same_lines",
+     "line": 224,
+     "params": "int oi, int og, int oti, int otg, int x, int ti, int tg, int tti, int ttg, int y, int n",
+     "returns": "int"
+    },
+    {
+     "name": "git_merge_segments",
+     "line": 247,
+     "params": "int h1i, int h1g, int n1, int h2i, int h2g, int n2, int oi, int og, int oti, int otg, int ti, int tg, int tti, int ttg, int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "git_merge_has_alnum",
+     "line": 393,
+     "params": "int ti, int tg, int tti, int ttg, int from, int n",
+     "returns": "int"
+    },
+    {
+     "name": "git_merge_refine",
+     "line": 425,
+     "params": "int si, int sg, int ns, int di, int dg, int dcap, int oi, int og, int oti, int otg, int ti, int tg, int tti, int ttg, int hi, int hg, int hcap, int alnum",
+     "returns": "int"
+    },
+    {
+     "name": "git_merge_nl",
+     "line": 525,
+     "params": "int oi, int og, int at, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "git_merge_put_lines",
+     "line": 534,
+     "params": "int oi, int og, int at, int cap, int ti, int tg, int tti, int ttg, int from, int n",
+     "returns": "int"
+    },
+    {
+     "name": "git_merge_marker",
+     "line": 546,
+     "params": "int oi, int og, int at, int cap, int ch, int li, int lg, int slot",
+     "returns": "int"
+    },
+    {
+     "name": "git_merge3",
+     "line": 589,
+     "params": "int bi, int bg, int blen, int oi, int og, int olen, int ti, int tg, int tlen, int li, int lg, int style, int alnum, int res_i, int res_g",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/git/git_object.em",
+   "lines": 189,
+   "functions": [
+    {
+     "name": "git_type_name",
+     "line": 28,
+     "params": "int btype, int di, int dg, int doff",
+     "returns": "int"
+    },
+    {
+     "name": "git_put6",
+     "line": 37,
+     "params": "int di, int dg, int doff, int c0, int c1, int c2, int c3, int c4, int c5, int n",
+     "returns": "int"
+    },
+    {
+     "name": "git_object_header",
+     "line": 48,
+     "params": "int btype, int size, int hi, int hg, int hoff",
+     "returns": "int"
+    },
+    {
+     "name": "git_hash_object",
+     "line": 72,
+     "params": "int btype, int ci, int cg, int coff, int size, int oi, int og, int ooff",
+     "returns": "int"
+    },
+    {
+     "name": "git_loose_encode",
+     "line": 97,
+     "params": "int btype, int ci, int cg, int coff, int size, int di, int dg, int doff, int dcap",
+     "returns": "int"
+    },
+    {
+     "name": "git_tree_next",
+     "line": 115,
+     "params": "int ti, int tg, int tlen, int pos, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "git_commit_header",
+     "line": 148,
+     "params": "int ci, int cg, int clen, int from, local_ref key, int klen",
+     "returns": "int"
+    },
+    {
+     "name": "git_commit_message",
+     "line": 175,
+     "params": "int ci, int cg, int clen",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/git/git_pack.em",
+   "lines": 1025,
+   "functions": [
+    {
+     "name": "git_pack_ctx_budget",
+     "line": 106,
+     "params": "local_ref ctx, int wi, int wg, int woff",
+     "returns": "int"
+    },
+    {
+     "name": "git_pack_ctx_table",
+     "line": 113,
+     "params": "local_ref ctx, int pi, int pg, int plen, int ti, int tg, int n",
+     "returns": "int"
+    },
+    {
+     "name": "git_pack_ctx_idx",
+     "line": 126,
+     "params": "local_ref ctx, int pi, int pg, int plen, int xi, int xg, int n",
+     "returns": "int"
+    },
+    {
+     "name": "git_pack_eget",
+     "line": 138,
+     "params": "int ti, int tg, int idx, int field",
+     "returns": "int"
+    },
+    {
+     "name": "git_pack_eput",
+     "line": 142,
+     "params": "int ti, int tg, int idx, int field, int value",
+     "returns": "int"
+    },
+    {
+     "name": "git_pack_obj_header",
+     "line": 165,
+     "params": "int pi, int pg, int plen, int off, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "git_pack_find_offset",
+     "line": 233,
+     "params": "int ti, int tg, int n, int off",
+     "returns": "int"
+    },
+    {
+     "name": "git_pack_cmp20",
+     "line": 248,
+     "params": "int ai, int ag, int aoff, int bi, int bg, int boff",
+     "returns": "int"
+    },
+    {
+     "name": "git_pack_offset_of_id",
+     "line": 264,
+     "params": "local_ref ctx, int gi, int gg, int goff",
+     "returns": "int"
+    },
+    {
+     "name": "git_pack_inflate",
+     "line": 346,
+     "params": "int pi, int pg, int plen, int doff, int size, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "git_pack_materialize",
+     "line": 390,
+     "params": "local_ref ctx, int off, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "git_pack_checksum_ok",
+     "line": 501,
+     "params": "int pi, int pg, int plen",
+     "returns": "int"
+    },
+    {
+     "name": "git_pack_scan",
+     "line": 519,
+     "params": "int pi, int pg, int plen, int ti, int tg, int tcap",
+     "returns": "int"
+    },
+    {
+     "name": "git_pack_base_cmp",
+     "line": 607,
+     "params": "int pi, int pg, int ti, int tg, int a, int b, int mode",
+     "returns": "int"
+    },
+    {
+     "name": "git_pack_base_sift",
+     "line": 619,
+     "params": "int pi, int pg, int ti, int tg, int oi, int og, int root, int end, int mode",
+     "returns": "int"
+    },
+    {
+     "name": "git_pack_base_sort",
+     "line": 640,
+     "params": "int pi, int pg, int ti, int tg, int oi, int og, int cnt, int mode",
+     "returns": "int"
+    },
+    {
+     "name": "git_pack_lower_ofs",
+     "line": 659,
+     "params": "int ti, int tg, int oi, int og, int cnt, int off",
+     "returns": "int"
+    },
+    {
+     "name": "git_pack_lower_ref",
+     "line": 671,
+     "params": "int pi, int pg, int ti, int tg, int oi, int og, int cnt, int gi, int gg, int goff",
+     "returns": "int"
+    },
+    {
+     "name": "git_pack_resolve",
+     "line": 683,
+     "params": "int pi, int pg, int plen, int ti, int tg, int n",
+     "returns": "int"
+    },
+    {
+     "name": "git_pack_id_cmp",
+     "line": 857,
+     "params": "int ti, int tg, int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "git_pack_sort",
+     "line": 872,
+     "params": "int ti, int tg, int n, int oi, int og",
+     "returns": "int"
+    },
+    {
+     "name": "git_pack_idx_size",
+     "line": 943,
+     "params": "int n",
+     "returns": "int"
+    },
+    {
+     "name": "git_pack_build_idx",
+     "line": 949,
+     "params": "int pi, int pg, int plen, int ti, int tg, int n, int xi, int xg",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/git/git_push.em",
+   "lines": 619,
+   "functions": [
+    {
+     "name": "git_commit_tree_id_store",
+     "line": 41,
+     "params": "int si, int sg, int ci, int cg, int coff, int di, int dg, int doff",
+     "returns": "int"
+    },
+    {
+     "name": "git_objs_add_known",
+     "line": 78,
+     "params": "int oi, int og, int btype, int ci, int cg, int coff, int size, int ii, int ig, int ioff",
+     "returns": "int"
+    },
+    {
+     "name": "git_collect_tree",
+     "line": 107,
+     "params": "int si, int sg, int ti, int tg, int toff, int ki, int kg, int ei, int eg, int collect, int oi, int og",
+     "returns": "int"
+    },
+    {
+     "name": "git_collect_objects",
+     "line": 208,
+     "params": "int si, int sg, int ni, int ng, int noff, int has_stop, int pi, int pg, int poff, int oi, int og, local_ref res",
+     "returns": "int"
+    },
+    {
+     "name": "git_count_ahead",
+     "line": 368,
+     "params": "int si, int sg, int ti, int tg, int toff, int bi, int bg, int boff, int limit",
+     "returns": "int"
+    },
+    {
+     "name": "git_rp_adv_find",
+     "line": 422,
+     "params": "int bi, int bg, int len, int ni, int ng, int nlen, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "git_rp_command_add",
+     "line": 490,
+     "params": "int di, int dg, int start, int ohex_i, int ohex_g, int ohex_off, int has_old, int ni, int ng, int noff, int ri, int rg, int rlen, int with_caps, int side_band",
+     "returns": "int"
+    },
+    {
+     "name": "git_rp_command",
+     "line": 520,
+     "params": "int di, int dg, int ohex_i, int ohex_g, int ohex_off, int has_old, int ni, int ng, int noff, int ri, int rg, int rlen, int side_band",
+     "returns": "int"
+    },
+    {
+     "name": "git_rp_report",
+     "line": 538,
+     "params": "int bi, int bg, int len, int sideband, int di, int dg, int dcap, local_ref out",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/git/git_repo.em",
+   "lines": 321,
+   "functions": [
+    {
+     "name": "git_repo_read_object",
+     "line": 44,
+     "params": "local_ref ctx, int gi, int gg, int goff, int want, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "git_commit_tree_id",
+     "line": 58,
+     "params": "local_ref ctx, int ci, int cg, int coff, int di, int dg, int doff",
+     "returns": "int"
+    },
+    {
+     "name": "git_plan_free_frames",
+     "line": 86,
+     "params": "local_ref fr, int depth",
+     "returns": "int"
+    },
+    {
+     "name": "git_plan_entry_name_ok",
+     "line": 109,
+     "params": "int gi, int gg, int s, int n",
+     "returns": "int"
+    },
+    {
+     "name": "git_plan_build",
+     "line": 138,
+     "params": "local_ref ctx, int ri, int rg, int roff, int ti, int tg, int tcap, int qi, int qg, int qcap, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "git_index_size",
+     "line": 247,
+     "params": "int ti, int tg, int n",
+     "returns": "int"
+    },
+    {
+     "name": "git_index_build",
+     "line": 261,
+     "params": "int ti, int tg, int n, int qi, int qg, int oi, int og",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/git/git_store.em",
+   "lines": 230,
+   "functions": [
+    {
+     "name": "git_store_alloc",
+     "line": 33,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "git_store_count",
+     "line": 47,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "git_store_add",
+     "line": 52,
+     "params": "int si, int sg, int pi, int pg, int plen, int xi, int xg",
+     "returns": "int"
+    },
+    {
+     "name": "git_store_ctx",
+     "line": 74,
+     "params": "int si, int sg, int k, local_ref ctx",
+     "returns": "int"
+    },
+    {
+     "name": "git_store_find",
+     "line": 82,
+     "params": "int si, int sg, int gi, int gg, int goff, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "git_store_read",
+     "line": 102,
+     "params": "int si, int sg, int gi, int gg, int goff, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "git_store_read_typed",
+     "line": 111,
+     "params": "int si, int sg, int gi, int gg, int goff, int want, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "git_plan_build_store",
+     "line": 122,
+     "params": "int si, int sg, int ri, int rg, int roff, int ti, int tg, int tcap, int qi, int qg, int qcap, local_ref out",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/git/git_treemerge.em",
+   "lines": 436,
+   "functions": [
+    {
+     "name": "git_tm_next",
+     "line": 39,
+     "params": "int ti, int tg, int n, int i",
+     "returns": "int"
+    },
+    {
+     "name": "git_tm_binary",
+     "line": 49,
+     "params": "int bi, int bg, int blen",
+     "returns": "int"
+    },
+    {
+     "name": "git_tm_find_id",
+     "line": 61,
+     "params": "int ti, int tg, int n, int ii, int ig, int ioff",
+     "returns": "int"
+    },
+    {
+     "name": "git_tm_conflict",
+     "line": 73,
+     "params": "int ci, int cg, int cn, int poff, int plen, int kind, int has_ours, int oti, int otg, int oe",
+     "returns": "int"
+    },
+    {
+     "name": "git_tree_merge",
+     "line": 101,
+     "params": "int si, int sg, int bti, int btg, int bn, int bqi, int bqg, int oti, int otg, int on, int oqi, int oqg, int tti, int ttg, int tn, int tqi, int tqg, int rti, int rtg, int rcap, int rqi, int rqg, int rqcap, int oi, int og, int ci, int cg, int ccap, int li, int lg, local_ref res",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/git/git_util.em",
+   "lines": 172,
+   "functions": [
+    {
+     "name": "git_hex_digit",
+     "line": 21,
+     "params": "int v",
+     "returns": "int"
+    },
+    {
+     "name": "git_hex_encode",
+     "line": 27,
+     "params": "int si, int sg, int soff, int n, int di, int dg, int doff",
+     "returns": "int"
+    },
+    {
+     "name": "git_hex_val",
+     "line": 41,
+     "params": "int c",
+     "returns": "int"
+    },
+    {
+     "name": "git_hex_decode",
+     "line": 48,
+     "params": "int hi, int hg, int hoff, int n, int oi, int og, int ooff",
+     "returns": "int"
+    },
+    {
+     "name": "git_hex_ok",
+     "line": 66,
+     "params": "int c",
+     "returns": "int"
+    },
+    {
+     "name": "git_bytes_equal",
+     "line": 86,
+     "params": "int ai, int ag, int aoff, int bi, int bg, int boff, int n",
+     "returns": "int"
+    },
+    {
+     "name": "git_copy",
+     "line": 96,
+     "params": "int si, int sg, int soff, int di, int dg, int doff, int n",
+     "returns": "int"
+    },
+    {
+     "name": "git_load_be32",
+     "line": 106,
+     "params": "int gi, int gg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "git_store_be32",
+     "line": 114,
+     "params": "int gi, int gg, int off, int v",
+     "returns": "int"
+    },
+    {
+     "name": "git_crc32_table",
+     "line": 137,
+     "params": "local_ref t",
+     "returns": "int"
+    },
+    {
+     "name": "git_crc32_update",
+     "line": 159,
+     "params": "local_ref t, int crc, int gi, int gg, int goff, int n",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/git/git_write.em",
+   "lines": 624,
+   "functions": [
+    {
+     "name": "git_index_parse",
+     "line": 42,
+     "params": "int xi, int xg, int xlen, int ti, int tg, int tcap, int qi, int qg, int qcap, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "git_path_cmp",
+     "line": 120,
+     "params": "int ai, int ag, int aoff, int alen, int bi, int bg, int boff, int blen",
+     "returns": "int"
+    },
+    {
+     "name": "git_plan_upsert",
+     "line": 144,
+     "params": "int ti, int tg, int n, int tcap, int qi, int qg, int qlen, int qcap, int pi, int pg, int poff, int plen, int mode, int ii, int ig, int ioff, int size, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "git_plan_find",
+     "line": 201,
+     "params": "int ti, int tg, int n, int qi, int qg, int pi, int pg, int poff, int plen",
+     "returns": "int"
+    },
+    {
+     "name": "git_objs_alloc",
+     "line": 233,
+     "params": "int cap, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "git_objs_count",
+     "line": 246,
+     "params": "int oi, int og",
+     "returns": "int"
+    },
+    {
+     "name": "git_objs_add",
+     "line": 252,
+     "params": "int oi, int og, int btype, int ci, int cg, int coff, int size, int di, int dg, int doff",
+     "returns": "int"
+    },
+    {
+     "name": "git_objs_next",
+     "line": 267,
+     "params": "int oi, int og, int pos, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "git_tree_put",
+     "line": 298,
+     "params": "int bi, int bg, int at, int mode, int ni, int ng, int noff, int nlen, int ii, int ig, int ioff",
+     "returns": "int"
+    },
+    {
+     "name": "git_tree_write",
+     "line": 328,
+     "params": "int ti, int tg, int n, int qi, int qg, int qlen, int oi, int og, int ri, int rg, int roff",
+     "returns": "int"
+    },
+    {
+     "name": "git_commit_build",
+     "line": 468,
+     "params": "int ti, int tg, int toff, int has_parent, int pi, int pg, int poff, int ni, int ng, int nlen, int ts, int tz_sign, int tz_hh, int tz_mm, int mi, int mg, int mlen, int di, int dg, int doff",
+     "returns": "int"
+    },
+    {
+     "name": "git_commit_build2",
+     "line": 473,
+     "params": "int ti, int tg, int toff, int has_parent, int pi, int pg, int poff, int has_parent2, int p2i, int p2g, int p2off, int ni, int ng, int nlen, int ts, int tz_sign, int tz_hh, int tz_mm, int mi, int mg, int mlen, int di, int dg, int doff",
+     "returns": "int"
+    },
+    {
+     "name": "git_pack_write",
+     "line": 528,
+     "params": "int oi, int og, int pi, int pg, int pcap",
+     "returns": "int"
+    },
+    {
+     "name": "git_objs_to_pack",
+     "line": 589,
+     "params": "int oi, int og, local_ref res, int ni, int ng, int noff",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/git/pkt.em",
+   "lines": 505,
+   "functions": [
+    {
+     "name": "git_pkt_next",
+     "line": 39,
+     "params": "int bi, int bg, int len, int pos, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "git_pkt_put_len",
+     "line": 79,
+     "params": "int di, int dg, int off, int payload",
+     "returns": "int"
+    },
+    {
+     "name": "git_pkt_put_text",
+     "line": 89,
+     "params": "int di, int dg, int off, local_ref text, int n",
+     "returns": "int"
+    },
+    {
+     "name": "git_pkt_put_flush",
+     "line": 99,
+     "params": "int di, int dg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "git_pkt_put_delim",
+     "line": 107,
+     "params": "int di, int dg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "git_pkt_put_id",
+     "line": 116,
+     "params": "int di, int dg, int off, int is_want, int ii, int ig, int ioff",
+     "returns": "int"
+    },
+    {
+     "name": "git_v2_build_ls_refs",
+     "line": 152,
+     "params": "int di, int dg",
+     "returns": "int"
+    },
+    {
+     "name": "git_v2_fetch_request_size",
+     "line": 174,
+     "params": "int n_wants, int n_haves, int done",
+     "returns": "int"
+    },
+    {
+     "name": "git_v2_build_fetch_cap",
+     "line": 188,
+     "params": "int di, int dg, int dcap, int wi, int wg, int n_wants, int hi, int hg, int n_haves, int done",
+     "returns": "int"
+    },
+    {
+     "name": "git_v2_build_fetch",
+     "line": 214,
+     "params": "int di, int dg, int wi, int wg, int n_wants, int hi, int hg, int n_haves, int done",
+     "returns": "int"
+    },
+    {
+     "name": "git_pkt_starts_with",
+     "line": 231,
+     "params": "int bi, int bg, int off, int n, local_ref key, int klen",
+     "returns": "int"
+    },
+    {
+     "name": "git_v2_caps_ok",
+     "line": 243,
+     "params": "int bi, int bg, int len",
+     "returns": "int"
+    },
+    {
+     "name": "git_v2_ls_refs_next",
+     "line": 280,
+     "params": "int bi, int bg, int len, int pos, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "git_v2_fetch_pack",
+     "line": 346,
+     "params": "int bi, int bg, int len, int pi, int pg, int pcap, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "git_v2_build_fetch_depth",
+     "line": 404,
+     "params": "int di, int dg, int wi, int wg, int n_wants, int hi, int hg, int n_haves, int done, int depth",
+     "returns": "int"
+    },
+    {
+     "name": "git_v2_shallow_ids",
+     "line": 452,
+     "params": "int bi, int bg, int len, int oi, int og, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "git_pkt_put_dec_text",
+     "line": 488,
+     "params": "int di, int dg, int at, int v",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/git/zlib.em",
+   "lines": 681,
+   "functions": [
+    {
+     "name": "zlib_pow2",
+     "line": 59,
+     "params": "int n",
+     "returns": "int"
+    },
+    {
+     "name": "zlib_shr",
+     "line": 71,
+     "params": "int v, int n",
+     "returns": "int"
+    },
+    {
+     "name": "zlib_bits",
+     "line": 77,
+     "params": "local_ref st, int si, int sg, int soff, int need",
+     "returns": "int"
+    },
+    {
+     "name": "zlib_construct",
+     "line": 121,
+     "params": "local_ref count, local_ref symbol, local_ref lengths, int n",
+     "returns": "int"
+    },
+    {
+     "name": "zlib_decode",
+     "line": 164,
+     "params": "local_ref st, int si, int sg, int soff, local_ref count, local_ref symbol",
+     "returns": "int"
+    },
+    {
+     "name": "zlib_fill_tables",
+     "line": 226,
+     "params": "local_ref lbase, local_ref lext, local_ref dbase, local_ref dext",
+     "returns": "int"
+    },
+    {
+     "name": "zlib_codes",
+     "line": 263,
+     "params": "local_ref st, int si, int sg, int soff, int di, int dg, int doff, local_ref lcount, local_ref lsym, local_ref dcount, local_ref dsym, local_ref lbase, local_ref lext, local_ref dbase, local_ref dext",
+     "returns": "int"
+    },
+    {
+     "name": "zlib_stored",
+     "line": 316,
+     "params": "local_ref st, int si, int sg, int soff, int di, int dg, int doff",
+     "returns": "int"
+    },
+    {
+     "name": "zlib_fixed_tables",
+     "line": 344,
+     "params": "local_ref lcount, local_ref lsym, local_ref dcount, local_ref dsym",
+     "returns": "int"
+    },
+    {
+     "name": "zlib_fixed",
+     "line": 359,
+     "params": "local_ref st, int si, int sg, int soff, int di, int dg, int doff, local_ref lcount, local_ref lsym, local_ref dcount, local_ref dsym, local_ref lbase, local_ref lext, local_ref dbase, local_ref dext",
+     "returns": "int"
+    },
+    {
+     "name": "zlib_dynamic",
+     "line": 379,
+     "params": "local_ref st, int si, int sg, int soff, int di, int dg, int doff, local_ref lcount, local_ref lsym, local_ref dcount, local_ref dsym, local_ref lbase, local_ref lext, local_ref dbase, local_ref dext",
+     "returns": "int"
+    },
+    {
+     "name": "zlib_adler32",
+     "line": 477,
+     "params": "int gi, int gg, int goff, int n, local_ref ab",
+     "returns": "int"
+    },
+    {
+     "name": "zlib_inflate_blocks",
+     "line": 510,
+     "params": "local_ref st, int si, int sg, int soff, int di, int dg, int doff",
+     "returns": "int"
+    },
+    {
+     "name": "zlib_inflate_init",
+     "line": 548,
+     "params": "local_ref st, int slen, int dcap, local_ref result",
+     "returns": "int"
+    },
+    {
+     "name": "zlib_inflate",
+     "line": 576,
+     "params": "int si, int sg, int soff, int slen, int di, int dg, int doff, int dcap, local_ref result",
+     "returns": "int"
+    },
+    {
+     "name": "zlib_inflate_raw",
+     "line": 617,
+     "params": "int si, int sg, int soff, int slen, int di, int dg, int doff, int dcap, local_ref result",
+     "returns": "int"
+    },
+    {
+     "name": "zlib_deflate_stored",
+     "line": 643,
+     "params": "int si, int sg, int soff, int slen, int di, int dg, int doff, int dcap",
+     "returns": "int"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,621 @@
+{
+ "kernel": "elara.os.io_chipset.block",
+ "entry": "elara-os/epa/io/block/block_io_authority.e",
+ "kernelAt": "elara-os/epa/io/block/block_io_authority.e:1201",
+ "images": [
+  "firmware",
+  "kernel"
+ ],
+ "files": 3,
+ "lines": 3864,
+ "builtFrom": [
+  "std/common"
+ ],
+ "workers": [
+  {
+   "name": "block_io_read_result_ingress",
+   "id": 1,
+   "accepts": [
+    "BlockIoReadResult"
+   ],
+   "at": "elara-os/epa/io/block/block_io_authority.e:1261"
+  },
+  {
+   "name": "register_block_device",
+   "id": 2,
+   "accepts": [
+    "BlockDeviceRegistration"
+   ],
+   "at": "elara-os/epa/io/block/block_io_authority.e:1291"
+  },
+  {
+   "name": "block_io_ingress",
+   "id": 3,
+   "accepts": [
+    "BlockIoRequest"
+   ],
+   "at": "elara-os/epa/io/block/block_io_authority.e:1324"
+  },
+  {
+   "name": "block_io_patch_ingress",
+   "id": 4,
+   "accepts": [
+    "BlockIoPatchRequest",
+    "BlockIoReadResult",
+    "BlockOverlayPurgeRequest"
+   ],
+   "at": "elara-os/epa/io/block/block_io_authority.e:1512",
+   "mailbox": 1024
+  },
+  {
+   "name": "block_io_payload_patch_ingress",
+   "id": 5,
+   "accepts": [
+    "BlockIoPayloadPatchRequest"
+   ],
+   "at": "elara-os/epa/io/block/block_io_authority.e:1906"
+  },
+  {
+   "name": "block_io_payload_patch_egress",
+   "id": 6,
+   "accepts": [
+    "BlockIoPayloadPatchHostRequest"
+   ],
+   "at": "elara-os/epa/io/block/block_io_authority.e:2104",
+   "mailbox": 1024
+  },
+  {
+   "name": "block_io_read_forward_ingress",
+   "id": 7,
+   "accepts": [
+    "BlockIoReadResult"
+   ],
+   "at": "elara-os/epa/io/block/block_io_authority.e:2126"
+  }
+ ],
+ "types": {
+  "BlockDeviceRegistration": {
+   "fields": [
+    {
+     "name": "drive_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "block_size",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "block_count",
+     "type": "int"
+    },
+    {
+     "name": "block_count_hi",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/block/storage_protocol.em:17"
+  },
+  "BlockIoPatchRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 4
+    },
+    {
+     "name": "drive_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "lba",
+     "type": "int"
+    },
+    {
+     "name": "lba_count",
+     "type": "int",
+     "min": 0,
+     "max": 8192
+    },
+    {
+     "name": "phase",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "target_inode",
+     "type": "int"
+    },
+    {
+     "name": "patch_offset",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "patch_value",
+     "type": "int"
+    },
+    {
+     "name": "patch_len",
+     "type": "int",
+     "min": 0,
+     "max": 4
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "lba_hi",
+     "type": "int"
+    },
+    {
+     "name": "reserved",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/block/storage_protocol.em:894"
+  },
+  "BlockIoPayloadPatchHostRequest": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 7253218,
+     "max": 7253218
+    },
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 5,
+     "max": 5
+    },
+    {
+     "name": "drive_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "lba",
+     "type": "int"
+    },
+    {
+     "name": "lba_count",
+     "type": "int",
+     "min": 1,
+     "max": 8192
+    },
+    {
+     "name": "phase",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "target_inode",
+     "type": "int"
+    },
+    {
+     "name": "patch_offset",
+     "type": "int",
+     "min": 0,
+     "max": 511
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 512
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "lba_hi",
+     "type": "int"
+    },
+    {
+     "name": "orig_lba",
+     "type": "int"
+    },
+    {
+     "name": "orig_lba_hi",
+     "type": "int"
+    },
+    {
+     "name": "orig_drive_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "payload",
+     "type": "byte[512]"
+    }
+   ],
+   "at": "elara-os/epa/io/block/storage_protocol.em:1124"
+  },
+  "BlockIoPayloadPatchRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 5,
+     "max": 5
+    },
+    {
+     "name": "drive_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "lba",
+     "type": "int"
+    },
+    {
+     "name": "lba_count",
+     "type": "int",
+     "min": 1,
+     "max": 8192
+    },
+    {
+     "name": "phase",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "target_inode",
+     "type": "int"
+    },
+    {
+     "name": "patch_offset",
+     "type": "int",
+     "min": 0,
+     "max": 511
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 512
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "lba_hi",
+     "type": "int"
+    },
+    {
+     "name": "payload",
+     "type": "byte[512]"
+    }
+   ],
+   "at": "elara-os/epa/io/block/storage_protocol.em:1012"
+  },
+  "BlockIoReadResult": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 5
+    },
+    {
+     "name": "drive_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "lba",
+     "type": "int"
+    },
+    {
+     "name": "block_count",
+     "type": "int",
+     "min": 0,
+     "max": 8192
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 4194304
+    },
+    {
+     "name": "phase",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "target_inode",
+     "type": "int"
+    },
+    {
+     "name": "block_size",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "inode_table_block",
+     "type": "int"
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "arg2",
+     "type": "int"
+    },
+    {
+     "name": "payload",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/io/block/storage_protocol.em:226"
+  },
+  "BlockIoRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 3
+    },
+    {
+     "name": "drive_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "lba",
+     "type": "int"
+    },
+    {
+     "name": "block_count",
+     "type": "int",
+     "min": 1,
+     "max": 8192
+    },
+    {
+     "name": "phase",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "target_inode",
+     "type": "int"
+    },
+    {
+     "name": "block_size",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "inode_table_block",
+     "type": "int"
+    },
+    {
+     "name": "inode_table_block_hi",
+     "type": "int"
+    },
+    {
+     "name": "lba_hi",
+     "type": "int"
+    },
+    {
+     "name": "route_session",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/block/storage_protocol.em:77"
+  },
+  "BlockOverlayPurgeRequest": {
+   "fields": [
+    {
+     "name": "drive_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "lba",
+     "type": "int"
+    },
+    {
+     "name": "sectors",
+     "type": "int",
+     "min": 0,
+     "max": 8192
+    },
+    {
+     "name": "done",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    }
+   ],
+   "at": "elara-os/epa/io/block/storage_protocol.em:187"
+  }
+ },
+ "acl": [
+  {
+   "from": "elara.os.host",
+   "worker": "block_io_read_result_ingress"
+  },
+  {
+   "from": "elara.os.host",
+   "worker": "register_block_device"
+  },
+  {
+   "from": "elara.os.boot",
+   "worker": "register_block_device"
+  },
+  {
+   "from": "elara.os.entry",
+   "worker": "register_block_device"
+  },
+  {
+   "from": "elara.os.ext4_driver",
+   "worker": "block_io_ingress"
+  },
+  {
+   "from": "elara.os.ext4_driver",
+   "worker": "block_io_patch_ingress"
+  },
+  {
+   "from": "elara.os.ext4_driver",
+   "worker": "block_io_payload_patch_ingress"
+  },
+  {
+   "from": "elara.os.io_chipset.block",
+   "worker": "block_io_payload_patch_egress"
+  },
+  {
+   "from": "elara.os.io_chipset.block",
+   "worker": "block_io_patch_ingress"
+  },
+  {
+   "from": "elara.os.filesystem",
+   "worker": "block_io_ingress"
+  }
+ ],
+ "gsm": [
+  {
+   "key": "elara.block.overlay",
+   "who": "elara.os.ext4_driver.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.block.overlay.index",
+   "who": "elara.os.io_chipset.block.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.block.overlay.retired",
+   "who": "elara.os.io_chipset.block.*",
+   "mode": "r"
+  }
+ ],
+ "gsmReads": [
+  "elara.block.overlay",
+  "elara.block.overlay.index",
+  "elara.block.overlay.retired",
+  "elara.gpt.partition.0",
+  "elara.gpt.partition.1",
+  "elara.gpt.partition.2",
+  "elara.gpt.partition.3",
+  "elara.gpt.partition.4",
+  "elara.gpt.partition.5",
+  "elara.gpt.partition.6",
+  "elara.gpt.partition.7"
+ ],
+ "sends": {
+  "elara.os.boot": [
+   {
+    "worker": "boot_kernel_block_read_result_ingress",
+    "type": "BlockIoReadResultForwardHeader",
+    "at": [
+     "elara-os/epa/io/block/block_io_authority.e:2153"
+    ]
+   },
+   {
+    "worker": "boot_kernel_read_result_ingress",
+    "type": "BlockIoReadResultForwardHeader",
+    "at": [
+     "elara-os/epa/io/block/block_io_authority.e:1135",
+     "elara-os/epa/io/block/block_io_authority.e:2162"
+    ]
+   }
+  ],
+  "elara.os.ext4_driver": [
+   {
+    "worker": "ext4_journal_commit_ingress",
+    "type": "Ext4JournalCommitRequest",
+    "at": [
+     "elara-os/epa/io/block/block_io_authority.e:700"
+    ]
+   },
+   {
+    "worker": "ext4_journal_dirty_list_ingress",
+    "type": "Ext4JournalDirtyList",
+    "at": [
+     "elara-os/epa/io/block/block_io_authority.e:1672"
+    ]
+   },
+   {
+    "worker": "filesystem_block_read_result_ingress",
+    "type": "BlockIoReadResultForwardHeader",
+    "at": [
+     "elara-os/epa/io/block/block_io_authority.e:1138",
+     "elara-os/epa/io/block/block_io_authority.e:2165"
+    ]
+   },
+   {
+    "worker": "filesystem_diagnostic_result_ingress",
+    "type": "BlockIoReadResultForwardHeader",
+    "at": [
+     "elara-os/epa/io/block/block_io_authority.e:1129",
+     "elara-os/epa/io/block/block_io_authority.e:2156"
+    ]
+   },
+   {
+    "worker": "filesystem_kernel_result_ingress",
+    "type": "BlockIoReadResultForwardHeader",
+    "at": [
+     "elara-os/epa/io/block/block_io_authority.e:1132",
+     "elara-os/epa/io/block/block_io_authority.e:2159"
+    ]
+   }
+  ],
+  "elara.os.io_chipset.block": [
+   {
+    "worker": "block_io_patch_ingress",
+    "type": "BlockIoPatchRequest",
+    "at": [
+     "elara-os/epa/io/block/block_io_authority.e:1461",
+     "elara-os/epa/io/block/block_io_authority.e:1944"
+    ]
+   },
+   {
+    "worker": "block_io_payload_patch_egress",
+    "type": "BlockIoPayloadPatchHostRequest",
+    "at": [
+     "elara-os/epa/io/block/block_io_authority.e:2073"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 0,
+ "replies": []
+}

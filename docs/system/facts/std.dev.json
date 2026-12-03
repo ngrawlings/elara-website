@@ -1,0 +1,327 @@
+{
+ "library": "std/dev",
+ "entry": "libElaraParallelAssembly/e/stdlib/dev",
+ "functionCount": 2539,
+ "files": [
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/assembler/asm_table.em",
+   "lines": 1693,
+   "count": 27
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/assembler/assembler.em",
+   "lines": 2100,
+   "count": 92
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/builder/exec.em",
+   "lines": 2238,
+   "count": 87
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/builder/fresh.em",
+   "lines": 737,
+   "count": 24
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/builder/i18n.em",
+   "lines": 1887,
+   "count": 51
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/builder/model.em",
+   "lines": 627,
+   "count": 24
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/builder/paths.em",
+   "lines": 165,
+   "count": 8
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/builder/plan.em",
+   "lines": 1248,
+   "count": 27
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/builder/pyval.em",
+   "lines": 741,
+   "count": 26
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/builder/toolcheck.em",
+   "lines": 195,
+   "count": 7
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/bundle/binref.em",
+   "lines": 784,
+   "count": 22
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/bundle/binref_table.em",
+   "lines": 874,
+   "count": 11
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/bundle/bytes.em",
+   "lines": 261,
+   "count": 18
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/bundle/dirs.em",
+   "lines": 278,
+   "count": 9
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/bundle/elxpe.em",
+   "lines": 907,
+   "count": 35
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/bundle/flat.em",
+   "lines": 302,
+   "count": 12
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/bundle/pipeline.em",
+   "lines": 679,
+   "count": 20
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/bundle/sign.em",
+   "lines": 187,
+   "count": 6
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/cli/argv.em",
+   "lines": 225,
+   "count": 5
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/cli/builder_cli.em",
+   "lines": 2219,
+   "count": 81
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/cli/cancel.em",
+   "lines": 85,
+   "count": 7
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/cli/ccrender.em",
+   "lines": 191,
+   "count": 2
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/cli/common.em",
+   "lines": 129,
+   "count": 12
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/cli/e2epa_cli.em",
+   "lines": 1294,
+   "count": 37
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/cli/e2epabin_cli.em",
+   "lines": 1184,
+   "count": 41
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/cli/e2epabin_run.em",
+   "lines": 1989,
+   "count": 58
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/cli/fileio.em",
+   "lines": 529,
+   "count": 21
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/cli/mockfs.em",
+   "lines": 708,
+   "count": 32
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/cli/warnings.em",
+   "lines": 337,
+   "count": 6
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/compiler/ast_arena.em",
+   "lines": 538,
+   "count": 21
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/compiler/at_check.em",
+   "lines": 271,
+   "count": 8
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/compiler/at_full_core_names.em",
+   "lines": 119,
+   "count": 1
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/compiler/audit.em",
+   "lines": 1387,
+   "count": 41
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/compiler/audit_text.em",
+   "lines": 441,
+   "count": 18
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/compiler/binref_xindex.em",
+   "lines": 784,
+   "count": 16
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/compiler/build_protocol.em",
+   "lines": 386,
+   "count": 0
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/compiler/byte_buffer.em",
+   "lines": 656,
+   "count": 27
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/compiler/c_strtof.em",
+   "lines": 867,
+   "count": 21
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/compiler/compile.em",
+   "lines": 2382,
+   "count": 70
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/compiler/cpp_text.em",
+   "lines": 3075,
+   "count": 137
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/compiler/emit_epa.em",
+   "lines": 29728,
+   "count": 453
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/compiler/epamap.em",
+   "lines": 906,
+   "count": 18
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/compiler/inline.em",
+   "lines": 2596,
+   "count": 46
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/compiler/lexer.em",
+   "lines": 1028,
+   "count": 22
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/compiler/line_map.em",
+   "lines": 109,
+   "count": 9
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/compiler/loader.em",
+   "lines": 1146,
+   "count": 45
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/compiler/lower.em",
+   "lines": 2605,
+   "count": 103
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/compiler/options.em",
+   "lines": 130,
+   "count": 7
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/compiler/parser_expression.em",
+   "lines": 906,
+   "count": 24
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/compiler/parser_program.em",
+   "lines": 1792,
+   "count": 28
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/compiler/parser_statement.em",
+   "lines": 1521,
+   "count": 38
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/compiler/peephole.em",
+   "lines": 5097,
+   "count": 81
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/compiler/preprocess_directives.em",
+   "lines": 2285,
+   "count": 40
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/compiler/preprocess_text.em",
+   "lines": 583,
+   "count": 10
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/compiler/semantic.em",
+   "lines": 16600,
+   "count": 256
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/compiler/semantic_text.em",
+   "lines": 2085,
+   "count": 18
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/compiler/stmt_walk.em",
+   "lines": 257,
+   "count": 7
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/compiler/symbol_table.em",
+   "lines": 635,
+   "count": 25
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/ui/ui_catalog.em",
+   "lines": 408,
+   "count": 6
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/ui/ui_colour.em",
+   "lines": 133,
+   "count": 16
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/ui/ui_colour_control.em",
+   "lines": 324,
+   "count": 14
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/ui/ui_core.em",
+   "lines": 1531,
+   "count": 95
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/ui/ui_icons.em",
+   "lines": 51,
+   "count": 0
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/dev/ui/ui_layout.em",
+   "lines": 214,
+   "count": 10
+  }
+ ]
+}

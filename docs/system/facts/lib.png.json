@@ -1,0 +1,108 @@
+{
+ "library": "lib/png",
+ "entry": "elara-os/epa/lib/png",
+ "functionCount": 15,
+ "files": [
+  {
+   "file": "elara-os/epa/lib/png/png_decode.em",
+   "lines": 599,
+   "functions": [
+    {
+     "name": "pngd_u8",
+     "line": 77,
+     "params": "int i, int g, int off",
+     "returns": "int"
+    },
+    {
+     "name": "pngd_be32",
+     "line": 81,
+     "params": "int i, int g, int off",
+     "returns": "int"
+    },
+    {
+     "name": "pngd_be16",
+     "line": 85,
+     "params": "int i, int g, int off",
+     "returns": "int"
+    },
+    {
+     "name": "pngd_pass_x0",
+     "line": 110,
+     "params": "int p",
+     "returns": "int"
+    },
+    {
+     "name": "pngd_pass_y0",
+     "line": 118,
+     "params": "int p",
+     "returns": "int"
+    },
+    {
+     "name": "pngd_pass_dx",
+     "line": 125,
+     "params": "int p",
+     "returns": "int"
+    },
+    {
+     "name": "pngd_pass_dy",
+     "line": 132,
+     "params": "int p",
+     "returns": "int"
+    },
+    {
+     "name": "pngd_pass_count",
+     "line": 140,
+     "params": "int n, int s, int d",
+     "returns": "int"
+    },
+    {
+     "name": "pngd_row_bytes",
+     "line": 146,
+     "params": "int w, int bpp_bits",
+     "returns": "int"
+    },
+    {
+     "name": "pngd_paeth",
+     "line": 165,
+     "params": "int a, int b, int c",
+     "returns": "int"
+    },
+    {
+     "name": "pngd_unfilter",
+     "line": 180,
+     "params": "int ri, int rg, int off, int rb, int h, int bpp",
+     "returns": "int"
+    },
+    {
+     "name": "pngd_sample",
+     "line": 235,
+     "params": "int ri, int rg, int row, int k, int depth",
+     "returns": "int"
+    },
+    {
+     "name": "pngd_to8",
+     "line": 248,
+     "params": "int v, int depth",
+     "returns": "int"
+    },
+    {
+     "name": "pngd_expand",
+     "line": 271,
+     "params": "int ri, int rg, int off, int rb, int pw, int ph, int pass, int interlaced, local_ref hd, local_ref pal, int oi, int og",
+     "returns": "int"
+    },
+    {
+     "name": "pngd_decode",
+     "line": 372,
+     "params": "int si, int sg, int slen, int max_pixels, local_ref result",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/png/png_protocol.em",
+   "lines": 597,
+   "functions": []
+  }
+ ]
+}

@@ -1,0 +1,307 @@
+{
+ "library": "lib/ljson",
+ "entry": "elara-os/epa/lib/ljson",
+ "functionCount": 49,
+ "files": [
+  {
+   "file": "elara-os/epa/lib/ljson/ljson.em",
+   "lines": 1426,
+   "functions": [
+    {
+     "name": "ljson_ph",
+     "line": 53,
+     "params": "int hi0, int lo0, int delta",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_pl",
+     "line": 59,
+     "params": "int lo0, int delta",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_get",
+     "line": 167,
+     "params": "int ci, int cg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_set",
+     "line": 171,
+     "params": "int ci, int cg, int off, int value",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_create",
+     "line": 181,
+     "params": "int max_depth, int stride_log2, local_ref out_ctx",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_free",
+     "line": 247,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_path_add",
+     "line": 269,
+     "params": "int ci, int cg, int key_len, int w0, int w1, int w2, int w3",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_set_capture",
+     "line": 287,
+     "params": "int ci, int cg, int mode, int buf_idx, int buf_gen, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_set_return",
+     "line": 297,
+     "params": "int ci, int cg, int mode, int stop_at",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_set_index",
+     "line": 303,
+     "params": "int ci, int cg, int enabled",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_set_lines",
+     "line": 314,
+     "params": "int ci, int cg, int enabled",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_begin",
+     "line": 331,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_idx_append",
+     "line": 379,
+     "params": "int ci, int cg, int hi, int lo",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_elem_begin",
+     "line": 427,
+     "params": "int ci, int cg, int ahi, int alo",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_elem_end",
+     "line": 454,
+     "params": "int ci, int cg, int ahi, int alo",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_cap_copy",
+     "line": 480,
+     "params": "int ci, int cg, int bi, int bg, int from, int to",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_key_matches",
+     "line": 508,
+     "params": "int ci, int cg, int depth",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_feed",
+     "line": 553,
+     "params": "int ci, int cg, int bi, int bg, int off, int len",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_finish",
+     "line": 956,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_consumed",
+     "line": 1002,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_error_code",
+     "line": 1003,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_error_hi",
+     "line": 1004,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_error_lo",
+     "line": 1005,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_pos_hi",
+     "line": 1006,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_pos_lo",
+     "line": 1007,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_count",
+     "line": 1009,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_elem_index",
+     "line": 1010,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_elem_start_hi",
+     "line": 1011,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_elem_start_lo",
+     "line": 1012,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_elem_end_hi",
+     "line": 1013,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_elem_end_lo",
+     "line": 1014,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_capture_len",
+     "line": 1015,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_capture_overflow",
+     "line": 1016,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_array_start_hi",
+     "line": 1017,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_array_start_lo",
+     "line": 1018,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_array_end_hi",
+     "line": 1019,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_array_end_lo",
+     "line": 1020,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_index_count",
+     "line": 1021,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_elem_len",
+     "line": 1025,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_index_pos_hi",
+     "line": 1052,
+     "params": "int ci, int cg, int checkpoint",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_index_pos_lo",
+     "line": 1056,
+     "params": "int ci, int cg, int checkpoint",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_seek",
+     "line": 1067,
+     "params": "int ci, int cg, int target",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_skip_ws",
+     "line": 1130,
+     "params": "int bi, int bg, int len, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_skip_string",
+     "line": 1148,
+     "params": "int bi, int bg, int len, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_skip_value",
+     "line": 1172,
+     "params": "int bi, int bg, int len, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_member_find_at",
+     "line": 1226,
+     "params": "int bi, int bg, int base, int len, int key_len, int w0, int w1, int w2, int w3, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_member_find",
+     "line": 1295,
+     "params": "int bi, int bg, int len, int key_len, int w0, int w1, int w2, int w3, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_value_int",
+     "line": 1311,
+     "params": "int bi, int bg, int start, int end",
+     "returns": "int"
+    },
+    {
+     "name": "ljson_string_decode",
+     "line": 1358,
+     "params": "int bi, int bg, int start, int end, local_ref out, int out_off, int max",
+     "returns": "int"
+    }
+   ]
+  }
+ ]
+}

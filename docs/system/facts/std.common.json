@@ -1,0 +1,2357 @@
+{
+ "library": "std/common",
+ "entry": "libElaraParallelAssembly/e/stdlib/common",
+ "functionCount": 368,
+ "files": [
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/common/bitmap.em",
+   "lines": 334,
+   "functions": [
+    {
+     "name": "rgba",
+     "line": 14,
+     "params": "int r, int g, int b, int a",
+     "returns": "int"
+    },
+    {
+     "name": "rgba_r",
+     "line": 46,
+     "params": "int color",
+     "returns": "int"
+    },
+    {
+     "name": "rgba_g",
+     "line": 53,
+     "params": "int color",
+     "returns": "int"
+    },
+    {
+     "name": "rgba_b",
+     "line": 57,
+     "params": "int color",
+     "returns": "int"
+    },
+    {
+     "name": "rgba_a",
+     "line": 61,
+     "params": "int color",
+     "returns": "int"
+    },
+    {
+     "name": "bitmap_required_bytes",
+     "line": 65,
+     "params": "int width, int height",
+     "returns": "int"
+    },
+    {
+     "name": "bitmap_pixel_offset",
+     "line": 69,
+     "params": "int bitmap_off, int width, int x, int y",
+     "returns": "int"
+    },
+    {
+     "name": "bitmap_get_pixel",
+     "line": 73,
+     "params": "int bitmap_off, int width, int x, int y",
+     "returns": "int"
+    },
+    {
+     "name": "bitmap_set_pixel",
+     "line": 78,
+     "params": "int bitmap_off, int width, int x, int y, int color",
+     "returns": "int"
+    },
+    {
+     "name": "bitmap_clear",
+     "line": 84,
+     "params": "int bitmap_off, int width, int height, int color",
+     "returns": "int"
+    },
+    {
+     "name": "bitmap_fill_rect",
+     "line": 119,
+     "params": "int bitmap_off, int width, int height, int x, int y, int rect_w, int rect_h, int color",
+     "returns": "int"
+    },
+    {
+     "name": "bitmap_blit",
+     "line": 198,
+     "params": "int dst_off, int dst_width, int dst_height, int dst_x, int dst_y, int src_off, int src_width, int src_height, int src_x, int src_y, int copy_w, int copy_h",
+     "returns": "int"
+    },
+    {
+     "name": "bitmap_blend_over_pixel",
+     "line": 308,
+     "params": "int dst_color, int src_color",
+     "returns": "int"
+    },
+    {
+     "name": "bitmap_blend_pixel",
+     "line": 328,
+     "params": "int bitmap_off, int width, int x, int y, int src_color",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/common/bytes.em",
+   "lines": 634,
+   "functions": [
+    {
+     "name": "byte_load",
+     "line": 10,
+     "params": "int off",
+     "returns": "int"
+    },
+    {
+     "name": "byte_store",
+     "line": 25,
+     "params": "int off, int value",
+     "returns": "int"
+    },
+    {
+     "name": "byte_zero",
+     "line": 43,
+     "params": "int off, int len",
+     "returns": "int"
+    },
+    {
+     "name": "byte_fill",
+     "line": 71,
+     "params": "int off, int len, int value",
+     "returns": "int"
+    },
+    {
+     "name": "memset",
+     "line": 100,
+     "params": "int off, int len, int value",
+     "returns": "int"
+    },
+    {
+     "name": "memcpy",
+     "line": 104,
+     "params": "int dst_off, int dst_cap, int src_off, int len",
+     "returns": "int"
+    },
+    {
+     "name": "byte_copy",
+     "line": 108,
+     "params": "int dst_off, int dst_cap, int src_off, int len",
+     "returns": "int"
+    },
+    {
+     "name": "byte_move",
+     "line": 154,
+     "params": "int dst_off, int dst_cap, int src_off, int len",
+     "returns": "int"
+    },
+    {
+     "name": "byte_compare",
+     "line": 237,
+     "params": "int left_off, int left_len, int right_off, int right_len",
+     "returns": "int"
+    },
+    {
+     "name": "byte_equal",
+     "line": 326,
+     "params": "int left_off, int left_len, int right_off, int right_len",
+     "returns": "int"
+    },
+    {
+     "name": "byte_find",
+     "line": 334,
+     "params": "int off, int len, int value",
+     "returns": "int"
+    },
+    {
+     "name": "byte_count",
+     "line": 373,
+     "params": "int off, int len, int value",
+     "returns": "int"
+    },
+    {
+     "name": "bit_and_i32",
+     "line": 410,
+     "params": "int left, int right",
+     "returns": "int"
+    },
+    {
+     "name": "bit_or_i32",
+     "line": 414,
+     "params": "int left, int right",
+     "returns": "int"
+    },
+    {
+     "name": "bit_xor_i32",
+     "line": 418,
+     "params": "int left, int right",
+     "returns": "int"
+    },
+    {
+     "name": "bit_not_i32",
+     "line": 422,
+     "params": "int input",
+     "returns": "int"
+    },
+    {
+     "name": "word_byte0",
+     "line": 429,
+     "params": "int w",
+     "returns": "int"
+    },
+    {
+     "name": "word_byte1",
+     "line": 433,
+     "params": "int w",
+     "returns": "int"
+    },
+    {
+     "name": "word_byte2",
+     "line": 437,
+     "params": "int w",
+     "returns": "int"
+    },
+    {
+     "name": "word_byte3",
+     "line": 441,
+     "params": "int w",
+     "returns": "int"
+    },
+    {
+     "name": "byte_and",
+     "line": 445,
+     "params": "int left, int right",
+     "returns": "int"
+    },
+    {
+     "name": "byte_or",
+     "line": 461,
+     "params": "int left, int right",
+     "returns": "int"
+    },
+    {
+     "name": "byte_xor",
+     "line": 477,
+     "params": "int left, int right",
+     "returns": "int"
+    },
+    {
+     "name": "byte_not",
+     "line": 493,
+     "params": "int input",
+     "returns": "int"
+    },
+    {
+     "name": "byte_rol",
+     "line": 508,
+     "params": "int value, int count",
+     "returns": "int"
+    },
+    {
+     "name": "byte_ror",
+     "line": 512,
+     "params": "int value, int count",
+     "returns": "int"
+    },
+    {
+     "name": "rol32",
+     "line": 519,
+     "params": "int value, int count",
+     "returns": "int"
+    },
+    {
+     "name": "ror32",
+     "line": 524,
+     "params": "int value, int count",
+     "returns": "int"
+    },
+    {
+     "name": "shl32",
+     "line": 531,
+     "params": "int value, int count",
+     "returns": "int"
+    },
+    {
+     "name": "shr32",
+     "line": 537,
+     "params": "int value, int count",
+     "returns": "int"
+    },
+    {
+     "name": "u32_byteswap",
+     "line": 551,
+     "params": "int value",
+     "returns": "int"
+    },
+    {
+     "name": "u32_load_le",
+     "line": 557,
+     "params": "int off",
+     "returns": "int"
+    },
+    {
+     "name": "u16_load_le",
+     "line": 572,
+     "params": "int off",
+     "returns": "int"
+    },
+    {
+     "name": "u32_store_le",
+     "line": 578,
+     "params": "int off, int value",
+     "returns": "int"
+    },
+    {
+     "name": "local_bytes_copy_safe",
+     "line": 600,
+     "params": "local_ref dst, int dst_off, local_ref src, int src_off, int len",
+     "returns": "int"
+    },
+    {
+     "name": "xor_bytes_safe",
+     "line": 620,
+     "params": "local_ref dst, int dst_off, local_ref a, int a_off, local_ref b, int b_off, int len",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/common/crc32c.em",
+   "lines": 59,
+   "functions": [
+    {
+     "name": "crc32c_block_local",
+     "line": 19,
+     "params": "local_ref src, int off, int len, int crc",
+     "returns": "int"
+    },
+    {
+     "name": "crc32c_block_ghs",
+     "line": 28,
+     "params": "int idx, int gen, int off, int len, int crc",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/common/egress.em",
+   "lines": 349,
+   "functions": [
+    {
+     "name": "fmt_len",
+     "line": 21,
+     "params": "int format_off, int format_len, ...",
+     "returns": "int"
+    },
+    {
+     "name": "fmt_into",
+     "line": 134,
+     "params": "int out_off, int out_cap, int format_off, int format_len, ...",
+     "returns": "int"
+    },
+    {
+     "name": "log",
+     "line": 337,
+     "params": "int payload_off, int payload_len",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/common/exlog.em",
+   "lines": 564,
+   "functions": [
+    {
+     "name": "exlog_level_table_entry_offset",
+     "line": 229,
+     "params": "int index, int field_offset",
+     "returns": "int"
+    },
+    {
+     "name": "exlog_level_for_type",
+     "line": 233,
+     "params": "int log_type",
+     "returns": "int"
+    },
+    {
+     "name": "exlog_default_path_hash",
+     "line": 256,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "exlog_next_request_id",
+     "line": 260,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "exlog_enabled",
+     "line": 264,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "exlog_persistence_enabled",
+     "line": 278,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "exlog",
+     "line": 300,
+     "params": "local_ref format, int format_len, ...",
+     "returns": "int"
+    },
+    {
+     "name": "exlogt",
+     "line": 421,
+     "params": "int log_type, int level, local_ref format, int format_len, ...",
+     "returns": "int"
+    },
+    {
+     "name": "exlog_marker",
+     "line": 542,
+     "params": "int marker_id",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/common/fault_handler.em",
+   "lines": 282,
+   "functions": [
+    {
+     "name": "fault_handler_register",
+     "line": 46,
+     "params": "int handler_wid",
+     "returns": "int"
+    },
+    {
+     "name": "fault_handler_register_timeout",
+     "line": 58,
+     "params": "int handler_wid, int decision_timeout_ms",
+     "returns": "int"
+    },
+    {
+     "name": "fault_history_code",
+     "line": 69,
+     "params": "int index",
+     "returns": "int"
+    },
+    {
+     "name": "fault_history_policy",
+     "line": 70,
+     "params": "int index",
+     "returns": "int"
+    },
+    {
+     "name": "fault_history_worker",
+     "line": 71,
+     "params": "int index",
+     "returns": "int"
+    },
+    {
+     "name": "fault_history_seq",
+     "line": 72,
+     "params": "int index",
+     "returns": "int"
+    },
+    {
+     "name": "fault_history_outcome",
+     "line": 73,
+     "params": "int index",
+     "returns": "int"
+    },
+    {
+     "name": "fault_history_via",
+     "line": 74,
+     "params": "int index",
+     "returns": "int"
+    },
+    {
+     "name": "fault_history_age_ms",
+     "line": 75,
+     "params": "int index",
+     "returns": "int"
+    },
+    {
+     "name": "fault_repeat_count",
+     "line": 79,
+     "params": "int wid, int code",
+     "returns": "int"
+    },
+    {
+     "name": "fault_recent_count",
+     "line": 95,
+     "params": "int wid, int window_ms",
+     "returns": "int"
+    },
+    {
+     "name": "fault_handler_wait_registered",
+     "line": 115,
+     "params": "int max_tries, int sleep_ms",
+     "returns": "int"
+    },
+    {
+     "name": "fault_decide_recover",
+     "line": 132,
+     "params": "EpaFaultEvent event",
+     "returns": "int"
+    },
+    {
+     "name": "fault_decide_terminate",
+     "line": 147,
+     "params": "EpaFaultEvent event",
+     "returns": "int"
+    },
+    {
+     "name": "fault_code_is_vm",
+     "line": 163,
+     "params": "int code",
+     "returns": "int"
+    },
+    {
+     "name": "default_fault_is_uncounted",
+     "line": 221,
+     "params": "int wid, int code",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/common/ghs_lend.em",
+   "lines": 151,
+   "functions": [
+    {
+     "name": "ghs_lend_find",
+     "line": 45,
+     "params": "local_ref table, int state_id, int idx, int gen",
+     "returns": "int"
+    },
+    {
+     "name": "ghs_lend_put",
+     "line": 60,
+     "params": "local_ref table, int state_id, int idx, int gen, int from",
+     "returns": "int"
+    },
+    {
+     "name": "ghs_lend_give",
+     "line": 85,
+     "params": "local_ref table, int idx, int gen, int to_worker",
+     "returns": "int"
+    },
+    {
+     "name": "ghs_lend_received",
+     "line": 98,
+     "params": "local_ref table, local_ref handle_out",
+     "returns": "int"
+    },
+    {
+     "name": "ghs_lend_return",
+     "line": 124,
+     "params": "local_ref table, int idx, int gen",
+     "returns": "int"
+    },
+    {
+     "name": "ghs_lend_release",
+     "line": 144,
+     "params": "local_ref table, int idx, int gen",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/common/ghs_rect.em",
+   "lines": 88,
+   "functions": [
+    {
+     "name": "ghs_fill_rect",
+     "line": 23,
+     "params": "int idx, int gen, local_ref payload",
+     "returns": "int"
+    },
+    {
+     "name": "ghs_blit_glyph",
+     "line": 39,
+     "params": "int idx, int gen, local_ref payload",
+     "returns": "int"
+    },
+    {
+     "name": "ghs_blend_rect",
+     "line": 55,
+     "params": "local_ref payload",
+     "returns": "int"
+    },
+    {
+     "name": "ghs_blit_rgb24_scaled",
+     "line": 71,
+     "params": "local_ref payload",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/common/hash.em",
+   "lines": 189,
+   "functions": [
+    {
+     "name": "hash_u32_offset_basis",
+     "line": 6,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "hash_u32_prime",
+     "line": 10,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "hash_u32_step",
+     "line": 14,
+     "params": "int hash, int byte_value",
+     "returns": "int"
+    },
+    {
+     "name": "hash_u32_runtime_offset_basis",
+     "line": 21,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "hash_u32_local_bytes",
+     "line": 25,
+     "params": "local_ref source, int source_off, int source_len",
+     "returns": "int"
+    },
+    {
+     "name": "hash_u32_ghs_bytes",
+     "line": 37,
+     "params": "int source_idx, int source_gen, int source_off, int source_len",
+     "returns": "int"
+    },
+    {
+     "name": "hash_u32_bytes",
+     "line": 49,
+     "params": "int source_off, int source_len",
+     "returns": "int"
+    },
+    {
+     "name": "hash_path_node_empty_u32",
+     "line": 61,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "hash_u64_offset_basis_hi",
+     "line": 83,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "hash_u64_offset_basis_lo",
+     "line": 87,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "hash_u64_prime_hi",
+     "line": 91,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "hash_u64_prime_lo",
+     "line": 95,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "u32_mul_full",
+     "line": 109,
+     "params": "int a, int b, local_ref out_box",
+     "returns": "int"
+    },
+    {
+     "name": "hash_u64_step",
+     "line": 159,
+     "params": "local_ref state_box, int byte_value",
+     "returns": "int"
+    },
+    {
+     "name": "hash_u64_local_bytes",
+     "line": 175,
+     "params": "local_ref source, int source_off, int source_len, local_ref out_box",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/common/hashmap.em",
+   "lines": 1138,
+   "functions": [
+    {
+     "name": "hashmap_empty_id",
+     "line": 147,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_bytes_value_size",
+     "line": 151,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_kind_empty",
+     "line": 155,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_kind_inline_blob",
+     "line": 159,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_kind_blob_ref",
+     "line": 163,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_kind_map_ref",
+     "line": 167,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_kind_typed_ref",
+     "line": 171,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_kind_authority_ref",
+     "line": 175,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_kind_generated_ref",
+     "line": 179,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_type_none",
+     "line": 183,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_kind_off",
+     "line": 187,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_type_off",
+     "line": 191,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_flags_off",
+     "line": 195,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_size_off",
+     "line": 199,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_ref_off",
+     "line": 203,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_payload_off",
+     "line": 207,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_payload_size",
+     "line": 211,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_u64_node_value_off",
+     "line": 215,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_key64_get_byte",
+     "line": 219,
+     "params": "HashMapKey64 key, int depth",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_bytes_alloc",
+     "line": 230,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_bytes_zero",
+     "line": 234,
+     "params": "int value_id",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_bytes_store_i32",
+     "line": 248,
+     "params": "int value_id, int byte_offset, int value",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_bytes_load_i32",
+     "line": 256,
+     "params": "int value_id, int byte_offset",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_bytes_free",
+     "line": 262,
+     "params": "int value_id",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_alloc",
+     "line": 267,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_init",
+     "line": 280,
+     "params": "int value_id, int kind, int type_id, int ref_id, int size, int flags",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_new",
+     "line": 304,
+     "params": "int kind, int type_id, int ref_id, int size, int flags",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_kind",
+     "line": 328,
+     "params": "int value_id",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_type_id",
+     "line": 334,
+     "params": "int value_id",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_flags",
+     "line": 340,
+     "params": "int value_id",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_size",
+     "line": 346,
+     "params": "int value_id",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_ref_id",
+     "line": 352,
+     "params": "int value_id",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_set_kind",
+     "line": 358,
+     "params": "int value_id, int kind",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_set_type_id",
+     "line": 366,
+     "params": "int value_id, int type_id",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_set_flags",
+     "line": 374,
+     "params": "int value_id, int flags",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_set_size",
+     "line": 382,
+     "params": "int value_id, int size",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_set_ref_id",
+     "line": 390,
+     "params": "int value_id, int ref_id",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_payload_store_i32",
+     "line": 398,
+     "params": "int value_id, int word_index, int value",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_payload_load_i32",
+     "line": 406,
+     "params": "int value_id, int word_index",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_new_inline_i32",
+     "line": 412,
+     "params": "int type_id, int value, int flags",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_new_inline_i32_pair",
+     "line": 431,
+     "params": "int type_id, int left, int right, int flags",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_new_map",
+     "line": 451,
+     "params": "int map_root_id, int flags",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_new_typed_ref",
+     "line": 469,
+     "params": "int type_id, int ref_id, int size, int flags",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_new_blob_ref",
+     "line": 487,
+     "params": "int type_id, int ref_id, int size, int flags",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_new_authority_ref",
+     "line": 505,
+     "params": "int authority_id, int type_id, int flags",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_new_generated_ref",
+     "line": 523,
+     "params": "int generator_id, int type_id, int flags",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_is_map",
+     "line": 541,
+     "params": "int value_id",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_value_as_map_root",
+     "line": 553,
+     "params": "int value_id",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_u64_node_child_off",
+     "line": 565,
+     "params": "int key_byte",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_u64_node_init",
+     "line": 569,
+     "params": "int node_id",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_u64_init",
+     "line": 583,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_u64_child_get",
+     "line": 598,
+     "params": "int node_id, int key_byte",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_u64_child_set",
+     "line": 604,
+     "params": "int node_id, int key_byte, int child_id",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_u64_value_get",
+     "line": 612,
+     "params": "int node_id",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_u64_value_set",
+     "line": 618,
+     "params": "int node_id, int value_id",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_u64_find",
+     "line": 626,
+     "params": "int root_id, local_ref key",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_u64_contains",
+     "line": 649,
+     "params": "int root_id, local_ref key",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_u64_put",
+     "line": 675,
+     "params": "int root_id, local_ref key, int value_id",
+     "returns": "int"
+    },
+    {
+     "name": "hm_u64_put8",
+     "line": 710,
+     "params": "int root_id, int b00, int b01, int b02, int b03, int b04, int b05, int b06, int b07, int value_id",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_u32_put",
+     "line": 763,
+     "params": "int root_id, int node_hash, int value_id",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_u32_key_byte",
+     "line": 780,
+     "params": "int node_hash, int index",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_u32_find",
+     "line": 790,
+     "params": "int root_id, int node_hash",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_u32_contains",
+     "line": 803,
+     "params": "int root_id, int node_hash",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_u32_remove",
+     "line": 816,
+     "params": "int root_id, int node_hash",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_u32_put_map",
+     "line": 829,
+     "params": "int root_id, int node_hash, int child_root_id, int flags",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_u32_put_typed_ref",
+     "line": 848,
+     "params": "int root_id, int node_hash, int type_id, int ref_id, int size, int flags",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_u32_put_generated_ref",
+     "line": 867,
+     "params": "int root_id, int node_hash, int generator_id, int type_id, int flags",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_u32_put_inline_i32",
+     "line": 886,
+     "params": "int root_id, int node_hash, int type_id, int value_word, int flags",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_u64_put_inline_i32",
+     "line": 906,
+     "params": "int root_id, local_ref key, int type_id, int value, int flags",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_u64_put_map",
+     "line": 926,
+     "params": "int root_id, local_ref key, int child_root_id, int flags",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_u64_put_typed_ref",
+     "line": 945,
+     "params": "int root_id, local_ref key, int type_id, int ref_id, int size, int flags",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_u64_put_blob_ref",
+     "line": 971,
+     "params": "int root_id, local_ref key, int type_id, int ref_id, int size, int flags",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_u64_put_authority_ref",
+     "line": 997,
+     "params": "int root_id, local_ref key, int authority_id, int type_id, int flags",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_u64_put_generated_ref",
+     "line": 1022,
+     "params": "int root_id, local_ref key, int generator_id, int type_id, int flags",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_u64_remove",
+     "line": 1047,
+     "params": "int root_id, local_ref key",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_u64_serialized_size",
+     "line": 1076,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_u64_restore_root_id",
+     "line": 1082,
+     "params": "byte[] blob, int blob_offset",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_u64_restore_count",
+     "line": 1086,
+     "params": "byte[] blob, int blob_offset",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_u64_serialize",
+     "line": 1090,
+     "params": "int root_id, int count, byte[] blob, int blob_offset",
+     "returns": "int"
+    },
+    {
+     "name": "hashmap_u64_restore",
+     "line": 1114,
+     "params": "byte[] blob, int blob_offset",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/common/indexed_records.em",
+   "lines": 821,
+   "functions": [
+    {
+     "name": "indexed_records_key_bits_normalize",
+     "line": 209,
+     "params": "int key_bits",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_key_bytes_for_bits",
+     "line": 219,
+     "params": "int key_bits",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_root_pool_at",
+     "line": 223,
+     "params": "local_ref root, int offset",
+     "returns": "dynamic_pool_ref"
+    },
+    {
+     "name": "indexed_records_roots_pool",
+     "line": 229,
+     "params": "local_ref root",
+     "returns": "dynamic_pool_ref"
+    },
+    {
+     "name": "indexed_records_nodes_pool",
+     "line": 233,
+     "params": "local_ref root",
+     "returns": "dynamic_pool_ref"
+    },
+    {
+     "name": "indexed_records_headers_pool",
+     "line": 237,
+     "params": "local_ref root",
+     "returns": "dynamic_pool_ref"
+    },
+    {
+     "name": "indexed_records_chunks_pool",
+     "line": 241,
+     "params": "local_ref root",
+     "returns": "dynamic_pool_ref"
+    },
+    {
+     "name": "indexed_records_root_id_get",
+     "line": 245,
+     "params": "local_ref root",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_root_id_set",
+     "line": 249,
+     "params": "local_ref root, int root_id",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_node_init",
+     "line": 254,
+     "params": "local_ref root, int node_id",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_root_init",
+     "line": 264,
+     "params": "local_ref root, int key_bits",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_root_node",
+     "line": 285,
+     "params": "local_ref root",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_root_key_bits",
+     "line": 296,
+     "params": "local_ref root",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_root_key_bytes",
+     "line": 307,
+     "params": "local_ref root",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_root_count",
+     "line": 318,
+     "params": "local_ref root",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_root_count_store",
+     "line": 329,
+     "params": "local_ref root, int count",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_node_child_get",
+     "line": 339,
+     "params": "local_ref root, int node_id, int bit",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_node_child_set",
+     "line": 349,
+     "params": "local_ref root, int node_id, int bit, int child_id",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_node_record_get",
+     "line": 362,
+     "params": "local_ref root, int node_id",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_node_record_set",
+     "line": 369,
+     "params": "local_ref root, int node_id, int record_id",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_index_bit",
+     "line": 378,
+     "params": "int index, int depth",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_key_bit",
+     "line": 382,
+     "params": "local_ref key, int key_len, int depth",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_key_prefix_u32",
+     "line": 395,
+     "params": "local_ref key, int key_len",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_index_to_key",
+     "line": 409,
+     "params": "local_ref key, int index",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_chunk_init",
+     "line": 414,
+     "params": "local_ref root, int chunk_id",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_chunk_next_get",
+     "line": 427,
+     "params": "local_ref root, int chunk_id",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_chunk_next_set",
+     "line": 434,
+     "params": "local_ref root, int chunk_id, int next_id",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_chunk_used_get",
+     "line": 443,
+     "params": "local_ref root, int chunk_id",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_record_index",
+     "line": 450,
+     "params": "local_ref root, int record_id",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_record_size",
+     "line": 460,
+     "params": "local_ref root, int record_id",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_record_first_chunk",
+     "line": 470,
+     "params": "local_ref root, int record_id",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_record_free",
+     "line": 480,
+     "params": "local_ref root, int record_id",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_record_new",
+     "line": 497,
+     "params": "local_ref root, int index, local_ref data, int data_len",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_record_new_ghs",
+     "line": 548,
+     "params": "local_ref root, int index, int data_idx, int data_gen, int data_offset, int data_len",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_insert_key",
+     "line": 605,
+     "params": "local_ref root, local_ref key, int key_len, local_ref data, int data_len",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_insert_key_ghs",
+     "line": 644,
+     "params": "local_ref root, local_ref key, int key_len, int data_idx, int data_gen, int data_offset, int data_len",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_find_key",
+     "line": 688,
+     "params": "local_ref root, local_ref key, int key_len",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_contains_key",
+     "line": 710,
+     "params": "local_ref root, local_ref key, int key_len",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_insert",
+     "line": 717,
+     "params": "local_ref root, int index, local_ref data, int data_len",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_find",
+     "line": 723,
+     "params": "local_ref root, int index",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_contains",
+     "line": 729,
+     "params": "local_ref root, int index",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_copy_record",
+     "line": 735,
+     "params": "local_ref root, int record_id, local_ref out, int out_cap",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_load_u8",
+     "line": 765,
+     "params": "local_ref root, int record_id, int byte_offset",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_temporary_root_init",
+     "line": 796,
+     "params": "local_ref root, int key_bits",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_temporary_insert_key",
+     "line": 800,
+     "params": "local_ref root, local_ref key, int key_len, local_ref data, int data_len",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_temporary_find_key",
+     "line": 806,
+     "params": "local_ref root, local_ref key, int key_len",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_temporary_insert",
+     "line": 811,
+     "params": "local_ref root, int index, local_ref data, int data_len",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_temporary_find",
+     "line": 816,
+     "params": "local_ref root, int index",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/common/indexed_records_file.em",
+   "lines": 231,
+   "functions": [
+    {
+     "name": "indexed_records_crc32c_local",
+     "line": 45,
+     "params": "local_ref bytes, int offset, int len",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_crc32c_key_value_ghs",
+     "line": 57,
+     "params": "local_ref key, int key_len, int value_idx, int value_gen, int value_offset, int value_len",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_crc32c_key_value_local",
+     "line": 81,
+     "params": "local_ref key, int key_len, local_ref value, int value_len",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_file_header_build",
+     "line": 101,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_file_header_validate",
+     "line": 118,
+     "params": "local_ref header",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_frame_size",
+     "line": 140,
+     "params": "int value_len",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_frame_header_build",
+     "line": 145,
+     "params": "local_ref out, int sequence, int key_len, int value_len, int payload_crc",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_frame_header_validate",
+     "line": 168,
+     "params": "local_ref header, int max_value_len",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_frame_trailer_build",
+     "line": 199,
+     "params": "local_ref out, int sequence, int frame_size, int payload_crc",
+     "returns": "int"
+    },
+    {
+     "name": "indexed_records_frame_trailer_validate",
+     "line": 209,
+     "params": "local_ref header, local_ref trailer, int actual_payload_crc",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/common/random.em",
+   "lines": 45,
+   "functions": [
+    {
+     "name": "prng_seed",
+     "line": 12,
+     "params": "int value",
+     "returns": "int"
+    },
+    {
+     "name": "prng_next",
+     "line": 23,
+     "params": "int state",
+     "returns": "int"
+    },
+    {
+     "name": "prng_next_byte",
+     "line": 34,
+     "params": "int state",
+     "returns": "int"
+    },
+    {
+     "name": "prng_next_range",
+     "line": 38,
+     "params": "int state, int limit",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/common/reflect.em",
+   "lines": 205,
+   "functions": [
+    {
+     "name": "reflect_le",
+     "line": 48,
+     "params": "int a, int b, int kind",
+     "returns": "int"
+    },
+    {
+     "name": "reflect_in_range",
+     "line": 59,
+     "params": "int t, int f, int value",
+     "returns": "int"
+    },
+    {
+     "name": "reflect_set_at",
+     "line": 69,
+     "params": "local_ref obj, int t, int f, int value",
+     "returns": "int"
+    },
+    {
+     "name": "reflect_get_at",
+     "line": 88,
+     "params": "local_ref obj, int t, int f",
+     "returns": "int"
+    },
+    {
+     "name": "reflect_set",
+     "line": 110,
+     "params": "local_ref obj, int t, local_ref field, int field_len, int value",
+     "returns": "int"
+    },
+    {
+     "name": "reflect_get",
+     "line": 119,
+     "params": "local_ref obj, int t, local_ref field, int field_len",
+     "returns": "int"
+    },
+    {
+     "name": "reflect_nominal",
+     "line": 133,
+     "params": "int t, int f",
+     "returns": "int"
+    },
+    {
+     "name": "reflect_new",
+     "line": 140,
+     "params": "int t, local_ref buf, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "reflect_new_named",
+     "line": 161,
+     "params": "local_ref name, int name_len, local_ref buf, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "reflect_first_bad_field",
+     "line": 172,
+     "params": "int t, local_ref buf",
+     "returns": "int"
+    },
+    {
+     "name": "reflect_validate",
+     "line": 189,
+     "params": "int t, local_ref buf",
+     "returns": "int"
+    },
+    {
+     "name": "reflect_send",
+     "line": 198,
+     "params": "int t, local_ref buf, int pid, int uid_lo, int uid_hi, int worker_ordinal",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/common/relational_sql.em",
+   "lines": 1254,
+   "functions": [
+    {
+     "name": "rel_sql_root_init",
+     "line": 555,
+     "params": "local_ref root",
+     "returns": "int"
+    },
+    {
+     "name": "rel_sql_identifier_hash",
+     "line": 571,
+     "params": "local_ref name, int name_len",
+     "returns": "int"
+    },
+    {
+     "name": "rel_sql_identifier_hash_at",
+     "line": 575,
+     "params": "local_ref name, int name_off, int name_len",
+     "returns": "int"
+    },
+    {
+     "name": "rel_sql_key_table",
+     "line": 593,
+     "params": "local_ref key, int table_id",
+     "returns": "int"
+    },
+    {
+     "name": "rel_sql_key_column",
+     "line": 601,
+     "params": "local_ref key, int table_id, int column_id",
+     "returns": "int"
+    },
+    {
+     "name": "rel_sql_key_row",
+     "line": 609,
+     "params": "local_ref key, int table_id, int row_id",
+     "returns": "int"
+    },
+    {
+     "name": "rel_sql_key_cell",
+     "line": 617,
+     "params": "local_ref key, int table_id, int row_id, int column_id",
+     "returns": "int"
+    },
+    {
+     "name": "rel_sql_identifier_name_store",
+     "line": 625,
+     "params": "local_ref record, int record_name_off, local_ref name, int name_len",
+     "returns": "int"
+    },
+    {
+     "name": "rel_sql_table_record_init",
+     "line": 644,
+     "params": "local_ref record, int table_id, local_ref table_name, int table_name_len, int flags",
+     "returns": "int"
+    },
+    {
+     "name": "rel_sql_load_table",
+     "line": 660,
+     "params": "local_ref tables, int table_id, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "rel_sql_store_table",
+     "line": 680,
+     "params": "local_ref tables, local_ref table",
+     "returns": "int"
+    },
+    {
+     "name": "rel_sql_create_table",
+     "line": 687,
+     "params": "local_ref tables, local_ref table_name, int table_name_len, int flags",
+     "returns": "int"
+    },
+    {
+     "name": "rel_sql_find_table",
+     "line": 706,
+     "params": "local_ref tables, local_ref table_name, int table_name_len",
+     "returns": "int"
+    },
+    {
+     "name": "rel_sql_find_table_at",
+     "line": 719,
+     "params": "local_ref tables, local_ref source, int source_off, int source_len",
+     "returns": "int"
+    },
+    {
+     "name": "rel_sql_store_column",
+     "line": 732,
+     "params": "local_ref columns, local_ref column",
+     "returns": "int"
+    },
+    {
+     "name": "rel_sql_load_column",
+     "line": 741,
+     "params": "local_ref columns, int table_id, int column_id, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "rel_sql_add_column",
+     "line": 761,
+     "params": "local_ref tables, local_ref columns, int table_id, local_ref column_name, int column_name_len, int type_kind, int flags",
+     "returns": "int"
+    },
+    {
+     "name": "rel_sql_store_row",
+     "line": 812,
+     "params": "local_ref rows, local_ref row",
+     "returns": "int"
+    },
+    {
+     "name": "rel_sql_load_row",
+     "line": 821,
+     "params": "local_ref rows, int table_id, int row_id, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "rel_sql_insert_row",
+     "line": 841,
+     "params": "local_ref tables, local_ref rows, int table_id, int row_id, int flags",
+     "returns": "int"
+    },
+    {
+     "name": "rel_sql_load_cell",
+     "line": 871,
+     "params": "local_ref cells, int table_id, int row_id, int column_id, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "rel_sql_store_cell",
+     "line": 892,
+     "params": "local_ref cells, local_ref cell",
+     "returns": "int"
+    },
+    {
+     "name": "rel_sql_cell_zero_payload",
+     "line": 902,
+     "params": "local_ref cell",
+     "returns": "int"
+    },
+    {
+     "name": "rel_sql_put_cell_i32",
+     "line": 923,
+     "params": "local_ref columns, local_ref rows, local_ref cells, int table_id, int row_id, int column_id, int value",
+     "returns": "int"
+    },
+    {
+     "name": "rel_sql_get_cell_i32",
+     "line": 968,
+     "params": "local_ref cells, int table_id, int row_id, int column_id, int default_value",
+     "returns": "int"
+    },
+    {
+     "name": "rel_sql_put_cell_text",
+     "line": 981,
+     "params": "local_ref columns, local_ref rows, local_ref cells, int table_id, int row_id, int column_id, local_ref value, int value_len",
+     "returns": "int"
+    },
+    {
+     "name": "rel_sql_copy_cell_text",
+     "line": 1034,
+     "params": "local_ref cells, int table_id, int row_id, int column_id, local_ref out, int out_cap",
+     "returns": "int"
+    },
+    {
+     "name": "rel_sql_is_space",
+     "line": 1069,
+     "params": "int ch",
+     "returns": "int"
+    },
+    {
+     "name": "rel_sql_lower_ascii",
+     "line": 1077,
+     "params": "int ch",
+     "returns": "int"
+    },
+    {
+     "name": "rel_sql_skip_ws",
+     "line": 1086,
+     "params": "local_ref sql, int sql_len, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "rel_sql_match_keyword_at",
+     "line": 1096,
+     "params": "local_ref sql, int sql_len, int pos, local_ref keyword, int keyword_len",
+     "returns": "int"
+    },
+    {
+     "name": "rel_sql_ident_end",
+     "line": 1123,
+     "params": "local_ref sql, int sql_len, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "rel_sql_parse_positive_i32",
+     "line": 1138,
+     "params": "local_ref sql, int sql_len, int pos, local_ref out_result",
+     "returns": "int"
+    },
+    {
+     "name": "rel_sql_parse_select_primary_key",
+     "line": 1166,
+     "params": "local_ref tables, local_ref sql, int sql_len, local_ref out_query",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/common/rng.em",
+   "lines": 30,
+   "functions": [
+    {
+     "name": "rng_fill",
+     "line": 17,
+     "params": "local_ref dst, int len",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/common/signals.em",
+   "lines": 19,
+   "functions": []
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/common/span_f32.em",
+   "lines": 175,
+   "functions": [
+    {
+     "name": "span_f32_load",
+     "line": 30,
+     "params": "local_ref s, int off, int elem, int i",
+     "returns": "int"
+    },
+    {
+     "name": "span_f32_lanes_clear",
+     "line": 39,
+     "params": "local_ref lanes",
+     "returns": "int"
+    },
+    {
+     "name": "span_f32_lanes_add",
+     "line": 49,
+     "params": "local_ref lanes, local_ref a, int a_off, int a_elem, local_ref b, int b_off, int b_elem, int count, int first",
+     "returns": "int"
+    },
+    {
+     "name": "span_f32_lanes_finish",
+     "line": 64,
+     "params": "local_ref lanes, int acc",
+     "returns": "int"
+    },
+    {
+     "name": "span_dot_f32_local",
+     "line": 73,
+     "params": "local_ref a, int a_off, int a_elem, local_ref b, int b_off, int b_elem, int count, int acc",
+     "returns": "int"
+    },
+    {
+     "name": "span_dot_f32_ghs",
+     "line": 83,
+     "params": "int idx, int gen, int a_off, int a_elem, local_ref b, int b_off, int b_elem, int count, int acc",
+     "returns": "int"
+    },
+    {
+     "name": "span_matvec_f32_ghs",
+     "line": 107,
+     "params": "int w_idx, int w_gen, int w_off, int w_elem, int stride, int rows, local_ref x, int x_off, int x_elem, int count, local_ref out, int out_off",
+     "returns": "int"
+    },
+    {
+     "name": "span_mul_f32_local",
+     "line": 120,
+     "params": "local_ref a, int a_off, int a_elem, local_ref b, int b_off, int b_elem, local_ref out, int out_off, int count",
+     "returns": "int"
+    },
+    {
+     "name": "span_add_f32_local",
+     "line": 131,
+     "params": "local_ref a, int a_off, int a_elem, local_ref b, int b_off, int b_elem, local_ref out, int out_off, int count",
+     "returns": "int"
+    },
+    {
+     "name": "span_scale_f32_local",
+     "line": 142,
+     "params": "local_ref a, int a_off, int a_elem, local_ref out, int out_off, int count, int scalar",
+     "returns": "int"
+    },
+    {
+     "name": "span_div_scalar_f32_local",
+     "line": 153,
+     "params": "local_ref a, int a_off, int a_elem, local_ref out, int out_off, int count, int scalar",
+     "returns": "int"
+    },
+    {
+     "name": "span_nonfinite_count_f32_local",
+     "line": 164,
+     "params": "local_ref a, int a_off, int a_elem, int count",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/common/string.em",
+   "lines": 664,
+   "functions": [
+    {
+     "name": "unicode_copy_len",
+     "line": 13,
+     "params": "int source_off, int source_len",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_copy_into",
+     "line": 17,
+     "params": "int out_off, int out_cap, int source_off, int source_len",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_concat_len",
+     "line": 63,
+     "params": "int left_off, int left_len, int right_off, int right_len",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_concat_into",
+     "line": 67,
+     "params": "int out_off, int out_cap, int left_off, int left_len, int right_off, int right_len",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_codepoint_count",
+     "line": 139,
+     "params": "int source_off, int source_len",
+     "returns": "int"
+    },
+    {
+     "name": "i32_decimal_len",
+     "line": 180,
+     "params": "int value",
+     "returns": "int"
+    },
+    {
+     "name": "i32_decimal_into",
+     "line": 220,
+     "params": "int out_off, int out_cap, int value",
+     "returns": "int"
+    },
+    {
+     "name": "local_i32_decimal_into",
+     "line": 306,
+     "params": "local_ref out, int out_off, int out_cap, int value",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_format_len",
+     "line": 341,
+     "params": "int format_off, int format_len, ...",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_format_into",
+     "line": 454,
+     "params": "int out_off, int out_cap, int format_off, int format_len, ...",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/common/string_builder.em",
+   "lines": 425,
+   "functions": [
+    {
+     "name": "string_builder_mark",
+     "line": 95,
+     "params": "local_ref builder, int status_bit",
+     "returns": "int"
+    },
+    {
+     "name": "string_builder_begin",
+     "line": 101,
+     "params": "local_ref builder",
+     "returns": "int"
+    },
+    {
+     "name": "string_builder_len",
+     "line": 113,
+     "params": "local_ref builder",
+     "returns": "int"
+    },
+    {
+     "name": "string_builder_status",
+     "line": 117,
+     "params": "local_ref builder",
+     "returns": "int"
+    },
+    {
+     "name": "string_builder_append_byte",
+     "line": 121,
+     "params": "local_ref builder, local_ref out, int out_cap, int value",
+     "returns": "int"
+    },
+    {
+     "name": "string_builder_append_span",
+     "line": 136,
+     "params": "local_ref builder, local_ref out, int out_cap, local_ref src, int src_off, int src_len",
+     "returns": "int"
+    },
+    {
+     "name": "string_builder_append_string",
+     "line": 180,
+     "params": "local_ref builder, local_ref out, int out_cap, local_ref value, int value_len",
+     "returns": "int"
+    },
+    {
+     "name": "string_builder_append_i32",
+     "line": 190,
+     "params": "local_ref builder, local_ref out, int out_cap, int value",
+     "returns": "int"
+    },
+    {
+     "name": "string_builder_pow10_i32",
+     "line": 198,
+     "params": "int digits",
+     "returns": "int"
+    },
+    {
+     "name": "string_builder_decimal_i32_len",
+     "line": 209,
+     "params": "int scaled_value, int frac_digits",
+     "returns": "int"
+    },
+    {
+     "name": "string_builder_decimal_i32_into",
+     "line": 232,
+     "params": "local_ref out, int out_off, int out_cap, int scaled_value, int frac_digits",
+     "returns": "int"
+    },
+    {
+     "name": "string_builder_append_decimal_i32",
+     "line": 290,
+     "params": "local_ref builder, local_ref out, int out_cap, int scaled_value, int frac_digits",
+     "returns": "int"
+    },
+    {
+     "name": "string_template_begin",
+     "line": 308,
+     "params": "local_ref builder, local_ref out, int out_cap, local_ref template_text, int template_len",
+     "returns": "int"
+    },
+    {
+     "name": "string_template_append_until_placeholder",
+     "line": 323,
+     "params": "local_ref builder",
+     "returns": "int"
+    },
+    {
+     "name": "string_template_string",
+     "line": 363,
+     "params": "local_ref builder, local_ref value, int value_len",
+     "returns": "int"
+    },
+    {
+     "name": "string_template_i32",
+     "line": 381,
+     "params": "local_ref builder, int value",
+     "returns": "int"
+    },
+    {
+     "name": "string_template_decimal_i32",
+     "line": 397,
+     "params": "local_ref builder, int scaled_value, int frac_digits",
+     "returns": "int"
+    },
+    {
+     "name": "string_template_finish",
+     "line": 415,
+     "params": "local_ref builder",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/common/system.em",
+   "lines": 154,
+   "functions": [
+    {
+     "name": "system_dispatch",
+     "line": 48,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "dyn_integrity_check_dispatch",
+     "line": 132,
+     "params": "",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/common/template.em",
+   "lines": 547,
+   "functions": [
+    {
+     "name": "template_begin",
+     "line": 146,
+     "params": "local_ref state, local_ref out, int out_cap, local_ref template_text, int template_len",
+     "returns": "int"
+    },
+    {
+     "name": "template_set_maps",
+     "line": 164,
+     "params": "local_ref state, int variables_root, int includes_root",
+     "returns": "int"
+    },
+    {
+     "name": "template_reset_current",
+     "line": 170,
+     "params": "local_ref state, local_ref out, int out_cap, local_ref source, int source_len, int status",
+     "returns": "int"
+    },
+    {
+     "name": "template_status",
+     "line": 186,
+     "params": "local_ref state",
+     "returns": "int"
+    },
+    {
+     "name": "template_len",
+     "line": 190,
+     "params": "local_ref state",
+     "returns": "int"
+    },
+    {
+     "name": "template_mark",
+     "line": 194,
+     "params": "local_ref state, int status_bit",
+     "returns": "int"
+    },
+    {
+     "name": "template_is_space",
+     "line": 200,
+     "params": "int ch",
+     "returns": "int"
+    },
+    {
+     "name": "template_trim_start",
+     "line": 208,
+     "params": "local_ref source, int start, int end",
+     "returns": "int"
+    },
+    {
+     "name": "template_trim_end",
+     "line": 219,
+     "params": "local_ref source, int start, int end",
+     "returns": "int"
+    },
+    {
+     "name": "template_append_byte",
+     "line": 230,
+     "params": "local_ref state, int value",
+     "returns": "int"
+    },
+    {
+     "name": "template_append_span",
+     "line": 243,
+     "params": "local_ref state, local_ref source, int source_start, int source_len",
+     "returns": "int"
+    },
+    {
+     "name": "template_find_close",
+     "line": 254,
+     "params": "local_ref source, int start, int end",
+     "returns": "int"
+    },
+    {
+     "name": "template_include_key_start",
+     "line": 267,
+     "params": "local_ref source, int start, int end",
+     "returns": "int"
+    },
+    {
+     "name": "template_next_placeholder",
+     "line": 304,
+     "params": "local_ref state",
+     "returns": "int"
+    },
+    {
+     "name": "template_copy_placeholder",
+     "line": 342,
+     "params": "local_ref state",
+     "returns": "int"
+    },
+    {
+     "name": "template_value_new_inline_string",
+     "line": 349,
+     "params": "local_ref value_text, int value_len",
+     "returns": "int"
+    },
+    {
+     "name": "template_map_put_inline_string",
+     "line": 376,
+     "params": "int root_id, local_ref key, int key_len, local_ref value_text, int value_len",
+     "returns": "int"
+    },
+    {
+     "name": "template_map_find",
+     "line": 383,
+     "params": "local_ref source, int key_start, int key_len, int root_id",
+     "returns": "int"
+    },
+    {
+     "name": "template_append_value",
+     "line": 390,
+     "params": "local_ref state, int value_id",
+     "returns": "int"
+    },
+    {
+     "name": "template_expand_includes_current",
+     "line": 413,
+     "params": "local_ref state",
+     "returns": "int"
+    },
+    {
+     "name": "template_expand_includes_until_done",
+     "line": 446,
+     "params": "local_ref state, local_ref scratch, int scratch_cap, int max_passes",
+     "returns": "int"
+    },
+    {
+     "name": "template_apply_variables_current",
+     "line": 514,
+     "params": "local_ref state",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/common/types.em",
+   "lines": 23,
+   "functions": []
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/common/vl_identifier.em",
+   "lines": 302,
+   "functions": [
+    {
+     "name": "vl_identifier_node_length",
+     "line": 33,
+     "params": "byte[] buffer, int offset, int length",
+     "returns": "int"
+    },
+    {
+     "name": "vl_identifier_node_count",
+     "line": 52,
+     "params": "byte[] buffer, int length",
+     "returns": "int"
+    },
+    {
+     "name": "vl_identifier_node_offset",
+     "line": 66,
+     "params": "byte[] buffer, int length, int node_index",
+     "returns": "int"
+    },
+    {
+     "name": "vl_identifier_node_value",
+     "line": 86,
+     "params": "byte[] buffer, int offset, int length",
+     "returns": "int"
+    },
+    {
+     "name": "vl_identifier_unpack_all",
+     "line": 115,
+     "params": "byte[] buffer, int length, int[] out_values, int out_capacity",
+     "returns": "int"
+    },
+    {
+     "name": "vl_identifier_insert_byte",
+     "line": 137,
+     "params": "byte[] buffer, int capacity, int length, int at, int value",
+     "returns": "int"
+    },
+    {
+     "name": "vl_identifier_append_node",
+     "line": 157,
+     "params": "byte[] buffer, int capacity, int length, int value",
+     "returns": "int"
+    },
+    {
+     "name": "vl_identifier_pack_all_required_capacity",
+     "line": 189,
+     "params": "int[] values, int value_count",
+     "returns": "int"
+    },
+    {
+     "name": "vl_identifier_pack_all",
+     "line": 222,
+     "params": "int[] values, int value_count, byte[] buffer, int capacity",
+     "returns": "int"
+    },
+    {
+     "name": "vl_identifier_increment",
+     "line": 268,
+     "params": "byte[] buffer, int capacity, int length",
+     "returns": "int"
+    }
+   ]
+  }
+ ]
+}

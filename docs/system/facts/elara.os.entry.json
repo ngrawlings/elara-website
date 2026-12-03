@@ -1,0 +1,874 @@
+{
+ "kernel": "elara.os.entry",
+ "entry": "elara-os/epa/entry.e",
+ "kernelAt": "elara-os/epa/entry.e:154",
+ "images": [
+  "firmware",
+  "kernel"
+ ],
+ "files": 19,
+ "lines": 17858,
+ "builtFrom": [
+  "std/common"
+ ],
+ "workers": [
+  {
+   "name": "entry_idle",
+   "id": 1,
+   "accepts": [
+    "EntryTick"
+   ],
+   "at": "elara-os/epa/entry.e:286"
+  },
+  {
+   "name": "dynamic_acl_authority",
+   "id": 2,
+   "accepts": [
+    "DynamicACLRequest"
+   ],
+   "at": "elara-os/epa/entry.e:307"
+  },
+  {
+   "name": "process_lifecycle_authority",
+   "id": 3,
+   "accepts": [
+    "ProcessLifecycleEvent",
+    "ProcessLifecycleSubscription"
+   ],
+   "at": "elara-os/epa/entry.e:677",
+   "mailbox": 2048
+  },
+  {
+   "name": "entry_boot_block_ingress",
+   "id": 4,
+   "accepts": [
+    "ElaraBootQuery"
+   ],
+   "at": "elara-os/epa/entry.e:841"
+  },
+  {
+   "name": "entry_boot_descriptor_ingress",
+   "id": 5,
+   "accepts": [
+    "BootDeviceList"
+   ],
+   "at": "elara-os/epa/entry.e:989"
+  },
+  {
+   "name": "entry_fault_listener",
+   "id": 6,
+   "accepts": [
+    "EpaFaultEvent"
+   ],
+   "at": "elara-os/epa/entry.e:1203"
+  },
+  {
+   "name": "fault_handler_registration_ingress",
+   "id": 7,
+   "accepts": [
+    "EntryFaultHandlerRegistrationWire"
+   ],
+   "at": "elara-os/epa/entry.e:1302"
+  },
+  {
+   "name": "fault_handler_decision_ingress",
+   "id": 8,
+   "accepts": [
+    "EntryFaultHandlerDecisionWire"
+   ],
+   "at": "elara-os/epa/entry.e:1339"
+  },
+  {
+   "name": "video_mode_host_ingress",
+   "id": 9,
+   "accepts": [
+    "ElaraDisplayModeRequestV1"
+   ],
+   "at": "elara-os/epa/entry.e:1372",
+   "mailbox": 2048
+  },
+  {
+   "name": "entry_kernel_slot_ingress",
+   "id": 10,
+   "accepts": [
+    "BootKernelSlot"
+   ],
+   "at": "elara-os/epa/entry.e:1412"
+  },
+  {
+   "name": "entry_secure_keystore",
+   "id": 11,
+   "accepts": [
+    "SecureKeystoreRequest"
+   ],
+   "at": "elara-os/epa/entry.e:1441"
+  }
+ ],
+ "types": {
+  "BootDeviceList": {
+   "fields": [
+    {
+     "name": "boot_mode",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "device_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "payload_size",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "payload",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/boot_protocol.em:25"
+  },
+  "BootKernelSlot": {
+   "fields": [
+    {
+     "name": "slot",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "trial",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "trial_failed",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "reserved",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    }
+   ],
+   "at": "elara-os/epa/boot_protocol.em:144"
+  },
+  "DynamicACLRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 10
+    },
+    {
+     "name": "route_id",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "reserved",
+     "type": "int",
+     "min": 0,
+     "max": 0
+    }
+   ],
+   "at": "elara-os/epa/dynamic_acl_protocol.em:20"
+  },
+  "ElaraBootQuery": {
+   "fields": [
+    {
+     "name": "phase",
+     "type": "int",
+     "min": 0,
+     "max": 0
+    },
+    {
+     "name": "reserved",
+     "type": "int",
+     "min": 0,
+     "max": 0
+    }
+   ],
+   "at": "elara-os/epa/boot_protocol.em:272"
+  },
+  "ElaraDisplayModeRequestV1": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "version",
+     "type": "int"
+    },
+    {
+     "name": "record_size",
+     "type": "int"
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "target_port",
+     "type": "int"
+    },
+    {
+     "name": "capability_generation",
+     "type": "int"
+    },
+    {
+     "name": "mode_id",
+     "type": "int"
+    },
+    {
+     "name": "requested_format",
+     "type": "int"
+    },
+    {
+     "name": "reply_pid",
+     "type": "int"
+    },
+    {
+     "name": "reply_worker",
+     "type": "int"
+    },
+    {
+     "name": "reply_route",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "source_pid",
+     "type": "int"
+    },
+    {
+     "name": "source_worker",
+     "type": "int"
+    },
+    {
+     "name": "reserved0",
+     "type": "int"
+    },
+    {
+     "name": "reserved1",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/frame_io_protocol.em:869"
+  },
+  "EntryFaultHandlerDecisionWire": {
+   "fields": [
+    {
+     "name": "kind",
+     "type": "int"
+    },
+    {
+     "name": "target_kernel_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "target_kernel_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "target_worker_id",
+     "type": "int"
+    },
+    {
+     "name": "target_pid",
+     "type": "int"
+    },
+    {
+     "name": "target_fault_seq",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/entry.e:113"
+  },
+  "EntryFaultHandlerRegistrationWire": {
+   "fields": [
+    {
+     "name": "handler_wid",
+     "type": "int"
+    },
+    {
+     "name": "decision_timeout_ms",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/entry.e:95"
+  },
+  "EntryTick": {
+   "fields": [
+    {
+     "name": "value",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/entry.e:43"
+  },
+  "EpaFaultEvent": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 1162235973,
+     "max": 1162235973
+    },
+    {
+     "name": "version",
+     "type": "int",
+     "min": 2,
+     "max": 2
+    },
+    {
+     "name": "code",
+     "type": "int"
+    },
+    {
+     "name": "policy",
+     "type": "int",
+     "min": 1,
+     "max": 3
+    },
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "source_owner_uid",
+     "type": "int",
+     "min": -2,
+     "max": 2147483647
+    },
+    {
+     "name": "source_kernel_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "source_kernel_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "source_worker_id",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "block_type",
+     "type": "int"
+    },
+    {
+     "name": "block_id",
+     "type": "int"
+    },
+    {
+     "name": "rel_pc",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "descriptor_off",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "descriptor_len",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "message_len",
+     "type": "int",
+     "min": 0,
+     "max": 64
+    },
+    {
+     "name": "soft_recovered",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "fault_seq",
+     "type": "int"
+    },
+    {
+     "name": "message",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "elara-os/epa/common/fault_protocol.em:291"
+  },
+  "ProcessLifecycleEvent": {
+   "fields": [
+    {
+     "name": "event_kind",
+     "type": "int",
+     "min": 1,
+     "max": 2
+    },
+    {
+     "name": "pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "app_id",
+     "type": "int",
+     "min": 0,
+     "max": 0
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 0
+    }
+   ],
+   "at": "elara-os/epa/registry/process/process_lifecycle_protocol.em:19"
+  },
+  "ProcessLifecycleSubscription": {
+   "fields": [
+    {
+     "name": "subscriber_id",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 0
+    }
+   ],
+   "at": "elara-os/epa/registry/process/process_lifecycle_protocol.em:92"
+  },
+  "SecureKeystoreRequest": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "opcode",
+     "type": "int"
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "table_size",
+     "type": "int"
+    },
+    {
+     "name": "table",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/io/usb/secure/secure_device_protocol.em:240"
+  }
+ },
+ "acl": [
+  {
+   "from": "elara.os.boot",
+   "worker": "entry_kernel_slot_ingress"
+  },
+  {
+   "from": "elara.os.security",
+   "worker": "dynamic_acl_authority"
+  },
+  {
+   "from": "elara.os.registry",
+   "worker": "dynamic_acl_authority"
+  },
+  {
+   "from": "elara.os.boot",
+   "worker": "dynamic_acl_authority"
+  },
+  {
+   "from": "elara.os.frame_io",
+   "worker": "dynamic_acl_authority"
+  },
+  {
+   "from": "elara.os.console_view",
+   "worker": "dynamic_acl_authority"
+  },
+  {
+   "from": "elara.os.display_dispatcher",
+   "worker": "dynamic_acl_authority"
+  },
+  {
+   "from": "elara.os.filesystem",
+   "worker": "dynamic_acl_authority"
+  },
+  {
+   "from": "elara.os.io_chipset.block",
+   "worker": "dynamic_acl_authority"
+  },
+  {
+   "from": "elara.os.partition_io",
+   "worker": "dynamic_acl_authority"
+  },
+  {
+   "from": "elara.os.io_chipset.timer",
+   "worker": "dynamic_acl_authority"
+  },
+  {
+   "from": "elara.os.io_chipset.hid",
+   "worker": "dynamic_acl_authority"
+  },
+  {
+   "from": "elara.os.io_chipset.stream",
+   "worker": "dynamic_acl_authority"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "dynamic_acl_authority"
+  },
+  {
+   "from": "elara.os.session",
+   "worker": "dynamic_acl_authority"
+  },
+  {
+   "from": "elara.os.process",
+   "worker": "dynamic_acl_authority"
+  },
+  {
+   "from": "elara.os.executable_icon",
+   "worker": "dynamic_acl_authority"
+  },
+  {
+   "from": "elara.os.entry",
+   "worker": "dynamic_acl_authority"
+  },
+  {
+   "from": "elara.os.process",
+   "worker": "process_lifecycle_authority"
+  },
+  {
+   "from": "elara.os.io_chipset.stream",
+   "worker": "process_lifecycle_authority"
+  },
+  {
+   "from": "elara.os.tcp",
+   "worker": "process_lifecycle_authority"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "process_lifecycle_authority"
+  },
+  {
+   "from": "elara.os.filesystem",
+   "worker": "process_lifecycle_authority"
+  },
+  {
+   "from": "elara.os.entry",
+   "worker": "entry_boot_block_ingress"
+  },
+  {
+   "from": "elara.os.host",
+   "worker": "entry_boot_block_ingress"
+  },
+  {
+   "from": "elara.os.host",
+   "worker": "entry_boot_descriptor_ingress"
+  },
+  {
+   "from": "elara.os.host",
+   "worker": "video_mode_host_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "fault_handler_registration_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "fault_handler_decision_ingress"
+  },
+  {
+   "from": "elara.os.secure_devices",
+   "worker": "entry_secure_keystore"
+  }
+ ],
+ "gsm": [
+  {
+   "key": "elara.os.entry.ready",
+   "who": "*.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.boot.kernel_slot",
+   "who": "*.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.secure_devices.keys",
+   "who": "elara.os.entry.entry_secure_keystore",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.display.block",
+   "who": "elara.os.frame_io.video_controller_authority",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.display.block",
+   "who": "elara.os.frame_io.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.display.block",
+   "who": "elara.os.display_dispatcher.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.display.block",
+   "who": "elara.os.window_manager.*",
+   "mode": "r"
+  }
+ ],
+ "gsmReads": [
+  "elara.os.boot.block",
+  "elara.os.exlog.config",
+  "elara.os.secure_devices.keys"
+ ],
+ "sends": {
+  "elara.os.entropy": [
+   {
+    "worker": "entropy_authority_ingress",
+    "type": "EntropyStartRequest",
+    "at": [
+     "elara-os/epa/entry.e:925"
+    ]
+   }
+  ],
+  "elara.os.entry": [
+   {
+    "worker": "dynamic_acl_authority",
+    "type": "DynamicACLRequest",
+    "at": [
+     "elara-os/epa/entry.e:1052"
+    ]
+   },
+   {
+    "worker": "entry_boot_block_ingress",
+    "type": "ElaraBootQuery",
+    "at": [
+     "elara-os/epa/entry.e:185"
+    ]
+   }
+  ],
+  "elara.os.ext4_driver": [
+   {
+    "worker": "register_mount",
+    "type": "FileSystemMount",
+    "at": [
+     "elara-os/epa/entry.e:1150"
+    ]
+   }
+  ],
+  "elara.os.filesystem": [
+   {
+    "worker": "filesystem_entry_ready_wait_ingress",
+    "type": "ElaraEntryReady",
+    "at": [
+     "elara-os/epa/entry.e:811"
+    ]
+   },
+   {
+    "worker": "process_lifecycle_ingress",
+    "type": "ProcessLifecycleEvent",
+    "at": [
+     "elara-os/epa/entry.e:783"
+    ]
+   }
+  ],
+  "elara.os.frame_io": [
+   {
+    "worker": "publish_boot_frame",
+    "type": "FrameBoot",
+    "at": [
+     "elara-os/epa/entry.e:1057"
+    ]
+   },
+   {
+    "worker": "video_controller_authority",
+    "type": "ElaraDisplayModeRequestV1",
+    "at": [
+     "elara-os/epa/entry.e:1396"
+    ]
+   }
+  ],
+  "elara.os.hypervisor": [
+   {
+    "worker": "hv_ingress",
+    "type": "HvBootRequest",
+    "at": [
+     "elara-os/epa/entry.e:928"
+    ]
+   }
+  ],
+  "elara.os.io_chipset.block": [
+   {
+    "worker": "register_block_device",
+    "type": "BlockDeviceRegistration",
+    "at": [
+     "elara-os/epa/entry.e:1108"
+    ]
+   }
+  ],
+  "elara.os.io_chipset.timer": [
+   {
+    "worker": "io_chipset_boot_timing_ingress",
+    "type": "IoChipsetBootTiming",
+    "at": [
+     "elara-os/epa/entry.e:1187"
+    ]
+   }
+  ],
+  "elara.os.partition_io": [
+   {
+    "worker": "register_partition",
+    "type": "PartitionRegistration",
+    "at": [
+     "elara-os/epa/entry.e:1153"
+    ]
+   }
+  ],
+  "elara.os.process": [
+   {
+    "worker": "process_authority_ingress",
+    "type": "ProcessLaunchRequest",
+    "at": [
+     "elara-os/epa/entry.e:912",
+     "elara-os/epa/entry.e:936",
+     "elara-os/epa/entry.e:943"
+    ]
+   },
+   {
+    "worker": "process_authority_ingress",
+    "type": "ProcessPathLaunchInternalRequest",
+    "at": [
+     "elara-os/epa/entry.e:961"
+    ]
+   }
+  ],
+  "elara.os.registry": [
+   {
+    "worker": "register_mount",
+    "type": "RegistryMountRegistration",
+    "at": [
+     "elara-os/epa/entry.e:1174"
+    ]
+   },
+   {
+    "worker": "register_partition",
+    "type": "RegistryPartitionRegistration",
+    "at": [
+     "elara-os/epa/entry.e:1163"
+    ]
+   },
+   {
+    "worker": "registry_ingress",
+    "type": "RegistryRequest",
+    "at": [
+     "elara-os/epa/entry.e:361",
+     "elara-os/epa/entry.e:367",
+     "elara-os/epa/entry.e:373",
+     "elara-os/epa/entry.e:379",
+     "elara-os/epa/entry.e:385",
+     "elara-os/epa/entry.e:391",
+     "elara-os/epa/entry.e:401"
+    ]
+   }
+  ],
+  "elara.os.secure_devices": [
+   {
+    "worker": "secure_device_state_ingress",
+    "workerId": 1,
+    "type": "SecureKeystoreReply",
+    "at": [
+     "elara-os/epa/entry.e:1514"
+    ]
+   }
+  ],
+  "elara.os.shell": [
+   {
+    "worker": "process_lifecycle_ingress",
+    "type": "ProcessLifecycleEvent",
+    "at": [
+     "elara-os/epa/entry.e:779"
+    ]
+   },
+   {
+    "worker": "shell_crash_ingress",
+    "type": "ShellCrashFaultNotice",
+    "at": [
+     "elara-os/epa/entry.e:1266"
+    ]
+   }
+  ],
+  "elara.os.system_logger": [
+   {
+    "worker": "system_log_append_ingress",
+    "workerId": 1,
+    "type": "SystemLogAppendRequest",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/exlog.em:411"
+    ]
+   }
+  ],
+  "elara.os.tcp": [
+   {
+    "worker": "process_lifecycle_ingress",
+    "type": "ProcessLifecycleEvent",
+    "at": [
+     "elara-os/epa/entry.e:773"
+    ]
+   },
+   {
+    "worker": "tcp_entry_ready_wait_ingress",
+    "type": "ElaraEntryReady",
+    "at": [
+     "elara-os/epa/entry.e:801"
+    ]
+   }
+  ],
+  "elara.os.user": [
+   {
+    "worker": "user_database_load_ingress",
+    "workerId": 1,
+    "type": "UserDatabaseLoadRequest",
+    "at": [
+     "elara-os/epa/entry.e:921"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 0,
+ "replies": []
+}

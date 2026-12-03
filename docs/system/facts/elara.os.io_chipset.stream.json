@@ -1,0 +1,201 @@
+{
+ "kernel": "elara.os.io_chipset.stream",
+ "entry": "elara-os/epa/io/stream/stream_io_authority.e",
+ "kernelAt": "elara-os/epa/io/stream/stream_io_authority.e:21",
+ "images": [
+  "firmware",
+  "kernel"
+ ],
+ "files": 2,
+ "lines": 576,
+ "builtFrom": [
+  "std/common"
+ ],
+ "workers": [
+  {
+   "name": "stream_io_packet_result_ingress",
+   "id": 1,
+   "accepts": [
+    "StreamIoPacketResult"
+   ],
+   "at": "elara-os/epa/io/stream/stream_io_authority.e:96",
+   "mailbox": 2048
+  },
+  {
+   "name": "stream_io_ingress",
+   "id": 2,
+   "accepts": [
+    "StreamIoRequest"
+   ],
+   "at": "elara-os/epa/io/stream/stream_io_authority.e:135",
+   "mailbox": 2048
+  },
+  {
+   "name": "register_stream_endpoint",
+   "id": 3,
+   "accepts": [
+    "StreamEndpointRegistration"
+   ],
+   "at": "elara-os/epa/io/stream/stream_io_authority.e:175"
+  }
+ ],
+ "types": {
+  "StreamEndpointRegistration": {
+   "fields": [
+    {
+     "name": "stream_id",
+     "type": "int"
+    },
+    {
+     "name": "protocol",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "owner_authority",
+     "type": "int"
+    },
+    {
+     "name": "endpoint_kind",
+     "type": "int"
+    },
+    {
+     "name": "target_size",
+     "type": "int"
+    },
+    {
+     "name": "target_data",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/io/stream/stream_io_protocol.em:48"
+  },
+  "StreamIoPacketResult": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 4
+    },
+    {
+     "name": "stream_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 5
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "payload_size",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "payload_data",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/io/stream/stream_io_protocol.em:161"
+  },
+  "StreamIoRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 4
+    },
+    {
+     "name": "stream_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "arg0",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "arg1",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "payload_size",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "payload_data",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/io/stream/stream_io_protocol.em:103"
+  }
+ },
+ "acl": [
+  {
+   "from": "elara.os.host",
+   "worker": "stream_io_packet_result_ingress"
+  },
+  {
+   "from": "elara.os.boot",
+   "worker": "register_stream_endpoint"
+  },
+  {
+   "from": "elara.os.network",
+   "worker": "register_stream_endpoint"
+  },
+  {
+   "from": "elara.os.network",
+   "worker": "stream_io_ingress"
+  }
+ ],
+ "gsm": [
+  {
+   "key": "elara.os.io_chipset.stream.tx_bytes",
+   "who": "*.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.io_chipset.stream.rx_bytes",
+   "who": "*.*",
+   "mode": "r"
+  }
+ ],
+ "gsmReads": [],
+ "sends": {
+  "elara.os.network": [
+   {
+    "worker": "network_stream_result_ingress",
+    "type": "StreamIoPacketResult",
+    "at": [
+     "elara-os/epa/io/stream/stream_io_authority.e:124"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 0,
+ "replies": []
+}

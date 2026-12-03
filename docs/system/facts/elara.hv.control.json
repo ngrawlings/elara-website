@@ -1,0 +1,915 @@
+{
+ "kernel": "elara.hv.control",
+ "entry": "standalone-apps/epadbg/hv/app/control.e",
+ "kernelAt": "standalone-apps/epadbg/hv/app/control.e:125",
+ "images": [],
+ "files": 4,
+ "lines": 1558,
+ "builtFrom": [
+  "std/common"
+ ],
+ "workers": [
+  {
+   "name": "events",
+   "id": 1,
+   "accepts": [
+    "CommandStartRequest",
+    "TcpListenResult",
+    "TcpAcceptedEvent",
+    "TcpRecvEvent",
+    "TcpClosedEvent",
+    "HvEvent",
+    "ProcessPathLaunchResult",
+    "CommandStdoutEvent",
+    "CommandExitEvent",
+    "EntropyResponse"
+   ],
+   "at": "standalone-apps/epadbg/hv/app/control.e:374",
+   "mailbox": 512
+  },
+  {
+   "name": "rx",
+   "id": 2,
+   "accepts": [
+    "HvExit",
+    "HvDecideRequest"
+   ],
+   "at": "standalone-apps/epadbg/hv/app/exits_worker.em:56",
+   "mailbox": 512
+  },
+  {
+   "name": "evm",
+   "id": 3,
+   "accepts": [
+    "EvmCtl",
+    "EvmSvcReply",
+    "EvmInbound"
+   ],
+   "at": "standalone-apps/epadbg/hv/app/evm_worker.em:123",
+   "mailbox": 1024
+  },
+  {
+   "name": "default_fault_handler",
+   "id": 4,
+   "accepts": [
+    "EpaFaultEvent"
+   ],
+   "at": "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:246",
+   "mailbox": 512
+  }
+ ],
+ "types": {
+  "CommandExitEvent": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "exit_code",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "reserved",
+     "type": "int",
+     "min": 0,
+     "max": 0
+    }
+   ],
+   "at": "elara-os/epa/app/cli/command_protocol.em:257"
+  },
+  "CommandStartRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "stdout_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "stdout_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "stderr_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "stderr_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "stdin_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "stdin_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "argv_len",
+     "type": "int",
+     "min": 0,
+     "max": 256
+    },
+    {
+     "name": "argc",
+     "type": "int",
+     "min": 0,
+     "max": 256
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "argv",
+     "type": "byte[256]"
+    },
+    {
+     "name": "cwd_len",
+     "type": "int",
+     "min": 0,
+     "max": 120
+    },
+    {
+     "name": "cwd",
+     "type": "byte[120]"
+    }
+   ],
+   "at": "elara-os/epa/app/cli/command_protocol.em:22"
+  },
+  "CommandStdoutEvent": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "stream_id",
+     "type": "int",
+     "min": 0,
+     "max": 3
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 512
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "payload",
+     "type": "byte[512]"
+    }
+   ],
+   "at": "elara-os/epa/app/cli/command_protocol.em:156"
+  },
+  "EntropyResponse": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int"
+    },
+    {
+     "name": "length",
+     "type": "int"
+    },
+    {
+     "name": "seed_state",
+     "type": "int"
+    },
+    {
+     "name": "served",
+     "type": "int"
+    },
+    {
+     "name": "data",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "elara-os/epa/registry/entropy/entropy_protocol.em:106"
+  },
+  "EpaFaultEvent": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 1162235973,
+     "max": 1162235973
+    },
+    {
+     "name": "version",
+     "type": "int",
+     "min": 2,
+     "max": 2
+    },
+    {
+     "name": "code",
+     "type": "int"
+    },
+    {
+     "name": "policy",
+     "type": "int",
+     "min": 1,
+     "max": 3
+    },
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "source_owner_uid",
+     "type": "int",
+     "min": -2,
+     "max": 2147483647
+    },
+    {
+     "name": "source_kernel_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "source_kernel_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "source_worker_id",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "block_type",
+     "type": "int"
+    },
+    {
+     "name": "block_id",
+     "type": "int"
+    },
+    {
+     "name": "rel_pc",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "descriptor_off",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "descriptor_len",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "message_len",
+     "type": "int",
+     "min": 0,
+     "max": 64
+    },
+    {
+     "name": "soft_recovered",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "fault_seq",
+     "type": "int"
+    },
+    {
+     "name": "message",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "elara-os/epa/common/fault_protocol.em:291"
+  },
+  "EvmCtl": {
+   "fields": [
+    {
+     "name": "op",
+     "type": "int",
+     "min": 20,
+     "max": 31
+    },
+    {
+     "name": "w1",
+     "type": "int"
+    },
+    {
+     "name": "w2",
+     "type": "int"
+    },
+    {
+     "name": "w3",
+     "type": "int"
+    },
+    {
+     "name": "w4",
+     "type": "int"
+    },
+    {
+     "name": "w5",
+     "type": "int"
+    },
+    {
+     "name": "w6",
+     "type": "int"
+    },
+    {
+     "name": "w7",
+     "type": "int"
+    },
+    {
+     "name": "w8",
+     "type": "int"
+    },
+    {
+     "name": "w9",
+     "type": "int"
+    },
+    {
+     "name": "w10",
+     "type": "int"
+    },
+    {
+     "name": "w11",
+     "type": "int"
+    }
+   ],
+   "at": "standalone-apps/epadbg/hv/app/evm_ctl.em:31"
+  },
+  "EvmInbound": {
+   "fields": [
+    {
+     "name": "w0",
+     "type": "int",
+     "min": 1163283785,
+     "max": 1163283785
+    }
+   ],
+   "at": "standalone-apps/epadbg/vm/evm_svc_msg.em:124"
+  },
+  "EvmSvcReply": {
+   "fields": [
+    {
+     "name": "w0",
+     "type": "int"
+    }
+   ],
+   "at": "standalone-apps/epadbg/vm/evm_svc_msg.em:115"
+  },
+  "HvDecideRequest": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 1213613138,
+     "max": 1213613138
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "stop_seq",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "kind",
+     "type": "int",
+     "min": 1,
+     "max": 2
+    },
+    {
+     "name": "reply_pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    }
+   ],
+   "at": "standalone-apps/epadbg/hv/protocol/hv_protocol.em:309"
+  },
+  "HvEvent": {
+   "fields": [
+    {
+     "name": "kind",
+     "type": "int",
+     "min": 1,
+     "max": 117
+    },
+    {
+     "name": "gid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "seq",
+     "type": "int"
+    },
+    {
+     "name": "a",
+     "type": "int"
+    },
+    {
+     "name": "b",
+     "type": "int"
+    },
+    {
+     "name": "c",
+     "type": "int"
+    },
+    {
+     "name": "d",
+     "type": "int"
+    },
+    {
+     "name": "e",
+     "type": "int"
+    },
+    {
+     "name": "f",
+     "type": "int"
+    },
+    {
+     "name": "g",
+     "type": "int"
+    },
+    {
+     "name": "h",
+     "type": "int"
+    }
+   ],
+   "at": "standalone-apps/epadbg/hv/protocol/hv_protocol.em:389"
+  },
+  "HvExit": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 1213613400,
+     "max": 1213613400
+    },
+    {
+     "name": "gid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "code",
+     "type": "int"
+    },
+    {
+     "name": "policy",
+     "type": "int",
+     "min": 0,
+     "max": 3
+    },
+    {
+     "name": "kernel_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "kernel_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "worker_id",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "block_type",
+     "type": "int",
+     "min": 0,
+     "max": 2
+    },
+    {
+     "name": "block_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "rel_pc",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "fault_seq",
+     "type": "int",
+     "min": 1,
+     "max": 2147483647
+    },
+    {
+     "name": "handler_ok",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "agent_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "agent_uid_hi",
+     "type": "int"
+    }
+   ],
+   "at": "standalone-apps/epadbg/hv/protocol/hv_protocol.em:118"
+  },
+  "ProcessPathLaunchResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "requested_pid",
+     "type": "int",
+     "min": -2147483648,
+     "max": 30000000
+    },
+    {
+     "name": "spawned_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -31,
+     "max": 0
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "image_size",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/registry/process/process_protocol.em:340"
+  },
+  "TcpAcceptedEvent": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "listen_id",
+     "type": "int",
+     "min": -1,
+     "max": 31
+    },
+    {
+     "name": "connection_id",
+     "type": "int",
+     "min": 0,
+     "max": 1990000000
+    },
+    {
+     "name": "remote_ip0",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "remote_ip1",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "remote_ip2",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "remote_ip3",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "remote_port",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "local_port",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1232"
+  },
+  "TcpClosedEvent": {
+   "fields": [
+    {
+     "name": "connection_id",
+     "type": "int",
+     "min": 0,
+     "max": 1990000000
+    },
+    {
+     "name": "reason",
+     "type": "int",
+     "min": 0,
+     "max": 5
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1805"
+  },
+  "TcpListenResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 5
+    },
+    {
+     "name": "listen_id",
+     "type": "int",
+     "min": -1,
+     "max": 31
+    },
+    {
+     "name": "local_port",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "bind_ip0",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "bind_ip1",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "bind_ip2",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "bind_ip3",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "bind_device_id",
+     "type": "int",
+     "min": 0,
+     "max": 2
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1069"
+  },
+  "TcpRecvEvent": {
+   "fields": [
+    {
+     "name": "connection_id",
+     "type": "int",
+     "min": 0,
+     "max": 1990000000
+    },
+    {
+     "name": "payload_size",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "payload_data",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1769"
+  }
+ },
+ "acl": [
+  {
+   "from": "elara.os.entry",
+   "worker": "default_fault_handler"
+  },
+  {
+   "from": "*",
+   "worker": "events"
+  },
+  {
+   "from": "*",
+   "worker": "rx"
+  },
+  {
+   "from": "*",
+   "worker": "evm"
+  }
+ ],
+ "gsm": [],
+ "gsmReads": [
+  "elara.os.exlog.config"
+ ],
+ "sends": {
+  "elara.hv.control": [
+   {
+    "worker": "events",
+    "workerId": 1,
+    "type": "HvEvent",
+    "at": [
+     "standalone-apps/epadbg/hv/app/evm_worker.em:66",
+     "standalone-apps/epadbg/hv/app/exits_worker.em:159",
+     "standalone-apps/epadbg/hv/app/exits_worker.em:205"
+    ]
+   },
+   {
+    "worker": "evm",
+    "type": "EvmCtl",
+    "at": [
+     "standalone-apps/epadbg/hv/app/control.e:708",
+     "standalone-apps/epadbg/hv/app/control.e:798"
+    ]
+   },
+   {
+    "worker": "rx",
+    "type": "HvDecideRequest",
+    "at": [
+     "standalone-apps/epadbg/hv/app/control.e:199",
+     "standalone-apps/epadbg/hv/app/control.e:354",
+     "standalone-apps/epadbg/hv/app/control.e:812",
+     "standalone-apps/epadbg/hv/app/control.e:834"
+    ]
+   }
+  ],
+  "elara.os.entropy": [
+   {
+    "worker": "entropy_request_ingress",
+    "workerId": 1,
+    "type": "EntropyRequest",
+    "at": [
+     "standalone-apps/epadbg/hv/app/control.e:246"
+    ]
+   }
+  ],
+  "elara.os.entry": [
+   {
+    "worker": "fault_handler_decision_ingress",
+    "type": "FaultHandlerDecision",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:140",
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:155"
+    ]
+   },
+   {
+    "worker": "fault_handler_registration_ingress",
+    "type": "FaultHandlerRegistration",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:50"
+    ]
+   }
+  ],
+  "elara.os.process": [
+   {
+    "worker": "process_kill_request_ingress",
+    "workerId": 4,
+    "type": "ProcessKillRequest",
+    "at": [
+     "standalone-apps/epadbg/hv/app/control.e:820"
+    ]
+   },
+   {
+    "worker": "process_path_launch_ingress",
+    "workerId": 1,
+    "type": "ProcessPathLaunchRequest",
+    "at": [
+     "standalone-apps/epadbg/hv/app/control.e:306"
+    ]
+   }
+  ],
+  "elara.os.system_logger": [
+   {
+    "worker": "system_log_append_ingress",
+    "workerId": 1,
+    "type": "SystemLogAppendRequest",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/exlog.em:411"
+    ]
+   }
+  ],
+  "elara.os.tcp": [
+   {
+    "worker": "tcp_ingress",
+    "workerId": 1,
+    "type": "TcpCloseRequest",
+    "at": [
+     "standalone-apps/epadbg/hv/app/control.e:184"
+    ]
+   },
+   {
+    "worker": "tcp_ingress",
+    "workerId": 1,
+    "type": "TcpListenRequest",
+    "at": [
+     "standalone-apps/epadbg/hv/app/control.e:519"
+    ]
+   },
+   {
+    "worker": "tcp_ingress",
+    "workerId": 1,
+    "type": "TcpSendRequest",
+    "at": [
+     "standalone-apps/epadbg/hv/app/control.e:172"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 2,
+ "replies": [
+  {
+   "type": "CommandStartRequest",
+   "at": [
+    "standalone-apps/epadbg/hv/app/control.e:852"
+   ]
+  },
+  {
+   "type": "CommandStdoutEvent",
+   "at": [
+    "standalone-apps/epadbg/hv/app/control.e:555"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1873 @@
+{
+ "library": "lib/install",
+ "entry": "elara-os/epa/lib/install",
+ "functionCount": 299,
+ "files": [
+  {
+   "file": "elara-os/epa/lib/install/audit_gap.em",
+   "lines": 1321,
+   "functions": [
+    {
+     "name": "ag_u8",
+     "line": 180,
+     "params": "int gi, int gg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "ag_le32",
+     "line": 184,
+     "params": "int gi, int gg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "ag_dec_word",
+     "line": 191,
+     "params": "int gi, int gg, int off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "ag_span_is",
+     "line": 205,
+     "params": "int gi, int gg, int off, int n, local_ref t, int tn",
+     "returns": "int"
+    },
+    {
+     "name": "ag_span_eq_local",
+     "line": 216,
+     "params": "int gi, int gg, int off, int n, local_ref s, int soff, int sn",
+     "returns": "int"
+    },
+    {
+     "name": "ag_gap_code",
+     "line": 226,
+     "params": "int gi, int gg, int off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "ag_gap_code_local",
+     "line": 235,
+     "params": "local_ref t, int off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "ag_vstatus_code",
+     "line": 265,
+     "params": "int gi, int gg, int off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "ag_put_lit",
+     "line": 272,
+     "params": "local_ref out, int pos, local_ref t, int n",
+     "returns": "int"
+    },
+    {
+     "name": "ag_gap_name",
+     "line": 282,
+     "params": "int code, local_ref out, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "ag_exe_audit",
+     "line": 302,
+     "params": "int gi, int gg, int off, int len, local_ref out8",
+     "returns": "int"
+    },
+    {
+     "name": "ag_ws",
+     "line": 360,
+     "params": "int gi, int gg, int pos, int end",
+     "returns": "int"
+    },
+    {
+     "name": "ag_tok",
+     "line": 370,
+     "params": "int gi, int gg, int pos, int end, local_ref tok",
+     "returns": "int"
+    },
+    {
+     "name": "ag_dec_cmp",
+     "line": 464,
+     "params": "int gi, int gg, int a, int an, int b, int bn",
+     "returns": "int"
+    },
+    {
+     "name": "ag_field_compute",
+     "line": 511,
+     "params": "int ti, int tg, int e, int gi, int gg",
+     "returns": "int"
+    },
+    {
+     "name": "ag_child_role",
+     "line": 545,
+     "params": "int parent, int gi, int gg, int ko, int kn",
+     "returns": "int"
+    },
+    {
+     "name": "ag_scalar",
+     "line": 582,
+     "params": "int role, local_ref tok, int gi, int gg, int ti, int tg, int e, int pass, local_ref h",
+     "returns": "int"
+    },
+    {
+     "name": "ag_walk",
+     "line": 664,
+     "params": "int gi, int gg, int joff, int jlen, int ti, int tg, int cap, int pass, local_ref h",
+     "returns": "int"
+    },
+    {
+     "name": "ag_open_json",
+     "line": 834,
+     "params": "int gi, int gg, int joff, int jlen, local_ref h",
+     "returns": "int"
+    },
+    {
+     "name": "ag_open_exe",
+     "line": 897,
+     "params": "int gi, int gg, int off, int len, local_ref h",
+     "returns": "int"
+    },
+    {
+     "name": "ag_close",
+     "line": 912,
+     "params": "local_ref h",
+     "returns": "int"
+    },
+    {
+     "name": "ag_format",
+     "line": 941,
+     "params": "local_ref h",
+     "returns": "int"
+    },
+    {
+     "name": "ag_is_fuzzable",
+     "line": 946,
+     "params": "local_ref h",
+     "returns": "int"
+    },
+    {
+     "name": "ag_field_count",
+     "line": 947,
+     "params": "local_ref h",
+     "returns": "int"
+    },
+    {
+     "name": "ag_type_count",
+     "line": 948,
+     "params": "local_ref h",
+     "returns": "int"
+    },
+    {
+     "name": "ag_worker_scan",
+     "line": 954,
+     "params": "local_ref h, int worker_index, int type_index, local_ref out32",
+     "returns": "int"
+    },
+    {
+     "name": "ag_field_word",
+     "line": 1026,
+     "params": "local_ref h, int k, int f",
+     "returns": "int"
+    },
+    {
+     "name": "ag_field_gap",
+     "line": 1031,
+     "params": "local_ref h, int k",
+     "returns": "int"
+    },
+    {
+     "name": "ag_field_stated_gap",
+     "line": 1032,
+     "params": "local_ref h, int k",
+     "returns": "int"
+    },
+    {
+     "name": "ag_field_vstatus",
+     "line": 1033,
+     "params": "local_ref h, int k",
+     "returns": "int"
+    },
+    {
+     "name": "ag_field_offset",
+     "line": 1034,
+     "params": "local_ref h, int k",
+     "returns": "int"
+    },
+    {
+     "name": "ag_field_size",
+     "line": 1035,
+     "params": "local_ref h, int k",
+     "returns": "int"
+    },
+    {
+     "name": "ag_field_kind",
+     "line": 1036,
+     "params": "local_ref h, int k",
+     "returns": "int"
+    },
+    {
+     "name": "ag_field_type_id",
+     "line": 1037,
+     "params": "local_ref h, int k",
+     "returns": "int"
+    },
+    {
+     "name": "ag_field_type_size",
+     "line": 1038,
+     "params": "local_ref h, int k",
+     "returns": "int"
+    },
+    {
+     "name": "ag_field_vfault_min",
+     "line": 1039,
+     "params": "local_ref h, int k",
+     "returns": "int"
+    },
+    {
+     "name": "ag_field_vfault_max",
+     "line": 1040,
+     "params": "local_ref h, int k",
+     "returns": "int"
+    },
+    {
+     "name": "ag_field_array_len",
+     "line": 1041,
+     "params": "local_ref h, int k",
+     "returns": "int"
+    },
+    {
+     "name": "ag_type_has_validation_fault",
+     "line": 1043,
+     "params": "local_ref h, int type_index, int code",
+     "returns": "int"
+    },
+    {
+     "name": "ag_copy_span",
+     "line": 1055,
+     "params": "local_ref h, int off, int n, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "ag_field_name",
+     "line": 1067,
+     "params": "local_ref h, int k, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "ag_field_type",
+     "line": 1071,
+     "params": "local_ref h, int k, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "ag_gap_total",
+     "line": 1076,
+     "params": "local_ref h, int code",
+     "returns": "int"
+    },
+    {
+     "name": "ag_lookup_at",
+     "line": 1085,
+     "params": "local_ref h, local_ref t, int toff, int tn, local_ref f, int foff, int fn",
+     "returns": "int"
+    },
+    {
+     "name": "ag_lookup",
+     "line": 1105,
+     "params": "local_ref h, local_ref t, int tn, local_ref f, int fn",
+     "returns": "int"
+    },
+    {
+     "name": "ag_lookup_gap",
+     "line": 1110,
+     "params": "local_ref h, local_ref t, int tn, local_ref f, int fn",
+     "returns": "int"
+    },
+    {
+     "name": "ag_eos_unpack",
+     "line": 1129,
+     "params": "int si, int sg, int slen, int max_unpacked, local_ref out12",
+     "returns": "int"
+    },
+    {
+     "name": "ag_sha256_ghs",
+     "line": 1149,
+     "params": "int gi, int gg, int off, int n, local_ref out32",
+     "returns": "int"
+    },
+    {
+     "name": "ag_name_skip",
+     "line": 1169,
+     "params": "local_ref e",
+     "returns": "int"
+    },
+    {
+     "name": "ag_name_is",
+     "line": 1177,
+     "params": "local_ref e, local_ref name, int noff, int nn",
+     "returns": "int"
+    },
+    {
+     "name": "ag_name_is_epabin",
+     "line": 1190,
+     "params": "local_ref e",
+     "returns": "int"
+    },
+    {
+     "name": "ag_tar_find_name",
+     "line": 1200,
+     "params": "int di, int dg, int n, local_ref name, int nn, local_ref out8",
+     "returns": "int"
+    },
+    {
+     "name": "ag_tar_find_sha",
+     "line": 1224,
+     "params": "int di, int dg, int n, local_ref sha32, int exe_only, local_ref out8, local_ref name_out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "ag_tar_exe_count",
+     "line": 1267,
+     "params": "int di, int dg, int n",
+     "returns": "int"
+    },
+    {
+     "name": "ag_tar_exe_at",
+     "line": 1286,
+     "params": "int di, int dg, int n, int k, local_ref out8, local_ref name_out, int cap",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/install/catalogue.em",
+   "lines": 514,
+   "functions": [
+    {
+     "name": "sc_get",
+     "line": 76,
+     "params": "int ci, int cg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "sc_set",
+     "line": 77,
+     "params": "int ci, int cg, int off, int v",
+     "returns": "int"
+    },
+    {
+     "name": "sc_rec",
+     "line": 78,
+     "params": "int k",
+     "returns": "int"
+    },
+    {
+     "name": "sc_u8",
+     "line": 80,
+     "params": "int gi, int gg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "sc_cat_init",
+     "line": 86,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sc_cat_count",
+     "line": 95,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sc_cat_rejected",
+     "line": 96,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sc_cat_hidden",
+     "line": 98,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sc_line_end",
+     "line": 103,
+     "params": "int gi, int gg, int p, int len",
+     "returns": "int"
+    },
+    {
+     "name": "sc_token",
+     "line": 112,
+     "params": "int gi, int gg, int p, int e, local_ref tok",
+     "returns": "int"
+    },
+    {
+     "name": "sc_ghs_eq",
+     "line": 128,
+     "params": "int gi, int gg, int s, int n, local_ref lit, int ln",
+     "returns": "int"
+    },
+    {
+     "name": "sc_copy_in",
+     "line": 138,
+     "params": "int ci, int cg, int off, int gi, int gg, int s, int n",
+     "returns": "int"
+    },
+    {
+     "name": "sc_dec",
+     "line": 148,
+     "params": "int gi, int gg, int s, int n",
+     "returns": "int"
+    },
+    {
+     "name": "sc_ghs_to_local",
+     "line": 164,
+     "params": "int gi, int gg, int s, int n, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ver_valid_ghs",
+     "line": 173,
+     "params": "int gi, int gg, int s, int n",
+     "returns": "int"
+    },
+    {
+     "name": "sc_cat_find",
+     "line": 183,
+     "params": "int ci, int cg, int gi, int gg, int s, int n",
+     "returns": "int"
+    },
+    {
+     "name": "sc_rec_ver",
+     "line": 206,
+     "params": "int ci, int cg, int r, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "sc_cat_parse",
+     "line": 219,
+     "params": "int ci, int cg, int si, int sg, int len",
+     "returns": "int"
+    },
+    {
+     "name": "sc_cat_merge_installed",
+     "line": 355,
+     "params": "int ci, int cg, int si, int sg, int len",
+     "returns": "int"
+    },
+    {
+     "name": "sc_cat_settle",
+     "line": 447,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sc_cat_updates",
+     "line": 478,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sc_cat_state",
+     "line": 490,
+     "params": "int ci, int cg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "sc_cat_flags",
+     "line": 491,
+     "params": "int ci, int cg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "sc_cat_size",
+     "line": 492,
+     "params": "int ci, int cg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "sc_cat_field",
+     "line": 495,
+     "params": "int ci, int cg, int k, int lenoff, int off, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "sc_cat_id",
+     "line": 505,
+     "params": "int ci, int cg, int k, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "sc_cat_version",
+     "line": 506,
+     "params": "int ci, int cg, int k, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "sc_cat_installed",
+     "line": 507,
+     "params": "int ci, int cg, int k, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "sc_cat_name",
+     "line": 508,
+     "params": "int ci, int cg, int k, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "sc_cat_kind",
+     "line": 509,
+     "params": "int ci, int cg, int k, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "sc_cat_summary",
+     "line": 510,
+     "params": "int ci, int cg, int k, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "sc_cat_file",
+     "line": 511,
+     "params": "int ci, int cg, int k, local_ref out, int cap",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/install/channel_statement.em",
+   "lines": 227,
+   "functions": [
+    {
+     "name": "cs_clock_now",
+     "line": 61,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "cs_fail",
+     "line": 72,
+     "params": "local_ref res, int code, int detail",
+     "returns": "int"
+    },
+    {
+     "name": "cs_channel_ok",
+     "line": 79,
+     "params": "int gi, int gg, int off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "cs_parse",
+     "line": 103,
+     "params": "int gi, int gg, int off, int len, local_ref res",
+     "returns": "int"
+    },
+    {
+     "name": "cs_verify",
+     "line": 194,
+     "params": "int gi, int gg, int off, int len, int today, int ri, int rg, int rlen, local_ref res",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/install/dep.em",
+   "lines": 229,
+   "functions": [
+    {
+     "name": "dep_ready",
+     "line": 82,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "dep_optional",
+     "line": 88,
+     "params": "int ci, int cg, local_ref id, int n",
+     "returns": "int"
+    },
+    {
+     "name": "dep_require",
+     "line": 96,
+     "params": "int ci, int cg, local_ref id, int n",
+     "returns": "int"
+    },
+    {
+     "name": "dep_id",
+     "line": 109,
+     "params": "int ci, int cg, int h, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "dep_where",
+     "line": 115,
+     "params": "int ci, int cg, int h",
+     "returns": "int"
+    },
+    {
+     "name": "dep_satisfies",
+     "line": 122,
+     "params": "int ci, int cg, int h, local_ref range, int rn",
+     "returns": "int"
+    },
+    {
+     "name": "dep_count",
+     "line": 131,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "dep_at",
+     "line": 151,
+     "params": "int ci, int cg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "dep_changed",
+     "line": 159,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "dep_refresh",
+     "line": 170,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "dep_alias_ok",
+     "line": 198,
+     "params": "int ci, int cg, int h",
+     "returns": "int"
+    },
+    {
+     "name": "dep_route_id",
+     "line": 211,
+     "params": "int ci, int cg, local_ref id, int n",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/install/dep_import.em",
+   "lines": 787,
+   "functions": [
+    {
+     "name": "imp_outcome",
+     "line": 156,
+     "params": "int r",
+     "returns": "int"
+    },
+    {
+     "name": "imp_collision",
+     "line": 161,
+     "params": "int r",
+     "returns": "int"
+    },
+    {
+     "name": "imp_decide",
+     "line": 166,
+     "params": "int scope, int load, local_ref range, int rn, int pid1_found, local_ref pver, int pvn",
+     "returns": "int"
+    },
+    {
+     "name": "imp_decide_dep",
+     "line": 188,
+     "params": "int mi, int mg, int k, int pid1_found, local_ref pver, int pvn",
+     "returns": "int"
+    },
+    {
+     "name": "imp_decide_dep_live",
+     "line": 196,
+     "params": "int mi, int mg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "imp_w",
+     "line": 223,
+     "params": "int si, int sg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "imp_sw",
+     "line": 227,
+     "params": "int si, int sg, int off, int v",
+     "returns": "int"
+    },
+    {
+     "name": "imp_put",
+     "line": 232,
+     "params": "int si, int sg, int off, local_ref s, int n",
+     "returns": "int"
+    },
+    {
+     "name": "imp_get",
+     "line": 241,
+     "params": "int si, int sg, int off, int n, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "imp_fail",
+     "line": 250,
+     "params": "int si, int sg, int code, int detail",
+     "returns": "int"
+    },
+    {
+     "name": "imp_begin",
+     "line": 268,
+     "params": "int si, int sg, local_ref app, int an",
+     "returns": "int"
+    },
+    {
+     "name": "imp_begin_one",
+     "line": 294,
+     "params": "int si, int sg, local_ref app, int an, local_ref id, int idn",
+     "returns": "int"
+    },
+    {
+     "name": "imp_needs_lookup",
+     "line": 317,
+     "params": "int si, int sg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "imp_enter",
+     "line": 323,
+     "params": "int si, int sg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "imp_step",
+     "line": 345,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "imp_resume_stat",
+     "line": 391,
+     "params": "int si, int sg, int status, int uid, int gid, int mode, int ftype",
+     "returns": "int"
+    },
+    {
+     "name": "imp_resume_read",
+     "line": 399,
+     "params": "int si, int sg, int status, int bi, int bg, int len",
+     "returns": "int"
+    },
+    {
+     "name": "imp_resume_pid1",
+     "line": 418,
+     "params": "int si, int sg, int found, local_ref ver, int vn",
+     "returns": "int"
+    },
+    {
+     "name": "imp_resume_ack",
+     "line": 429,
+     "params": "int si, int sg, int status",
+     "returns": "int"
+    },
+    {
+     "name": "imp_fx_code",
+     "line": 448,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "imp_fx_detail",
+     "line": 452,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "imp_fx_dep",
+     "line": 457,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "imp_fx_outcome",
+     "line": 461,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "imp_fx_collision",
+     "line": 465,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "imp_fx_manifest_path",
+     "line": 470,
+     "params": "int si, int sg, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "imp_fx_image_path",
+     "line": 475,
+     "params": "int si, int sg, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "dep_entry",
+     "line": 531,
+     "params": "int h",
+     "returns": "int"
+    },
+    {
+     "name": "dep_cache_init",
+     "line": 535,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "dep_handle_rc",
+     "line": 556,
+     "params": "int ci, int cg, int h",
+     "returns": "int"
+    },
+    {
+     "name": "dep_handle_ok",
+     "line": 564,
+     "params": "int ci, int cg, int h",
+     "returns": "int"
+    },
+    {
+     "name": "dep_entry_load",
+     "line": 581,
+     "params": "int ci, int cg, int h, int app_pid, int row",
+     "returns": "int"
+    },
+    {
+     "name": "dep_cache_find",
+     "line": 602,
+     "params": "int ci, int cg, int app_pid, local_ref id, int n",
+     "returns": "int"
+    },
+    {
+     "name": "dep_open_for",
+     "line": 638,
+     "params": "int ci, int cg, int app_pid, local_ref id, int n",
+     "returns": "int"
+    },
+    {
+     "name": "dep_open",
+     "line": 674,
+     "params": "int ci, int cg, local_ref id, int n",
+     "returns": "int"
+    },
+    {
+     "name": "dep_pid",
+     "line": 690,
+     "params": "int ci, int cg, int h",
+     "returns": "int"
+    },
+    {
+     "name": "dep_kernel_lo",
+     "line": 698,
+     "params": "int ci, int cg, int h",
+     "returns": "int"
+    },
+    {
+     "name": "dep_kernel_hi",
+     "line": 703,
+     "params": "int ci, int cg, int h",
+     "returns": "int"
+    },
+    {
+     "name": "dep_flags",
+     "line": 709,
+     "params": "int ci, int cg, int h",
+     "returns": "int"
+    },
+    {
+     "name": "dep_is_system",
+     "line": 716,
+     "params": "int ci, int cg, int h",
+     "returns": "int"
+    },
+    {
+     "name": "dep_collided",
+     "line": 724,
+     "params": "int ci, int cg, int h",
+     "returns": "int"
+    },
+    {
+     "name": "dep_version",
+     "line": 732,
+     "params": "int ci, int cg, int h, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "dep_selector",
+     "line": 753,
+     "params": "int ci, int cg, int h",
+     "returns": "int"
+    },
+    {
+     "name": "dep_alive",
+     "line": 761,
+     "params": "int ci, int cg, int h",
+     "returns": "int"
+    },
+    {
+     "name": "dep_route",
+     "line": 779,
+     "params": "int ci, int cg, int h",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/install/descriptor_fuzz_cases.em",
+   "lines": 308,
+   "functions": [
+    {
+     "name": "df_bound",
+     "line": 20,
+     "params": "local_ref h, int field, int is_max",
+     "returns": "int"
+    },
+    {
+     "name": "df_le",
+     "line": 45,
+     "params": "int a, int b, int kind",
+     "returns": "int"
+    },
+    {
+     "name": "df_in_range",
+     "line": 53,
+     "params": "local_ref h, int field, int value",
+     "returns": "int"
+    },
+    {
+     "name": "df_type_size",
+     "line": 60,
+     "params": "local_ref h, int type_index",
+     "returns": "int"
+    },
+    {
+     "name": "df_type_id",
+     "line": 69,
+     "params": "local_ref h, int type_index",
+     "returns": "int"
+    },
+    {
+     "name": "df_type_fuzzable",
+     "line": 78,
+     "params": "local_ref h, int type_index",
+     "returns": "int"
+    },
+    {
+     "name": "df_store_scalar",
+     "line": 100,
+     "params": "local_ref payload, int off, int size, int value",
+     "returns": "int"
+    },
+    {
+     "name": "df_baseline",
+     "line": 110,
+     "params": "local_ref h, int type_index, int mode, local_ref payload, int capacity",
+     "returns": "int"
+    },
+    {
+     "name": "df_case",
+     "line": 139,
+     "params": "local_ref h, int field, int value, local_ref payload, int capacity",
+     "returns": "int"
+    },
+    {
+     "name": "df_probe_value",
+     "line": 152,
+     "params": "local_ref h, int field, int side, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "df_crc32_span",
+     "line": 167,
+     "params": "int gi, int gg, int off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "df_splitmix32",
+     "line": 186,
+     "params": "local_ref state",
+     "returns": "int"
+    },
+    {
+     "name": "df_candidate_add",
+     "line": 197,
+     "params": "local_ref h, int field, int value, local_ref values, int count, int capacity",
+     "returns": "int"
+    },
+    {
+     "name": "df_random_in_range",
+     "line": 209,
+     "params": "local_ref h, int field, local_ref state",
+     "returns": "int"
+    },
+    {
+     "name": "df_candidates",
+     "line": 229,
+     "params": "local_ref h, int field, int seed, int random_cases, local_ref values, int capacity",
+     "returns": "int"
+    },
+    {
+     "name": "df_classify",
+     "line": 290,
+     "params": "local_ref h, int type_index, int event_kind, int reason, int code, int baseline, int probe, int delivered",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/install/descriptor_fuzz_replay.em",
+   "lines": 91,
+   "functions": [
+    {
+     "name": "df_replay_value",
+     "line": 9,
+     "params": "int gi, int gg, int off, int size, int kind",
+     "returns": "int"
+    },
+    {
+     "name": "df_replay_fields_in_range",
+     "line": 21,
+     "params": "local_ref h, int type_index, int gi, int gg, int changed_field, int allow_probe",
+     "returns": "int"
+    },
+    {
+     "name": "df_replay_claim",
+     "line": 50,
+     "params": "local_ref h, int type_index, int field, int reported_value, int probe, int bi, int bg, int bn, int ci, int cg, int cn",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/install/library_protocol.em",
+   "lines": 668,
+   "functions": [
+    {
+     "name": "lib_row_base",
+     "line": 168,
+     "params": "int k",
+     "returns": "int"
+    },
+    {
+     "name": "lib_gsm_u8",
+     "line": 172,
+     "params": "gsm_ref ref, int byte_offset",
+     "returns": "int"
+    },
+    {
+     "name": "lib_pid1_available",
+     "line": 194,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "lib_pid1_generation",
+     "line": 203,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "lib_pid1_find",
+     "line": 210,
+     "params": "local_ref id, int n",
+     "returns": "int"
+    },
+    {
+     "name": "lib_pid1_row_field",
+     "line": 248,
+     "params": "int k, int len_off, int off, int cap, local_ref out, int out_cap",
+     "returns": "int"
+    },
+    {
+     "name": "lib_pid1_row_version",
+     "line": 264,
+     "params": "int k, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "lib_pid1_row_path",
+     "line": 268,
+     "params": "int k, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "lib_pid1_row_id",
+     "line": 272,
+     "params": "int k, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "lib_pid1_version_of",
+     "line": 277,
+     "params": "local_ref id, int n, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "lib_pid1_init",
+     "line": 294,
+     "params": "local_ref t",
+     "returns": "int"
+    },
+    {
+     "name": "lib_pid1_bump",
+     "line": 305,
+     "params": "local_ref t",
+     "returns": "int"
+    },
+    {
+     "name": "lib_pid1_local_find",
+     "line": 311,
+     "params": "local_ref t, local_ref id, int n",
+     "returns": "int"
+    },
+    {
+     "name": "lib_pid1_row_store",
+     "line": 349,
+     "params": "local_ref t, local_ref id, int idn, local_ref ver, int vn, local_ref path, int pn",
+     "returns": "int"
+    },
+    {
+     "name": "lib_pid1_row_clear",
+     "line": 391,
+     "params": "local_ref t, int k",
+     "returns": "int"
+    },
+    {
+     "name": "lib_bind_base",
+     "line": 413,
+     "params": "int k",
+     "returns": "int"
+    },
+    {
+     "name": "lib_bind_available",
+     "line": 417,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "lib_bind_find",
+     "line": 426,
+     "params": "int app_pid, local_ref id, int n",
+     "returns": "int"
+    },
+    {
+     "name": "lib_bind_row_word",
+     "line": 465,
+     "params": "int k, int field",
+     "returns": "int"
+    },
+    {
+     "name": "lib_bind_row_version",
+     "line": 473,
+     "params": "int k, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "lib_bind_generation",
+     "line": 489,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "lib_bind_next",
+     "line": 497,
+     "params": "int app_pid, int from",
+     "returns": "int"
+    },
+    {
+     "name": "lib_bind_row_id",
+     "line": 510,
+     "params": "int k, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "lib_bind_init",
+     "line": 537,
+     "params": "local_ref t",
+     "returns": "int"
+    },
+    {
+     "name": "lib_bind_bump",
+     "line": 548,
+     "params": "local_ref t",
+     "returns": "int"
+    },
+    {
+     "name": "lib_bind_row_store",
+     "line": 555,
+     "params": "local_ref t, int app_pid, local_ref id, int idn, local_ref ver, int vn, int loaded_pid, int flags, int uid_lo, int uid_hi",
+     "returns": "int"
+    },
+    {
+     "name": "lib_bind_clear_pid",
+     "line": 611,
+     "params": "local_ref t, int app_pid",
+     "returns": "int"
+    },
+    {
+     "name": "lib_image_path",
+     "line": 644,
+     "params": "local_ref dir, int n, local_ref out, int cap",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/install/manifest.em",
+   "lines": 885,
+   "functions": [
+    {
+     "name": "man_norm",
+     "line": 136,
+     "params": "int b",
+     "returns": "int"
+    },
+    {
+     "name": "man_eq",
+     "line": 142,
+     "params": "local_ref a, int an, local_ref b, int bn",
+     "returns": "int"
+    },
+    {
+     "name": "man_path_valid",
+     "line": 153,
+     "params": "local_ref p, int n",
+     "returns": "int"
+    },
+    {
+     "name": "man_main_valid",
+     "line": 180,
+     "params": "local_ref home, int hn, local_ref p, int n",
+     "returns": "int"
+    },
+    {
+     "name": "man_scope_code",
+     "line": 213,
+     "params": "local_ref s, int n",
+     "returns": "int"
+    },
+    {
+     "name": "man_load_code",
+     "line": 219,
+     "params": "local_ref s, int n",
+     "returns": "int"
+    },
+    {
+     "name": "man_source_code",
+     "line": 225,
+     "params": "local_ref s, int n",
+     "returns": "int"
+    },
+    {
+     "name": "man_owner_mode_ok",
+     "line": 247,
+     "params": "int uid, int gid, int mode, int ftype",
+     "returns": "int"
+    },
+    {
+     "name": "man_dep_check",
+     "line": 268,
+     "params": "local_ref id, int idn, local_ref range, int rn, local_ref ver, int vn, int scope, int load, int source, local_ref path, int pn",
+     "returns": "int"
+    },
+    {
+     "name": "man_put_byte",
+     "line": 297,
+     "params": "int bi, int bg, int cap, int pos, int c",
+     "returns": "int"
+    },
+    {
+     "name": "man_put_lit",
+     "line": 304,
+     "params": "int bi, int bg, int cap, int pos, local_ref lit, int ln",
+     "returns": "int"
+    },
+    {
+     "name": "man_hex_digit",
+     "line": 314,
+     "params": "int v",
+     "returns": "int"
+    },
+    {
+     "name": "man_put_str",
+     "line": 320,
+     "params": "int bi, int bg, int cap, int pos, local_ref s, int n",
+     "returns": "int"
+    },
+    {
+     "name": "man_put_int",
+     "line": 342,
+     "params": "int bi, int bg, int cap, int pos, int v",
+     "returns": "int"
+    },
+    {
+     "name": "man_begin_main",
+     "line": 373,
+     "params": "int bi, int bg, int cap, local_ref app, int an, local_ref ver, int vn, local_ref home, int hn, local_ref mainp, int mn, int installed",
+     "returns": "int"
+    },
+    {
+     "name": "man_begin",
+     "line": 400,
+     "params": "int bi, int bg, int cap, local_ref app, int an, local_ref ver, int vn, local_ref home, int hn, int installed",
+     "returns": "int"
+    },
+    {
+     "name": "man_add_dep",
+     "line": 416,
+     "params": "int bi, int bg, int cap, int pos, local_ref id, int idn, local_ref range, int rn, local_ref ver, int vn, int scope, int load, int source, local_ref path, int pn",
+     "returns": "int"
+    },
+    {
+     "name": "man_end",
+     "line": 456,
+     "params": "int bi, int bg, int cap, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "man_obj_get",
+     "line": 483,
+     "params": "int ni, int ng, int si, int sg, int obj, local_ref key, int kn",
+     "returns": "int"
+    },
+    {
+     "name": "man_node_str",
+     "line": 508,
+     "params": "int ni, int ng, int si, int sg, int node, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "man_store_str",
+     "line": 525,
+     "params": "int mi, int mg, int off, local_ref s, int n",
+     "returns": "int"
+    },
+    {
+     "name": "man_load_str",
+     "line": 536,
+     "params": "int mi, int mg, int off, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "man_dep_base",
+     "line": 556,
+     "params": "int k",
+     "returns": "int"
+    },
+    {
+     "name": "man_dep_id_is",
+     "line": 561,
+     "params": "int mi, int mg, int k, local_ref id, int n",
+     "returns": "int"
+    },
+    {
+     "name": "man_find_dep",
+     "line": 572,
+     "params": "int mi, int mg, local_ref id, int n",
+     "returns": "int"
+    },
+    {
+     "name": "man_parse_dep",
+     "line": 597,
+     "params": "int ni, int ng, int si, int sg, int d, int mi, int mg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "man_parse_tree",
+     "line": 664,
+     "params": "int ni, int ng, int si, int sg, int root, int mi, int mg",
+     "returns": "int"
+    },
+    {
+     "name": "man_parse",
+     "line": 745,
+     "params": "int bi, int bg, int len, int mi, int mg",
+     "returns": "int"
+    },
+    {
+     "name": "man_status",
+     "line": 781,
+     "params": "int mi, int mg",
+     "returns": "int"
+    },
+    {
+     "name": "man_err_dep",
+     "line": 785,
+     "params": "int mi, int mg",
+     "returns": "int"
+    },
+    {
+     "name": "man_app",
+     "line": 789,
+     "params": "int mi, int mg, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "man_version",
+     "line": 793,
+     "params": "int mi, int mg, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "man_home",
+     "line": 797,
+     "params": "int mi, int mg, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "man_main",
+     "line": 802,
+     "params": "int mi, int mg, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "man_main_path",
+     "line": 808,
+     "params": "int mi, int mg, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "man_installed",
+     "line": 829,
+     "params": "int mi, int mg",
+     "returns": "int"
+    },
+    {
+     "name": "man_preinstalled",
+     "line": 833,
+     "params": "int mi, int mg",
+     "returns": "int"
+    },
+    {
+     "name": "man_dep_count",
+     "line": 837,
+     "params": "int mi, int mg",
+     "returns": "int"
+    },
+    {
+     "name": "man_dep_ok",
+     "line": 841,
+     "params": "int mi, int mg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "man_dep_id",
+     "line": 848,
+     "params": "int mi, int mg, int k, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "man_dep_range",
+     "line": 853,
+     "params": "int mi, int mg, int k, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "man_dep_version",
+     "line": 858,
+     "params": "int mi, int mg, int k, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "man_dep_path",
+     "line": 863,
+     "params": "int mi, int mg, int k, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "man_dep_scope",
+     "line": 869,
+     "params": "int mi, int mg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "man_dep_load",
+     "line": 874,
+     "params": "int mi, int mg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "man_dep_source",
+     "line": 879,
+     "params": "int mi, int mg, int k",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/install/recall_notice.em",
+   "lines": 433,
+   "functions": [
+    {
+     "name": "rn_u8",
+     "line": 85,
+     "params": "int gi, int gg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "rn_span_is",
+     "line": 89,
+     "params": "int gi, int gg, int off, int n, local_ref t, int tn",
+     "returns": "int"
+    },
+    {
+     "name": "rn_line",
+     "line": 100,
+     "params": "int gi, int gg, int pos, int end, local_ref key, int kn, local_ref out8",
+     "returns": "int"
+    },
+    {
+     "name": "rn_dec",
+     "line": 124,
+     "params": "int gi, int gg, int off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "rn_ident_ok",
+     "line": 142,
+     "params": "int gi, int gg, int off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "rn_printable_ok",
+     "line": 155,
+     "params": "int gi, int gg, int off, int n, int cap, int sp",
+     "returns": "int"
+    },
+    {
+     "name": "rn_hex_ok",
+     "line": 170,
+     "params": "int gi, int gg, int off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "rn_hexval",
+     "line": 181,
+     "params": "int c",
+     "returns": "int"
+    },
+    {
+     "name": "rn_unhex",
+     "line": 187,
+     "params": "int gi, int gg, int off, int n, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "rn_fail",
+     "line": 196,
+     "params": "local_ref res, int code, int detail",
+     "returns": "int"
+    },
+    {
+     "name": "rn_parse",
+     "line": 215,
+     "params": "int gi, int gg, int off, int len, local_ref res",
+     "returns": "int"
+    },
+    {
+     "name": "rn_verify",
+     "line": 330,
+     "params": "int gi, int gg, int off, int len, int today, int ri, int rg, int rlen, local_ref res",
+     "returns": "int"
+    },
+    {
+     "name": "rn_seq",
+     "line": 373,
+     "params": "local_ref res",
+     "returns": "int"
+    },
+    {
+     "name": "rn_kind",
+     "line": 374,
+     "params": "local_ref res",
+     "returns": "int"
+    },
+    {
+     "name": "rn_has_target",
+     "line": 375,
+     "params": "local_ref res",
+     "returns": "int"
+    },
+    {
+     "name": "rn_field_off",
+     "line": 383,
+     "params": "local_ref res, int field",
+     "returns": "int"
+    },
+    {
+     "name": "rn_field_len",
+     "line": 391,
+     "params": "local_ref res, int field",
+     "returns": "int"
+    },
+    {
+     "name": "rn_field_into",
+     "line": 400,
+     "params": "local_ref res, int gi, int gg, int field, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "rn_field_is",
+     "line": 411,
+     "params": "local_ref res, int gi, int gg, int field, local_ref t, int tn",
+     "returns": "int"
+    },
+    {
+     "name": "rn_names",
+     "line": 416,
+     "params": "local_ref res, int gi, int gg, local_ref pkg, int pn, local_ref ver, int vn",
+     "returns": "int"
+    },
+    {
+     "name": "rn_targets",
+     "line": 423,
+     "params": "local_ref res, int gi, int gg, local_ref ver, int vn, local_ref sha32",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/install/resolver.em",
+   "lines": 263,
+   "functions": [
+    {
+     "name": "res_decision",
+     "line": 57,
+     "params": "int packed",
+     "returns": "int"
+    },
+    {
+     "name": "res_index",
+     "line": 61,
+     "params": "int packed",
+     "returns": "int"
+    },
+    {
+     "name": "res_id_valid",
+     "line": 66,
+     "params": "local_ref id, int n",
+     "returns": "int"
+    },
+    {
+     "name": "res_dep_var_name",
+     "line": 94,
+     "params": "local_ref id, int n, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "res_list_item_start",
+     "line": 119,
+     "params": "local_ref list, int n, int k",
+     "returns": "int"
+    },
+    {
+     "name": "res_list_item_len",
+     "line": 138,
+     "params": "local_ref list, int n, int k",
+     "returns": "int"
+    },
+    {
+     "name": "res_list_count",
+     "line": 149,
+     "params": "local_ref list, int n",
+     "returns": "int"
+    },
+    {
+     "name": "res_pick_highest",
+     "line": 157,
+     "params": "local_ref r, int rn, local_ref list, int n",
+     "returns": "int"
+    },
+    {
+     "name": "res_decide",
+     "line": 185,
+     "params": "local_ref id, int idn, local_ref r, int rn, local_ref sys, int sysn, local_ref bun, int bunn",
+     "returns": "int"
+    },
+    {
+     "name": "res_stack_init",
+     "line": 201,
+     "params": "local_ref st",
+     "returns": "int"
+    },
+    {
+     "name": "res_stack_depth",
+     "line": 206,
+     "params": "local_ref st",
+     "returns": "int"
+    },
+    {
+     "name": "res_stack_contains",
+     "line": 210,
+     "params": "local_ref st, local_ref id, int n",
+     "returns": "int"
+    },
+    {
+     "name": "res_stack_push",
+     "line": 237,
+     "params": "local_ref st, local_ref id, int n",
+     "returns": "int"
+    },
+    {
+     "name": "res_stack_pop",
+     "line": 255,
+     "params": "local_ref st",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/install/version.em",
+   "lines": 520,
+   "functions": [
+    {
+     "name": "ver_is_digit",
+     "line": 74,
+     "params": "int c",
+     "returns": "int"
+    },
+    {
+     "name": "ver_is_ident_char",
+     "line": 80,
+     "params": "int c",
+     "returns": "int"
+    },
+    {
+     "name": "ver_major",
+     "line": 88,
+     "params": "local_ref p",
+     "returns": "int"
+    },
+    {
+     "name": "ver_minor",
+     "line": 92,
+     "params": "local_ref p",
+     "returns": "int"
+    },
+    {
+     "name": "ver_patch",
+     "line": 96,
+     "params": "local_ref p",
+     "returns": "int"
+    },
+    {
+     "name": "ver_prerelease_len",
+     "line": 100,
+     "params": "local_ref p",
+     "returns": "int"
+    },
+    {
+     "name": "ver_copy_parsed",
+     "line": 105,
+     "params": "local_ref dst, local_ref src",
+     "returns": "int"
+    },
+    {
+     "name": "ver_ident_list_ok",
+     "line": 127,
+     "params": "local_ref s, int start, int stop, int strict_numeric",
+     "returns": "int"
+    },
+    {
+     "name": "ver_parse_at",
+     "line": 165,
+     "params": "local_ref s, int off, int n, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ver_parse",
+     "line": 237,
+     "params": "local_ref s, int n, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ver_valid",
+     "line": 242,
+     "params": "local_ref s, int n",
+     "returns": "int"
+    },
+    {
+     "name": "ver_sign",
+     "line": 259,
+     "params": "int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "ver_pre_ident_end",
+     "line": 266,
+     "params": "local_ref p, int i, int plen",
+     "returns": "int"
+    },
+    {
+     "name": "ver_pre_ident_numeric",
+     "line": 274,
+     "params": "local_ref p, int i, int e",
+     "returns": "int"
+    },
+    {
+     "name": "ver_cmp_pre",
+     "line": 283,
+     "params": "local_ref a, local_ref b",
+     "returns": "int"
+    },
+    {
+     "name": "ver_compare_parsed",
+     "line": 335,
+     "params": "local_ref a, local_ref b",
+     "returns": "int"
+    },
+    {
+     "name": "ver_compare",
+     "line": 353,
+     "params": "local_ref a, int an, local_ref b, int bn",
+     "returns": "int"
+    },
+    {
+     "name": "ver_below_release",
+     "line": 374,
+     "params": "local_ref p, int maj, int min, int pat",
+     "returns": "int"
+    },
+    {
+     "name": "ver_same_core",
+     "line": 384,
+     "params": "local_ref a, local_ref b",
+     "returns": "int"
+    },
+    {
+     "name": "ver_comparator_holds",
+     "line": 393,
+     "params": "local_ref v, int op, local_ref c",
+     "returns": "int"
+    },
+    {
+     "name": "ver_range_eval",
+     "line": 426,
+     "params": "local_ref r, int rn, local_ref v",
+     "returns": "int"
+    },
+    {
+     "name": "ver_range_valid",
+     "line": 501,
+     "params": "local_ref r, int rn",
+     "returns": "int"
+    },
+    {
+     "name": "ver_satisfies",
+     "line": 513,
+     "params": "local_ref v, int vn, local_ref r, int rn",
+     "returns": "int"
+    }
+   ]
+  }
+ ]
+}

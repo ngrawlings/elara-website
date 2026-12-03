@@ -1,0 +1,43 @@
+{
+ "library": "lib/user",
+ "entry": "elara-os/epa/lib/user",
+ "functionCount": 5,
+ "files": [
+  {
+   "file": "elara-os/epa/lib/user/owner_home.em",
+   "lines": 124,
+   "functions": [
+    {
+     "name": "owner_home_request",
+     "line": 25,
+     "params": "int request_id, int reply_worker",
+     "returns": "int"
+    },
+    {
+     "name": "owner_home_name_byte",
+     "line": 47,
+     "params": "int ic0, int ic1, int ic2, int ic3, int i",
+     "returns": "int"
+    },
+    {
+     "name": "owner_home_name_char_ok",
+     "line": 55,
+     "params": "int c",
+     "returns": "int"
+    },
+    {
+     "name": "owner_home_store",
+     "line": 65,
+     "params": "int hi, int hg, int uid, int name_len, int ic0, int ic1, int ic2, int ic3",
+     "returns": "int"
+    },
+    {
+     "name": "owner_home_join",
+     "line": 106,
+     "params": "int hi, int hg, int home_len, local_ref lit, int lit_len, local_ref out, int cap",
+     "returns": "int"
+    }
+   ]
+  }
+ ]
+}

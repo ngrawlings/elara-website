@@ -1,0 +1,274 @@
+{
+ "kernel": "elara.os.system_logger",
+ "entry": "elara-os/epa/diagnostics/system_logger.e",
+ "kernelAt": "elara-os/epa/diagnostics/system_logger.e:148",
+ "images": [
+  "firmware",
+  "kernel"
+ ],
+ "files": 1,
+ "lines": 591,
+ "builtFrom": [
+  "std/common"
+ ],
+ "workers": [
+  {
+   "name": "system_log_append_ingress",
+   "id": 1,
+   "accepts": [
+    "SystemLogAppendRequest",
+    "FileIoResponse"
+   ],
+   "at": "elara-os/epa/diagnostics/system_logger.e:253",
+   "mailbox": 1024
+  },
+  {
+   "name": "system_log_control_ingress",
+   "id": 2,
+   "accepts": [
+    "SystemLogControlRequest"
+   ],
+   "at": "elara-os/epa/diagnostics/system_logger.e:502",
+   "mailbox": 64
+  },
+  {
+   "name": "system_log_level_ingress",
+   "id": 3,
+   "accepts": [
+    "SystemLogLevelSetRequest"
+   ],
+   "at": "elara-os/epa/diagnostics/system_logger.e:544",
+   "mailbox": 64
+  }
+ ],
+ "types": {
+  "FileIoResponse": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "arg2",
+     "type": "int"
+    },
+    {
+     "name": "inode_number",
+     "type": "int"
+    },
+    {
+     "name": "file_type",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "uid",
+     "type": "int"
+    },
+    {
+     "name": "gid",
+     "type": "int"
+    },
+    {
+     "name": "mode",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "link_count",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "mtime",
+     "type": "int"
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "block_count_512",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:364"
+  },
+  "SystemLogAppendRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 512
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "payload",
+     "type": "byte[512]"
+    }
+   ],
+   "at": "libElaraParallelAssembly/e/stdlib/common/exlog.em:7"
+  },
+  "SystemLogControlRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "enabled",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "persistence_enabled",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    }
+   ],
+   "at": "libElaraParallelAssembly/e/stdlib/common/exlog.em:51"
+  },
+  "SystemLogLevelSetRequest": {
+   "fields": [
+    {
+     "name": "log_type",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "level",
+     "type": "int",
+     "min": 0,
+     "max": 100
+    }
+   ],
+   "at": "libElaraParallelAssembly/e/stdlib/common/exlog.em:176"
+  }
+ },
+ "acl": [
+  {
+   "from": "*",
+   "worker": "system_log_append_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "system_log_control_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "system_log_level_ingress"
+  }
+ ],
+ "gsm": [
+  {
+   "key": "elara.os.exlog.config",
+   "who": "*.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.exlog.levels",
+   "who": "*.*",
+   "mode": "r"
+  }
+ ],
+ "gsmReads": [
+  "elara.ext4.mount.root",
+  "elara.os.exlog.config",
+  "elara.os.exlog.levels",
+  "elara.os.io_chipset.timer.wall_clock"
+ ],
+ "sends": {
+  "elara.os.filesystem": [
+   {
+    "worker": "file_io_write_ingress",
+    "type": "SystemLoggerFileIoWriteRequest",
+    "at": [
+     "elara-os/epa/diagnostics/system_logger.e:327",
+     "elara-os/epa/diagnostics/system_logger.e:466"
+    ]
+   },
+   {
+    "worker": "filesystem_posix_open_ingress",
+    "workerId": 1,
+    "type": "FilePosixPathRequest",
+    "at": [
+     "elara-os/epa/diagnostics/system_logger.e:434"
+    ]
+   }
+  ],
+  "elara.os.system_logger": [
+   {
+    "worker": "system_log_append_ingress",
+    "workerId": 1,
+    "type": "SystemLogAppendRequest",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/exlog.em:411"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 0,
+ "replies": []
+}

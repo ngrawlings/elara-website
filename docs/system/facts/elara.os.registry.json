@@ -1,0 +1,241 @@
+{
+ "kernel": "elara.os.registry",
+ "entry": "elara-os/epa/registry/registry_authority.e",
+ "kernelAt": "elara-os/epa/registry/registry_authority.e:367",
+ "images": [
+  "firmware",
+  "kernel"
+ ],
+ "files": 2,
+ "lines": 987,
+ "builtFrom": [
+  "std/common"
+ ],
+ "workers": [
+  {
+   "name": "registry_ingress",
+   "id": 1,
+   "accepts": [
+    "RegistryRequest"
+   ],
+   "at": "elara-os/epa/registry/registry_authority.e:431"
+  },
+  {
+   "name": "register_partition",
+   "id": 2,
+   "accepts": [
+    "RegistryPartitionRegistration"
+   ],
+   "at": "elara-os/epa/registry/registry_authority.e:658"
+  },
+  {
+   "name": "register_mount",
+   "id": 3,
+   "accepts": [
+    "RegistryMountRegistration"
+   ],
+   "at": "elara-os/epa/registry/registry_authority.e:690"
+  }
+ ],
+ "types": {
+  "RegistryMountRegistration": {
+   "fields": [
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "drive_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "fs_kind",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "mount_path_hash",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/registry/registry_protocol.em:117"
+  },
+  "RegistryPartitionRegistration": {
+   "fields": [
+    {
+     "name": "drive_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "partition_drive_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "first_lba",
+     "type": "int"
+    },
+    {
+     "name": "first_lba_hi",
+     "type": "int"
+    },
+    {
+     "name": "last_lba",
+     "type": "int"
+    },
+    {
+     "name": "last_lba_hi",
+     "type": "int"
+    },
+    {
+     "name": "fs_kind",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/registry/registry_protocol.em:54"
+  },
+  "RegistryRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 10
+    },
+    {
+     "name": "path_hash_lo",
+     "type": "int"
+    },
+    {
+     "name": "path_hash_hi",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    }
+   ],
+   "at": "elara-os/epa/registry/registry_protocol.em:16"
+  }
+ },
+ "acl": [
+  {
+   "from": "elara.os.host",
+   "worker": "register_partition"
+  },
+  {
+   "from": "elara.os.host",
+   "worker": "register_mount"
+  },
+  {
+   "from": "elara.os.entry",
+   "worker": "register_partition"
+  },
+  {
+   "from": "elara.os.entry",
+   "worker": "register_mount"
+  },
+  {
+   "from": "elara.os.boot",
+   "worker": "registry_ingress"
+  },
+  {
+   "from": "elara.os.filesystem",
+   "worker": "registry_ingress"
+  },
+  {
+   "from": "elara.os.io_chipset.block",
+   "worker": "registry_ingress"
+  },
+  {
+   "from": "elara.os.partition_io",
+   "worker": "registry_ingress"
+  },
+  {
+   "from": "elara.os.io_chipset.stream",
+   "worker": "registry_ingress"
+  },
+  {
+   "from": "elara.os.security",
+   "worker": "registry_ingress"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "registry_ingress"
+  },
+  {
+   "from": "elara.os.entry",
+   "worker": "registry_ingress"
+  }
+ ],
+ "gsm": [
+  {
+   "key": "elara.registry.mount.0",
+   "who": "elara.os.filesystem.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.registry.mount.1",
+   "who": "elara.os.filesystem.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.registry.mount.2",
+   "who": "elara.os.filesystem.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.registry.mount.3",
+   "who": "elara.os.filesystem.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.registry.mount.4",
+   "who": "elara.os.filesystem.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.registry.mount.5",
+   "who": "elara.os.filesystem.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.registry.mount.6",
+   "who": "elara.os.filesystem.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.registry.mount.7",
+   "who": "elara.os.filesystem.*",
+   "mode": "r"
+  }
+ ],
+ "gsmReads": [],
+ "sends": {},
+ "dynamicSends": 2,
+ "replies": []
+}

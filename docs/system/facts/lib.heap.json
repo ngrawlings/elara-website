@@ -1,0 +1,415 @@
+{
+ "library": "lib/heap",
+ "entry": "elara-os/epa/lib/heap",
+ "functionCount": 65,
+ "files": [
+  {
+   "file": "elara-os/epa/lib/heap/heap.em",
+   "lines": 531,
+   "functions": [
+    {
+     "name": "heap_ghs_zero",
+     "line": 141,
+     "params": "int pi, int pg, int off, int len",
+     "returns": "int"
+    },
+    {
+     "name": "heap_copy",
+     "line": 176,
+     "params": "int si, int sg, int soff, int di, int dg, int doff, int len",
+     "returns": "int"
+    },
+    {
+     "name": "heap_zero_span",
+     "line": 192,
+     "params": "int hi, int hg, int off, int len",
+     "returns": "int"
+    },
+    {
+     "name": "heap_zero_local",
+     "line": 217,
+     "params": "int hi, int hg, local_ref buf, int len",
+     "returns": "int"
+    },
+    {
+     "name": "heap_load",
+     "line": 233,
+     "params": "int hi, int hg, int ref, int off",
+     "returns": "int"
+    },
+    {
+     "name": "heap_store",
+     "line": 237,
+     "params": "int hi, int hg, int ref, int off, int v",
+     "returns": "int"
+    },
+    {
+     "name": "heap_load_u8",
+     "line": 242,
+     "params": "int hi, int hg, int ref, int off",
+     "returns": "int"
+    },
+    {
+     "name": "heap_store_u8",
+     "line": 246,
+     "params": "int hi, int hg, int ref, int off, int v",
+     "returns": "int"
+    },
+    {
+     "name": "heap_load_val",
+     "line": 252,
+     "params": "int hi, int hg, int ref, int off, local_ref m, int dst",
+     "returns": "int"
+    },
+    {
+     "name": "heap_store_val",
+     "line": 259,
+     "params": "int hi, int hg, int ref, int off, local_ref m, int src",
+     "returns": "int"
+    },
+    {
+     "name": "heap_read_block",
+     "line": 266,
+     "params": "int hi, int hg, int ref, int off, local_ref dst, int dst_off, int len",
+     "returns": "int"
+    },
+    {
+     "name": "heap_write_block",
+     "line": 271,
+     "params": "int hi, int hg, int ref, int off, local_ref src, int src_off, int len",
+     "returns": "int"
+    },
+    {
+     "name": "heap_cell_flags",
+     "line": 284,
+     "params": "int hi, int hg, int ref",
+     "returns": "int"
+    },
+    {
+     "name": "heap_cell_set_flags",
+     "line": 288,
+     "params": "int hi, int hg, int ref, int flags",
+     "returns": "int"
+    },
+    {
+     "name": "heap_capacity",
+     "line": 295,
+     "params": "int hi, int hg",
+     "returns": "int"
+    },
+    {
+     "name": "heap_top",
+     "line": 299,
+     "params": "int hi, int hg",
+     "returns": "int"
+    },
+    {
+     "name": "heap_bytes_allocated",
+     "line": 304,
+     "params": "int hi, int hg",
+     "returns": "int"
+    },
+    {
+     "name": "heap_set_kind",
+     "line": 317,
+     "params": "int hi, int hg, int kind, int w0, int w1",
+     "returns": "int"
+    },
+    {
+     "name": "heap_set_val_tags",
+     "line": 323,
+     "params": "int hi, int hg, int lo, int hi_tag",
+     "returns": "int"
+    },
+    {
+     "name": "heap_set_client_stamp",
+     "line": 329,
+     "params": "int hi, int hg, int stamp",
+     "returns": "int"
+    },
+    {
+     "name": "heap_client_stamp",
+     "line": 334,
+     "params": "int hi, int hg",
+     "returns": "int"
+    },
+    {
+     "name": "heap_zero_to",
+     "line": 341,
+     "params": "int hi, int hg, int need",
+     "returns": "int"
+    },
+    {
+     "name": "heap_set_limit",
+     "line": 353,
+     "params": "int hi, int hg",
+     "returns": "int"
+    },
+    {
+     "name": "heap_arm_gc",
+     "line": 364,
+     "params": "int hi, int hg",
+     "returns": "int"
+    },
+    {
+     "name": "heap_set_gc_threshold",
+     "line": 375,
+     "params": "int hi, int hg, int bytes",
+     "returns": "int"
+    },
+    {
+     "name": "heap_alloc_slow",
+     "line": 383,
+     "params": "int hi, int hg, int kind, int size",
+     "returns": "int"
+    },
+    {
+     "name": "heap_free_cell",
+     "line": 402,
+     "params": "int hi, int hg, int ref",
+     "returns": "int"
+    },
+    {
+     "name": "heap_alloc_large",
+     "line": 421,
+     "params": "int hi, int hg, int kind, int size",
+     "returns": "int"
+    },
+    {
+     "name": "heap_alloc",
+     "line": 458,
+     "params": "int hi, int hg, int kind, int body_bytes",
+     "returns": "int"
+    },
+    {
+     "name": "heap_free",
+     "line": 492,
+     "params": "int hi, int hg, int ref",
+     "returns": "int"
+    },
+    {
+     "name": "heap_create",
+     "line": 504,
+     "params": "int capacity, local_ref hdl",
+     "returns": "int"
+    },
+    {
+     "name": "heap_destroy",
+     "line": 525,
+     "params": "int hi, int hg",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/heap/heap_gc.em",
+   "lines": 788,
+   "functions": [
+    {
+     "name": "heap_gc_mark",
+     "line": 114,
+     "params": "int hi, int hg, int ref",
+     "returns": "int"
+    },
+    {
+     "name": "heap_gc_mark_val",
+     "line": 135,
+     "params": "int hi, int hg, int at",
+     "returns": "int"
+    },
+    {
+     "name": "heap_gc_is_marked",
+     "line": 143,
+     "params": "int hi, int hg, int ref",
+     "returns": "int"
+    },
+    {
+     "name": "heap_gc_slot_marked",
+     "line": 150,
+     "params": "int hi, int hg, int at",
+     "returns": "int"
+    },
+    {
+     "name": "heap_gc_mark_vals",
+     "line": 158,
+     "params": "int hi, int hg, int at, int n",
+     "returns": "int"
+    },
+    {
+     "name": "heap_gc_mark_refs",
+     "line": 172,
+     "params": "int hi, int hg, int at, int n",
+     "returns": "int"
+    },
+    {
+     "name": "heap_gc_list_push",
+     "line": 185,
+     "params": "int hi, int hg, int lo, int co, int ca, int ref",
+     "returns": "int"
+    },
+    {
+     "name": "heap_set_finalize",
+     "line": 207,
+     "params": "int hi, int hg, int ref",
+     "returns": "int"
+    },
+    {
+     "name": "heap_gc_weak_add",
+     "line": 216,
+     "params": "int hi, int hg, int ref, int w",
+     "returns": "int"
+    },
+    {
+     "name": "heap_gc_weak_marked",
+     "line": 232,
+     "params": "int hi, int hg",
+     "returns": "int"
+    },
+    {
+     "name": "heap_gc_trace_list",
+     "line": 241,
+     "params": "int hi, int hg, int at, int list",
+     "returns": "int"
+    },
+    {
+     "name": "heap_gc_trace_elements",
+     "line": 267,
+     "params": "int hi, int hg, int at, int end, int stride, int list",
+     "returns": "int"
+    },
+    {
+     "name": "heap_gc_trace",
+     "line": 319,
+     "params": "int hi, int hg, int ref",
+     "returns": "int"
+    },
+    {
+     "name": "heap_gc_scan",
+     "line": 391,
+     "params": "int hi, int hg, int ref",
+     "returns": "int"
+    },
+    {
+     "name": "heap_gc_begin",
+     "line": 401,
+     "params": "int hi, int hg",
+     "returns": "int"
+    },
+    {
+     "name": "heap_gc_drain",
+     "line": 437,
+     "params": "int hi, int hg, int budget",
+     "returns": "int"
+    },
+    {
+     "name": "heap_gc_grow",
+     "line": 460,
+     "params": "int hi, int hg",
+     "returns": "int"
+    },
+    {
+     "name": "heap_gc_rescan",
+     "line": 478,
+     "params": "int hi, int hg, int budget",
+     "returns": "int"
+    },
+    {
+     "name": "heap_gc_finalisable",
+     "line": 522,
+     "params": "int hi, int hg",
+     "returns": "int"
+    },
+    {
+     "name": "heap_gc_reset_free_lists",
+     "line": 558,
+     "params": "int hi, int hg",
+     "returns": "int"
+    },
+    {
+     "name": "heap_gc_sweep_begin",
+     "line": 567,
+     "params": "int hi, int hg",
+     "returns": "int"
+    },
+    {
+     "name": "heap_gc_close_run",
+     "line": 580,
+     "params": "int hi, int hg, int start, int size",
+     "returns": "int"
+    },
+    {
+     "name": "heap_gc_sweep",
+     "line": 594,
+     "params": "int hi, int hg, int budget",
+     "returns": "int"
+    },
+    {
+     "name": "heap_gc_finish",
+     "line": 653,
+     "params": "int hi, int hg",
+     "returns": "int"
+    },
+    {
+     "name": "heap_gc_request",
+     "line": 665,
+     "params": "int hi, int hg",
+     "returns": "int"
+    },
+    {
+     "name": "heap_gc_step",
+     "line": 672,
+     "params": "int hi, int hg, int budget",
+     "returns": "int"
+    },
+    {
+     "name": "heap_gc_abort",
+     "line": 743,
+     "params": "int hi, int hg",
+     "returns": "int"
+    },
+    {
+     "name": "heap_sweep_step",
+     "line": 762,
+     "params": "int hi, int hg, int budget",
+     "returns": "int"
+    },
+    {
+     "name": "heap_gc_run",
+     "line": 774,
+     "params": "int hi, int hg",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/heap/heap_snapshot.em",
+   "lines": 148,
+   "functions": [
+    {
+     "name": "heap_snap_runs",
+     "line": 35,
+     "params": "int hi, int hg, int oi, int og, int write",
+     "returns": "int"
+    },
+    {
+     "name": "heap_snap_size",
+     "line": 68,
+     "params": "int hi, int hg",
+     "returns": "int"
+    },
+    {
+     "name": "heap_snap_write",
+     "line": 74,
+     "params": "int hi, int hg, int oi, int og",
+     "returns": "int"
+    },
+    {
+     "name": "heap_snap_restore",
+     "line": 86,
+     "params": "int si, int sg, int soff, int capacity, int stamp, local_ref hdl",
+     "returns": "int"
+    }
+   ]
+  }
+ ]
+}

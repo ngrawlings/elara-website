@@ -1,0 +1,558 @@
+{
+ "kernel": "elara.os.display_dispatcher",
+ "entry": "elara-os/epa/io/frame/window/window_manager.e",
+ "kernelAt": "elara-os/epa/io/frame/window/window_manager.e:114",
+ "images": [
+  "firmware",
+  "kernel"
+ ],
+ "files": 7,
+ "lines": 7728,
+ "builtFrom": [
+  "std/common"
+ ],
+ "workers": [
+  {
+   "name": "window_manager_display_frame_ingress",
+   "id": 1,
+   "accepts": [
+    "WindowManagerDisplayFrame"
+   ],
+   "at": "elara-os/epa/io/frame/window/display_frame_loop.em:245",
+   "mailbox": 8
+  },
+  {
+   "name": "window_manager_display_frame_return_pipeline",
+   "id": 2,
+   "accepts": [
+    "WindowManagerDisplayFrameLoan"
+   ],
+   "at": "elara-os/epa/io/frame/window/display_frame_loop.em:303",
+   "mailbox": 8
+  },
+  {
+   "name": "window_manager_display_lease_ingress",
+   "id": 3,
+   "accepts": [
+    "WindowManagerDisplayLease"
+   ],
+   "at": "elara-os/epa/io/frame/window/display_frame_loop.em:318",
+   "mailbox": 16
+  },
+  {
+   "name": "window_manager_ingress",
+   "id": 4,
+   "accepts": [
+    "ElaraDisplayModeChangeEventV1"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager.e:165",
+   "mailbox": 16
+  },
+  {
+   "name": "window_manager_hid_input_pipeline_ingress",
+   "id": 5,
+   "accepts": [
+    "HidInputEvent"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager.e:215",
+   "mailbox": 4096
+  },
+  {
+   "name": "window_manager_cursor_layer_repaint_ingress",
+   "id": 6,
+   "accepts": [
+    "WindowManagerCursorLayerRepaint"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager.e:238",
+   "mailbox": 4096
+  },
+  {
+   "name": "default_fault_handler",
+   "id": 7,
+   "accepts": [
+    "EpaFaultEvent"
+   ],
+   "at": "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:246",
+   "mailbox": 512
+  }
+ ],
+ "types": {
+  "ElaraDisplayModeChangeEventV1": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 1162691653,
+     "max": 1162691653
+    },
+    {
+     "name": "version",
+     "type": "int",
+     "min": 1,
+     "max": 1
+    },
+    {
+     "name": "record_size",
+     "type": "int",
+     "min": 64,
+     "max": 64
+    },
+    {
+     "name": "event_sequence",
+     "type": "int",
+     "min": 1,
+     "max": 2147483647
+    },
+    {
+     "name": "event_kind",
+     "type": "int",
+     "min": 1,
+     "max": 3
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "target_port",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 21
+    },
+    {
+     "name": "capability_generation",
+     "type": "int"
+    },
+    {
+     "name": "old_mode_generation",
+     "type": "int"
+    },
+    {
+     "name": "new_mode_generation",
+     "type": "int"
+    },
+    {
+     "name": "active_mode_id",
+     "type": "int",
+     "min": 1,
+     "max": 2147483647
+    },
+    {
+     "name": "width",
+     "type": "int",
+     "min": 1,
+     "max": 3840
+    },
+    {
+     "name": "height",
+     "type": "int",
+     "min": 1,
+     "max": 2160
+    },
+    {
+     "name": "display_flags",
+     "type": "int"
+    },
+    {
+     "name": "reserved",
+     "type": "int",
+     "min": 0,
+     "max": 0
+    }
+   ],
+   "at": "elara-os/epa/io/frame/frame_io_protocol.em:1081"
+  },
+  "EpaFaultEvent": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 1162235973,
+     "max": 1162235973
+    },
+    {
+     "name": "version",
+     "type": "int",
+     "min": 2,
+     "max": 2
+    },
+    {
+     "name": "code",
+     "type": "int"
+    },
+    {
+     "name": "policy",
+     "type": "int",
+     "min": 1,
+     "max": 3
+    },
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "source_owner_uid",
+     "type": "int",
+     "min": -2,
+     "max": 2147483647
+    },
+    {
+     "name": "source_kernel_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "source_kernel_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "source_worker_id",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "block_type",
+     "type": "int"
+    },
+    {
+     "name": "block_id",
+     "type": "int"
+    },
+    {
+     "name": "rel_pc",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "descriptor_off",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "descriptor_len",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "message_len",
+     "type": "int",
+     "min": 0,
+     "max": 64
+    },
+    {
+     "name": "soft_recovered",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "fault_seq",
+     "type": "int"
+    },
+    {
+     "name": "message",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "elara-os/epa/common/fault_protocol.em:291"
+  },
+  "HidInputEvent": {
+   "fields": [
+    {
+     "name": "kind",
+     "type": "int",
+     "min": 1,
+     "max": 5
+    },
+    {
+     "name": "code",
+     "type": "int"
+    },
+    {
+     "name": "value",
+     "type": "int"
+    },
+    {
+     "name": "target_surface",
+     "type": "int"
+    },
+    {
+     "name": "timestamp_ms_lo",
+     "type": "int"
+    },
+    {
+     "name": "timestamp_ms_hi",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/io/hid/hid_protocol.em:17"
+  },
+  "WindowManagerCursorLayerRepaint": {
+   "fields": [
+    {
+     "name": "old_x",
+     "type": "int"
+    },
+    {
+     "name": "old_y",
+     "type": "int"
+    },
+    {
+     "name": "x",
+     "type": "int"
+    },
+    {
+     "name": "y",
+     "type": "int"
+    },
+    {
+     "name": "visible",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "kind",
+     "type": "int",
+     "min": 0,
+     "max": 10
+    },
+    {
+     "name": "sequence",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:2995"
+  },
+  "WindowManagerDisplayFrame": {
+   "fields": [
+    {
+     "name": "first_word",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/display_frame_protocol.em:48"
+  },
+  "WindowManagerDisplayFrameLoan": {
+   "fields": [
+    {
+     "name": "first_word",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/display_frame_protocol.em:53"
+  },
+  "WindowManagerDisplayLease": {
+   "fields": [
+    {
+     "name": "window_manager_pid",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/display_frame_protocol.em:63"
+  }
+ },
+ "acl": [
+  {
+   "from": "elara.os.entry",
+   "worker": "default_fault_handler"
+  },
+  {
+   "from": "elara.os.frame_io",
+   "worker": "window_manager_ingress"
+  },
+  {
+   "from": "elara.os.io_chipset.hid",
+   "worker": "window_manager_hid_input_pipeline_ingress"
+  },
+  {
+   "from": "elara.os.window_manager",
+   "worker": "window_manager_cursor_layer_repaint_ingress"
+  },
+  {
+   "from": "elara.os.window_manager",
+   "worker": "window_manager_display_frame_ingress"
+  },
+  {
+   "from": "elara.os.display_dispatcher",
+   "worker": "window_manager_display_frame_return_pipeline"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "window_manager_display_lease_ingress"
+  }
+ ],
+ "gsm": [
+  {
+   "key": "elara.os.window_manager.cursor_vector",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  },
+  {
+   "key": "elara.os.window_manager.cursor_vector.other",
+   "who": "elara.os.display_dispatcher.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.window_manager.cursor_vector.display",
+   "who": "elara.os.display_dispatcher.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.window_manager.screen_mode",
+   "who": "elara.os.display_dispatcher.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.window_manager.screen_mode",
+   "who": "elara.os.io_chipset.hid.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.window_manager.screen_mode",
+   "who": "elara.os.frame_io.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.window_manager.display_lease",
+   "who": "elara.os.display_dispatcher.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.video.port.0.cursor.layer.0",
+   "who": "elara.os.display_dispatcher.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.video.port.0.cursor.layer.0",
+   "who": "elara.os.frame_io.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.video.mode_change.ack",
+   "who": "elara.os.display_dispatcher.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.video.mode_change.ack",
+   "who": "elara.os.frame_io.*",
+   "mode": "r"
+  }
+ ],
+ "gsmReads": [
+  "elara.os.display.block",
+  "elara.os.exlog.config",
+  "elara.os.session.window_manager_view",
+  "elara.os.video.port.0.cursor.layer.0",
+  "elara.os.video.port.0.frame.0",
+  "elara.os.video.port.0.frame.1",
+  "elara.os.video.port.0.staging.frame.0",
+  "elara.os.video.port.0.staging.frame.1",
+  "elara.os.video.port.0.vram.master",
+  "elara.os.window_manager.cursor_vector",
+  "elara.os.window_manager.cursor_vector.display",
+  "elara.os.window_manager.cursor_vector.login",
+  "elara.os.window_manager.cursor_vector.other",
+  "elara.os.window_manager.display_lease",
+  "elara.os.window_manager.screen_mode"
+ ],
+ "sends": {
+  "elara.os.entry": [
+   {
+    "worker": "dynamic_acl_authority",
+    "workerId": 2,
+    "type": "DynamicACLRequest",
+    "at": [
+     "elara-os/epa/io/frame/window/window_manager.e:138",
+     "elara-os/epa/io/frame/window/window_manager.e:144"
+    ]
+   },
+   {
+    "worker": "fault_handler_decision_ingress",
+    "type": "FaultHandlerDecision",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:140",
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:155"
+    ]
+   }
+  ],
+  "elara.os.shell": [
+   {
+    "worker": "shell_os_message_dispatch_ingress",
+    "workerId": 11,
+    "type": "ElaraDisplayModeChangeEventV1",
+    "at": [
+     "elara-os/epa/io/frame/window/window_manager.e:196"
+    ]
+   }
+  ],
+  "elara.os.system_logger": [
+   {
+    "worker": "system_log_append_ingress",
+    "workerId": 1,
+    "type": "SystemLogAppendRequest",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/exlog.em:411"
+    ]
+   }
+  ],
+  "elara.os.window_manager": [
+   {
+    "worker": "window_manager_hid_input_pipeline_ingress",
+    "type": "HidInputEvent",
+    "at": [
+     "elara-os/epa/io/frame/window/window_manager.e:222"
+    ]
+   },
+   {
+    "worker": "window_manager_ingress",
+    "type": "ElaraDisplayModeChangeEventV1",
+    "at": [
+     "elara-os/epa/io/frame/window/window_manager.e:200"
+    ]
+   },
+   {
+    "worker": "window_manager_state",
+    "type": "WindowManagerDisplayAttach",
+    "at": [
+     "elara-os/epa/io/frame/window/display_frame_loop.em:337",
+     "elara-os/epa/io/frame/window/display_frame_loop.em:341"
+    ]
+   },
+   {
+    "worker": "window_manager_state",
+    "type": "WindowManagerDisplayFrame",
+    "at": [
+     "elara-os/epa/io/frame/window/display_frame_loop.em:310"
+    ]
+   },
+   {
+    "worker": "window_manager_state",
+    "type": "WindowManagerDisplayFrameDropped",
+    "at": [
+     "elara-os/epa/io/frame/window/display_frame_loop.em:295"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 0,
+ "replies": []
+}

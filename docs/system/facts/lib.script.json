@@ -1,0 +1,565 @@
+{
+ "library": "lib/script",
+ "entry": "elara-os/epa/lib/script",
+ "functionCount": 92,
+ "files": [
+  {
+   "file": "elara-os/epa/lib/script/elara_script.em",
+   "lines": 2040,
+   "functions": [
+    {
+     "name": "es_norm",
+     "line": 268,
+     "params": "int b",
+     "returns": "int"
+    },
+    {
+     "name": "es_u8",
+     "line": 273,
+     "params": "int pi, int pg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "es_w",
+     "line": 277,
+     "params": "int pi, int pg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "es_sw",
+     "line": 281,
+     "params": "int pi, int pg, int off, int v",
+     "returns": "int"
+    },
+    {
+     "name": "es_stmt_f",
+     "line": 286,
+     "params": "int pi, int pg, int s, int field",
+     "returns": "int"
+    },
+    {
+     "name": "es_tok_kind",
+     "line": 290,
+     "params": "int pi, int pg, int t",
+     "returns": "int"
+    },
+    {
+     "name": "es_tok_off",
+     "line": 294,
+     "params": "int pi, int pg, int t",
+     "returns": "int"
+    },
+    {
+     "name": "es_tok_len",
+     "line": 298,
+     "params": "int pi, int pg, int t",
+     "returns": "int"
+    },
+    {
+     "name": "es_is_upper_start",
+     "line": 302,
+     "params": "int c",
+     "returns": "int"
+    },
+    {
+     "name": "es_is_upper_cont",
+     "line": 308,
+     "params": "int c",
+     "returns": "int"
+    },
+    {
+     "name": "es_is_blank",
+     "line": 314,
+     "params": "int c",
+     "returns": "int"
+    },
+    {
+     "name": "es_fx_slot",
+     "line": 319,
+     "params": "int n",
+     "returns": "int"
+    },
+    {
+     "name": "es_eq_lit",
+     "line": 335,
+     "params": "int pi, int pg, int off, int n, local_ref lit, int ln",
+     "returns": "int"
+    },
+    {
+     "name": "es_eq_span",
+     "line": 346,
+     "params": "int pi, int pg, int a, int an, int b, int bn",
+     "returns": "int"
+    },
+    {
+     "name": "es_put_lit",
+     "line": 356,
+     "params": "int pi, int pg, int dst, local_ref lit, int ln",
+     "returns": "int"
+    },
+    {
+     "name": "es_move",
+     "line": 365,
+     "params": "int pi, int pg, int dst, int src, int n",
+     "returns": "int"
+    },
+    {
+     "name": "es_copy_out",
+     "line": 375,
+     "params": "int pi, int pg, int src, int n, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "es_copy_lit_out",
+     "line": 384,
+     "params": "local_ref lit, int ln, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "es_ref_len",
+     "line": 408,
+     "params": "int pi, int pg, int off, int rem",
+     "returns": "int"
+    },
+    {
+     "name": "es_check_refs",
+     "line": 433,
+     "params": "int pi, int pg, int off, int n, int kind",
+     "returns": "int"
+    },
+    {
+     "name": "es_is_name",
+     "line": 455,
+     "params": "int pi, int pg, int off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "es_var_at",
+     "line": 478,
+     "params": "int v",
+     "returns": "int"
+    },
+    {
+     "name": "es_var_find",
+     "line": 482,
+     "params": "int pi, int pg, int noff, int nlen",
+     "returns": "int"
+    },
+    {
+     "name": "es_var_put",
+     "line": 497,
+     "params": "int pi, int pg, int noff, int nlen, int voff, int vlen, int ro, int force",
+     "returns": "int"
+    },
+    {
+     "name": "es_msg_lit",
+     "line": 533,
+     "params": "int pi, int pg, local_ref lit, int ln",
+     "returns": "int"
+    },
+    {
+     "name": "es_msg_add",
+     "line": 539,
+     "params": "int pi, int pg, int src, int n",
+     "returns": "int"
+    },
+    {
+     "name": "es_cur_line",
+     "line": 548,
+     "params": "int pi, int pg",
+     "returns": "int"
+    },
+    {
+     "name": "es_raise",
+     "line": 555,
+     "params": "int pi, int pg, int code",
+     "returns": "int"
+    },
+    {
+     "name": "es_raise_lit",
+     "line": 565,
+     "params": "int pi, int pg, int code, local_ref lit, int ln",
+     "returns": "int"
+    },
+    {
+     "name": "es_emit",
+     "line": 570,
+     "params": "int pi, int pg, int op, int sub, int nargs, int st",
+     "returns": "int"
+    },
+    {
+     "name": "es_set_len",
+     "line": 580,
+     "params": "int pi, int pg, int n, int len",
+     "returns": "int"
+    },
+    {
+     "name": "es_too_long",
+     "line": 585,
+     "params": "int pi, int pg",
+     "returns": "int"
+    },
+    {
+     "name": "es_expand",
+     "line": 605,
+     "params": "int pi, int pg, int t, int dst, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "es_normalise",
+     "line": 681,
+     "params": "int pi, int pg, int src, int n, int dst, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "es_under_var",
+     "line": 713,
+     "params": "int pi, int pg, int p, int pn, local_ref name, int ln",
+     "returns": "int"
+    },
+    {
+     "name": "es_raise_undef_lit",
+     "line": 742,
+     "params": "int pi, int pg, local_ref name, int ln",
+     "returns": "int"
+    },
+    {
+     "name": "es_raise_path",
+     "line": 749,
+     "params": "int pi, int pg, int n",
+     "returns": "int"
+    },
+    {
+     "name": "es_path",
+     "line": 757,
+     "params": "int pi, int pg, int t, int write, int slot",
+     "returns": "int"
+    },
+    {
+     "name": "es_plain",
+     "line": 813,
+     "params": "int pi, int pg, int t, int slot",
+     "returns": "int"
+    },
+    {
+     "name": "es_name_rule",
+     "line": 822,
+     "params": "int pi, int pg, int t, int slot, int maxn, int dots",
+     "returns": "int"
+    },
+    {
+     "name": "es_regname",
+     "line": 852,
+     "params": "int pi, int pg, int t, int slot",
+     "returns": "int"
+    },
+    {
+     "name": "es_kindname",
+     "line": 858,
+     "params": "int pi, int pg, int rk, int t, int slot",
+     "returns": "int"
+    },
+    {
+     "name": "es_title",
+     "line": 866,
+     "params": "int pi, int pg, int t, int slot",
+     "returns": "int"
+    },
+    {
+     "name": "es_join",
+     "line": 888,
+     "params": "int pi, int pg, int t, int count",
+     "returns": "int"
+    },
+    {
+     "name": "es_mode",
+     "line": 922,
+     "params": "int pi, int pg, int n",
+     "returns": "int"
+    },
+    {
+     "name": "es_load_status",
+     "line": 956,
+     "params": "int pi, int pg",
+     "returns": "int"
+    },
+    {
+     "name": "es_load_line",
+     "line": 960,
+     "params": "int pi, int pg",
+     "returns": "int"
+    },
+    {
+     "name": "es_hdr_out",
+     "line": 964,
+     "params": "int pi, int pg, int field, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "es_header_bundle",
+     "line": 971,
+     "params": "int pi, int pg, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "es_header_version",
+     "line": 977,
+     "params": "int pi, int pg, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "es_header_name",
+     "line": 984,
+     "params": "int pi, int pg, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "es_header_kind",
+     "line": 991,
+     "params": "int pi, int pg, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "es_header_elara",
+     "line": 998,
+     "params": "int pi, int pg, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "es_header_requires_count",
+     "line": 1004,
+     "params": "int pi, int pg",
+     "returns": "int"
+    },
+    {
+     "name": "es_header_requires_id",
+     "line": 1008,
+     "params": "int pi, int pg, int k, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "es_header_requires_range",
+     "line": 1013,
+     "params": "int pi, int pg, int k, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "es_header_requires_from",
+     "line": 1019,
+     "params": "int pi, int pg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "es_header_requires_load",
+     "line": 1025,
+     "params": "int pi, int pg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "es_init",
+     "line": 1042,
+     "params": "int pi, int pg",
+     "returns": "int"
+    },
+    {
+     "name": "es_add_tok",
+     "line": 1059,
+     "params": "int si, int sg, int s, int n, int kind, int pi, int pg",
+     "returns": "int"
+    },
+    {
+     "name": "es_hdr_store",
+     "line": 1080,
+     "params": "int pi, int pg, int t, int field",
+     "returns": "int"
+    },
+    {
+     "name": "es_tok_is",
+     "line": 1118,
+     "params": "int pi, int pg, int t, local_ref lit, int ln",
+     "returns": "int"
+    },
+    {
+     "name": "es_keyword",
+     "line": 1123,
+     "params": "int pi, int pg, int t",
+     "returns": "int"
+    },
+    {
+     "name": "es_cond_check",
+     "line": 1153,
+     "params": "int pi, int pg, int t, int end",
+     "returns": "int"
+    },
+    {
+     "name": "es_add_stmt",
+     "line": 1182,
+     "params": "int pi, int pg, int op, int line, int t, int n",
+     "returns": "int"
+    },
+    {
+     "name": "es_bs",
+     "line": 1196,
+     "params": "int d",
+     "returns": "int"
+    },
+    {
+     "name": "es_push",
+     "line": 1200,
+     "params": "int pi, int pg, int kind, int s, int line",
+     "returns": "int"
+    },
+    {
+     "name": "es_reg_kind",
+     "line": 1210,
+     "params": "int pi, int pg, int t",
+     "returns": "int"
+    },
+    {
+     "name": "es_svc_opts",
+     "line": 1222,
+     "params": "int pi, int pg, int t, int end",
+     "returns": "int"
+    },
+    {
+     "name": "es_reg_args",
+     "line": 1242,
+     "params": "int pi, int pg, int a, int na",
+     "returns": "int"
+    },
+    {
+     "name": "es_req_clauses",
+     "line": 1265,
+     "params": "int pi, int pg, int t, int end, int k",
+     "returns": "int"
+    },
+    {
+     "name": "es_stmt",
+     "line": 1311,
+     "params": "int pi, int pg, int t, int n, int line",
+     "returns": "int"
+    },
+    {
+     "name": "es_fail_load",
+     "line": 1449,
+     "params": "int pi, int pg, int code, int line",
+     "returns": "int"
+    },
+    {
+     "name": "es_load",
+     "line": 1457,
+     "params": "int si, int sg, int soff, int slen, int pi, int pg",
+     "returns": "int"
+    },
+    {
+     "name": "es_var_set",
+     "line": 1581,
+     "params": "int pi, int pg, local_ref name, int nlen, local_ref value, int vlen, int readonly",
+     "returns": "int"
+    },
+    {
+     "name": "es_var_get",
+     "line": 1599,
+     "params": "int pi, int pg, local_ref name, int nlen, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "es_arg_add",
+     "line": 1615,
+     "params": "int pi, int pg, local_ref value, int vlen",
+     "returns": "int"
+    },
+    {
+     "name": "es_begin",
+     "line": 1645,
+     "params": "int pi, int pg, local_ref action, int alen",
+     "returns": "int"
+    },
+    {
+     "name": "es_cond",
+     "line": 1695,
+     "params": "int pi, int pg, int s",
+     "returns": "int"
+    },
+    {
+     "name": "es_exec_reg_sys",
+     "line": 1740,
+     "params": "int pi, int pg, int s, int rk",
+     "returns": "int"
+    },
+    {
+     "name": "es_exec",
+     "line": 1789,
+     "params": "int pi, int pg, int s, int op",
+     "returns": "int"
+    },
+    {
+     "name": "es_step",
+     "line": 1895,
+     "params": "int pi, int pg",
+     "returns": "int"
+    },
+    {
+     "name": "es_resume",
+     "line": 1959,
+     "params": "int pi, int pg, int result",
+     "returns": "int"
+    },
+    {
+     "name": "es_fx_op",
+     "line": 1998,
+     "params": "int pi, int pg",
+     "returns": "int"
+    },
+    {
+     "name": "es_fx_sub",
+     "line": 2002,
+     "params": "int pi, int pg",
+     "returns": "int"
+    },
+    {
+     "name": "es_fx_line",
+     "line": 2006,
+     "params": "int pi, int pg",
+     "returns": "int"
+    },
+    {
+     "name": "es_fx_code",
+     "line": 2010,
+     "params": "int pi, int pg",
+     "returns": "int"
+    },
+    {
+     "name": "es_fx_mode",
+     "line": 2014,
+     "params": "int pi, int pg",
+     "returns": "int"
+    },
+    {
+     "name": "es_fx_nargs",
+     "line": 2018,
+     "params": "int pi, int pg",
+     "returns": "int"
+    },
+    {
+     "name": "es_fx_arg_len",
+     "line": 2022,
+     "params": "int pi, int pg, int n",
+     "returns": "int"
+    },
+    {
+     "name": "es_fx_arg_off",
+     "line": 2028,
+     "params": "int n",
+     "returns": "int"
+    },
+    {
+     "name": "es_fx_arg",
+     "line": 2033,
+     "params": "int pi, int pg, int n, local_ref out, int cap",
+     "returns": "int"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "library": "lib/autoproject",
+ "entry": "elara-os/epa/lib/autoproject",
+ "functionCount": 15,
+ "files": [
+  {
+   "file": "elara-os/epa/lib/autoproject/auto_project.em",
+   "lines": 261,
+   "functions": [
+    {
+     "name": "ap_put",
+     "line": 41,
+     "params": "int bi, int bg, int off, local_ref text, int n",
+     "returns": "int"
+    },
+    {
+     "name": "ap_put_ghs",
+     "line": 51,
+     "params": "int bi, int bg, int off, int si, int sg, int soff, int n",
+     "returns": "int"
+    },
+    {
+     "name": "ap_put_int",
+     "line": 65,
+     "params": "int bi, int bg, int off, int value",
+     "returns": "int"
+    },
+    {
+     "name": "ap_upper",
+     "line": 86,
+     "params": "int b",
+     "returns": "int"
+    },
+    {
+     "name": "ap_word_at",
+     "line": 94,
+     "params": "int bi, int bg, int base, int len, int pos, local_ref word, int n",
+     "returns": "int"
+    },
+    {
+     "name": "ap_scan_reply",
+     "line": 109,
+     "params": "int bi, int bg, int base, int len, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ap_read_task_id",
+     "line": 168,
+     "params": "int bi, int bg, int s, int e, int oi, int og",
+     "returns": "int"
+    },
+    {
+     "name": "ap_id_equal",
+     "line": 191,
+     "params": "int ai, int ag, int aoff, int bi, int bg, int boff, int n",
+     "returns": "int"
+    },
+    {
+     "name": "ap_put_system",
+     "line": 203,
+     "params": "int bi, int bg, int off, int ni, int ng, int noff, int nlen, int ci, int cg, int coff, int clen",
+     "returns": "int"
+    },
+    {
+     "name": "ap_put_task",
+     "line": 213,
+     "params": "int bi, int bg, int off, int di, int dg, int doff, int dlen, int pi, int pg, int poff, int plen, int ti, int tg, int toff, int tlen, int ni, int ng, int noff, int nlen",
+     "returns": "int"
+    },
+    {
+     "name": "ap_put_start",
+     "line": 229,
+     "params": "int bi, int bg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "ap_put_resume",
+     "line": 233,
+     "params": "int bi, int bg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "ap_put_choose",
+     "line": 238,
+     "params": "int bi, int bg, int off, int di, int dg, int doff, int dlen",
+     "returns": "int"
+    },
+    {
+     "name": "ap_put_open_task",
+     "line": 246,
+     "params": "int bi, int bg, int off, int di, int dg, int doff, int dlen, int pi, int pg, int poff, int plen, int ti, int tg, int toff, int tlen",
+     "returns": "int"
+    },
+    {
+     "name": "ap_put_nudge",
+     "line": 256,
+     "params": "int bi, int bg, int off",
+     "returns": "int"
+    }
+   ]
+  }
+ ]
+}

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArchBlocks } from "@/components/arch/ArchBlocks";
 import { GlassPanel } from "@/components/GlassPanel";
 import { PageHeader } from "@/components/os/PageHeader";
+import { systemCopy } from "@/components/system/copy";
 import { devContent } from "@/content/developer";
 import { DEV_GROUPS } from "@/content/developer/types";
 import { alternates, getLang, lp, type Lang } from "@/i18n/config";
@@ -21,6 +22,10 @@ export default async function DeveloperHome({ params }: { params: Promise<{ lang
   return (
     <>
       <PageHeader eyebrow={t.eyebrow} title={t.headline} lede={t.lede} />
+      <Link href={lp(lang, "/elara-os/developer/system")} className="sys-teaser">
+        <strong>{systemCopy[lang].mapLink}</strong>
+        <span>{systemCopy[lang].mapTeaser}</span>
+      </Link>
       <ArchBlocks blocks={overviewBlocks} lang={lang} />
       {DEV_GROUPS.map((g) => (
         <section key={g} className="section-block">

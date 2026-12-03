@@ -1,0 +1,385 @@
+{
+ "kernel": "elara.os.io_chipset.timer",
+ "entry": "elara-os/epa/io/chipset/io_chipset_authority.e",
+ "kernelAt": "elara-os/epa/io/chipset/io_chipset_authority.e:123",
+ "images": [
+  "firmware",
+  "kernel"
+ ],
+ "files": 2,
+ "lines": 1256,
+ "builtFrom": [
+  "std/common"
+ ],
+ "workers": [
+  {
+   "name": "io_chipset_timer_event_ingress",
+   "id": 1,
+   "accepts": [
+    "IoChipsetTimerEvent"
+   ],
+   "at": "elara-os/epa/io/chipset/io_chipset_authority.e:177",
+   "mailbox": 256
+  },
+  {
+   "name": "io_chipset_timer_request_ingress",
+   "id": 2,
+   "accepts": [
+    "IoChipsetTimerRequest"
+   ],
+   "at": "elara-os/epa/io/chipset/io_chipset_authority.e:266",
+   "mailbox": 256
+  },
+  {
+   "name": "io_chipset_boot_timing_ingress",
+   "id": 3,
+   "accepts": [
+    "IoChipsetBootTiming"
+   ],
+   "at": "elara-os/epa/io/chipset/io_chipset_authority.e:445"
+  },
+  {
+   "name": "io_chipset_bootstrap_ingress",
+   "id": 4,
+   "accepts": [
+    "IoChipsetBootstrap"
+   ],
+   "at": "elara-os/epa/io/chipset/io_chipset_authority.e:454"
+  }
+ ],
+ "types": {
+  "IoChipsetBootTiming": {
+   "fields": [
+    {
+     "name": "cpu_clock_frequency_hz_lo",
+     "type": "int"
+    },
+    {
+     "name": "cpu_clock_frequency_hz_hi",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "reserved",
+     "type": "int",
+     "min": 0,
+     "max": 0
+    }
+   ],
+   "at": "elara-os/epa/io/chipset/io_chipset_protocol.em:172"
+  },
+  "IoChipsetBootstrap": {
+   "fields": [
+    {
+     "name": "value",
+     "type": "int",
+     "min": 1,
+     "max": 1
+    }
+   ],
+   "at": "elara-os/epa/io/chipset/io_chipset_protocol.em:114"
+  },
+  "IoChipsetTimerEvent": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 7357702,
+     "max": 7357702
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 4
+    },
+    {
+     "name": "target_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "target_kernel_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "target_kernel_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "target_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "fired_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "monotonic_ms_lo",
+     "type": "int"
+    },
+    {
+     "name": "monotonic_ms_hi",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "unix_seconds_lo",
+     "type": "int"
+    },
+    {
+     "name": "unix_seconds_hi",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "nanoseconds",
+     "type": "int",
+     "min": 0,
+     "max": 999999999
+    },
+    {
+     "name": "year",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "month",
+     "type": "int",
+     "min": 1,
+     "max": 12
+    },
+    {
+     "name": "day",
+     "type": "int",
+     "min": 1,
+     "max": 31
+    },
+    {
+     "name": "hour",
+     "type": "int",
+     "min": 0,
+     "max": 23
+    },
+    {
+     "name": "minute",
+     "type": "int",
+     "min": 0,
+     "max": 59
+    },
+    {
+     "name": "second",
+     "type": "int",
+     "min": 0,
+     "max": 60
+    },
+    {
+     "name": "weekday",
+     "type": "int",
+     "min": 0,
+     "max": 6
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 3
+    }
+   ],
+   "at": "elara-os/epa/io/chipset/io_chipset_protocol.em:544"
+  },
+  "IoChipsetTimerRequest": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 7357701,
+     "max": 7357701
+    },
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 2
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "target_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "target_kernel_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "target_kernel_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "target_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "delay_ms",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "interval_ms",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 3
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/chipset/io_chipset_protocol.em:422"
+  }
+ },
+ "acl": [
+  {
+   "from": "elara.os.host",
+   "worker": "io_chipset_timer_event_ingress"
+  },
+  {
+   "from": "elara.os.entry",
+   "worker": "io_chipset_boot_timing_ingress"
+  },
+  {
+   "from": "elara.os.io_chipset.timer",
+   "worker": "io_chipset_bootstrap_ingress"
+  },
+  {
+   "from": "elara.os.io_chipset.timer",
+   "worker": "io_chipset_timer_request_ingress"
+  },
+  {
+   "from": "elara.os.network",
+   "worker": "io_chipset_timer_request_ingress"
+  },
+  {
+   "from": "elara.os.tcp",
+   "worker": "io_chipset_timer_request_ingress"
+  },
+  {
+   "from": "elara.os.dns",
+   "worker": "io_chipset_timer_request_ingress"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "io_chipset_timer_request_ingress"
+  },
+  {
+   "from": "elara.app.login_standard",
+   "worker": "io_chipset_timer_request_ingress"
+  },
+  {
+   "from": "elara.app.taskbar",
+   "worker": "io_chipset_timer_request_ingress"
+  },
+  {
+   "from": "elara.app.ide",
+   "worker": "io_chipset_timer_request_ingress"
+  },
+  {
+   "from": "elara.service.network_manager",
+   "worker": "io_chipset_timer_request_ingress"
+  },
+  {
+   "from": "elara.service.service_manager",
+   "worker": "io_chipset_timer_request_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "io_chipset_timer_request_ingress"
+  }
+ ],
+ "gsm": [
+  {
+   "key": "elara.os.io_chipset.timer.wall_clock",
+   "who": "*.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.io_chipset.timer.tick_sample",
+   "who": "*.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.io_chipset.timer.boot_timing",
+   "who": "*.*",
+   "mode": "r"
+  }
+ ],
+ "gsmReads": [
+  "elara.os.io_chipset.timer.wall_clock"
+ ],
+ "sends": {
+  "elara.os.io_chipset.timer": [
+   {
+    "worker": "io_chipset_bootstrap_ingress",
+    "type": "IoChipsetBootstrap",
+    "at": [
+     "elara-os/epa/io/chipset/io_chipset_authority.e:134"
+    ]
+   },
+   {
+    "worker": "io_chipset_timer_request_ingress",
+    "type": "IoChipsetTimerRequest",
+    "at": [
+     "elara-os/epa/io/chipset/io_chipset_authority.e:395",
+     "elara-os/epa/io/chipset/io_chipset_authority.e:473"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 0,
+ "replies": []
+}

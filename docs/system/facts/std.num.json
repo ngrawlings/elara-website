@@ -1,0 +1,313 @@
+{
+ "library": "std/num",
+ "entry": "libElaraParallelAssembly/e/stdlib/num",
+ "functionCount": 48,
+ "files": [
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/num/f128.em",
+   "lines": 293,
+   "functions": [
+    {
+     "name": "f128_set_i32",
+     "line": 117,
+     "params": "local_ref m, int dst, int v",
+     "returns": "int"
+    },
+    {
+     "name": "f128_add",
+     "line": 122,
+     "params": "local_ref m, int dst, int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "f128_sub",
+     "line": 126,
+     "params": "local_ref m, int dst, int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "f128_mul",
+     "line": 130,
+     "params": "local_ref m, int dst, int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "f128_div",
+     "line": 134,
+     "params": "local_ref m, int dst, int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "f128_is_nan",
+     "line": 152,
+     "params": "local_ref m, int a",
+     "returns": "int"
+    },
+    {
+     "name": "f128_eq",
+     "line": 158,
+     "params": "local_ref m, int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "f128_lt",
+     "line": 164,
+     "params": "local_ref m, int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "f128_copy",
+     "line": 184,
+     "params": "local_ref m, int dst, int src",
+     "returns": "int"
+    },
+    {
+     "name": "f128_load_ghs",
+     "line": 197,
+     "params": "local_ref m, int dst, int idx, int gen, int off",
+     "returns": "int"
+    },
+    {
+     "name": "f128_store_ghs",
+     "line": 206,
+     "params": "local_ref m, int src, int idx, int gen, int off",
+     "returns": "int"
+    },
+    {
+     "name": "f128_sum_f64_local",
+     "line": 216,
+     "params": "local_ref m, int dst, int src, int count",
+     "returns": "int"
+    },
+    {
+     "name": "f128_dot_f64_local",
+     "line": 237,
+     "params": "local_ref m, int dst, int a, int b, int count",
+     "returns": "int"
+    },
+    {
+     "name": "f128_sum_f64_to_f64",
+     "line": 280,
+     "params": "local_ref m, int f64_dst, int src, int count, int tmp",
+     "returns": "int"
+    },
+    {
+     "name": "f128_dot_f64_to_f64",
+     "line": 287,
+     "params": "local_ref m, int f64_dst, int a, int b, int count, int tmp",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/num/f64.em",
+   "lines": 175,
+   "functions": [
+    {
+     "name": "f64_set_i32",
+     "line": 115,
+     "params": "local_ref m, int dst, int v",
+     "returns": "int"
+    },
+    {
+     "name": "f64_is_nan",
+     "line": 120,
+     "params": "local_ref m, int a",
+     "returns": "int"
+    },
+    {
+     "name": "f64_eq",
+     "line": 126,
+     "params": "local_ref m, int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "f64_lt",
+     "line": 132,
+     "params": "local_ref m, int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "f64_copy",
+     "line": 152,
+     "params": "local_ref m, int dst, int src",
+     "returns": "int"
+    },
+    {
+     "name": "f64_load_ghs",
+     "line": 161,
+     "params": "local_ref m, int dst, int idx, int gen, int off",
+     "returns": "int"
+    },
+    {
+     "name": "f64_store_ghs",
+     "line": 168,
+     "params": "local_ref m, int src, int idx, int gen, int off",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/num/wide.em",
+   "lines": 181,
+   "functions": [
+    {
+     "name": "wide_mul_hi_u32",
+     "line": 39,
+     "params": "int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "wide_mul_u32",
+     "line": 50,
+     "params": "int a, int b, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "wide_mul_hi_i32",
+     "line": 57,
+     "params": "int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "wide_mont_ninv",
+     "line": 65,
+     "params": "int m",
+     "returns": "int"
+    },
+    {
+     "name": "wide_mont_reduce",
+     "line": 77,
+     "params": "int lo, int hi, int m, int ninv",
+     "returns": "int"
+    },
+    {
+     "name": "wide_mont_mul",
+     "line": 85,
+     "params": "int a, int b, int m, int ninv",
+     "returns": "int"
+    },
+    {
+     "name": "wide_mont_r2",
+     "line": 90,
+     "params": "int m",
+     "returns": "int"
+    },
+    {
+     "name": "wide_mulmod",
+     "line": 102,
+     "params": "int a, int b, int m, int ninv, int r2",
+     "returns": "int"
+    },
+    {
+     "name": "wide_u64_from_u32",
+     "line": 108,
+     "params": "int v, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "wide_u128_from_u32",
+     "line": 114,
+     "params": "int v, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "wide_u128_from_i32",
+     "line": 123,
+     "params": "int v, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "wide_u64_add",
+     "line": 133,
+     "params": "local_ref a, local_ref b, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "wide_u64_sub",
+     "line": 134,
+     "params": "local_ref a, local_ref b, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "wide_u64_cmp",
+     "line": 135,
+     "params": "local_ref a, local_ref b",
+     "returns": "int"
+    },
+    {
+     "name": "wide_u64_shl",
+     "line": 136,
+     "params": "local_ref a, int bits, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "wide_u64_shr",
+     "line": 137,
+     "params": "local_ref a, int bits, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "wide_u64_mul_full",
+     "line": 139,
+     "params": "local_ref a, local_ref b, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "wide_u64_mul",
+     "line": 141,
+     "params": "local_ref a, local_ref b, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "wide_u128_add",
+     "line": 149,
+     "params": "local_ref a, local_ref b, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "wide_u128_sub",
+     "line": 150,
+     "params": "local_ref a, local_ref b, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "wide_u128_cmp",
+     "line": 151,
+     "params": "local_ref a, local_ref b",
+     "returns": "int"
+    },
+    {
+     "name": "wide_u128_shl",
+     "line": 152,
+     "params": "local_ref a, int bits, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "wide_u128_shr",
+     "line": 153,
+     "params": "local_ref a, int bits, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "wide_u128_mul_full",
+     "line": 155,
+     "params": "local_ref a, local_ref b, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "wide_u128_mul",
+     "line": 157,
+     "params": "local_ref a, local_ref b, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "wide_i128_cmp",
+     "line": 169,
+     "params": "local_ref a, local_ref b",
+     "returns": "int"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1598 @@
+{
+ "kernel": "elara.service.update",
+ "entry": "elara-os/epa/app/service/update_service/entry.e",
+ "kernelAt": "elara-os/epa/app/service/update_service/entry.e:764",
+ "installed": [
+  "/usr/services/update"
+ ],
+ "images": [],
+ "files": 4,
+ "lines": 4532,
+ "builtFrom": [
+  "lib/archive",
+  "lib/crypto",
+  "lib/fs",
+  "lib/install",
+  "lib/json",
+  "lib/net",
+  "lib/store",
+  "lib/text",
+  "std/common",
+  "std/num"
+ ],
+ "workers": [
+  {
+   "name": "update_service_ingress",
+   "id": 1,
+   "accepts": [
+    "ServiceStartRequest",
+    "ServiceStopRequest",
+    "UpdateServiceOnlineCheckRequest",
+    "UpdateServiceFindingReport",
+    "UpdateServiceFuzzFindingReport",
+    "UpdateServiceAdvisoryCheckRequest",
+    "UpdateServiceRecallApplyRequest",
+    "IoChipsetTimerEvent",
+    "FileIoResponse",
+    "FileIoDataResponse",
+    "FileIoLargeDataResponse",
+    "ProcessPathLaunchResult",
+    "CommandStdoutEvent",
+    "CommandExitEvent",
+    "DnsResolveAResult",
+    "TcpConnectResult",
+    "TcpSendResult",
+    "TcpRecvEvent",
+    "TcpClosedEvent"
+   ],
+   "at": "elara-os/epa/app/service/update_service/entry.e:803",
+   "mailbox": 16384
+  },
+  {
+   "name": "update_service_fault_handler",
+   "id": 2,
+   "accepts": [
+    "EpaFaultEvent"
+   ],
+   "at": "elara-os/epa/app/service/update_service/entry.e:1515",
+   "mailbox": 512
+  }
+ ],
+ "types": {
+  "CommandExitEvent": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "exit_code",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "reserved",
+     "type": "int",
+     "min": 0,
+     "max": 0
+    }
+   ],
+   "at": "elara-os/epa/app/cli/command_protocol.em:257"
+  },
+  "CommandStartRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "stdout_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "stdout_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "stderr_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "stderr_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "stdin_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "stdin_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "argv_len",
+     "type": "int",
+     "min": 0,
+     "max": 256
+    },
+    {
+     "name": "argc",
+     "type": "int",
+     "min": 0,
+     "max": 256
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "argv",
+     "type": "byte[256]"
+    },
+    {
+     "name": "cwd_len",
+     "type": "int",
+     "min": 0,
+     "max": 120
+    },
+    {
+     "name": "cwd",
+     "type": "byte[120]"
+    }
+   ],
+   "at": "elara-os/epa/app/cli/command_protocol.em:22"
+  },
+  "CommandStdoutEvent": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "stream_id",
+     "type": "int",
+     "min": 0,
+     "max": 3
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 512
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "payload",
+     "type": "byte[512]"
+    }
+   ],
+   "at": "elara-os/epa/app/cli/command_protocol.em:156"
+  },
+  "DnsResolveAResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 4
+    },
+    {
+     "name": "ip0",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "ip1",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "ip2",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "ip3",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "ttl",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/dns_protocol.em:118"
+  },
+  "EpaFaultEvent": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 1162235973,
+     "max": 1162235973
+    },
+    {
+     "name": "version",
+     "type": "int",
+     "min": 2,
+     "max": 2
+    },
+    {
+     "name": "code",
+     "type": "int"
+    },
+    {
+     "name": "policy",
+     "type": "int",
+     "min": 1,
+     "max": 3
+    },
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "source_owner_uid",
+     "type": "int",
+     "min": -2,
+     "max": 2147483647
+    },
+    {
+     "name": "source_kernel_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "source_kernel_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "source_worker_id",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "block_type",
+     "type": "int"
+    },
+    {
+     "name": "block_id",
+     "type": "int"
+    },
+    {
+     "name": "rel_pc",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "descriptor_off",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "descriptor_len",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "message_len",
+     "type": "int",
+     "min": 0,
+     "max": 64
+    },
+    {
+     "name": "soft_recovered",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "fault_seq",
+     "type": "int"
+    },
+    {
+     "name": "message",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "elara-os/epa/common/fault_protocol.em:291"
+  },
+  "FileIoDataResponse": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 512
+    },
+    {
+     "name": "data",
+     "type": "int[128]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:1153"
+  },
+  "FileIoLargeDataResponse": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 65536
+    },
+    {
+     "name": "data",
+     "type": "int[16384]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:1280"
+  },
+  "FileIoResponse": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "arg2",
+     "type": "int"
+    },
+    {
+     "name": "inode_number",
+     "type": "int"
+    },
+    {
+     "name": "file_type",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "uid",
+     "type": "int"
+    },
+    {
+     "name": "gid",
+     "type": "int"
+    },
+    {
+     "name": "mode",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "link_count",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "mtime",
+     "type": "int"
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "block_count_512",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:364"
+  },
+  "IoChipsetTimerEvent": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 7357702,
+     "max": 7357702
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 4
+    },
+    {
+     "name": "target_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "target_kernel_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "target_kernel_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "target_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "fired_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "monotonic_ms_lo",
+     "type": "int"
+    },
+    {
+     "name": "monotonic_ms_hi",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "unix_seconds_lo",
+     "type": "int"
+    },
+    {
+     "name": "unix_seconds_hi",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "nanoseconds",
+     "type": "int",
+     "min": 0,
+     "max": 999999999
+    },
+    {
+     "name": "year",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "month",
+     "type": "int",
+     "min": 1,
+     "max": 12
+    },
+    {
+     "name": "day",
+     "type": "int",
+     "min": 1,
+     "max": 31
+    },
+    {
+     "name": "hour",
+     "type": "int",
+     "min": 0,
+     "max": 23
+    },
+    {
+     "name": "minute",
+     "type": "int",
+     "min": 0,
+     "max": 59
+    },
+    {
+     "name": "second",
+     "type": "int",
+     "min": 0,
+     "max": 60
+    },
+    {
+     "name": "weekday",
+     "type": "int",
+     "min": 0,
+     "max": 6
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 3
+    }
+   ],
+   "at": "elara-os/epa/io/chipset/io_chipset_protocol.em:544"
+  },
+  "ProcessPathLaunchResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "requested_pid",
+     "type": "int",
+     "min": -2147483648,
+     "max": 30000000
+    },
+    {
+     "name": "spawned_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -31,
+     "max": 0
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "image_size",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/registry/process/process_protocol.em:340"
+  },
+  "ServiceStartRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "reply_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/service/service_protocol.em:30"
+  },
+  "ServiceStartResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 3
+    },
+    {
+     "name": "service_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "state",
+     "type": "int",
+     "min": 0,
+     "max": 18
+    },
+    {
+     "name": "detail",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/service/service_protocol.em:73"
+  },
+  "ServiceStopRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "reply_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/service/service_protocol.em:127"
+  },
+  "ServiceStopResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 3
+    },
+    {
+     "name": "service_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "state",
+     "type": "int",
+     "min": 0,
+     "max": 18
+    },
+    {
+     "name": "detail",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/service/service_protocol.em:170"
+  },
+  "TcpClosedEvent": {
+   "fields": [
+    {
+     "name": "connection_id",
+     "type": "int",
+     "min": 0,
+     "max": 1990000000
+    },
+    {
+     "name": "reason",
+     "type": "int",
+     "min": 0,
+     "max": 5
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1805"
+  },
+  "TcpConnectResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 5
+    },
+    {
+     "name": "connection_id",
+     "type": "int",
+     "min": 0,
+     "max": 1990000000
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1393"
+  },
+  "TcpRecvEvent": {
+   "fields": [
+    {
+     "name": "connection_id",
+     "type": "int",
+     "min": 0,
+     "max": 1990000000
+    },
+    {
+     "name": "payload_size",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "payload_data",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1769"
+  },
+  "TcpSendResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 7
+    },
+    {
+     "name": "diag_seq_expected",
+     "type": "int"
+    },
+    {
+     "name": "diag_seq_actual",
+     "type": "int"
+    },
+    {
+     "name": "diag_ack_expected",
+     "type": "int"
+    },
+    {
+     "name": "diag_ack_actual",
+     "type": "int"
+    },
+    {
+     "name": "send_space",
+     "type": "int",
+     "min": 0,
+     "max": 65536
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1533"
+  },
+  "UpdateServiceAdvisoryCheckRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "reply_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/service/update_service/update_service_protocol.em:875"
+  },
+  "UpdateServiceAdvisoryResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 16
+    },
+    {
+     "name": "http_status",
+     "type": "int",
+     "min": 0,
+     "max": 999
+    },
+    {
+     "name": "received",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "accepted",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "applicable",
+     "type": "int",
+     "min": 0,
+     "max": 24
+    },
+    {
+     "name": "last_seq",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "change",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/app/service/update_service/update_service_protocol.em:909"
+  },
+  "UpdateServiceFindingReport": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "reply_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "generation",
+     "type": "int",
+     "min": 1,
+     "max": 255
+    },
+    {
+     "name": "gap",
+     "type": "int",
+     "min": 2,
+     "max": 4
+    },
+    {
+     "name": "package_len",
+     "type": "int",
+     "min": 1,
+     "max": 64
+    },
+    {
+     "name": "version_len",
+     "type": "int",
+     "min": 1,
+     "max": 32
+    },
+    {
+     "name": "path_len",
+     "type": "int",
+     "min": 1,
+     "max": 96
+    },
+    {
+     "name": "type_len",
+     "type": "int",
+     "min": 1,
+     "max": 64
+    },
+    {
+     "name": "field_len",
+     "type": "int",
+     "min": 1,
+     "max": 64
+    },
+    {
+     "name": "channel_len",
+     "type": "int",
+     "min": 0,
+     "max": 16
+    },
+    {
+     "name": "package",
+     "type": "byte[64]"
+    },
+    {
+     "name": "version",
+     "type": "byte[32]"
+    },
+    {
+     "name": "sha256",
+     "type": "byte[32]"
+    },
+    {
+     "name": "path",
+     "type": "byte[96]"
+    },
+    {
+     "name": "type_name",
+     "type": "byte[64]"
+    },
+    {
+     "name": "field_name",
+     "type": "byte[64]"
+    },
+    {
+     "name": "channel",
+     "type": "byte[16]"
+    }
+   ],
+   "at": "elara-os/epa/app/service/update_service/update_service_protocol.em:566"
+  },
+  "UpdateServiceFindingResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 16
+    },
+    {
+     "name": "http_status",
+     "type": "int",
+     "min": 0,
+     "max": 999
+    },
+    {
+     "name": "finding_id",
+     "type": "int"
+    },
+    {
+     "name": "finding_status",
+     "type": "int",
+     "min": 0,
+     "max": 3
+    },
+    {
+     "name": "detail",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/service/update_service/update_service_protocol.em:761"
+  },
+  "UpdateServiceFuzzFindingReport": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "reply_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "generation",
+     "type": "int",
+     "min": 1,
+     "max": 255
+    },
+    {
+     "name": "kind",
+     "type": "int",
+     "min": 1,
+     "max": 2
+    },
+    {
+     "name": "package_len",
+     "type": "int",
+     "min": 1,
+     "max": 64
+    },
+    {
+     "name": "version_len",
+     "type": "int",
+     "min": 1,
+     "max": 32
+    },
+    {
+     "name": "path_len",
+     "type": "int",
+     "min": 1,
+     "max": 96
+    },
+    {
+     "name": "type_len",
+     "type": "int",
+     "min": 1,
+     "max": 64
+    },
+    {
+     "name": "field_len",
+     "type": "int",
+     "min": 1,
+     "max": 64
+    },
+    {
+     "name": "channel_len",
+     "type": "int",
+     "min": 0,
+     "max": 16
+    },
+    {
+     "name": "kernel_len",
+     "type": "int",
+     "min": 1,
+     "max": 64
+    },
+    {
+     "name": "worker_ordinal",
+     "type": "int",
+     "min": 1,
+     "max": 255
+    },
+    {
+     "name": "value",
+     "type": "int"
+    },
+    {
+     "name": "fault_code",
+     "type": "int"
+    },
+    {
+     "name": "seed",
+     "type": "int"
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 1,
+     "max": 4096
+    },
+    {
+     "name": "package",
+     "type": "byte[64]"
+    },
+    {
+     "name": "version",
+     "type": "byte[32]"
+    },
+    {
+     "name": "sha256",
+     "type": "byte[32]"
+    },
+    {
+     "name": "path",
+     "type": "byte[96]"
+    },
+    {
+     "name": "type_name",
+     "type": "byte[64]"
+    },
+    {
+     "name": "field_name",
+     "type": "byte[64]"
+    },
+    {
+     "name": "channel",
+     "type": "byte[16]"
+    },
+    {
+     "name": "kernel_id",
+     "type": "byte[64]"
+    },
+    {
+     "name": "baseline",
+     "type": "byte[4096]"
+    },
+    {
+     "name": "case_payload",
+     "type": "byte[4096]"
+    }
+   ],
+   "at": "elara-os/epa/app/service/update_service/update_service_protocol.em:636"
+  },
+  "UpdateServiceOnlineCheckRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "reply_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "component_count",
+     "type": "int",
+     "min": 0,
+     "max": 8
+    },
+    {
+     "name": "channel_len",
+     "type": "int",
+     "min": 0,
+     "max": 16
+    },
+    {
+     "name": "channel",
+     "type": "byte[16]"
+    },
+    {
+     "name": "component_id_len",
+     "type": "byte[8]"
+    },
+    {
+     "name": "installed_version_len",
+     "type": "byte[8]"
+    },
+    {
+     "name": "component_ids",
+     "type": "byte[512]"
+    },
+    {
+     "name": "installed_versions",
+     "type": "byte[256]"
+    }
+   ],
+   "at": "elara-os/epa/app/service/update_service/update_service_protocol.em:402"
+  },
+  "UpdateServiceOnlineCheckResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 16
+    },
+    {
+     "name": "http_status",
+     "type": "int",
+     "min": 0,
+     "max": 999
+    },
+    {
+     "name": "body_bytes",
+     "type": "int",
+     "min": 0,
+     "max": 65536
+    },
+    {
+     "name": "item_count",
+     "type": "int",
+     "min": 0,
+     "max": 65536
+    },
+    {
+     "name": "missing_count",
+     "type": "int",
+     "min": 0,
+     "max": 65536
+    },
+    {
+     "name": "conflict_count",
+     "type": "int",
+     "min": 0,
+     "max": 65536
+    },
+    {
+     "name": "max_outage_rank",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "detail",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/service/update_service/update_service_protocol.em:463"
+  },
+  "UpdateServiceRecallApplyRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "reply_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "seq",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/app/service/update_service/update_service_protocol.em:985"
+  },
+  "UpdateServiceRecallApplyResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 16
+    },
+    {
+     "name": "seq",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "exit_code",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/service/update_service/update_service_protocol.em:1026"
+  }
+ },
+ "acl": [
+  {
+   "from": "*",
+   "worker": "update_service_ingress"
+  },
+  {
+   "from": "elara.os.entry",
+   "worker": "update_service_fault_handler"
+  }
+ ],
+ "gsm": [
+  {
+   "key": "elara.service.update.status",
+   "who": "*.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.service.update.config",
+   "who": "elara.service.update.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.service.update.recalls",
+   "who": "*.*",
+   "mode": "r"
+  }
+ ],
+ "gsmReads": [
+  "elara.os.io_chipset.timer.wall_clock",
+  "elara.service.update.config"
+ ],
+ "sends": {
+  "elara.os.dns": [
+   {
+    "worker": "dns_ingress",
+    "workerId": 1,
+    "type": "DnsResolveARequest",
+    "at": [
+     "elara-os/epa/app/service/update_service/entry.e:572"
+    ]
+   }
+  ],
+  "elara.os.entry": [
+   {
+    "worker": "fault_handler_decision_ingress",
+    "type": "FaultHandlerDecision",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:140",
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:155"
+    ]
+   },
+   {
+    "worker": "fault_handler_registration_ingress",
+    "type": "FaultHandlerRegistration",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:50"
+    ]
+   }
+  ],
+  "elara.os.filesystem": [
+   {
+    "worker": "file_io_close_ingress",
+    "type": "FileIoRequest",
+    "at": [
+     "elara-os/epa/lib/fs/app_file.em:311"
+    ]
+   },
+   {
+    "worker": "file_io_create_ingress",
+    "type": "FileIoCreateRequest",
+    "at": [
+     "elara-os/epa/lib/fs/app_file.em:433"
+    ]
+   },
+   {
+    "worker": "file_io_open_ingress",
+    "type": "FileIoOpenRequest",
+    "at": [
+     "elara-os/epa/lib/fs/app_file.em:293"
+    ]
+   },
+   {
+    "worker": "file_io_read_ingress",
+    "type": "FileIoRequest",
+    "at": [
+     "elara-os/epa/lib/fs/app_file.em:309"
+    ]
+   },
+   {
+    "worker": "file_io_truncate_ingress",
+    "workerId": 10,
+    "type": "FileIoTruncateRequest",
+    "at": [
+     "elara-os/epa/lib/fs/app_file.em:375"
+    ]
+   },
+   {
+    "worker": "file_io_unlink_ingress",
+    "type": "FileIoUnlinkRequest",
+    "at": [
+     "elara-os/epa/lib/fs/app_file.em:559"
+    ]
+   },
+   {
+    "worker": "file_io_write_ingress",
+    "workerId": 9,
+    "type": "AppFileWriteRequest",
+    "at": [
+     "elara-os/epa/lib/fs/app_file.em:361"
+    ]
+   }
+  ],
+  "elara.os.io_chipset.timer": [
+   {
+    "worker": "io_chipset_timer_request_ingress",
+    "workerId": 2,
+    "type": "IoChipsetTimerRequest",
+    "at": [
+     "elara-os/epa/app/service/update_service/entry.e:592"
+    ]
+   }
+  ],
+  "elara.os.process": [
+   {
+    "worker": "process_authority_ingress",
+    "workerId": 2,
+    "type": "ProcessTerminateRequest",
+    "at": [
+     "elara-os/epa/app/service/update_service/entry.e:970"
+    ]
+   },
+   {
+    "worker": "process_path_launch_ingress",
+    "workerId": 1,
+    "type": "ProcessPathLaunchRequest",
+    "at": [
+     "elara-os/epa/app/service/update_service/entry.e:640"
+    ]
+   }
+  ],
+  "elara.os.tcp": [
+   {
+    "worker": "tcp_ingress",
+    "workerId": 1,
+    "type": "TcpCloseRequest",
+    "at": [
+     "elara-os/epa/app/service/update_service/entry.e:749",
+     "elara-os/epa/app/service/update_service/entry.e:958",
+     "elara-os/epa/app/service/update_service/entry.e:1393"
+    ]
+   },
+   {
+    "worker": "tcp_ingress",
+    "workerId": 1,
+    "type": "TcpConnectRequest",
+    "at": [
+     "elara-os/epa/app/service/update_service/entry.e:557",
+     "elara-os/epa/app/service/update_service/entry.e:1226"
+    ]
+   },
+   {
+    "worker": "tcp_ingress",
+    "workerId": 1,
+    "type": "TcpSendRequest",
+    "at": [
+     "elara-os/epa/app/service/update_service/entry.e:1288",
+     "elara-os/epa/app/service/update_service/entry.e:1323"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 7,
+ "replies": [
+  {
+   "type": "CommandStartRequest",
+   "at": [
+    "elara-os/epa/app/service/update_service/entry.e:670"
+   ]
+  },
+  {
+   "type": "ServiceStartResult",
+   "at": [
+    "elara-os/epa/app/service/update_service/entry.e:188"
+   ]
+  },
+  {
+   "type": "ServiceStopResult",
+   "at": [
+    "elara-os/epa/app/service/update_service/entry.e:208"
+   ]
+  },
+  {
+   "type": "UpdateServiceAdvisoryResult",
+   "at": [
+    "elara-os/epa/app/service/update_service/entry.e:507"
+   ]
+  },
+  {
+   "type": "UpdateServiceFindingResult",
+   "at": [
+    "elara-os/epa/app/service/update_service/entry.e:485"
+   ]
+  },
+  {
+   "type": "UpdateServiceOnlineCheckResult",
+   "at": [
+    "elara-os/epa/app/service/update_service/entry.e:238"
+   ]
+  },
+  {
+   "type": "UpdateServiceRecallApplyResult",
+   "at": [
+    "elara-os/epa/app/service/update_service/entry.e:620"
+   ]
+  }
+ ]
+}

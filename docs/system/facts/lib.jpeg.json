@@ -1,0 +1,210 @@
+{
+ "library": "lib/jpeg",
+ "entry": "elara-os/epa/lib/jpeg",
+ "functionCount": 32,
+ "files": [
+  {
+   "file": "elara-os/epa/lib/jpeg/jpeg_decode.em",
+   "lines": 1282,
+   "functions": [
+    {
+     "name": "jd_get",
+     "line": 125,
+     "params": "local_ref st, int f",
+     "returns": "int"
+    },
+    {
+     "name": "jd_set",
+     "line": 129,
+     "params": "local_ref st, int f, int v",
+     "returns": "int"
+    },
+    {
+     "name": "jd_cget",
+     "line": 134,
+     "params": "local_ref comps, int c, int f",
+     "returns": "int"
+    },
+    {
+     "name": "jd_cset",
+     "line": 138,
+     "params": "local_ref comps, int c, int f, int v",
+     "returns": "int"
+    },
+    {
+     "name": "jd_u8",
+     "line": 143,
+     "params": "local_ref st, int off",
+     "returns": "int"
+    },
+    {
+     "name": "jd_u16",
+     "line": 147,
+     "params": "local_ref st, int off",
+     "returns": "int"
+    },
+    {
+     "name": "jd_t32",
+     "line": 151,
+     "params": "local_ref st, int off",
+     "returns": "int"
+    },
+    {
+     "name": "jd_t32_set",
+     "line": 155,
+     "params": "local_ref st, int off, int v",
+     "returns": "int"
+    },
+    {
+     "name": "jd_asr",
+     "line": 161,
+     "params": "int x, int n",
+     "returns": "int"
+    },
+    {
+     "name": "jd_pow2",
+     "line": 169,
+     "params": "int n",
+     "returns": "int"
+    },
+    {
+     "name": "jd_zz",
+     "line": 189,
+     "params": "int k",
+     "returns": "int"
+    },
+    {
+     "name": "jd_bit",
+     "line": 232,
+     "params": "local_ref st",
+     "returns": "int"
+    },
+    {
+     "name": "jd_receive",
+     "line": 271,
+     "params": "local_ref st, int n",
+     "returns": "int"
+    },
+    {
+     "name": "jd_extend",
+     "line": 282,
+     "params": "local_ref st, int n",
+     "returns": "int"
+    },
+    {
+     "name": "jd_huff",
+     "line": 291,
+     "params": "local_ref st, int t",
+     "returns": "int"
+    },
+    {
+     "name": "jd_dqt",
+     "line": 322,
+     "params": "local_ref st, int p, int len",
+     "returns": "int"
+    },
+    {
+     "name": "jd_dht",
+     "line": 345,
+     "params": "local_ref st, int p, int len",
+     "returns": "int"
+    },
+    {
+     "name": "jd_sof",
+     "line": 414,
+     "params": "local_ref st, local_ref comps, int p, int len, int max_pixels",
+     "returns": "int"
+    },
+    {
+     "name": "jd_zero",
+     "line": 483,
+     "params": "int gi, int gg, int n",
+     "returns": "int"
+    },
+    {
+     "name": "jd_coef_off",
+     "line": 510,
+     "params": "local_ref comps, int c, int bx, int by",
+     "returns": "int"
+    },
+    {
+     "name": "jd_block",
+     "line": 515,
+     "params": "local_ref st, local_ref comps, int c, int bx, int by",
+     "returns": "int"
+    },
+    {
+     "name": "jd_restart",
+     "line": 663,
+     "params": "local_ref st, local_ref comps",
+     "returns": "int"
+    },
+    {
+     "name": "jd_after_unit",
+     "line": 684,
+     "params": "local_ref st, int count, int ri, int total",
+     "returns": "int"
+    },
+    {
+     "name": "jd_scan",
+     "line": 696,
+     "params": "local_ref st, local_ref comps, int p, int len",
+     "returns": "int"
+    },
+    {
+     "name": "jd_idct",
+     "line": 834,
+     "params": "local_ref st, int gi, int gg, int off, int qt, int pi, int pg, int pstride, int px, int py",
+     "returns": "int"
+    },
+    {
+     "name": "jd_clamp",
+     "line": 960,
+     "params": "int v",
+     "returns": "int"
+    },
+    {
+     "name": "jd_plane",
+     "line": 980,
+     "params": "int pi, int pg, int pstride, int x, int y",
+     "returns": "int"
+    },
+    {
+     "name": "jd_sample",
+     "line": 986,
+     "params": "local_ref st, local_ref comps, int c, int x, int y",
+     "returns": "int"
+    },
+    {
+     "name": "jd_output",
+     "line": 1052,
+     "params": "local_ref st, local_ref comps, int oi, int og",
+     "returns": "int"
+    },
+    {
+     "name": "jd_free",
+     "line": 1131,
+     "params": "local_ref comps",
+     "returns": "int"
+    },
+    {
+     "name": "jd_run",
+     "line": 1158,
+     "params": "local_ref st, local_ref comps, int max_pixels",
+     "returns": "int"
+    },
+    {
+     "name": "jpgd_decode",
+     "line": 1235,
+     "params": "int si, int sg, int slen, int max_pixels, local_ref result",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/jpeg/jpeg_protocol.em",
+   "lines": 213,
+   "functions": []
+  }
+ ]
+}

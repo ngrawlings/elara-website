@@ -1,0 +1,1278 @@
+{
+ "kernel": "elara.app.taskbar",
+ "entry": "elara-os/epa/app/taskbar/entry.e",
+ "kernelAt": "elara-os/epa/app/taskbar/entry.e:2195",
+ "installed": [
+  "/elara/system/taskbar.epa.bin"
+ ],
+ "images": [],
+ "files": 2,
+ "lines": 3794,
+ "builtFrom": [
+  "lib/i18n",
+  "lib/text",
+  "std/common"
+ ],
+ "workers": [
+  {
+   "name": "taskbar_dispatch_ingress",
+   "id": 1,
+   "accepts": [
+    "TaskbarWindowInit",
+    "ShellInputEvent",
+    "ShellAppPaintRequest",
+    "ShellTaskbarAppListUpdate",
+    "IoChipsetTimerEvent",
+    "TaskbarTrayIconSet",
+    "TaskbarTrayIconClear",
+    "NetworkManagerInterfaceSetResult"
+   ],
+   "at": "elara-os/epa/app/taskbar/entry.e:2325"
+  },
+  {
+   "name": "taskbar_state_ingress",
+   "id": 2,
+   "accepts": [
+    "TaskbarWindowInit",
+    "ShellInputEvent",
+    "ShellAppPaintRequest",
+    "ShellTaskbarAppListUpdate",
+    "IoChipsetTimerEvent",
+    "TaskbarTrayIconOwnerSet",
+    "TaskbarTrayIconOwnerClear",
+    "NetworkManagerInterfaceSetResult"
+   ],
+   "at": "elara-os/epa/app/taskbar/entry.e:2369"
+  },
+  {
+   "name": "taskbar_publish_content_pipeline_ingress",
+   "id": 3,
+   "accepts": [
+    "TaskbarRenderRequest"
+   ],
+   "at": "elara-os/epa/app/taskbar/entry.e:3409"
+  },
+  {
+   "name": "taskbar_fault_handler",
+   "id": 4,
+   "accepts": [
+    "EpaFaultEvent"
+   ],
+   "at": "elara-os/epa/app/taskbar/entry.e:3541",
+   "mailbox": 512
+  },
+  {
+   "name": "taskbar_calendar_open_ingress",
+   "id": 5,
+   "accepts": [
+    "WindowManagerCalendarOpenRequest"
+   ],
+   "at": "elara-os/epa/app/taskbar/entry.e:3582"
+  },
+  {
+   "name": "session_settings_client_ingress",
+   "id": 6,
+   "accepts": [
+    "SessionSettingsTokenRequest",
+    "SessionSettingsTokenReply",
+    "SessionSettingsGetReply",
+    "SessionSettingsChanged",
+    "SessionClipboardSet",
+    "SessionClipboardPasteRequest",
+    "SessionSettingsSet"
+   ],
+   "at": "elara-os/epa/app/shell/session_settings_client.em:412"
+  },
+  {
+   "name": "window_manager_view_client_ingress",
+   "id": 7,
+   "accepts": [
+    "WindowManagerView"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_view_client.em:101",
+   "mailbox": 256
+  }
+ ],
+ "types": {
+  "EpaFaultEvent": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 1162235973,
+     "max": 1162235973
+    },
+    {
+     "name": "version",
+     "type": "int",
+     "min": 2,
+     "max": 2
+    },
+    {
+     "name": "code",
+     "type": "int"
+    },
+    {
+     "name": "policy",
+     "type": "int",
+     "min": 1,
+     "max": 3
+    },
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "source_owner_uid",
+     "type": "int",
+     "min": -2,
+     "max": 2147483647
+    },
+    {
+     "name": "source_kernel_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "source_kernel_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "source_worker_id",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "block_type",
+     "type": "int"
+    },
+    {
+     "name": "block_id",
+     "type": "int"
+    },
+    {
+     "name": "rel_pc",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "descriptor_off",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "descriptor_len",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "message_len",
+     "type": "int",
+     "min": 0,
+     "max": 64
+    },
+    {
+     "name": "soft_recovered",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "fault_seq",
+     "type": "int"
+    },
+    {
+     "name": "message",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "elara-os/epa/common/fault_protocol.em:291"
+  },
+  "IoChipsetTimerEvent": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 7357702,
+     "max": 7357702
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 4
+    },
+    {
+     "name": "target_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "target_kernel_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "target_kernel_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "target_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "fired_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "monotonic_ms_lo",
+     "type": "int"
+    },
+    {
+     "name": "monotonic_ms_hi",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "unix_seconds_lo",
+     "type": "int"
+    },
+    {
+     "name": "unix_seconds_hi",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "nanoseconds",
+     "type": "int",
+     "min": 0,
+     "max": 999999999
+    },
+    {
+     "name": "year",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "month",
+     "type": "int",
+     "min": 1,
+     "max": 12
+    },
+    {
+     "name": "day",
+     "type": "int",
+     "min": 1,
+     "max": 31
+    },
+    {
+     "name": "hour",
+     "type": "int",
+     "min": 0,
+     "max": 23
+    },
+    {
+     "name": "minute",
+     "type": "int",
+     "min": 0,
+     "max": 59
+    },
+    {
+     "name": "second",
+     "type": "int",
+     "min": 0,
+     "max": 60
+    },
+    {
+     "name": "weekday",
+     "type": "int",
+     "min": 0,
+     "max": 6
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 3
+    }
+   ],
+   "at": "elara-os/epa/io/chipset/io_chipset_protocol.em:544"
+  },
+  "NetworkManagerInterfaceSetRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "reply_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "device_id",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "enabled",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    }
+   ],
+   "at": "elara-os/epa/app/service/service_protocol.em:947"
+  },
+  "NetworkManagerInterfaceSetResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 5
+    },
+    {
+     "name": "device_id",
+     "type": "int"
+    },
+    {
+     "name": "enabled",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    }
+   ],
+   "at": "elara-os/epa/app/service/service_protocol.em:1007"
+  },
+  "SessionClipboardPasteRequest": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "token",
+     "type": "int[8]"
+    }
+   ],
+   "at": "elara-os/epa/app/shell/session_settings_protocol.em:477"
+  },
+  "SessionClipboardSet": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "len",
+     "type": "int",
+     "min": 0,
+     "max": 512
+    },
+    {
+     "name": "token",
+     "type": "int[8]"
+    },
+    {
+     "name": "data",
+     "type": "int[128]"
+    }
+   ],
+   "at": "elara-os/epa/app/shell/session_settings_protocol.em:448"
+  },
+  "SessionSettingsChanged": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "kind",
+     "type": "int",
+     "min": 0,
+     "max": 12
+    },
+    {
+     "name": "generation",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/app/shell/session_settings_protocol.em:289"
+  },
+  "SessionSettingsGetReply": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -200,
+     "max": 0
+    },
+    {
+     "name": "kind",
+     "type": "int",
+     "min": 0,
+     "max": 12
+    },
+    {
+     "name": "generation",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "total_bytes",
+     "type": "int",
+     "min": 0,
+     "max": 1048576
+    },
+    {
+     "name": "offset",
+     "type": "int",
+     "min": 0,
+     "max": 1048576
+    },
+    {
+     "name": "count",
+     "type": "int",
+     "min": 0,
+     "max": 512
+    },
+    {
+     "name": "data",
+     "type": "byte[512]"
+    }
+   ],
+   "at": "elara-os/epa/app/shell/session_settings_protocol.em:204"
+  },
+  "SessionSettingsSet": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "kind",
+     "type": "int",
+     "min": 9,
+     "max": 12
+    },
+    {
+     "name": "len",
+     "type": "int",
+     "min": 0,
+     "max": 128
+    },
+    {
+     "name": "token",
+     "type": "int[8]"
+    },
+    {
+     "name": "data",
+     "type": "int[32]"
+    }
+   ],
+   "at": "elara-os/epa/app/shell/session_settings_protocol.em:555"
+  },
+  "SessionSettingsTokenReply": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -200,
+     "max": 0
+    },
+    {
+     "name": "generation",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "token",
+     "type": "int[8]"
+    }
+   ],
+   "at": "elara-os/epa/app/shell/session_settings_protocol.em:113"
+  },
+  "SessionSettingsTokenRequest": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "kinds",
+     "type": "int",
+     "min": 0,
+     "max": 8191
+    }
+   ],
+   "at": "elara-os/epa/app/shell/session_settings_protocol.em:75"
+  },
+  "ShellAppPaintRequest": {
+   "fields": [
+    {
+     "name": "pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "app_id",
+     "type": "int"
+    },
+    {
+     "name": "surface_id",
+     "type": "int"
+    },
+    {
+     "name": "frame_id",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1663"
+  },
+  "ShellInputEvent": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 10
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "arg2",
+     "type": "int"
+    },
+    {
+     "name": "target_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "target_app_id",
+     "type": "int"
+    },
+    {
+     "name": "target_child_id",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:82"
+  },
+  "ShellTaskbarAppListUpdate": {
+   "fields": [
+    {
+     "name": "count",
+     "type": "int",
+     "min": 0,
+     "max": 8
+    },
+    {
+     "name": "pid0",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "app_id0",
+     "type": "int"
+    },
+    {
+     "name": "pid1",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "app_id1",
+     "type": "int"
+    },
+    {
+     "name": "pid2",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "app_id2",
+     "type": "int"
+    },
+    {
+     "name": "pid3",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "app_id3",
+     "type": "int"
+    },
+    {
+     "name": "pid4",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "app_id4",
+     "type": "int"
+    },
+    {
+     "name": "pid5",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "app_id5",
+     "type": "int"
+    },
+    {
+     "name": "pid6",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "app_id6",
+     "type": "int"
+    },
+    {
+     "name": "pid7",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "app_id7",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1389"
+  },
+  "TaskbarRenderRequest": {
+   "fields": [
+    {
+     "name": "frame_id",
+     "type": "int"
+    },
+    {
+     "name": "count",
+     "type": "int",
+     "min": 0,
+     "max": 8
+    },
+    {
+     "name": "pid0",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "app_id0",
+     "type": "int"
+    },
+    {
+     "name": "pid1",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "app_id1",
+     "type": "int"
+    },
+    {
+     "name": "pid2",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "app_id2",
+     "type": "int"
+    },
+    {
+     "name": "pid3",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "app_id3",
+     "type": "int"
+    },
+    {
+     "name": "pid4",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "app_id4",
+     "type": "int"
+    },
+    {
+     "name": "pid5",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "app_id5",
+     "type": "int"
+    },
+    {
+     "name": "pid6",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "app_id6",
+     "type": "int"
+    },
+    {
+     "name": "pid7",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "app_id7",
+     "type": "int"
+    },
+    {
+     "name": "clock_hour",
+     "type": "int"
+    },
+    {
+     "name": "clock_minute",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/taskbar/entry.e:186"
+  },
+  "TaskbarTrayIconClear": {
+   "fields": [
+    {
+     "name": "reserved",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/taskbar/taskbar_protocol.em:83"
+  },
+  "TaskbarTrayIconClicked": {
+   "fields": [
+    {
+     "name": "icon_kind",
+     "type": "int"
+    },
+    {
+     "name": "state",
+     "type": "int",
+     "min": 0,
+     "max": 15
+    }
+   ],
+   "at": "elara-os/epa/app/taskbar/taskbar_protocol.em:163"
+  },
+  "TaskbarTrayIconOwnerClear": {
+   "fields": [
+    {
+     "name": "owner_pid",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/taskbar/taskbar_protocol.em:147"
+  },
+  "TaskbarTrayIconOwnerSet": {
+   "fields": [
+    {
+     "name": "owner_pid",
+     "type": "int"
+    },
+    {
+     "name": "icon_kind",
+     "type": "int"
+    },
+    {
+     "name": "state",
+     "type": "int",
+     "min": 0,
+     "max": 3
+    },
+    {
+     "name": "click_worker_id",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    }
+   ],
+   "at": "elara-os/epa/app/taskbar/taskbar_protocol.em:103"
+  },
+  "TaskbarTrayIconSet": {
+   "fields": [
+    {
+     "name": "icon_kind",
+     "type": "int"
+    },
+    {
+     "name": "state",
+     "type": "int"
+    },
+    {
+     "name": "click_worker_id",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/taskbar/taskbar_protocol.em:48"
+  },
+  "TaskbarWindowInit": {
+   "fields": [
+    {
+     "name": "value",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/taskbar/entry.e:172"
+  },
+  "WindowManagerCalendarOpenRequest": {
+   "fields": [
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "date",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:107"
+  },
+  "WindowManagerView": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "generation",
+     "type": "int"
+    },
+    {
+     "name": "logical_width",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "logical_height",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "density_percent",
+     "type": "int"
+    },
+    {
+     "name": "target_port",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "active_window",
+     "type": "int"
+    },
+    {
+     "name": "active_sequence",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:3342"
+  }
+ },
+ "acl": [
+  {
+   "from": "elara.os.window_manager",
+   "worker": "window_manager_view_client_ingress"
+  },
+  {
+   "from": "elara.os.entry",
+   "worker": "taskbar_fault_handler"
+  },
+  {
+   "from": "*",
+   "worker": "taskbar_dispatch_ingress"
+  },
+  {
+   "from": "elara.app.taskbar",
+   "worker": "taskbar_state_ingress"
+  },
+  {
+   "from": "elara.os.window_manager",
+   "worker": "taskbar_calendar_open_ingress"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "session_settings_client_ingress"
+  },
+  {
+   "from": "elara.app.taskbar",
+   "worker": "session_settings_client_ingress"
+  }
+ ],
+ "gsm": [
+  {
+   "key": "elara.os.session.window_manager_view",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  },
+  {
+   "key": "elara.os.session.clock_zone",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  },
+  {
+   "key": "elara.os.session.desktop_prefs",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  },
+  {
+   "key": "elara.os.session.start_menu",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  },
+  {
+   "key": "elara.os.session.theme.active",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  },
+  {
+   "key": "elara.os.session.theme.icon_palette",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  }
+ ],
+ "gsmReads": [
+  "elara.os.exlog.config",
+  "elara.os.io_chipset.stream.rx_bytes",
+  "elara.os.io_chipset.stream.tx_bytes",
+  "elara.os.io_chipset.timer.wall_clock",
+  "elara.os.network.interfaces",
+  "elara.os.session.clock_zone",
+  "elara.os.session.desktop_prefs",
+  "elara.os.session.start_menu",
+  "elara.os.session.theme.active",
+  "elara.os.session.theme.icon_palette",
+  "elara.os.session.window_manager_view",
+  "elara.os.shell.locale",
+  "elara.os.shell.user_locales",
+  "elara.os.window_manager.screen_mode",
+  "elara.service.network_manager.status"
+ ],
+ "sends": {
+  "elara.app.taskbar": [
+   {
+    "worker": "taskbar_dispatch_ingress",
+    "type": "TaskbarWindowInit",
+    "at": [
+     "elara-os/epa/app/taskbar/entry.e:2214"
+    ]
+   },
+   {
+    "worker": "taskbar_state_ingress",
+    "type": "TaskbarTrayIconOwnerClear",
+    "at": [
+     "elara-os/epa/app/taskbar/entry.e:2352"
+    ]
+   },
+   {
+    "worker": "taskbar_state_ingress",
+    "type": "TaskbarTrayIconOwnerSet",
+    "at": [
+     "elara-os/epa/app/taskbar/entry.e:2347"
+    ]
+   }
+  ],
+  "elara.os.entry": [
+   {
+    "worker": "fault_handler_decision_ingress",
+    "type": "FaultHandlerDecision",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:140",
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:155"
+    ]
+   },
+   {
+    "worker": "fault_handler_registration_ingress",
+    "type": "FaultHandlerRegistration",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:50"
+    ]
+   }
+  ],
+  "elara.os.io_chipset.timer": [
+   {
+    "worker": "io_chipset_timer_request_ingress",
+    "workerId": 2,
+    "type": "IoChipsetTimerRequest",
+    "at": [
+     "elara-os/epa/app/taskbar/entry.e:1909"
+    ]
+   }
+  ],
+  "elara.os.shell": [
+   {
+    "worker": "shell_os_message_dispatch_ingress",
+    "workerId": 11,
+    "type": "AppWindowAction",
+    "at": [
+     "elara-os/epa/app/taskbar/entry.e:3075"
+    ]
+   },
+   {
+    "worker": "shell_os_message_dispatch_ingress",
+    "workerId": 11,
+    "type": "ShellAppKeyLaunchRequest",
+    "at": [
+     "elara-os/epa/app/taskbar/entry.e:3258",
+     "elara-os/epa/app/taskbar/entry.e:3592"
+    ]
+   },
+   {
+    "worker": "shell_os_message_dispatch_ingress",
+    "workerId": 11,
+    "type": "ShellAppLaunchRequest",
+    "at": [
+     "elara-os/epa/app/taskbar/entry.e:3042",
+     "elara-os/epa/app/taskbar/entry.e:3089",
+     "elara-os/epa/app/taskbar/entry.e:3216"
+    ]
+   },
+   {
+    "worker": "shell_os_message_dispatch_ingress",
+    "workerId": 11,
+    "type": "ShellAppRouteRegistration",
+    "at": [
+     "elara-os/epa/app/taskbar/entry.e:1035"
+    ]
+   },
+   {
+    "worker": "shell_os_message_dispatch_ingress",
+    "workerId": 11,
+    "type": "ShellInputEvent",
+    "at": [
+     "elara-os/epa/app/taskbar/entry.e:3149"
+    ]
+   },
+   {
+    "worker": "shell_os_message_dispatch_ingress",
+    "workerId": 11,
+    "type": "WidgetFrameBegin",
+    "at": [
+     "elara-os/epa/app/taskbar/entry.e:1547"
+    ]
+   },
+   {
+    "worker": "shell_os_message_dispatch_ingress",
+    "workerId": 11,
+    "type": "WidgetFrameCommit",
+    "at": [
+     "elara-os/epa/app/taskbar/entry.e:1879"
+    ]
+   },
+   {
+    "worker": "shell_os_message_dispatch_ingress",
+    "workerId": 11,
+    "type": "WidgetNode",
+    "at": [
+     "elara-os/epa/app/taskbar/entry.e:1258"
+    ]
+   },
+   {
+    "worker": "shell_session_settings_ingress",
+    "type": "SessionSettingsGetRequest",
+    "at": [
+     "elara-os/epa/app/shell/session_settings_client.em:126"
+    ]
+   },
+   {
+    "worker": "shell_session_settings_ingress",
+    "type": "SessionSettingsSet",
+    "at": [
+     "elara-os/epa/app/shell/session_settings_client.em:571"
+    ]
+   },
+   {
+    "worker": "shell_session_settings_ingress",
+    "type": "SessionSettingsTokenRequest",
+    "at": [
+     "elara-os/epa/app/shell/session_settings_client.em:106"
+    ]
+   },
+   {
+    "worker": "shell_session_settings_ingress",
+    "type": "WindowManagerViewSubscribe",
+    "at": [
+     "elara-os/epa/io/frame/window/window_manager_view_client.em:38"
+    ]
+   }
+  ],
+  "elara.os.system_logger": [
+   {
+    "worker": "system_log_append_ingress",
+    "workerId": 1,
+    "type": "SystemLogAppendRequest",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/exlog.em:411"
+    ]
+   }
+  ],
+  "elara.os.window_manager": [
+   {
+    "worker": "window_manager_clock_popup_toggle_ingress",
+    "workerId": 21,
+    "type": "WindowManagerClockPopupToggle",
+    "at": [
+     "elara-os/epa/app/taskbar/entry.e:3135"
+    ]
+   },
+   {
+    "worker": "window_manager_ingress",
+    "workerId": 8,
+    "type": "WindowManagerChildContentBlob",
+    "at": [
+     "elara-os/epa/app/taskbar/entry.e:3494"
+    ]
+   },
+   {
+    "worker": "window_manager_ingress",
+    "workerId": 8,
+    "type": "WindowManagerCreateWindow",
+    "at": [
+     "elara-os/epa/app/taskbar/entry.e:1068"
+    ]
+   },
+   {
+    "worker": "window_manager_ingress",
+    "workerId": 8,
+    "type": "WindowManagerUpdateWindow",
+    "at": [
+     "elara-os/epa/app/taskbar/entry.e:1124"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 3,
+ "replies": [
+  {
+   "type": "NetworkManagerInterfaceSetRequest",
+   "at": [
+    "elara-os/epa/app/taskbar/entry.e:3001"
+   ]
+  },
+  {
+   "type": "SessionSettingsTokenRequest",
+   "at": [
+    "elara-os/epa/app/shell/session_settings_client.em:79"
+   ]
+  },
+  {
+   "type": "TaskbarTrayIconClicked",
+   "at": [
+    "elara-os/epa/app/taskbar/entry.e:3276"
+   ]
+  }
+ ]
+}

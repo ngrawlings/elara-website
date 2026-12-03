@@ -1,0 +1,271 @@
+{
+ "library": "lib/pdf",
+ "entry": "elara-os/epa/lib/pdf",
+ "functionCount": 43,
+ "files": [
+  {
+   "file": "elara-os/epa/lib/pdf/pdf_writer.em",
+   "lines": 1021,
+   "functions": [
+    {
+     "name": "pdfw_err",
+     "line": 135,
+     "params": "local_ref pw",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_out_idx",
+     "line": 139,
+     "params": "local_ref pw",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_out_gen",
+     "line": 143,
+     "params": "local_ref pw",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_out_len",
+     "line": 148,
+     "params": "local_ref pw",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_page_count",
+     "line": 152,
+     "params": "local_ref pw",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_fail",
+     "line": 156,
+     "params": "local_ref pw, int code",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_slot_alloc",
+     "line": 175,
+     "params": "local_ref pw, int slot, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_slot_free",
+     "line": 187,
+     "params": "local_ref pw, int slot",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_reserve",
+     "line": 198,
+     "params": "local_ref pw, int slot, int need",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_put",
+     "line": 226,
+     "params": "local_ref pw, int slot, int c",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_lit",
+     "line": 238,
+     "params": "local_ref pw, int slot, local_ref lit, int n",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_put_ghs",
+     "line": 248,
+     "params": "local_ref pw, int slot, int si, int sg, int soff, int n",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_int_w",
+     "line": 277,
+     "params": "local_ref pw, int slot, int value, int width",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_int",
+     "line": 299,
+     "params": "local_ref pw, int slot, int value",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_fixed",
+     "line": 304,
+     "params": "local_ref pw, int slot, int value, int scale, int places",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_pt",
+     "line": 328,
+     "params": "local_ref pw, int slot, int v100",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_colour",
+     "line": 333,
+     "params": "local_ref pw, int slot, int c",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_obj_begin",
+     "line": 355,
+     "params": "local_ref pw, int obj",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_obj_end",
+     "line": 364,
+     "params": "local_ref pw",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_ref",
+     "line": 369,
+     "params": "local_ref pw, int obj",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_font_name",
+     "line": 375,
+     "params": "local_ref pw, int font",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_utf8",
+     "line": 406,
+     "params": "int si, int sg, int off, int lim, local_ref res",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_winansi",
+     "line": 446,
+     "params": "int cp",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_hex4",
+     "line": 480,
+     "params": "local_ref pw, int slot, int v",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_begin",
+     "line": 507,
+     "params": "local_ref pw, int oi, int og, int ocap, int level",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_info_ghs",
+     "line": 545,
+     "params": "local_ref pw, int ti, int tg, int toff, int tlen",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_info",
+     "line": 575,
+     "params": "local_ref pw, local_ref title, int n",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_page_begin",
+     "line": 602,
+     "params": "local_ref pw, int width, int height",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_fill",
+     "line": 637,
+     "params": "local_ref pw, int r, int g, int b",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_text",
+     "line": 655,
+     "params": "local_ref pw, int font, int size, int x, int y, int r, int g, int b, int si, int sg, int soff, int len",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_rect",
+     "line": 696,
+     "params": "local_ref pw, int x, int y, int w, int h, int r, int g, int b",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_path_begin",
+     "line": 728,
+     "params": "local_ref pw",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_path_point",
+     "line": 740,
+     "params": "local_ref pw, int x, int y, int op",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_path_move",
+     "line": 755,
+     "params": "local_ref pw, int x, int y",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_path_line",
+     "line": 758,
+     "params": "local_ref pw, int x, int y",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_path_close",
+     "line": 761,
+     "params": "local_ref pw",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_path_flush",
+     "line": 770,
+     "params": "local_ref pw",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_path_fill",
+     "line": 791,
+     "params": "local_ref pw, int r, int g, int b",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_path_stroke",
+     "line": 802,
+     "params": "local_ref pw, int r, int g, int b, int width",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_line",
+     "line": 836,
+     "params": "local_ref pw, int x0, int y0, int x1, int y1, int r, int g, int b, int width",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_page_end",
+     "line": 857,
+     "params": "local_ref pw",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_abort",
+     "line": 927,
+     "params": "local_ref pw",
+     "returns": "int"
+    },
+    {
+     "name": "pdfw_end",
+     "line": 938,
+     "params": "local_ref pw",
+     "returns": "int"
+    }
+   ]
+  }
+ ]
+}

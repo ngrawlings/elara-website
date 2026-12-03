@@ -1,0 +1,4611 @@
+{
+ "kernel": "elara.os.window_manager",
+ "entry": "elara-os/epa/io/frame/window/window_manager_session.e",
+ "kernelAt": "elara-os/epa/io/frame/window/window_manager_session.e:1807",
+ "installed": [
+  "/elara/system/wmi.epa.bin"
+ ],
+ "images": [],
+ "files": 61,
+ "lines": 75139,
+ "builtFrom": [
+  "lib/browser",
+  "lib/crypto",
+  "lib/css",
+  "lib/font",
+  "lib/i18n",
+  "lib/json",
+  "lib/net",
+  "lib/png",
+  "lib/text",
+  "lib/ui",
+  "std/common",
+  "std/dev",
+  "std/num"
+ ],
+ "workers": [
+  {
+   "name": "window_manager_state",
+   "id": 1,
+   "accepts": [
+    "WmSetValue",
+    "WmGetValue",
+    "WmWindowGet",
+    "WmWindowSet",
+    "WmWindowSetChrome",
+    "WmWindowAlloc",
+    "WmWindowFree",
+    "WmWindowIterNext",
+    "WmChildGet",
+    "WmChildSet",
+    "WmChildAlloc",
+    "WmChildFree",
+    "WmChildIterNext",
+    "WmChildClearAll",
+    "WmWidgetGet",
+    "WmWidgetSet",
+    "WmWidgetFindByWidgetId",
+    "WmWidgetAlloc",
+    "WmWidgetFree",
+    "WmWidgetIterNext",
+    "WmWidgetStage",
+    "WmWidgetClearWindow",
+    "WmWidgetHitTest",
+    "WmWidgetHover",
+    "WmWidgetPromoteFrame",
+    "WmMenuGet",
+    "WmMenuSet",
+    "WmMenuAlloc",
+    "WmMenuFree",
+    "WmMenuIterNext",
+    "WmMenuItemSet",
+    "WmMenuItemAlloc",
+    "WmMenuItemFree",
+    "WmMenuItemIterNext",
+    "WmWindowStyleGet",
+    "WmWindowStyleSet",
+    "WmWindowStyleAlloc",
+    "WmWindowStyleFree",
+    "WmWindowStyleIterNext",
+    "WmDomStyleGet",
+    "WmDomStyleSet",
+    "WmDomStyleAlloc",
+    "WmDomStyleFree",
+    "WmDomStyleIterNext",
+    "WmDomStyleFind",
+    "WmRepaintNow",
+    "WmRepaintMark",
+    "WindowManagerChildContentBlob",
+    "WindowManagerTerminalGridBlob",
+    "WindowManagerView3dBlob",
+    "WindowManagerDisplayFrame",
+    "WindowManagerDisplayFrameDropped",
+    "WindowManagerDisplayAttach",
+    "WindowManagerRichTextBlob",
+    "WindowManagerTextMeasureRequest",
+    "WindowManagerSurfaceBlob",
+    "WindowManagerShapedUpdate",
+    "WmShapedHit",
+    "WindowManagerRichTextImage",
+    "WindowManagerRichTextFont",
+    "FileIoResponse",
+    "FileIoDataResponse",
+    "FileIoLargeDataResponse",
+    "PngRasterGhsResult",
+    "PngRasterChunkResult",
+    "WmGlyphCall",
+    "WmGlyphSlotCopy",
+    "FontDirectoryResult",
+    "FontTableSliceResult",
+    "FontRasterizeGlyphResult",
+    "RemoteDesktopAssetFetch"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_state.em:380"
+  },
+  {
+   "name": "window_manager_shell_session_request_ingress",
+   "id": 2,
+   "accepts": [
+    "WindowManagerShellSessionRequest",
+    "WindowManagerRequest"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:2200"
+  },
+  {
+   "name": "window_manager_widget_frame_begin_pipeline_ingress",
+   "id": 3,
+   "accepts": [
+    "WindowManagerWidgetFrameBegin"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:2273",
+   "mailbox": 1024
+  },
+  {
+   "name": "window_manager_widget_node_pipeline_ingress",
+   "id": 4,
+   "accepts": [
+    "WindowManagerWidgetNode"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:2278",
+   "mailbox": 4096
+  },
+  {
+   "name": "window_manager_widget_frame_commit_pipeline_ingress",
+   "id": 5,
+   "accepts": [
+    "WindowManagerWidgetFrameCommit"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:2283",
+   "mailbox": 1024
+  },
+  {
+   "name": "window_manager_compact_menu_begin_pipeline_ingress",
+   "id": 6,
+   "accepts": [
+    "WindowManagerCompactMenuBegin"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:2288",
+   "mailbox": 1024
+  },
+  {
+   "name": "window_manager_compact_menu_item_pipeline_ingress",
+   "id": 7,
+   "accepts": [
+    "WindowManagerCompactMenuItem"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:2293",
+   "mailbox": 4096
+  },
+  {
+   "name": "window_manager_ingress",
+   "id": 8,
+   "accepts": [
+    "WindowManagerRequest",
+    "WindowManagerRenderSettings",
+    "WindowManagerPreviewCacheRequest",
+    "WindowManagerSessionContext",
+    "WindowManagerDesktopRenderRequest",
+    "ElaraDisplayModeChangeEventV1",
+    "WindowManagerWorkingAreaReport",
+    "WindowManagerWidgetFrameBegin",
+    "WindowManagerWindowStylesheet",
+    "WidgetDomStyleBlob",
+    "WindowManagerCompactMenuBegin",
+    "WindowManagerCompactMenuItem",
+    "WindowManagerWidgetNode",
+    "WindowManagerWidgetFrameCommit",
+    "WindowManagerCreateWindow",
+    "WindowManagerUpdateWindow",
+    "WindowManagerDestroyWindow",
+    "WindowManagerSetWindowVisible",
+    "WindowManagerCreateChild",
+    "WindowManagerUpdateChild",
+    "WindowManagerDestroyChild",
+    "WindowManagerPublishChildContent",
+    "WindowManagerChildContentBlob",
+    "WindowManagerSystemMessage"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:2310",
+   "mailbox": 4096
+  },
+  {
+   "name": "window_manager_background_changed_ingress",
+   "id": 9,
+   "accepts": [
+    "WindowManagerBackgroundChanged"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:2387"
+  },
+  {
+   "name": "window_manager_desktop_render_ingress",
+   "id": 10,
+   "accepts": [
+    "WindowManagerDesktopRenderRequest"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3129",
+   "mailbox": 1024
+  },
+  {
+   "name": "window_manager_login_widget_render_ingress",
+   "id": 11,
+   "accepts": [
+    "WindowManagerLoginWidgetRenderRequest"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3580",
+   "mailbox": 2048
+  },
+  {
+   "name": "window_manager_font_file_open_ingress",
+   "id": 12,
+   "accepts": [
+    "FileIoResponse"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3671",
+   "mailbox": 4096
+  },
+  {
+   "name": "window_manager_font_file_data_ingress",
+   "id": 13,
+   "accepts": [
+    "FileIoDataResponse"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3730",
+   "mailbox": 4096
+  },
+  {
+   "name": "window_manager_font_directory_result_ingress",
+   "id": 14,
+   "accepts": [
+    "FontDirectoryResult"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3786",
+   "mailbox": 4096
+  },
+  {
+   "name": "window_manager_font_table_slice_result_ingress",
+   "id": 15,
+   "accepts": [
+    "FontTableSliceResult"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3792",
+   "mailbox": 4096
+  },
+  {
+   "name": "window_manager_font_rasterize_glyph_result_ingress",
+   "id": 16,
+   "accepts": [
+    "FontRasterizeGlyphResult"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3798",
+   "mailbox": 16384
+  },
+  {
+   "name": "window_manager_hid_input_pipeline_ingress",
+   "id": 17,
+   "accepts": [
+    "HidInputEvent"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3818",
+   "mailbox": 4096
+  },
+  {
+   "name": "window_manager_remote_transport_ingress",
+   "id": 18,
+   "accepts": [
+    "WindowManagerRemoteAttach",
+    "WindowManagerRemoteDetach"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3848",
+   "mailbox": 64
+  },
+  {
+   "name": "window_manager_app_icon_raster_ingress",
+   "id": 19,
+   "accepts": [
+    "PngRasterGhsResult"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3898",
+   "mailbox": 4096
+  },
+  {
+   "name": "window_manager_app_icon_raster_chunk_ingress",
+   "id": 20,
+   "accepts": [
+    "PngRasterChunkResult",
+    "PngImageDecodeProgress"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3909",
+   "mailbox": 4096
+  },
+  {
+   "name": "window_manager_clock_popup_toggle_ingress",
+   "id": 21,
+   "accepts": [
+    "WindowManagerClockPopupToggle"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3932"
+  },
+  {
+   "name": "window_manager_rich_text_ingress",
+   "id": 22,
+   "accepts": [
+    "WindowManagerRichTextBlob"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3964",
+   "mailbox": 4096
+  },
+  {
+   "name": "window_manager_text_measure_ingress",
+   "id": 23,
+   "accepts": [
+    "WindowManagerTextMeasureRequest"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3977",
+   "mailbox": 4096
+  },
+  {
+   "name": "window_manager_rich_text_image_ingress",
+   "id": 24,
+   "accepts": [
+    "WindowManagerRichTextImage"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3990",
+   "mailbox": 64
+  },
+  {
+   "name": "window_manager_rich_text_font_ingress",
+   "id": 25,
+   "accepts": [
+    "WindowManagerRichTextFont"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:4003",
+   "mailbox": 16
+  },
+  {
+   "name": "window_manager_fault_handler",
+   "id": 26,
+   "accepts": [
+    "EpaFaultEvent"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:4064",
+   "mailbox": 512
+  },
+  {
+   "name": "window_manager_surface_ingress",
+   "id": 27,
+   "accepts": [
+    "WindowManagerSurfaceBlob",
+    "WindowManagerShapedUpdate",
+    "WindowManagerTerminalGridBlob",
+    "WindowManagerView3dBlob"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:4102",
+   "mailbox": 1024
+  },
+  {
+   "name": "window_manager_agent_ingress",
+   "id": 28,
+   "accepts": [
+    "AgentUiRequest"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:4145",
+   "mailbox": 256
+  },
+  {
+   "name": "window_manager_agent_verify_ingress",
+   "id": 29,
+   "accepts": [
+    "ProcessQueryResult"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:4151",
+   "mailbox": 64
+  },
+  {
+   "name": "session_settings_client_ingress",
+   "id": 30,
+   "accepts": [
+    "SessionSettingsTokenRequest",
+    "SessionSettingsTokenReply",
+    "SessionSettingsGetReply",
+    "SessionSettingsChanged",
+    "SessionClipboardSet",
+    "SessionClipboardPasteRequest",
+    "SessionSettingsSet"
+   ],
+   "at": "elara-os/epa/app/shell/session_settings_client.em:412"
+  },
+  {
+   "name": "window_manager_wallpaper_ingress",
+   "id": 31,
+   "accepts": [
+    "WindowManagerWallpaperLoad",
+    "FileIoResponse",
+    "FileIoDataResponse",
+    "FileIoLargeDataResponse",
+    "PngImageDecodeProgress",
+    "PngRasterGhsResult",
+    "PngRasterChunkResult"
+   ],
+   "at": "elara-os/epa/io/frame/window/wallpaper_loader.em:522",
+   "mailbox": 4096
+  },
+  {
+   "name": "window_manager_asset_fetch_ingress",
+   "id": 32,
+   "accepts": [
+    "RemoteDesktopAssetFetch"
+   ],
+   "at": "elara-os/epa/io/frame/window/wallpaper_loader.em:794",
+   "mailbox": 64
+  },
+  {
+   "name": "window_manager_view_ingress",
+   "id": 33,
+   "accepts": [
+    "WindowManagerViewSubscribe",
+    "WindowManagerViewChanged"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_view.em:126",
+   "mailbox": 256
+  },
+  {
+   "name": "window_manager_display_frame_pipeline",
+   "id": 34,
+   "accepts": [
+    "WindowManagerDisplayFrameLoan"
+   ],
+   "at": "elara-os/epa/io/frame/window/display_frame_loop.em:218",
+   "mailbox": 4
+  }
+ ],
+ "types": {
+  "AgentUiRequest": {
+   "fields": [
+    {
+     "name": "op",
+     "type": "int",
+     "min": 1,
+     "max": 10
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "target_pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "arg2",
+     "type": "int"
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "name_len",
+     "type": "int",
+     "min": 0,
+     "max": 48
+    },
+    {
+     "name": "name",
+     "type": "int[12]"
+    },
+    {
+     "name": "text_len",
+     "type": "int",
+     "min": 0,
+     "max": 64
+    },
+    {
+     "name": "text",
+     "type": "int[16]"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/agent_ui_protocol.em:71"
+  },
+  "ElaraDisplayModeChangeEventV1": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 1162691653,
+     "max": 1162691653
+    },
+    {
+     "name": "version",
+     "type": "int",
+     "min": 1,
+     "max": 1
+    },
+    {
+     "name": "record_size",
+     "type": "int",
+     "min": 64,
+     "max": 64
+    },
+    {
+     "name": "event_sequence",
+     "type": "int",
+     "min": 1,
+     "max": 2147483647
+    },
+    {
+     "name": "event_kind",
+     "type": "int",
+     "min": 1,
+     "max": 3
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "target_port",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 21
+    },
+    {
+     "name": "capability_generation",
+     "type": "int"
+    },
+    {
+     "name": "old_mode_generation",
+     "type": "int"
+    },
+    {
+     "name": "new_mode_generation",
+     "type": "int"
+    },
+    {
+     "name": "active_mode_id",
+     "type": "int",
+     "min": 1,
+     "max": 2147483647
+    },
+    {
+     "name": "width",
+     "type": "int",
+     "min": 1,
+     "max": 3840
+    },
+    {
+     "name": "height",
+     "type": "int",
+     "min": 1,
+     "max": 2160
+    },
+    {
+     "name": "display_flags",
+     "type": "int"
+    },
+    {
+     "name": "reserved",
+     "type": "int",
+     "min": 0,
+     "max": 0
+    }
+   ],
+   "at": "elara-os/epa/io/frame/frame_io_protocol.em:1081"
+  },
+  "EpaFaultEvent": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 1162235973,
+     "max": 1162235973
+    },
+    {
+     "name": "version",
+     "type": "int",
+     "min": 2,
+     "max": 2
+    },
+    {
+     "name": "code",
+     "type": "int"
+    },
+    {
+     "name": "policy",
+     "type": "int",
+     "min": 1,
+     "max": 3
+    },
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "source_owner_uid",
+     "type": "int",
+     "min": -2,
+     "max": 2147483647
+    },
+    {
+     "name": "source_kernel_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "source_kernel_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "source_worker_id",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "block_type",
+     "type": "int"
+    },
+    {
+     "name": "block_id",
+     "type": "int"
+    },
+    {
+     "name": "rel_pc",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "descriptor_off",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "descriptor_len",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "message_len",
+     "type": "int",
+     "min": 0,
+     "max": 64
+    },
+    {
+     "name": "soft_recovered",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "fault_seq",
+     "type": "int"
+    },
+    {
+     "name": "message",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "elara-os/epa/common/fault_protocol.em:291"
+  },
+  "FileIoDataResponse": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 512
+    },
+    {
+     "name": "data",
+     "type": "int[128]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:1153"
+  },
+  "FileIoLargeDataResponse": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 65536
+    },
+    {
+     "name": "data",
+     "type": "int[16384]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:1280"
+  },
+  "FileIoResponse": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "arg2",
+     "type": "int"
+    },
+    {
+     "name": "inode_number",
+     "type": "int"
+    },
+    {
+     "name": "file_type",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "uid",
+     "type": "int"
+    },
+    {
+     "name": "gid",
+     "type": "int"
+    },
+    {
+     "name": "mode",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "link_count",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "mtime",
+     "type": "int"
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "block_count_512",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:364"
+  },
+  "FontDirectoryResult": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 3
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "result_code",
+     "type": "int",
+     "min": -16,
+     "max": 1
+    },
+    {
+     "name": "sfnt_version",
+     "type": "int"
+    },
+    {
+     "name": "num_tables",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "cmap_found",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "cmap_offset",
+     "type": "int"
+    },
+    {
+     "name": "cmap_length",
+     "type": "int"
+    },
+    {
+     "name": "glyf_found",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "glyf_offset",
+     "type": "int"
+    },
+    {
+     "name": "glyf_length",
+     "type": "int"
+    },
+    {
+     "name": "loca_found",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "loca_offset",
+     "type": "int"
+    },
+    {
+     "name": "loca_length",
+     "type": "int"
+    },
+    {
+     "name": "head_found",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "head_offset",
+     "type": "int"
+    },
+    {
+     "name": "head_length",
+     "type": "int"
+    },
+    {
+     "name": "hhea_found",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "hhea_offset",
+     "type": "int"
+    },
+    {
+     "name": "hhea_length",
+     "type": "int"
+    },
+    {
+     "name": "hmtx_found",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "hmtx_offset",
+     "type": "int"
+    },
+    {
+     "name": "hmtx_length",
+     "type": "int"
+    },
+    {
+     "name": "maxp_found",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "maxp_offset",
+     "type": "int"
+    },
+    {
+     "name": "maxp_length",
+     "type": "int"
+    },
+    {
+     "name": "kern_found",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "kern_offset",
+     "type": "int"
+    },
+    {
+     "name": "kern_length",
+     "type": "int"
+    },
+    {
+     "name": "gsub_found",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "gsub_offset",
+     "type": "int"
+    },
+    {
+     "name": "gsub_length",
+     "type": "int"
+    },
+    {
+     "name": "gpos_found",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "gpos_offset",
+     "type": "int"
+    },
+    {
+     "name": "gpos_length",
+     "type": "int"
+    },
+    {
+     "name": "inline_metrics_valid",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "units_per_em",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "index_to_loc_format",
+     "type": "int",
+     "min": -32768,
+     "max": 32767
+    },
+    {
+     "name": "num_glyphs",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "ascent",
+     "type": "int",
+     "min": -32768,
+     "max": 32767
+    },
+    {
+     "name": "descent",
+     "type": "int",
+     "min": -32768,
+     "max": 32767
+    },
+    {
+     "name": "line_gap",
+     "type": "int",
+     "min": -32768,
+     "max": 32767
+    },
+    {
+     "name": "num_h_metrics",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "gsub_found",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "gsub_offset",
+     "type": "int"
+    },
+    {
+     "name": "gsub_length",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/lib/font/font_protocol.em:367"
+  },
+  "FontRasterizeGlyphResult": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 3
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "result_code",
+     "type": "int",
+     "min": -16,
+     "max": 1
+    },
+    {
+     "name": "bitmap_width",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "bitmap_height",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "origin_x",
+     "type": "int"
+    },
+    {
+     "name": "origin_y",
+     "type": "int"
+    },
+    {
+     "name": "coverage",
+     "type": "byte[4096]"
+    }
+   ],
+   "at": "elara-os/epa/lib/font/font_protocol.em:1036"
+  },
+  "FontTableSliceResult": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 3
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "table_kind",
+     "type": "int",
+     "min": 1,
+     "max": 12
+    },
+    {
+     "name": "result_code",
+     "type": "int",
+     "min": -16,
+     "max": 1
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "arg2",
+     "type": "int"
+    },
+    {
+     "name": "arg3",
+     "type": "int"
+    },
+    {
+     "name": "arg4",
+     "type": "int"
+    },
+    {
+     "name": "arg5",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/lib/font/font_protocol.em:882"
+  },
+  "HidInputEvent": {
+   "fields": [
+    {
+     "name": "kind",
+     "type": "int",
+     "min": 1,
+     "max": 5
+    },
+    {
+     "name": "code",
+     "type": "int"
+    },
+    {
+     "name": "value",
+     "type": "int"
+    },
+    {
+     "name": "target_surface",
+     "type": "int"
+    },
+    {
+     "name": "timestamp_ms_lo",
+     "type": "int"
+    },
+    {
+     "name": "timestamp_ms_hi",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/io/hid/hid_protocol.em:17"
+  },
+  "PngImageDecodeProgress": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 6
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "result_code",
+     "type": "int",
+     "min": -9,
+     "max": 2
+    },
+    {
+     "name": "chunk_offset",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "bytes_loaded",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "total_size",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/lib/png/png_protocol.em:468"
+  },
+  "PngRasterChunkResult": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 6
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "result_code",
+     "type": "int",
+     "min": -9,
+     "max": 2
+    },
+    {
+     "name": "width",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "height",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "total_bytes",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "chunk_offset",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 2048
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 3
+    },
+    {
+     "name": "data",
+     "type": "int[512]"
+    }
+   ],
+   "at": "elara-os/epa/lib/png/png_protocol.em:282"
+  },
+  "PngRasterGhsResult": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 6
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "result_code",
+     "type": "int",
+     "min": -9,
+     "max": 2
+    },
+    {
+     "name": "width",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "height",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "total_bytes",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "chunk_offset",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 3
+    },
+    {
+     "name": "data",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/lib/png/png_protocol.em:375"
+  },
+  "ProcessQueryResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 4
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -1,
+     "max": 0
+    },
+    {
+     "name": "count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "owner_uid",
+     "type": "int",
+     "min": -2,
+     "max": 2147483647
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "path_len",
+     "type": "int",
+     "min": 0,
+     "max": 120
+    },
+    {
+     "name": "path",
+     "type": "byte[120]"
+    }
+   ],
+   "at": "elara-os/epa/registry/process/process_protocol.em:887"
+  },
+  "RemoteDesktopAssetFetch": {
+   "fields": [
+    {
+     "name": "hash_lo",
+     "type": "int"
+    },
+    {
+     "name": "hash_hi",
+     "type": "int"
+    },
+    {
+     "name": "offset",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/app/service/remote_desktop/remote_desktop_protocol.em:465"
+  },
+  "SessionClipboardPasteRequest": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "token",
+     "type": "int[8]"
+    }
+   ],
+   "at": "elara-os/epa/app/shell/session_settings_protocol.em:477"
+  },
+  "SessionClipboardSet": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "len",
+     "type": "int",
+     "min": 0,
+     "max": 512
+    },
+    {
+     "name": "token",
+     "type": "int[8]"
+    },
+    {
+     "name": "data",
+     "type": "int[128]"
+    }
+   ],
+   "at": "elara-os/epa/app/shell/session_settings_protocol.em:448"
+  },
+  "SessionSettingsChanged": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "kind",
+     "type": "int",
+     "min": 0,
+     "max": 12
+    },
+    {
+     "name": "generation",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/app/shell/session_settings_protocol.em:289"
+  },
+  "SessionSettingsGetReply": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -200,
+     "max": 0
+    },
+    {
+     "name": "kind",
+     "type": "int",
+     "min": 0,
+     "max": 12
+    },
+    {
+     "name": "generation",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "total_bytes",
+     "type": "int",
+     "min": 0,
+     "max": 1048576
+    },
+    {
+     "name": "offset",
+     "type": "int",
+     "min": 0,
+     "max": 1048576
+    },
+    {
+     "name": "count",
+     "type": "int",
+     "min": 0,
+     "max": 512
+    },
+    {
+     "name": "data",
+     "type": "byte[512]"
+    }
+   ],
+   "at": "elara-os/epa/app/shell/session_settings_protocol.em:204"
+  },
+  "SessionSettingsSet": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "kind",
+     "type": "int",
+     "min": 9,
+     "max": 12
+    },
+    {
+     "name": "len",
+     "type": "int",
+     "min": 0,
+     "max": 128
+    },
+    {
+     "name": "token",
+     "type": "int[8]"
+    },
+    {
+     "name": "data",
+     "type": "int[32]"
+    }
+   ],
+   "at": "elara-os/epa/app/shell/session_settings_protocol.em:555"
+  },
+  "SessionSettingsTokenReply": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -200,
+     "max": 0
+    },
+    {
+     "name": "generation",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "token",
+     "type": "int[8]"
+    }
+   ],
+   "at": "elara-os/epa/app/shell/session_settings_protocol.em:113"
+  },
+  "SessionSettingsTokenRequest": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "kinds",
+     "type": "int",
+     "min": 0,
+     "max": 8191
+    }
+   ],
+   "at": "elara-os/epa/app/shell/session_settings_protocol.em:75"
+  },
+  "WidgetDomStyleBlob": {
+   "fields": [
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "app_id",
+     "type": "int"
+    },
+    {
+     "name": "surface_id",
+     "type": "int"
+    },
+    {
+     "name": "window_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "revision",
+     "type": "int"
+    },
+    {
+     "name": "element_id",
+     "type": "int"
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "data",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/widget/widget_protocol.em:92"
+  },
+  "WindowManagerBackgroundChanged": {
+   "fields": [
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "screen_index",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "generation",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:1083"
+  },
+  "WindowManagerChildContentBlob": {
+   "fields": [
+    {
+     "name": "pixels",
+     "type": "byte[2764800]"
+    },
+    {
+     "name": "window_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "child_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "content_width",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "content_height",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "target_port",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:808"
+  },
+  "WindowManagerClockPopupToggle": {
+   "fields": [
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:61"
+  },
+  "WindowManagerCompactMenuBegin": {
+   "fields": [
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "app_id",
+     "type": "int"
+    },
+    {
+     "name": "window_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "frame_id",
+     "type": "int"
+    },
+    {
+     "name": "title_len",
+     "type": "int",
+     "min": 0,
+     "max": 32
+    },
+    {
+     "name": "title_ic0",
+     "type": "int"
+    },
+    {
+     "name": "title_ic1",
+     "type": "int"
+    },
+    {
+     "name": "title_ic2",
+     "type": "int"
+    },
+    {
+     "name": "title_ic3",
+     "type": "int"
+    },
+    {
+     "name": "item_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "title_ic4",
+     "type": "int"
+    },
+    {
+     "name": "title_ic5",
+     "type": "int"
+    },
+    {
+     "name": "title_ic6",
+     "type": "int"
+    },
+    {
+     "name": "title_ic7",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/widget/widget_protocol.em:1244"
+  },
+  "WindowManagerCompactMenuItem": {
+   "fields": [
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "app_id",
+     "type": "int"
+    },
+    {
+     "name": "window_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "frame_id",
+     "type": "int"
+    },
+    {
+     "name": "item_id",
+     "type": "int"
+    },
+    {
+     "name": "parent_id",
+     "type": "int"
+    },
+    {
+     "name": "order",
+     "type": "int"
+    },
+    {
+     "name": "label_len",
+     "type": "int",
+     "min": 0,
+     "max": 32
+    },
+    {
+     "name": "label_ic0",
+     "type": "int"
+    },
+    {
+     "name": "label_ic1",
+     "type": "int"
+    },
+    {
+     "name": "label_ic2",
+     "type": "int"
+    },
+    {
+     "name": "label_ic3",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "label_ic4",
+     "type": "int"
+    },
+    {
+     "name": "label_ic5",
+     "type": "int"
+    },
+    {
+     "name": "label_ic6",
+     "type": "int"
+    },
+    {
+     "name": "label_ic7",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/widget/widget_protocol.em:1345"
+  },
+  "WindowManagerCreateChild": {
+   "fields": [
+    {
+     "name": "window_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "child_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "position",
+     "type": "Point"
+    },
+    {
+     "name": "size",
+     "type": "Point"
+    },
+    {
+     "name": "z_order",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "content_cache_key",
+     "type": "int"
+    },
+    {
+     "name": "target_port",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:552"
+  },
+  "WindowManagerCreateWindow": {
+   "fields": [
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "app_id",
+     "type": "int"
+    },
+    {
+     "name": "window_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "position",
+     "type": "Point"
+    },
+    {
+     "name": "size",
+     "type": "Point"
+    },
+    {
+     "name": "background_colour",
+     "type": "Colour"
+    },
+    {
+     "name": "window_title",
+     "type": "byte[64]"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "target_port",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:386"
+  },
+  "WindowManagerDesktopRenderRequest": {
+   "fields": [
+    {
+     "name": "frame_id",
+     "type": "int"
+    },
+    {
+     "name": "active_pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "owner_uid",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "target_port",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "open_path",
+     "type": "int[17]"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:1336"
+  },
+  "WindowManagerDestroyChild": {
+   "fields": [
+    {
+     "name": "window_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "child_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "target_port",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:664"
+  },
+  "WindowManagerDestroyWindow": {
+   "fields": [
+    {
+     "name": "window_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "target_port",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:480"
+  },
+  "WindowManagerDisplayAttach": {
+   "fields": [
+    {
+     "name": "active",
+     "type": "int"
+    },
+    {
+     "name": "width",
+     "type": "int"
+    },
+    {
+     "name": "height",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/display_frame_protocol.em:72"
+  },
+  "WindowManagerDisplayFrame": {
+   "fields": [
+    {
+     "name": "first_word",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/display_frame_protocol.em:48"
+  },
+  "WindowManagerDisplayFrameDropped": {
+   "fields": [
+    {
+     "name": "window_manager_pid",
+     "type": "int"
+    },
+    {
+     "name": "reason",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/display_frame_protocol.em:58"
+  },
+  "WindowManagerDisplayFrameLoan": {
+   "fields": [
+    {
+     "name": "first_word",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/display_frame_protocol.em:53"
+  },
+  "WindowManagerLoginWidgetRenderRequest": {
+   "fields": [
+    {
+     "name": "frame_id",
+     "type": "int"
+    },
+    {
+     "name": "window_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "input_len",
+     "type": "int",
+     "min": 0,
+     "max": 32
+    },
+    {
+     "name": "ic0",
+     "type": "int"
+    },
+    {
+     "name": "ic1",
+     "type": "int"
+    },
+    {
+     "name": "ic2",
+     "type": "int"
+    },
+    {
+     "name": "ic3",
+     "type": "int"
+    },
+    {
+     "name": "selected_session",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "caret_index",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "scroll_offset",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "input_kind",
+     "type": "int"
+    },
+    {
+     "name": "prompt_text_id",
+     "type": "int"
+    },
+    {
+     "name": "selector_progress",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "target_port",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:967"
+  },
+  "WindowManagerPreviewCacheRequest": {
+   "fields": [
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "window_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "target_port",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:241"
+  },
+  "WindowManagerPublishChildContent": {
+   "fields": [
+    {
+     "name": "window_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "child_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "content_ghs_idx",
+     "type": "int"
+    },
+    {
+     "name": "content_ghs_gen",
+     "type": "int"
+    },
+    {
+     "name": "content_width",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "content_height",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "target_port",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:718"
+  },
+  "WindowManagerRemoteAttach": {
+   "fields": [
+    {
+     "name": "target_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "target_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    }
+   ],
+   "at": "elara-os/epa/app/service/remote_desktop/remote_desktop_protocol.em:215"
+  },
+  "WindowManagerRemoteDetach": {
+   "fields": [
+    {
+     "name": "reserved",
+     "type": "int",
+     "min": 0,
+     "max": 0
+    }
+   ],
+   "at": "elara-os/epa/app/service/remote_desktop/remote_desktop_protocol.em:252"
+  },
+  "WindowManagerRenderSettings": {
+   "fields": [
+    {
+     "name": "alpha_subsystem_enabled",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "target_port",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:182"
+  },
+  "WindowManagerRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int"
+    },
+    {
+     "name": "sequence",
+     "type": "int"
+    },
+    {
+     "name": "active_surface",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "surface_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "target_port",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:279"
+  },
+  "WindowManagerRichTextBlob": {
+   "fields": [
+    {
+     "name": "data",
+     "type": "byte[131072]"
+    },
+    {
+     "name": "window_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "child_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "origin_x",
+     "type": "int"
+    },
+    {
+     "name": "origin_y",
+     "type": "int"
+    },
+    {
+     "name": "width",
+     "type": "int",
+     "min": 0,
+     "max": 16384
+    },
+    {
+     "name": "height",
+     "type": "int",
+     "min": 0,
+     "max": 16384
+    },
+    {
+     "name": "generation",
+     "type": "int"
+    },
+    {
+     "name": "rect_count",
+     "type": "int",
+     "min": 0,
+     "max": 6553
+    },
+    {
+     "name": "run_count",
+     "type": "int",
+     "min": 0,
+     "max": 4096
+    },
+    {
+     "name": "text_bytes",
+     "type": "int",
+     "min": 0,
+     "max": 131072
+    },
+    {
+     "name": "target_port",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "path_count",
+     "type": "int",
+     "min": 0,
+     "max": 4096
+    },
+    {
+     "name": "point_count",
+     "type": "int",
+     "min": 0,
+     "max": 16384
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/rich_text_protocol.em:161"
+  },
+  "WindowManagerRichTextFont": {
+   "fields": [
+    {
+     "name": "data",
+     "type": "byte[1048576]"
+    },
+    {
+     "name": "window_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "slot",
+     "type": "int",
+     "min": -1,
+     "max": 11
+    },
+    {
+     "name": "length",
+     "type": "int",
+     "min": 0,
+     "max": 1048576
+    },
+    {
+     "name": "pairs",
+     "type": "int",
+     "min": 0,
+     "max": 1048576
+    },
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/rich_text_protocol.em:417"
+  },
+  "WindowManagerRichTextImage": {
+   "fields": [
+    {
+     "name": "pixels",
+     "type": "byte[786432]"
+    },
+    {
+     "name": "window_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "image_id",
+     "type": "int",
+     "min": -1,
+     "max": 2147483647
+    },
+    {
+     "name": "width",
+     "type": "int",
+     "min": 0,
+     "max": 16384
+    },
+    {
+     "name": "height",
+     "type": "int",
+     "min": 0,
+     "max": 16384
+    },
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/rich_text_protocol.em:332"
+  },
+  "WindowManagerSessionContext": {
+   "fields": [
+    {
+     "name": "session_pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "reserved",
+     "type": "int"
+    },
+    {
+     "name": "target_port",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:321"
+  },
+  "WindowManagerSetWindowVisible": {
+   "fields": [
+    {
+     "name": "window_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "visible",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "target_port",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:511"
+  },
+  "WindowManagerShapedUpdate": {
+   "fields": [
+    {
+     "name": "window_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "x",
+     "type": "int"
+    },
+    {
+     "name": "y",
+     "type": "int"
+    },
+    {
+     "name": "width",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "height",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "child_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "child_x",
+     "type": "int"
+    },
+    {
+     "name": "child_y",
+     "type": "int"
+    },
+    {
+     "name": "cell_x",
+     "type": "int"
+    },
+    {
+     "name": "cell_y",
+     "type": "int"
+    },
+    {
+     "name": "remove_child_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/shaped_window_protocol.em:193"
+  },
+  "WindowManagerShellSessionRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "client_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "client_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/shell/session_protocol.em:76"
+  },
+  "WindowManagerSurfaceBlob": {
+   "fields": [
+    {
+     "name": "data",
+     "type": "byte[262144]"
+    },
+    {
+     "name": "window_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "child_id",
+     "type": "int",
+     "min": 1,
+     "max": 2147483647
+    },
+    {
+     "name": "origin_x",
+     "type": "int",
+     "min": -16384,
+     "max": 16384
+    },
+    {
+     "name": "origin_y",
+     "type": "int",
+     "min": -16384,
+     "max": 16384
+    },
+    {
+     "name": "view_w",
+     "type": "int",
+     "min": 1,
+     "max": 4096
+    },
+    {
+     "name": "view_h",
+     "type": "int",
+     "min": 1,
+     "max": 4096
+    },
+    {
+     "name": "atlas_w",
+     "type": "int",
+     "min": 1,
+     "max": 65536
+    },
+    {
+     "name": "atlas_h",
+     "type": "int",
+     "min": 1,
+     "max": 65536
+    },
+    {
+     "name": "cell_x",
+     "type": "int",
+     "min": 0,
+     "max": 65536
+    },
+    {
+     "name": "cell_y",
+     "type": "int",
+     "min": 0,
+     "max": 65536
+    },
+    {
+     "name": "generation",
+     "type": "int"
+    },
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/shaped_window_protocol.em:39"
+  },
+  "WindowManagerSystemMessage": {
+   "fields": [
+    {
+     "name": "kind",
+     "type": "int",
+     "min": 0,
+     "max": 4
+    },
+    {
+     "name": "status",
+     "type": "int"
+    },
+    {
+     "name": "name_len",
+     "type": "int",
+     "min": 0,
+     "max": 16
+    },
+    {
+     "name": "name_w0",
+     "type": "int"
+    },
+    {
+     "name": "name_w1",
+     "type": "int"
+    },
+    {
+     "name": "name_w2",
+     "type": "int"
+    },
+    {
+     "name": "name_w3",
+     "type": "int"
+    },
+    {
+     "name": "target_port",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:2558"
+  },
+  "WindowManagerTerminalGridBlob": {
+   "fields": [
+    {
+     "name": "cells",
+     "type": "byte[131072]"
+    },
+    {
+     "name": "window_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "child_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "cols",
+     "type": "int",
+     "min": 0,
+     "max": 16384
+    },
+    {
+     "name": "rows",
+     "type": "int",
+     "min": 0,
+     "max": 16384
+    },
+    {
+     "name": "cell_width",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "cell_height",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "origin_x",
+     "type": "int"
+    },
+    {
+     "name": "origin_y",
+     "type": "int"
+    },
+    {
+     "name": "cursor_col",
+     "type": "int"
+    },
+    {
+     "name": "cursor_row",
+     "type": "int"
+    },
+    {
+     "name": "cursor_visible",
+     "type": "int",
+     "min": 0,
+     "max": 2
+    },
+    {
+     "name": "damage_row0",
+     "type": "int"
+    },
+    {
+     "name": "damage_row1",
+     "type": "int"
+    },
+    {
+     "name": "target_port",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "sel_start",
+     "type": "int"
+    },
+    {
+     "name": "sel_end",
+     "type": "int"
+    },
+    {
+     "name": "text_style",
+     "type": "int"
+    },
+    {
+     "name": "surface_style",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/terminal_grid_protocol.em:71"
+  },
+  "WindowManagerTextMeasureReply": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -2,
+     "max": 1
+    },
+    {
+     "name": "face_code",
+     "type": "int",
+     "min": 0,
+     "max": 23
+    },
+    {
+     "name": "px",
+     "type": "int",
+     "min": 1,
+     "max": 256
+    },
+    {
+     "name": "text_len",
+     "type": "int",
+     "min": 0,
+     "max": 256
+    },
+    {
+     "name": "advance64",
+     "type": "int"
+    },
+    {
+     "name": "ascent64",
+     "type": "int"
+    },
+    {
+     "name": "descent64",
+     "type": "int"
+    },
+    {
+     "name": "line_gap64",
+     "type": "int"
+    },
+    {
+     "name": "underline_pos64",
+     "type": "int"
+    },
+    {
+     "name": "underline_size64",
+     "type": "int"
+    },
+    {
+     "name": "strike_pos64",
+     "type": "int"
+    },
+    {
+     "name": "strike_size64",
+     "type": "int"
+    },
+    {
+     "name": "x_height64",
+     "type": "int"
+    },
+    {
+     "name": "cap_height64",
+     "type": "int"
+    },
+    {
+     "name": "x64",
+     "type": "int[256]"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/rich_text_protocol.em:584"
+  },
+  "WindowManagerTextMeasureRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "face_code",
+     "type": "int",
+     "min": 0,
+     "max": 23
+    },
+    {
+     "name": "px",
+     "type": "int",
+     "min": 1,
+     "max": 256
+    },
+    {
+     "name": "text_len",
+     "type": "int",
+     "min": 0,
+     "max": 256
+    },
+    {
+     "name": "text",
+     "type": "byte[256]"
+    },
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/rich_text_protocol.em:498"
+  },
+  "WindowManagerUpdateChild": {
+   "fields": [
+    {
+     "name": "window_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "child_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "position",
+     "type": "Point"
+    },
+    {
+     "name": "size",
+     "type": "Point"
+    },
+    {
+     "name": "z_order",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "invalidated",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "target_port",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:605"
+  },
+  "WindowManagerUpdateWindow": {
+   "fields": [
+    {
+     "name": "window_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "position",
+     "type": "Point"
+    },
+    {
+     "name": "size",
+     "type": "Point"
+    },
+    {
+     "name": "background_colour",
+     "type": "Colour"
+    },
+    {
+     "name": "window_title",
+     "type": "byte[64]"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "target_port",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:438"
+  },
+  "WindowManagerView": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "generation",
+     "type": "int"
+    },
+    {
+     "name": "logical_width",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "logical_height",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "density_percent",
+     "type": "int"
+    },
+    {
+     "name": "target_port",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "active_window",
+     "type": "int"
+    },
+    {
+     "name": "active_sequence",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:3342"
+  },
+  "WindowManagerView3dBlob": {
+   "fields": [
+    {
+     "name": "data",
+     "type": "byte[16416]"
+    },
+    {
+     "name": "window_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "kind",
+     "type": "int",
+     "min": 1,
+     "max": 3
+    },
+    {
+     "name": "slot",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "bytes",
+     "type": "int",
+     "min": 0,
+     "max": 16416
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/view3d_protocol.em:39"
+  },
+  "WindowManagerViewChanged": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_view.em:68"
+  },
+  "WindowManagerViewSubscribe": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "subscriber_pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "subscriber_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:3312"
+  },
+  "WindowManagerWallpaperLoad": {
+   "fields": [
+    {
+     "name": "generation",
+     "type": "int",
+     "min": 1,
+     "max": 2147483647
+    },
+    {
+     "name": "profile",
+     "type": "int"
+    },
+    {
+     "name": "render_flags",
+     "type": "int",
+     "min": 0,
+     "max": 63
+    },
+    {
+     "name": "bg_r",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "bg_g",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "bg_b",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "offset_x",
+     "type": "int"
+    },
+    {
+     "name": "offset_y",
+     "type": "int"
+    },
+    {
+     "name": "path_len",
+     "type": "int",
+     "min": 1,
+     "max": 64
+    },
+    {
+     "name": "path",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:1142"
+  },
+  "WindowManagerWidgetFrameBegin": {
+   "fields": [
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "app_id",
+     "type": "int"
+    },
+    {
+     "name": "window_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "frame_id",
+     "type": "int"
+    },
+    {
+     "name": "visible",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "window_x",
+     "type": "int"
+    },
+    {
+     "name": "window_y",
+     "type": "int"
+    },
+    {
+     "name": "window_width",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "window_height",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "root_widget_id",
+     "type": "int"
+    },
+    {
+     "name": "focused_widget_id",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "bg_alpha",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    }
+   ],
+   "at": "elara-os/epa/io/frame/widget/widget_protocol.em:870"
+  },
+  "WindowManagerWidgetFrameCommit": {
+   "fields": [
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "app_id",
+     "type": "int"
+    },
+    {
+     "name": "window_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "frame_id",
+     "type": "int"
+    },
+    {
+     "name": "node_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/widget/widget_protocol.em:1135"
+  },
+  "WindowManagerWidgetNode": {
+   "fields": [
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "app_id",
+     "type": "int"
+    },
+    {
+     "name": "window_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "frame_id",
+     "type": "int"
+    },
+    {
+     "name": "widget_id",
+     "type": "int"
+    },
+    {
+     "name": "parent_widget_id",
+     "type": "int"
+    },
+    {
+     "name": "kind",
+     "type": "int"
+    },
+    {
+     "name": "x",
+     "type": "int"
+    },
+    {
+     "name": "y",
+     "type": "int"
+    },
+    {
+     "name": "width",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "height",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "style",
+     "type": "int"
+    },
+    {
+     "name": "state",
+     "type": "int"
+    },
+    {
+     "name": "text_id",
+     "type": "int"
+    },
+    {
+     "name": "value_len",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "value_ic0",
+     "type": "int"
+    },
+    {
+     "name": "value_ic1",
+     "type": "int"
+    },
+    {
+     "name": "value_ic2",
+     "type": "int"
+    },
+    {
+     "name": "value_ic3",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "slot",
+     "type": "int",
+     "min": -1,
+     "max": 2147483647
+    },
+    {
+     "name": "value_ic4",
+     "type": "int"
+    },
+    {
+     "name": "value_ic5",
+     "type": "int"
+    },
+    {
+     "name": "value_ic6",
+     "type": "int"
+    },
+    {
+     "name": "value_ic7",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/widget/widget_protocol.em:970"
+  },
+  "WindowManagerWindowStylesheet": {
+   "fields": [
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "app_id",
+     "type": "int"
+    },
+    {
+     "name": "window_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "revision",
+     "type": "int"
+    },
+    {
+     "name": "css_len",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "css",
+     "type": "byte[1024]"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/widget/widget_protocol.em:1185"
+  },
+  "WindowManagerWorkingAreaReport": {
+   "fields": [
+    {
+     "name": "owner_pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "x",
+     "type": "int"
+    },
+    {
+     "name": "y",
+     "type": "int"
+    },
+    {
+     "name": "width",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "height",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "target_port",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:2127"
+  },
+  "WmGlyphCall": {
+   "fields": [
+    {
+     "name": "op",
+     "type": "int",
+     "min": 0,
+     "max": 6
+    },
+    {
+     "name": "a0",
+     "type": "int"
+    },
+    {
+     "name": "a1",
+     "type": "int"
+    },
+    {
+     "name": "result",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/font_glyph_cache.em:484"
+  },
+  "WmGlyphSlotCopy": {
+   "fields": [
+    {
+     "name": "slot",
+     "type": "int"
+    },
+    {
+     "name": "found",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "bitmap_width",
+     "type": "int"
+    },
+    {
+     "name": "bitmap_height",
+     "type": "int"
+    },
+    {
+     "name": "origin_x",
+     "type": "int"
+    },
+    {
+     "name": "origin_y",
+     "type": "int"
+    },
+    {
+     "name": "pixel_size",
+     "type": "int"
+    },
+    {
+     "name": "baseline_offset",
+     "type": "int"
+    },
+    {
+     "name": "chunk_off",
+     "type": "int",
+     "min": 0,
+     "max": 4096
+    },
+    {
+     "name": "chunk_len",
+     "type": "int",
+     "min": 0,
+     "max": 216
+    },
+    {
+     "name": "coverage",
+     "type": "byte[216]"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/font_glyph_cache.em:519"
+  }
+ },
+ "acl": [
+  {
+   "from": "elara.os.entry",
+   "worker": "window_manager_fault_handler"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "window_manager_ingress"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "session_settings_client_ingress"
+  },
+  {
+   "from": "elara.os.window_manager",
+   "worker": "session_settings_client_ingress"
+  },
+  {
+   "from": "elara.os.display_dispatcher",
+   "worker": "window_manager_ingress"
+  },
+  {
+   "from": "elara.app.taskbar",
+   "worker": "window_manager_ingress"
+  },
+  {
+   "from": "elara.app.login_standard",
+   "worker": "window_manager_ingress"
+  },
+  {
+   "from": "elara.app.desktop_standard",
+   "worker": "window_manager_ingress"
+  },
+  {
+   "from": "elara.service.remote_desktop",
+   "worker": "window_manager_hid_input_pipeline_ingress"
+  },
+  {
+   "from": "elara.os.display_dispatcher",
+   "worker": "window_manager_hid_input_pipeline_ingress"
+  },
+  {
+   "from": "elara.os.window_manager",
+   "worker": "window_manager_display_frame_pipeline"
+  },
+  {
+   "from": "elara.os.display_dispatcher",
+   "worker": "window_manager_state"
+  },
+  {
+   "from": "elara.os.window_manager",
+   "worker": "window_manager_ingress"
+  },
+  {
+   "from": "elara.os.window_manager",
+   "worker": "window_manager_state"
+  },
+  {
+   "from": "elara.os.window_manager",
+   "worker": "window_manager_login_widget_render_ingress"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "window_manager_login_widget_render_ingress"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "window_manager_widget_frame_begin_pipeline_ingress"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "window_manager_widget_node_pipeline_ingress"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "window_manager_widget_frame_commit_pipeline_ingress"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "window_manager_compact_menu_begin_pipeline_ingress"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "window_manager_compact_menu_item_pipeline_ingress"
+  },
+  {
+   "from": "elara.os.window_manager",
+   "worker": "window_manager_background_changed_ingress"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "window_manager_wallpaper_ingress"
+  },
+  {
+   "from": "elara.os.filesystem",
+   "worker": "window_manager_wallpaper_ingress"
+  },
+  {
+   "from": "elara.os.window_manager",
+   "worker": "window_manager_wallpaper_ingress"
+  },
+  {
+   "from": "modules.png",
+   "worker": "window_manager_wallpaper_ingress"
+  },
+  {
+   "from": "elara.os.window_manager",
+   "worker": "window_manager_desktop_render_ingress"
+  },
+  {
+   "from": "elara.os.filesystem",
+   "worker": "window_manager_font_file_open_ingress"
+  },
+  {
+   "from": "elara.os.filesystem",
+   "worker": "window_manager_font_file_data_ingress"
+  },
+  {
+   "from": "modules.png",
+   "worker": "window_manager_app_icon_raster_ingress"
+  },
+  {
+   "from": "modules.png",
+   "worker": "window_manager_app_icon_raster_chunk_ingress"
+  },
+  {
+   "from": "modules.font",
+   "worker": "window_manager_font_directory_result_ingress"
+  },
+  {
+   "from": "modules.font",
+   "worker": "window_manager_font_table_slice_result_ingress"
+  },
+  {
+   "from": "modules.font",
+   "worker": "window_manager_font_rasterize_glyph_result_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "window_manager_shell_session_request_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "window_manager_rich_text_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "window_manager_text_measure_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "window_manager_rich_text_image_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "window_manager_rich_text_font_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "window_manager_surface_ingress"
+  },
+  {
+   "from": "elara.os.filesystem",
+   "worker": "window_manager_state"
+  },
+  {
+   "from": "elara.service.remote_desktop",
+   "worker": "window_manager_remote_transport_ingress"
+  },
+  {
+   "from": "elara.service.remote_desktop",
+   "worker": "window_manager_asset_fetch_ingress"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "window_manager_view_ingress"
+  },
+  {
+   "from": "elara.service.remote_desktop",
+   "worker": "window_manager_view_ingress"
+  },
+  {
+   "from": "elara.os.window_manager",
+   "worker": "window_manager_view_ingress"
+  },
+  {
+   "from": "elara.app.taskbar",
+   "worker": "window_manager_clock_popup_toggle_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "window_manager_agent_ingress"
+  },
+  {
+   "from": "elara.os.process",
+   "worker": "window_manager_agent_verify_ingress"
+  }
+ ],
+ "gsm": [
+  {
+   "key": "elara.os.session.start_menu",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  },
+  {
+   "key": "elara.os.session.calendar",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  },
+  {
+   "key": "elara.os.window_manager.start_menu_open_path",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  },
+  {
+   "key": "elara.os.session.clock_zone",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  },
+  {
+   "key": "elara.os.session.calendar_open",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  },
+  {
+   "key": "elara.os.session.theme.active",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  },
+  {
+   "key": "elara.os.session.theme.icon_palette",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  },
+  {
+   "key": "elara.os.window_manager.system_message",
+   "who": "*.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.window_manager.toast",
+   "who": "*.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.window_manager.agent_grants",
+   "who": "*.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.window_manager.agent_prompt",
+   "who": "*.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.window_manager.agent_clients",
+   "who": "*.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.window_manager.agent_pending",
+   "who": "*.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.window_manager.agent_verified",
+   "who": "*.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.window_manager.cursor_vector",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  },
+  {
+   "key": "elara.os.window_manager.wallpaper",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  },
+  {
+   "key": "elara.os.window_manager.wallpaper_state",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  },
+  {
+   "key": "elara.os.window_manager.wallpaper_asset",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  },
+  {
+   "key": "elara.os.window_manager.raster_store",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  },
+  {
+   "key": "elara.os.window_manager.remote_transport",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  },
+  {
+   "key": "elara.os.window_manager.screen_mode",
+   "who": "elara.os.window_manager.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.window_manager.screen_mode",
+   "who": "elara.os.io_chipset.hid.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.window_manager.screen_mode",
+   "who": "elara.os.frame_io.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.window_manager.active_surface",
+   "who": "elara.os.window_manager.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.window_manager.view_subscribers",
+   "who": "elara.os.window_manager.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.window_manager.input_route",
+   "who": "elara.os.window_manager.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.window_manager.input_route",
+   "who": "elara.os.shell.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.window_manager.display_mode_event",
+   "who": "elara.os.window_manager.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.window_manager.display_mode_event",
+   "who": "*.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.window_manager.font_state",
+   "who": "elara.os.window_manager.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.window_manager.font_debug",
+   "who": "elara.os.window_manager.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.window_manager.font_abandon",
+   "who": "elara.os.window_manager.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.window_manager.font_probe",
+   "who": "elara.os.window_manager.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.window_manager.text_line_state",
+   "who": "elara.os.window_manager.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.window_manager.app_icon_state",
+   "who": "elara.os.window_manager.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.window_manager.extension_icon_load_state",
+   "who": "elara.os.window_manager.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.window_manager.extension_icon_table",
+   "who": "elara.os.window_manager.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.window_manager.clock_map_points_table",
+   "who": "elara.os.window_manager.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.window_manager.clock_map_parts_table",
+   "who": "elara.os.window_manager.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.window_manager.clock_capitals_table",
+   "who": "elara.os.window_manager.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.window_manager.clock_capital_map_table",
+   "who": "elara.os.window_manager.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.window_manager.keyboard_state",
+   "who": "elara.os.window_manager.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.window_manager.login_form",
+   "who": "elara.os.window_manager.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.window_manager.text_line_state.other",
+   "who": "elara.os.window_manager.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.window_manager.cursor_vector.login",
+   "who": "elara.os.window_manager.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.window_manager.cursor_vector.other",
+   "who": "elara.os.window_manager.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.window_manager.ir_recorder",
+   "who": "elara.os.window_manager.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.window_manager.display_ring",
+   "who": "elara.os.window_manager.*",
+   "mode": "rw"
+  }
+ ],
+ "gsmReads": [
+  "elara.os.display.block",
+  "elara.os.executable_icon.catalog",
+  "elara.os.exlog.config",
+  "elara.os.io_chipset.timer.wall_clock",
+  "elara.os.session.calendar",
+  "elara.os.session.calendar_open",
+  "elara.os.session.clock_zone",
+  "elara.os.session.start_menu",
+  "elara.os.session.theme.active",
+  "elara.os.session.theme.icon_palette",
+  "elara.os.session.window_manager_view",
+  "elara.os.shell.locale",
+  "elara.os.shell.user_locales",
+  "elara.os.video.port.0.runtime",
+  "elara.os.video.port.directory",
+  "elara.os.video.port.policy.0",
+  "elara.os.window_manager.active_surface",
+  "elara.os.window_manager.agent_clients",
+  "elara.os.window_manager.agent_grants",
+  "elara.os.window_manager.agent_pending",
+  "elara.os.window_manager.agent_prompt",
+  "elara.os.window_manager.agent_verified",
+  "elara.os.window_manager.app_icon_state",
+  "elara.os.window_manager.clock_capital_map_table",
+  "elara.os.window_manager.clock_capitals_table",
+  "elara.os.window_manager.display_ring",
+  "elara.os.window_manager.extension_icon_load_state",
+  "elara.os.window_manager.font_abandon",
+  "elara.os.window_manager.font_state",
+  "elara.os.window_manager.ir3d_res_cache",
+  "elara.os.window_manager.ir_recorder",
+  "elara.os.window_manager.keyboard_state",
+  "elara.os.window_manager.login_form",
+  "elara.os.window_manager.raster_store",
+  "elara.os.window_manager.remote_transport",
+  "elara.os.window_manager.screen_mode",
+  "elara.os.window_manager.start_menu_open_path",
+  "elara.os.window_manager.system_message",
+  "elara.os.window_manager.text_line_state",
+  "elara.os.window_manager.text_line_state.other",
+  "elara.os.window_manager.toast",
+  "elara.os.window_manager.wallpaper",
+  "elara.os.window_manager.wallpaper_asset",
+  "elara.os.window_manager.wallpaper_state",
+  "elara.service.update.recalls"
+ ],
+ "sends": {
+  "elara.app.login_standard": [
+   {
+    "worker": "login_os_message_dispatch_ingress",
+    "workerId": 2,
+    "type": "LoginCaretPositions",
+    "at": [
+     "elara-os/epa/io/frame/window/window_manager_session.e:3514"
+    ]
+   }
+  ],
+  "elara.app.taskbar": [
+   {
+    "worker": "taskbar_calendar_open_ingress",
+    "workerId": 5,
+    "type": "WindowManagerCalendarOpenRequest",
+    "at": [
+     "elara-os/epa/io/frame/window/clock_popup_render.em:704"
+    ]
+   }
+  ],
+  "elara.os.display_dispatcher": [
+   {
+    "worker": "window_manager_cursor_layer_repaint_ingress",
+    "type": "WindowManagerCursorLayerRepaint",
+    "at": [
+     "elara-os/epa/io/frame/window/window_manager_routines.em:2689"
+    ]
+   },
+   {
+    "worker": "window_manager_display_frame_ingress",
+    "type": "WindowManagerDisplayFrame",
+    "at": [
+     "elara-os/epa/io/frame/window/display_frame_loop.em:224"
+    ]
+   }
+  ],
+  "elara.os.entry": [
+   {
+    "worker": "fault_handler_decision_ingress",
+    "type": "FaultHandlerDecision",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:140",
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:155"
+    ]
+   },
+   {
+    "worker": "fault_handler_registration_ingress",
+    "type": "FaultHandlerRegistration",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:50"
+    ]
+   }
+  ],
+  "elara.os.filesystem": [
+   {
+    "worker": "filesystem_posix_close_ingress",
+    "workerId": 4,
+    "type": "FileIoRequest",
+    "at": [
+     "elara-os/epa/io/filesystem/file_io_protocol.em:974"
+    ]
+   },
+   {
+    "worker": "filesystem_posix_open_ingress",
+    "workerId": 1,
+    "type": "FilePosixPathRequest",
+    "at": [
+     "elara-os/epa/io/filesystem/file_io_protocol.em:904",
+     "elara-os/epa/io/frame/window/agent_ui_clients.em:89",
+     "elara-os/epa/io/frame/window/app_icon_cache.em:561",
+     "elara-os/epa/io/frame/window/extension_icon_registry.em:267",
+     "elara-os/epa/io/frame/window/extension_icon_registry.em:302",
+     "elara-os/epa/io/frame/window/rich_text_render.em:277",
+     "elara-os/epa/io/frame/window/wallpaper_loader.em:259"
+    ]
+   },
+   {
+    "worker": "filesystem_posix_read_ingress",
+    "workerId": 2,
+    "type": "FileIoRequest",
+    "at": [
+     "elara-os/epa/io/filesystem/file_io_protocol.em:958"
+    ]
+   }
+  ],
+  "elara.os.process": [
+   {
+    "worker": "process_authority_ingress",
+    "workerId": 2,
+    "type": "ProcessQueryRequest",
+    "at": [
+     "elara-os/epa/io/frame/window/agent_ui_clients.em:425"
+    ]
+   },
+   {
+    "worker": "process_context_change_ingress",
+    "workerId": 6,
+    "type": "ProcessContextChangeRequest",
+    "at": [
+     "elara-os/epa/registry/process/process_protocol.em:1785"
+    ]
+   }
+  ],
+  "elara.os.shell": [
+   {
+    "worker": "shell_background_wallpaper_result_ingress",
+    "workerId": 2,
+    "type": "WindowManagerWallpaperLoaded",
+    "at": [
+     "elara-os/epa/io/frame/window/wallpaper_loader.em:489"
+    ]
+   },
+   {
+    "worker": "shell_os_message_dispatch_ingress",
+    "workerId": 11,
+    "type": "AppWidgetActivated",
+    "at": [
+     "elara-os/epa/io/frame/window/agent_ui.em:424",
+     "elara-os/epa/io/frame/window/window_manager_routines.em:3127",
+     "elara-os/epa/io/frame/window/window_manager_routines.em:4164",
+     "elara-os/epa/io/frame/window/window_manager_routines.em:4205",
+     "elara-os/epa/io/frame/window/window_manager_routines.em:4958"
+    ]
+   },
+   {
+    "worker": "shell_os_message_dispatch_ingress",
+    "workerId": 11,
+    "type": "AppWidgetMoved",
+    "at": [
+     "elara-os/epa/io/frame/window/window_manager_routines.em:4173"
+    ]
+   },
+   {
+    "worker": "shell_os_message_dispatch_ingress",
+    "workerId": 11,
+    "type": "AppWindowAction",
+    "at": [
+     "elara-os/epa/io/frame/window/window_manager_routines.em:4758"
+    ]
+   },
+   {
+    "worker": "shell_os_message_dispatch_ingress",
+    "workerId": 11,
+    "type": "AppWindowResized",
+    "at": [
+     "elara-os/epa/io/frame/window/window_manager_routines.em:816"
+    ]
+   },
+   {
+    "worker": "shell_os_message_dispatch_ingress",
+    "workerId": 11,
+    "type": "ElaraDisplayModeChangeEventV1",
+    "at": [
+     "elara-os/epa/io/frame/window/window_manager_routines.em:346",
+     "elara-os/epa/io/frame/window/window_manager_routines.em:455"
+    ]
+   },
+   {
+    "worker": "shell_os_message_dispatch_ingress",
+    "workerId": 11,
+    "type": "ShellInputEvent",
+    "at": [
+     "elara-os/epa/io/frame/window/agent_ui.em:364",
+     "elara-os/epa/io/frame/window/window_manager_routines.em:2748",
+     "elara-os/epa/io/frame/window/window_manager_routines.em:2786",
+     "elara-os/epa/io/frame/window/window_manager_routines.em:2829",
+     "elara-os/epa/io/frame/window/window_manager_routines.em:2862",
+     "elara-os/epa/io/frame/window/window_manager_routines.em:3154",
+     "elara-os/epa/io/frame/window/window_manager_routines.em:3246",
+     "elara-os/epa/io/frame/window/window_manager_routines.em:4042",
+     "elara-os/epa/io/frame/window/window_manager_routines.em:4229",
+     "elara-os/epa/io/frame/window/window_manager_routines.em:5034",
+     "elara-os/epa/io/frame/window/window_manager_routines.em:5088",
+     "elara-os/epa/io/frame/window/window_manager_routines.em:5178",
+     "elara-os/epa/io/frame/window/window_manager_routines.em:5463"
+    ]
+   },
+   {
+    "worker": "shell_os_message_dispatch_ingress",
+    "workerId": 11,
+    "type": "WindowManagerCompactMenuItemActivated",
+    "at": [
+     "elara-os/epa/io/frame/window/agent_ui.em:491",
+     "elara-os/epa/io/frame/window/window_manager_routines.em:4615",
+     "elara-os/epa/io/frame/window/window_manager_routines.em:4667"
+    ]
+   },
+   {
+    "worker": "shell_os_message_dispatch_ingress",
+    "workerId": 11,
+    "type": "WindowManagerSystemMessageAnswer",
+    "at": [
+     "elara-os/epa/io/frame/window/system_message.em:134"
+    ]
+   },
+   {
+    "worker": "shell_session_router_ingress",
+    "workerId": 14,
+    "type": "ShellSessionCreateRequest",
+    "at": [
+     "elara-os/epa/io/frame/window/window_manager_session.e:2245"
+    ]
+   },
+   {
+    "worker": "shell_session_settings_ingress",
+    "type": "SessionSettingsGetRequest",
+    "at": [
+     "elara-os/epa/app/shell/session_settings_client.em:126"
+    ]
+   },
+   {
+    "worker": "shell_session_settings_ingress",
+    "type": "SessionSettingsSet",
+    "at": [
+     "elara-os/epa/app/shell/session_settings_client.em:571"
+    ]
+   },
+   {
+    "worker": "shell_session_settings_ingress",
+    "type": "SessionSettingsTokenRequest",
+    "at": [
+     "elara-os/epa/app/shell/session_settings_client.em:106"
+    ]
+   }
+  ],
+  "elara.os.system_logger": [
+   {
+    "worker": "system_log_append_ingress",
+    "workerId": 1,
+    "type": "SystemLogAppendRequest",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/exlog.em:411"
+    ]
+   }
+  ],
+  "elara.os.window_manager": [
+   {
+    "worker": "session_settings_client_ingress",
+    "type": "SessionSettingsSet",
+    "at": [
+     "elara-os/epa/app/shell/session_settings_client.em:159"
+    ]
+   },
+   {
+    "worker": "session_settings_client_ingress",
+    "type": "SessionSettingsTokenRequest",
+    "at": [
+     "elara-os/epa/app/shell/session_settings_client.em:74"
+    ]
+   },
+   {
+    "worker": "window_manager_background_changed_ingress",
+    "type": "WindowManagerBackgroundChanged",
+    "at": [
+     "elara-os/epa/io/frame/window/wallpaper_loader.em:422"
+    ]
+   },
+   {
+    "worker": "window_manager_hid_input_pipeline_ingress",
+    "type": "HidInputEvent",
+    "at": [
+     "elara-os/epa/io/frame/window/window_manager_session.e:3827"
+    ]
+   },
+   {
+    "worker": "window_manager_ingress",
+    "workerId": 8,
+    "type": "WindowManagerRequest",
+    "at": [
+     "elara-os/epa/io/frame/window/window_manager_session.e:2427"
+    ]
+   },
+   {
+    "worker": "window_manager_state",
+    "at": [
+     "elara-os/epa/io/frame/window/window_manager_session.e:2362",
+     "elara-os/epa/io/frame/window/window_manager_session.e:3913",
+     "elara-os/epa/io/frame/window/window_manager_session.e:4106",
+     "elara-os/epa/io/frame/window/window_manager_session.e:4112",
+     "elara-os/epa/io/frame/window/window_manager_session.e:4119",
+     "elara-os/epa/io/frame/window/window_manager_session.e:4126"
+    ]
+   },
+   {
+    "worker": "window_manager_state",
+    "type": "FileIoDataResponse",
+    "at": [
+     "elara-os/epa/io/frame/window/window_manager_session.e:3746"
+    ]
+   },
+   {
+    "worker": "window_manager_state",
+    "type": "FileIoResponse",
+    "at": [
+     "elara-os/epa/io/frame/window/window_manager_session.e:3693"
+    ]
+   },
+   {
+    "worker": "window_manager_state",
+    "type": "FontDirectoryResult",
+    "at": [
+     "elara-os/epa/io/frame/window/window_manager_session.e:3788"
+    ]
+   },
+   {
+    "worker": "window_manager_state",
+    "type": "FontRasterizeGlyphResult",
+    "at": [
+     "elara-os/epa/io/frame/window/window_manager_session.e:3800"
+    ]
+   },
+   {
+    "worker": "window_manager_state",
+    "type": "FontTableSliceResult",
+    "at": [
+     "elara-os/epa/io/frame/window/window_manager_session.e:3794"
+    ]
+   },
+   {
+    "worker": "window_manager_state",
+    "type": "PngRasterGhsResult",
+    "at": [
+     "elara-os/epa/io/frame/window/window_manager_session.e:3902"
+    ]
+   },
+   {
+    "worker": "window_manager_state",
+    "type": "RemoteDesktopAssetFetch",
+    "at": [
+     "elara-os/epa/io/frame/window/wallpaper_loader.em:865"
+    ]
+   },
+   {
+    "worker": "window_manager_state",
+    "type": "WindowManagerRichTextBlob",
+    "at": [
+     "elara-os/epa/io/frame/window/window_manager_session.e:3968"
+    ]
+   },
+   {
+    "worker": "window_manager_state",
+    "type": "WindowManagerRichTextFont",
+    "at": [
+     "elara-os/epa/io/frame/window/window_manager_session.e:4007"
+    ]
+   },
+   {
+    "worker": "window_manager_state",
+    "type": "WindowManagerRichTextImage",
+    "at": [
+     "elara-os/epa/io/frame/window/window_manager_session.e:3994"
+    ]
+   },
+   {
+    "worker": "window_manager_state",
+    "type": "WindowManagerTextMeasureRequest",
+    "at": [
+     "elara-os/epa/io/frame/window/window_manager_session.e:3981"
+    ]
+   },
+   {
+    "worker": "window_manager_view_ingress",
+    "type": "WindowManagerViewChanged",
+    "at": [
+     "elara-os/epa/io/frame/window/window_manager_view.em:84"
+    ]
+   },
+   {
+    "worker": "window_manager_wallpaper_ingress",
+    "type": "FileIoDataResponse",
+    "at": [
+     "elara-os/epa/io/frame/window/window_manager_session.e:3749"
+    ]
+   },
+   {
+    "worker": "window_manager_wallpaper_ingress",
+    "type": "FileIoResponse",
+    "at": [
+     "elara-os/epa/io/frame/window/window_manager_session.e:3681"
+    ]
+   }
+  ],
+  "elara.service.remote_desktop": [
+   {
+    "worker": "remote_desktop_ir_relay_ingress",
+    "workerId": 3,
+    "type": "RemoteDesktopAssetData",
+    "at": [
+     "elara-os/epa/io/frame/window/rich_text_assets.em:199",
+     "elara-os/epa/io/frame/window/wallpaper_loader.em:887"
+    ]
+   },
+   {
+    "worker": "remote_desktop_ir_relay_ingress",
+    "workerId": 3,
+    "type": "RemoteDesktopIrChunk",
+    "at": [
+     "elara-os/epa/io/frame/window/render_ir_recorder.em:509"
+    ]
+   }
+  ],
+  "modules.font": [
+   {
+    "worker": "font_directory_decode_ingress",
+    "workerId": 1,
+    "type": "FontDirectoryRequest",
+    "at": [
+     "elara-os/epa/io/frame/window/font_glyph_cache.em:2549"
+    ]
+   },
+   {
+    "worker": "font_rasterize_glyph_ingress",
+    "workerId": 3,
+    "type": "FontRasterizeGlyphRequest",
+    "at": [
+     "elara-os/epa/io/frame/window/font_glyph_cache.em:3097"
+    ]
+   },
+   {
+    "worker": "font_table_slice_decode_ingress",
+    "workerId": 2,
+    "type": "FontTableSliceRequest",
+    "at": [
+     "elara-os/epa/io/frame/window/font_glyph_cache.em:1928",
+     "elara-os/epa/io/frame/window/font_glyph_cache.em:1955",
+     "elara-os/epa/io/frame/window/font_glyph_cache.em:2158",
+     "elara-os/epa/io/frame/window/font_glyph_cache.em:2188",
+     "elara-os/epa/io/frame/window/font_glyph_cache.em:2591",
+     "elara-os/epa/io/frame/window/font_glyph_cache.em:2622",
+     "elara-os/epa/io/frame/window/font_glyph_cache.em:2653",
+     "elara-os/epa/io/frame/window/font_glyph_cache.em:2739",
+     "elara-os/epa/io/frame/window/font_glyph_cache.em:2783",
+     "elara-os/epa/io/frame/window/font_glyph_cache.em:2940",
+     "elara-os/epa/io/frame/window/font_glyph_cache.em:2976",
+     "elara-os/epa/io/frame/window/font_glyph_cache.em:3015"
+    ]
+   }
+  ],
+  "modules.png": [
+   {
+    "worker": "png_image_decode_ingress",
+    "workerId": 2,
+    "at": [
+     "elara-os/epa/io/frame/window/wallpaper_loader.em:667",
+     "elara-os/epa/io/frame/window/window_manager_state.em:3422"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 3,
+ "replies": [
+  {
+   "type": "WindowManagerTextMeasureReply",
+   "at": [
+    "elara-os/epa/io/frame/window/window_manager_state.em:3682"
+   ]
+  },
+  {
+   "type": "WindowManagerView",
+   "at": [
+    "elara-os/epa/io/frame/window/window_manager_view.em:206",
+    "elara-os/epa/io/frame/window/window_manager_view.em:229"
+   ]
+  }
+ ]
+}

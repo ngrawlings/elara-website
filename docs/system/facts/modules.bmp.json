@@ -1,0 +1,81 @@
+{
+ "kernel": "modules.bmp",
+ "entry": "elara-os/epa/lib/bmp/bmp_lib.e",
+ "kernelAt": "elara-os/epa/lib/bmp/bmp_lib.e:20",
+ "images": [
+  "firmware",
+  "kernel"
+ ],
+ "files": 2,
+ "lines": 348,
+ "builtFrom": [
+  "lib/bmp",
+  "std/common"
+ ],
+ "workers": [
+  {
+   "name": "bmp_header_decode_ingress",
+   "id": 1,
+   "accepts": [
+    "BmpHeaderDecodeRequest"
+   ],
+   "at": "elara-os/epa/lib/bmp/bmp_lib.e:91",
+   "mailbox": 256
+  }
+ ],
+ "types": {
+  "BmpHeaderDecodeRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 1
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "input_size",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "reply_route",
+     "type": "int",
+     "min": 2,
+     "max": 2
+    },
+    {
+     "name": "data",
+     "type": "int[128]"
+    }
+   ],
+   "at": "elara-os/epa/lib/bmp/bmp_protocol.em:18"
+  }
+ },
+ "acl": [
+  {
+   "from": "elara.os.graphics_probe",
+   "worker": "bmp_header_decode_ingress"
+  }
+ ],
+ "gsm": [],
+ "gsmReads": [],
+ "sends": {
+  "elara.os.graphics_probe": [
+   {
+    "worker": "graphics_probe_bmp_header_result_ingress",
+    "workerId": 5,
+    "type": "BmpHeaderDecodeResult",
+    "at": [
+     "elara-os/epa/lib/bmp/bmp_lib.e:159"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 0,
+ "replies": []
+}

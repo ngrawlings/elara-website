@@ -1,0 +1,613 @@
+{
+ "library": "lib/chart",
+ "entry": "elara-os/epa/lib/chart",
+ "functionCount": 96,
+ "files": [
+  {
+   "file": "elara-os/epa/lib/chart/chart_draw.em",
+   "lines": 348,
+   "functions": [
+    {
+     "name": "cd_get",
+     "line": 54,
+     "params": "int di, int dg, int f",
+     "returns": "int"
+    },
+    {
+     "name": "cd_init",
+     "line": 57,
+     "params": "int di, int dg, int bytes",
+     "returns": "int"
+    },
+    {
+     "name": "cd_reset",
+     "line": 65,
+     "params": "int di, int dg",
+     "returns": "int"
+    },
+    {
+     "name": "cd_open",
+     "line": 73,
+     "params": "int di, int dg, int op, int words",
+     "returns": "int"
+    },
+    {
+     "name": "cd_rect",
+     "line": 97,
+     "params": "int di, int dg, int x, int y, int w, int h, int colour",
+     "returns": "int"
+    },
+    {
+     "name": "cd_path_begin",
+     "line": 129,
+     "params": "int di, int dg, int op, int colour, int width, int max_points",
+     "returns": "int"
+    },
+    {
+     "name": "cd_path_count_off",
+     "line": 145,
+     "params": "int di, int dg, int at",
+     "returns": "int"
+    },
+    {
+     "name": "cd_path_point",
+     "line": 150,
+     "params": "int di, int dg, int at, int x, int y",
+     "returns": "int"
+    },
+    {
+     "name": "cd_path_end",
+     "line": 170,
+     "params": "int di, int dg, int at",
+     "returns": "int"
+    },
+    {
+     "name": "cd_segment",
+     "line": 191,
+     "params": "int di, int dg, int x0, int y0, int x1, int y1, int width, int colour",
+     "returns": "int"
+    },
+    {
+     "name": "cd_text_ghs",
+     "line": 211,
+     "params": "int di, int dg, int x, int baseline, int px, int bold, int colour, int si, int sg, int off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "cd_text",
+     "line": 232,
+     "params": "int di, int dg, int x, int baseline, int px, int bold, int colour, local_ref s, int n",
+     "returns": "int"
+    },
+    {
+     "name": "cd_first",
+     "line": 263,
+     "params": "int di, int dg",
+     "returns": "int"
+    },
+    {
+     "name": "cd_next",
+     "line": 268,
+     "params": "int di, int dg, int at",
+     "returns": "int"
+    },
+    {
+     "name": "cd_face",
+     "line": 290,
+     "params": "int bold",
+     "returns": "int"
+    },
+    {
+     "name": "cd_width_ghs",
+     "line": 293,
+     "params": "int mi, int mg, int px, int bold, int bi, int bg, int off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "cd_width",
+     "line": 315,
+     "params": "int mi, int mg, int px, int bold, local_ref s, int n",
+     "returns": "int"
+    },
+    {
+     "name": "cd_fit_ghs",
+     "line": 338,
+     "params": "int mi, int mg, int px, int bold, int bi, int bg, int off, int n, int w",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/chart/chart_model.em",
+   "lines": 296,
+   "functions": [
+    {
+     "name": "ch_get",
+     "line": 105,
+     "params": "int ci, int cg, int f",
+     "returns": "int"
+    },
+    {
+     "name": "ch_set",
+     "line": 106,
+     "params": "int ci, int cg, int f, int v",
+     "returns": "int"
+    },
+    {
+     "name": "ch_series_get",
+     "line": 107,
+     "params": "int ci, int cg, int s, int f",
+     "returns": "int"
+    },
+    {
+     "name": "ch_series_set",
+     "line": 110,
+     "params": "int ci, int cg, int s, int f, int v",
+     "returns": "int"
+    },
+    {
+     "name": "ch_lay",
+     "line": 114,
+     "params": "int ci, int cg, int f",
+     "returns": "int"
+    },
+    {
+     "name": "ch_set_lay",
+     "line": 115,
+     "params": "int ci, int cg, int f, int v",
+     "returns": "int"
+    },
+    {
+     "name": "ch_value_off",
+     "line": 116,
+     "params": "int s, int i",
+     "returns": "int"
+    },
+    {
+     "name": "ch_xvalue_off",
+     "line": 117,
+     "params": "int s, int i",
+     "returns": "int"
+    },
+    {
+     "name": "ch_palette",
+     "line": 132,
+     "params": "int i",
+     "returns": "int"
+    },
+    {
+     "name": "ch_init",
+     "line": 161,
+     "params": "int ci, int cg, int chart_type, int w, int h",
+     "returns": "int"
+    },
+    {
+     "name": "ch_set_title",
+     "line": 191,
+     "params": "int ci, int cg, int bi, int bg, int off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "ch_add_series",
+     "line": 203,
+     "params": "int ci, int cg, int bi, int bg, int off, int n, int colour",
+     "returns": "int"
+    },
+    {
+     "name": "ch_add_point",
+     "line": 222,
+     "params": "int ci, int cg, int s, local_ref m, int off, int has_x, int xoff",
+     "returns": "int"
+    },
+    {
+     "name": "ch_add_category",
+     "line": 237,
+     "params": "int ci, int cg, int bi, int bg, int off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "ch_cat_off",
+     "line": 267,
+     "params": "int ci, int cg, int c",
+     "returns": "int"
+    },
+    {
+     "name": "ch_cat_len",
+     "line": 268,
+     "params": "int ci, int cg, int c",
+     "returns": "int"
+    },
+    {
+     "name": "ch_name_off",
+     "line": 269,
+     "params": "int s",
+     "returns": "int"
+    },
+    {
+     "name": "ch_load",
+     "line": 272,
+     "params": "int ci, int cg, int s, int i, local_ref m, int off",
+     "returns": "int"
+    },
+    {
+     "name": "ch_load_x",
+     "line": 278,
+     "params": "int ci, int cg, int s, int i, local_ref m, int off",
+     "returns": "int"
+    },
+    {
+     "name": "ch_points",
+     "line": 285,
+     "params": "int ci, int cg",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/chart/chart_pdf.em",
+   "lines": 117,
+   "functions": [
+    {
+     "name": "cd_pt",
+     "line": 35,
+     "params": "int q, int num, int den",
+     "returns": "int"
+    },
+    {
+     "name": "cd_r",
+     "line": 39,
+     "params": "int c",
+     "returns": "int"
+    },
+    {
+     "name": "cd_g",
+     "line": 40,
+     "params": "int c",
+     "returns": "int"
+    },
+    {
+     "name": "cd_b",
+     "line": 41,
+     "params": "int c",
+     "returns": "int"
+    },
+    {
+     "name": "cd_emit_pdf",
+     "line": 57,
+     "params": "int di, int dg, local_ref pw, int x, int y, int num, int den",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/chart/chart_render.em",
+   "lines": 1669,
+   "functions": [
+    {
+     "name": "ch_q",
+     "line": 73,
+     "params": "int px",
+     "returns": "int"
+    },
+    {
+     "name": "ch_ink",
+     "line": 74,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "ch_grid_colour",
+     "line": 75,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "ch_axis_colour",
+     "line": 76,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "ch_pow10",
+     "line": 97,
+     "params": "local_ref m, int dst, int e",
+     "returns": "int"
+    },
+    {
+     "name": "ch_exponent",
+     "line": 116,
+     "params": "local_ref m, int a",
+     "returns": "int"
+    },
+    {
+     "name": "ch_map",
+     "line": 129,
+     "params": "local_ref m, int v, int lo, int hi, int len_q",
+     "returns": "int"
+    },
+    {
+     "name": "ch_nice_scale",
+     "line": 163,
+     "params": "local_ref m, int min_slot, int max_slot, int amin, int amax, int step, int target, int zero_rule",
+     "returns": "int"
+    },
+    {
+     "name": "ch_unit_count",
+     "line": 276,
+     "params": "local_ref m, int amin, int amax, int step",
+     "returns": "int"
+    },
+    {
+     "name": "ch_tick",
+     "line": 288,
+     "params": "local_ref m, int dst, int amin, int step, int k",
+     "returns": "int"
+    },
+    {
+     "name": "ch_format",
+     "line": 312,
+     "params": "int ci, int cg, local_ref m, int v, int decimals, int percent",
+     "returns": "int"
+    },
+    {
+     "name": "ch_format_value",
+     "line": 357,
+     "params": "int ci, int cg, local_ref m, int v",
+     "returns": "int"
+    },
+    {
+     "name": "ch_category_label",
+     "line": 390,
+     "params": "int ci, int cg, local_ref m, int c",
+     "returns": "int"
+    },
+    {
+     "name": "ch_text_centre",
+     "line": 406,
+     "params": "int ci, int cg, int di, int dg, int mi, int mg, int x, int y, int px, int bold, int colour, int n",
+     "returns": "int"
+    },
+    {
+     "name": "ch_value",
+     "line": 429,
+     "params": "int ci, int cg, local_ref m, int s, int i, int dst",
+     "returns": "int"
+    },
+    {
+     "name": "ch_value_range",
+     "line": 440,
+     "params": "int ci, int cg, local_ref m",
+     "returns": "int"
+    },
+    {
+     "name": "ch_category_total",
+     "line": 500,
+     "params": "int ci, int cg, local_ref m, int i",
+     "returns": "int"
+    },
+    {
+     "name": "ch_is_line_like",
+     "line": 528,
+     "params": "int chart_type",
+     "returns": "int"
+    },
+    {
+     "name": "ch_legend_count",
+     "line": 534,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "ch_legend_text",
+     "line": 540,
+     "params": "int ci, int cg, local_ref m, int e",
+     "returns": "int"
+    },
+    {
+     "name": "ch_entry_colour",
+     "line": 577,
+     "params": "int ci, int cg, int e",
+     "returns": "int"
+    },
+    {
+     "name": "ch_cos16",
+     "line": 598,
+     "params": "int k",
+     "returns": "int"
+    },
+    {
+     "name": "ch_marker",
+     "line": 612,
+     "params": "int di, int dg, int x, int y, int r, int colour",
+     "returns": "int"
+    },
+    {
+     "name": "ch_swatch",
+     "line": 623,
+     "params": "int ci, int cg, int di, int dg, int x, int y, int e",
+     "returns": "int"
+    },
+    {
+     "name": "ch_swatch_w",
+     "line": 639,
+     "params": "int chart_type",
+     "returns": "int"
+    },
+    {
+     "name": "ch_legend",
+     "line": 660,
+     "params": "int ci, int cg, int di, int dg, int mi, int mg, local_ref m, int top",
+     "returns": "int"
+    },
+    {
+     "name": "ch_scale_values",
+     "line": 777,
+     "params": "int ci, int cg, local_ref m, int len_px, int horizontal",
+     "returns": "int"
+    },
+    {
+     "name": "ch_percent",
+     "line": 816,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "ch_value_labels_w",
+     "line": 836,
+     "params": "int ci, int cg, int mi, int mg, local_ref m, int amin, int step, int ticks, int d, int percent",
+     "returns": "int"
+    },
+    {
+     "name": "ch_vpos",
+     "line": 853,
+     "params": "int ci, int cg, local_ref m, int v, int horizontal",
+     "returns": "int"
+    },
+    {
+     "name": "ch_base",
+     "line": 863,
+     "params": "int ci, int cg, local_ref m, int horizontal",
+     "returns": "int"
+    },
+    {
+     "name": "ch_draw_value_axis",
+     "line": 871,
+     "params": "int ci, int cg, int di, int dg, int mi, int mg, local_ref m, int horizontal",
+     "returns": "int"
+    },
+    {
+     "name": "ch_band_lo",
+     "line": 917,
+     "params": "int ci, int cg, int b, int n, int horizontal",
+     "returns": "int"
+    },
+    {
+     "name": "ch_band_len",
+     "line": 926,
+     "params": "int ci, int cg, int b, int n, int horizontal",
+     "returns": "int"
+    },
+    {
+     "name": "ch_category_labels_w",
+     "line": 936,
+     "params": "int ci, int cg, int mi, int mg, local_ref m, int n",
+     "returns": "int"
+    },
+    {
+     "name": "ch_draw_category_axis",
+     "line": 951,
+     "params": "int ci, int cg, int di, int dg, int mi, int mg, local_ref m, int n, int horizontal, int widest",
+     "returns": "int"
+    },
+    {
+     "name": "ch_bar",
+     "line": 1005,
+     "params": "int di, int dg, int horizontal, int lo, int len, int a, int b, int colour",
+     "returns": "int"
+    },
+    {
+     "name": "ch_data_label",
+     "line": 1013,
+     "params": "int ci, int cg, int di, int dg, int mi, int mg, local_ref m, int v, int x, int y",
+     "returns": "int"
+    },
+    {
+     "name": "ch_draw_bars",
+     "line": 1019,
+     "params": "int ci, int cg, int di, int dg, int mi, int mg, local_ref m, int horizontal",
+     "returns": "int"
+    },
+    {
+     "name": "ch_stacked_value",
+     "line": 1130,
+     "params": "int ci, int cg, local_ref m, int s, int i",
+     "returns": "int"
+    },
+    {
+     "name": "ch_draw_lines",
+     "line": 1150,
+     "params": "int ci, int cg, int di, int dg, int mi, int mg, local_ref m, int area",
+     "returns": "int"
+    },
+    {
+     "name": "ch_pie_x",
+     "line": 1257,
+     "params": "local_ref m, int ang, int cx, int r",
+     "returns": "int"
+    },
+    {
+     "name": "ch_pie_y",
+     "line": 1264,
+     "params": "local_ref m, int ang, int cy, int r",
+     "returns": "int"
+    },
+    {
+     "name": "ch_slice",
+     "line": 1272,
+     "params": "int di, int dg, local_ref m, int a0, int a1, int cx, int cy, int r_in, int r_out, int colour, int stroke",
+     "returns": "int"
+    },
+    {
+     "name": "ch_draw_pie",
+     "line": 1339,
+     "params": "int ci, int cg, int di, int dg, int mi, int mg, local_ref m, int doughnut",
+     "returns": "int"
+    },
+    {
+     "name": "ch_scatter_x",
+     "line": 1442,
+     "params": "int ci, int cg, local_ref m, int s, int i, int dst",
+     "returns": "int"
+    },
+    {
+     "name": "ch_x_range",
+     "line": 1453,
+     "params": "int ci, int cg, local_ref m",
+     "returns": "int"
+    },
+    {
+     "name": "ch_xpos",
+     "line": 1478,
+     "params": "int ci, int cg, local_ref m, int v",
+     "returns": "int"
+    },
+    {
+     "name": "ch_draw_x_axis",
+     "line": 1484,
+     "params": "int ci, int cg, int di, int dg, int mi, int mg, local_ref m",
+     "returns": "int"
+    },
+    {
+     "name": "ch_draw_scatter",
+     "line": 1501,
+     "params": "int ci, int cg, int di, int dg, int mi, int mg, local_ref m",
+     "returns": "int"
+    },
+    {
+     "name": "ch_render",
+     "line": 1561,
+     "params": "int ci, int cg, int di, int dg, int mi, int mg",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/chart/chart_rtc.em",
+   "lines": 125,
+   "functions": [
+    {
+     "name": "cd_px",
+     "line": 39,
+     "params": "int q",
+     "returns": "int"
+    },
+    {
+     "name": "cd_emit_rtc",
+     "line": 60,
+     "params": "int di, int dg, int bi, int bg, int ox, int oy, int w, int h",
+     "returns": "int"
+    }
+   ]
+  }
+ ]
+}

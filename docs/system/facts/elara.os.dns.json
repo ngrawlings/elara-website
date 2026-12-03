@@ -1,0 +1,488 @@
+{
+ "kernel": "elara.os.dns",
+ "entry": "elara-os/epa/io/stream/network/dns_authority.e",
+ "kernelAt": "elara-os/epa/io/stream/network/dns_authority.e:302",
+ "images": [
+  "firmware",
+  "kernel"
+ ],
+ "files": 4,
+ "lines": 2372,
+ "builtFrom": [
+  "lib/text",
+  "std/common"
+ ],
+ "workers": [
+  {
+   "name": "dns_ingress",
+   "id": 1,
+   "accepts": [
+    "DnsResolveARequest",
+    "UdpBindResult",
+    "UdpSendToResult",
+    "UdpRecvEvent",
+    "DnsTimeoutEvent",
+    "EntropyResponse"
+   ],
+   "at": "elara-os/epa/io/stream/network/dns_authority.e:465",
+   "mailbox": 4096
+  },
+  {
+   "name": "dns_timer_ingress",
+   "id": 2,
+   "accepts": [
+    "IoChipsetTimerEvent"
+   ],
+   "at": "elara-os/epa/io/stream/network/dns_authority.e:996"
+  }
+ ],
+ "types": {
+  "DnsResolveARequest": {
+   "fields": [
+    {
+     "name": "reply_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 0
+    },
+    {
+     "name": "host_len",
+     "type": "int",
+     "min": 0,
+     "max": 128
+    },
+    {
+     "name": "host",
+     "type": "byte[128]"
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/dns_protocol.em:57"
+  },
+  "DnsResolveAResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 4
+    },
+    {
+     "name": "ip0",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "ip1",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "ip2",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "ip3",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "ttl",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/dns_protocol.em:118"
+  },
+  "DnsTimeoutEvent": {
+   "fields": [
+    {
+     "name": "tx_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/dns_protocol.em:211"
+  },
+  "EntropyResponse": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int"
+    },
+    {
+     "name": "length",
+     "type": "int"
+    },
+    {
+     "name": "seed_state",
+     "type": "int"
+    },
+    {
+     "name": "served",
+     "type": "int"
+    },
+    {
+     "name": "data",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "elara-os/epa/registry/entropy/entropy_protocol.em:106"
+  },
+  "IoChipsetTimerEvent": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 7357702,
+     "max": 7357702
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 4
+    },
+    {
+     "name": "target_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "target_kernel_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "target_kernel_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "target_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "fired_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "monotonic_ms_lo",
+     "type": "int"
+    },
+    {
+     "name": "monotonic_ms_hi",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "unix_seconds_lo",
+     "type": "int"
+    },
+    {
+     "name": "unix_seconds_hi",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "nanoseconds",
+     "type": "int",
+     "min": 0,
+     "max": 999999999
+    },
+    {
+     "name": "year",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "month",
+     "type": "int",
+     "min": 1,
+     "max": 12
+    },
+    {
+     "name": "day",
+     "type": "int",
+     "min": 1,
+     "max": 31
+    },
+    {
+     "name": "hour",
+     "type": "int",
+     "min": 0,
+     "max": 23
+    },
+    {
+     "name": "minute",
+     "type": "int",
+     "min": 0,
+     "max": 59
+    },
+    {
+     "name": "second",
+     "type": "int",
+     "min": 0,
+     "max": 60
+    },
+    {
+     "name": "weekday",
+     "type": "int",
+     "min": 0,
+     "max": 6
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 3
+    }
+   ],
+   "at": "elara-os/epa/io/chipset/io_chipset_protocol.em:544"
+  },
+  "UdpBindResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 4
+    },
+    {
+     "name": "socket_id",
+     "type": "int",
+     "min": -1,
+     "max": 95
+    },
+    {
+     "name": "local_port",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/udp_protocol.em:180"
+  },
+  "UdpRecvEvent": {
+   "fields": [
+    {
+     "name": "socket_id",
+     "type": "int",
+     "min": 0,
+     "max": 95
+    },
+    {
+     "name": "src_ip0",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "src_ip1",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "src_ip2",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "src_ip3",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "src_port",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "dst_port",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "payload_size",
+     "type": "int",
+     "min": 0,
+     "max": 1472
+    },
+    {
+     "name": "payload_data",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/udp_protocol.em:484"
+  },
+  "UdpSendToResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 4
+    },
+    {
+     "name": "bytes_sent",
+     "type": "int",
+     "min": 0,
+     "max": 1472
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/udp_protocol.em:349"
+  }
+ },
+ "acl": [
+  {
+   "from": "*",
+   "worker": "dns_ingress"
+  },
+  {
+   "from": "elara.os.dns",
+   "worker": "dns_ingress"
+  },
+  {
+   "from": "elara.os.udp",
+   "worker": "dns_ingress"
+  },
+  {
+   "from": "elara.os.entropy",
+   "worker": "dns_ingress"
+  },
+  {
+   "from": "elara.os.io_chipset.timer",
+   "worker": "dns_timer_ingress"
+  }
+ ],
+ "gsm": [],
+ "gsmReads": [],
+ "sends": {
+  "elara.os.dns": [
+   {
+    "worker": "dns_ingress",
+    "workerId": 1,
+    "type": "DnsTimeoutEvent",
+    "at": [
+     "elara-os/epa/io/stream/network/dns_authority.e:1004"
+    ]
+   }
+  ],
+  "elara.os.entropy": [
+   {
+    "worker": "entropy_request_ingress",
+    "workerId": 1,
+    "type": "EntropyRequest",
+    "at": [
+     "elara-os/epa/io/stream/network/dns_authority.e:445"
+    ]
+   }
+  ],
+  "elara.os.io_chipset.timer": [
+   {
+    "worker": "io_chipset_timer_request_ingress",
+    "workerId": 2,
+    "type": "IoChipsetTimerRequest",
+    "at": [
+     "elara-os/epa/io/stream/network/dns_authority.e:414"
+    ]
+   }
+  ],
+  "elara.os.udp": [
+   {
+    "worker": "udp_ingress",
+    "workerId": 1,
+    "type": "UdpBindRequest",
+    "at": [
+     "elara-os/epa/io/stream/network/dns_authority.e:871"
+    ]
+   },
+   {
+    "worker": "udp_ingress",
+    "workerId": 1,
+    "type": "UdpCloseRequest",
+    "at": [
+     "elara-os/epa/io/stream/network/dns_authority.e:371"
+    ]
+   },
+   {
+    "worker": "udp_ingress",
+    "workerId": 1,
+    "type": "UdpSendToRequest",
+    "at": [
+     "elara-os/epa/io/stream/network/dns_authority.e:907"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 1,
+ "replies": [
+  {
+   "type": "DnsResolveAResult",
+   "at": [
+    "elara-os/epa/io/stream/network/dns_authority.e:351"
+   ]
+  }
+ ]
+}

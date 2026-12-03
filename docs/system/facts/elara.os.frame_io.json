@@ -1,0 +1,660 @@
+{
+ "kernel": "elara.os.frame_io",
+ "entry": "elara-os/epa/io/frame/frame_io_authority.e",
+ "kernelAt": "elara-os/epa/io/frame/frame_io_authority.e:735",
+ "images": [
+  "firmware",
+  "kernel"
+ ],
+ "files": 6,
+ "lines": 16864,
+ "builtFrom": [
+  "std/common"
+ ],
+ "workers": [
+  {
+   "name": "publish_boot_frame",
+   "id": 1,
+   "accepts": [
+    "FrameBoot"
+   ],
+   "at": "elara-os/epa/io/frame/frame_io_authority.e:1161",
+   "mailbox": 16384
+  },
+  {
+   "name": "video_port_policy_authority",
+   "id": 2,
+   "accepts": [
+    "ElaraDisplayPortPolicyRequestV1"
+   ],
+   "at": "elara-os/epa/io/frame/frame_io_authority.e:1189",
+   "mailbox": 2048
+  },
+  {
+   "name": "video_controller_authority",
+   "id": 3,
+   "accepts": [
+    "ElaraDisplayModeRequestV1",
+    "FramePresentFlip"
+   ],
+   "at": "elara-os/epa/io/frame/frame_io_authority.e:1438",
+   "mailbox": 2048
+  },
+  {
+   "name": "manager_ingress",
+   "id": 4,
+   "accepts": [
+    "FrameManagerFrame"
+   ],
+   "at": "elara-os/epa/io/frame/frame_io_authority.e:2114",
+   "mailbox": 2048
+  }
+ ],
+ "types": {
+  "ElaraDisplayModeReplyV1": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 1380795461,
+     "max": 1380795461
+    },
+    {
+     "name": "version",
+     "type": "int",
+     "min": 1,
+     "max": 1
+    },
+    {
+     "name": "record_size",
+     "type": "int",
+     "min": 48,
+     "max": 48
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "target_port",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 21
+    },
+    {
+     "name": "capability_generation",
+     "type": "int"
+    },
+    {
+     "name": "mode_generation",
+     "type": "int"
+    },
+    {
+     "name": "active_mode_id",
+     "type": "int"
+    },
+    {
+     "name": "width",
+     "type": "int",
+     "min": 0,
+     "max": 3840
+    },
+    {
+     "name": "height",
+     "type": "int",
+     "min": 0,
+     "max": 2160
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/frame_io_protocol.em:966"
+  },
+  "ElaraDisplayModeRequestV1": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "version",
+     "type": "int"
+    },
+    {
+     "name": "record_size",
+     "type": "int"
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "target_port",
+     "type": "int"
+    },
+    {
+     "name": "capability_generation",
+     "type": "int"
+    },
+    {
+     "name": "mode_id",
+     "type": "int"
+    },
+    {
+     "name": "requested_format",
+     "type": "int"
+    },
+    {
+     "name": "reply_pid",
+     "type": "int"
+    },
+    {
+     "name": "reply_worker",
+     "type": "int"
+    },
+    {
+     "name": "reply_route",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "source_pid",
+     "type": "int"
+    },
+    {
+     "name": "source_worker",
+     "type": "int"
+    },
+    {
+     "name": "reserved0",
+     "type": "int"
+    },
+    {
+     "name": "reserved1",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/frame_io_protocol.em:869"
+  },
+  "ElaraDisplayPortPolicyReplyV1": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 1095779397,
+     "max": 1095779397
+    },
+    {
+     "name": "version",
+     "type": "int",
+     "min": 1,
+     "max": 1
+    },
+    {
+     "name": "record_size",
+     "type": "int",
+     "min": 64,
+     "max": 64
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "target_port",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 21
+    },
+    {
+     "name": "behavior",
+     "type": "int"
+    },
+    {
+     "name": "mirror_source_port",
+     "type": "int"
+    },
+    {
+     "name": "frame_format",
+     "type": "int"
+    },
+    {
+     "name": "policy_generation",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "target_capability_generation",
+     "type": "int"
+    },
+    {
+     "name": "target_mode_generation",
+     "type": "int"
+    },
+    {
+     "name": "target_mode_id",
+     "type": "int"
+    },
+    {
+     "name": "width",
+     "type": "int",
+     "min": 0,
+     "max": 3840
+    },
+    {
+     "name": "height",
+     "type": "int",
+     "min": 0,
+     "max": 2160
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/frame_io_protocol.em:1753"
+  },
+  "ElaraDisplayPortPolicyRequestV1": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "version",
+     "type": "int"
+    },
+    {
+     "name": "record_size",
+     "type": "int"
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "target_port",
+     "type": "int"
+    },
+    {
+     "name": "behavior",
+     "type": "int"
+    },
+    {
+     "name": "mirror_source_port",
+     "type": "int"
+    },
+    {
+     "name": "frame_format",
+     "type": "int"
+    },
+    {
+     "name": "target_capability_generation",
+     "type": "int"
+    },
+    {
+     "name": "target_mode_generation",
+     "type": "int"
+    },
+    {
+     "name": "target_mode_id",
+     "type": "int"
+    },
+    {
+     "name": "source_capability_generation",
+     "type": "int"
+    },
+    {
+     "name": "source_mode_generation",
+     "type": "int"
+    },
+    {
+     "name": "source_mode_id",
+     "type": "int"
+    },
+    {
+     "name": "reply_pid",
+     "type": "int"
+    },
+    {
+     "name": "reply_worker",
+     "type": "int"
+    },
+    {
+     "name": "reply_route",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "source_pid",
+     "type": "int"
+    },
+    {
+     "name": "source_worker",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/frame_io_protocol.em:1636"
+  },
+  "FrameBoot": {
+   "fields": [
+    {
+     "name": "phase",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "target_port",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    }
+   ],
+   "at": "elara-os/epa/io/frame/frame_io_protocol.em:18"
+  },
+  "FrameManagerFrame": {
+   "fields": [
+    {
+     "name": "manager_id",
+     "type": "int",
+     "min": 1,
+     "max": 2
+    },
+    {
+     "name": "frame_id",
+     "type": "int"
+    },
+    {
+     "name": "frame_kind",
+     "type": "int",
+     "min": 0,
+     "max": 2
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "arg2",
+     "type": "int"
+    },
+    {
+     "name": "arg3",
+     "type": "int"
+    },
+    {
+     "name": "target_port",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    }
+   ],
+   "at": "elara-os/epa/io/frame/frame_io_protocol.em:7509"
+  },
+  "FramePresentFlip": {
+   "fields": [
+    {
+     "name": "target_port",
+     "type": "int"
+    },
+    {
+     "name": "slot",
+     "type": "int"
+    },
+    {
+     "name": "mode_generation",
+     "type": "int"
+    },
+    {
+     "name": "descriptor_generation",
+     "type": "int"
+    },
+    {
+     "name": "frame_sequence",
+     "type": "int"
+    },
+    {
+     "name": "reserved",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/frame_io_protocol.em:7595"
+  }
+ },
+ "acl": [
+  {
+   "from": "elara.os.boot",
+   "worker": "publish_boot_frame"
+  },
+  {
+   "from": "elara.os.entry",
+   "worker": "publish_boot_frame"
+  },
+  {
+   "from": "elara.os.console_view",
+   "worker": "manager_ingress"
+  },
+  {
+   "from": "elara.os.display_dispatcher",
+   "worker": "manager_ingress"
+  },
+  {
+   "from": "elara.os.entry",
+   "worker": "video_controller_authority"
+  },
+  {
+   "from": "elara.app.control_panel",
+   "worker": "video_controller_authority"
+  },
+  {
+   "from": "elara.os.entry",
+   "worker": "video_port_policy_authority"
+  },
+  {
+   "from": "elara.app.control_panel",
+   "worker": "video_port_policy_authority"
+  }
+ ],
+ "gsm": [
+  {
+   "key": "elara.os.video.port.0.frame.0",
+   "who": "elara.os.display_dispatcher.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.video.port.0.frame.1",
+   "who": "elara.os.display_dispatcher.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.video.port.0.staging.frame.0",
+   "who": "elara.os.display_dispatcher.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.video.port.0.staging.frame.1",
+   "who": "elara.os.display_dispatcher.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.video.port.0.vram.master",
+   "who": "elara.os.display_dispatcher.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.video.port.directory",
+   "who": "elara.os.display_dispatcher.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.video.port.directory",
+   "who": "elara.os.window_manager.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.video.port.directory",
+   "who": "elara.app.control_panel.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.video.mode.inventory.0",
+   "who": "elara.os.display_dispatcher.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.video.mode.inventory.0",
+   "who": "elara.os.window_manager.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.video.mode.inventory.0",
+   "who": "elara.app.control_panel.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.video.mode.preference.0",
+   "who": "elara.os.display_dispatcher.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.video.mode.preference.0",
+   "who": "elara.os.window_manager.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.video.mode.preference.0",
+   "who": "elara.app.control_panel.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.video.port.policy.0",
+   "who": "elara.os.display_dispatcher.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.video.port.policy.0",
+   "who": "elara.os.window_manager.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.video.port.policy.0",
+   "who": "elara.app.control_panel.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.video.port.0.runtime",
+   "who": "elara.os.display_dispatcher.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.video.port.0.runtime",
+   "who": "elara.os.window_manager.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.video.mode_change.event",
+   "who": "elara.os.frame_io.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.video.mode_change.event",
+   "who": "elara.os.display_dispatcher.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.video.mode_change.event",
+   "who": "elara.os.window_manager.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.video.mode_change.event",
+   "who": "elara.os.shell.*",
+   "mode": "r"
+  }
+ ],
+ "gsmReads": [
+  "elara.os.display.block",
+  "elara.os.session.window_manager_view",
+  "elara.os.video.mode.inventory.0",
+  "elara.os.video.mode.preference.0",
+  "elara.os.video.mode_change.ack",
+  "elara.os.video.port.0.cursor.layer.0",
+  "elara.os.video.port.0.frame.0",
+  "elara.os.video.port.0.frame.1",
+  "elara.os.video.port.0.staging.frame.0",
+  "elara.os.video.port.0.staging.frame.1",
+  "elara.os.video.port.0.vram.master",
+  "elara.os.video.port.directory",
+  "elara.os.video.port.policy.0",
+  "elara.os.window_manager.screen_mode"
+ ],
+ "sends": {
+  "elara.os.display_dispatcher": [
+   {
+    "worker": "window_manager_ingress",
+    "type": "ElaraDisplayModeChangeEventV1",
+    "at": [
+     "elara-os/epa/io/frame/frame_io_authority.e:427"
+    ]
+   }
+  ],
+  "elara.os.entry": [
+   {
+    "worker": "dynamic_acl_authority",
+    "type": "DynamicACLRequest",
+    "at": [
+     "elara-os/epa/io/frame/frame_io_authority.e:2130"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 2,
+ "replies": [
+  {
+   "type": "ElaraDisplayModeReplyV1",
+   "at": [
+    "elara-os/epa/io/frame/frame_io_authority.e:2076"
+   ]
+  },
+  {
+   "type": "ElaraDisplayPortPolicyReplyV1",
+   "at": [
+    "elara-os/epa/io/frame/frame_io_authority.e:1362"
+   ]
+  }
+ ]
+}

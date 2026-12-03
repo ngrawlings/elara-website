@@ -1,0 +1,360 @@
+{
+ "library": "lib/x509",
+ "entry": "elara-os/epa/lib/x509",
+ "functionCount": 54,
+ "files": [
+  {
+   "file": "elara-os/epa/lib/x509/base64.em",
+   "lines": 137,
+   "functions": [
+    {
+     "name": "base64_decode_char",
+     "line": 34,
+     "params": "int c",
+     "returns": "int"
+    },
+    {
+     "name": "base64_pem_decode_ghs",
+     "line": 67,
+     "params": "int src_idx, int src_gen, int src_len, int dst_idx, int dst_gen",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/x509/der.em",
+   "lines": 164,
+   "functions": [
+    {
+     "name": "der_length_field_bytes",
+     "line": 70,
+     "params": "local_ref buf, int offset",
+     "returns": "int"
+    },
+    {
+     "name": "der_length_value",
+     "line": 78,
+     "params": "local_ref buf, int offset",
+     "returns": "int"
+    },
+    {
+     "name": "der_read_tlv",
+     "line": 127,
+     "params": "local_ref buf, int offset, int buf_len, local_ref out_tag, local_ref out_length, local_ref out_value_offset, local_ref out_next_offset",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/x509/x509_cert.em",
+   "lines": 491,
+   "functions": [
+    {
+     "name": "x509_bytes_equal",
+     "line": 20,
+     "params": "local_ref a, int a_offset, local_ref b, int b_offset, int len",
+     "returns": "int"
+    },
+    {
+     "name": "x509_oid_is_rsa_encryption",
+     "line": 32,
+     "params": "local_ref buf, int offset, int length",
+     "returns": "int"
+    },
+    {
+     "name": "x509_oid_is_ec_public_key",
+     "line": 47,
+     "params": "local_ref buf, int offset, int length",
+     "returns": "int"
+    },
+    {
+     "name": "x509_oid_is_secp256r1",
+     "line": 60,
+     "params": "local_ref buf, int offset, int length",
+     "returns": "int"
+    },
+    {
+     "name": "x509_oid_is_secp384r1",
+     "line": 74,
+     "params": "local_ref buf, int offset, int length",
+     "returns": "int"
+    },
+    {
+     "name": "x509_oid_is_common_name",
+     "line": 85,
+     "params": "local_ref buf, int offset, int length",
+     "returns": "int"
+    },
+    {
+     "name": "x509_extract_cn",
+     "line": 111,
+     "params": "local_ref buf, int name_offset, int name_length, local_ref out_cn_offset, local_ref out_cn_length",
+     "returns": "int"
+    },
+    {
+     "name": "x509_extract_spki",
+     "line": 184,
+     "params": "local_ref buf, int spki_offset, int spki_length, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "x509_parse",
+     "line": 298,
+     "params": "local_ref cert, int cert_len, local_ref out",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/x509/x509_protocol.em",
+   "lines": 71,
+   "functions": []
+  },
+  {
+   "file": "elara-os/epa/lib/x509/x509_trust.em",
+   "lines": 1634,
+   "functions": [
+    {
+     "name": "x509t_tlv",
+     "line": 120,
+     "params": "local_ref buf, int off, int end, local_ref t",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_oid_eq",
+     "line": 137,
+     "params": "local_ref buf, int off, int n, int want_n, int w0, int w1, int w2, int w3, int w4, int w5, int w6, int w7, int w8",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_parse_basic_constraints",
+     "line": 163,
+     "params": "local_ref cert, int off, int len, local_ref info",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_walk",
+     "line": 208,
+     "params": "local_ref cert, int cert_len, local_ref info",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_lower",
+     "line": 338,
+     "params": "int b",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_name_match",
+     "line": 347,
+     "params": "local_ref cert, int poff, int plen, int host_idx, int host_gen, int host_len",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_ip_match",
+     "line": 399,
+     "params": "local_ref cert, int off, int host_idx, int host_gen, int host_len",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_host_is_ipv4",
+     "line": 428,
+     "params": "int host_idx, int host_gen, int host_len",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_host_ok",
+     "line": 456,
+     "params": "local_ref cert, int cert_len, local_ref info, local_ref parsed, int host_idx, int host_gen, int host_len",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_time_value",
+     "line": 506,
+     "params": "local_ref cert, int off, int len, int tag, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_check_validity",
+     "line": 535,
+     "params": "local_ref cert, local_ref parsed, int now_date, int now_time",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_sig_alg",
+     "line": 564,
+     "params": "local_ref cert, local_ref parsed",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_int_to_n",
+     "line": 589,
+     "params": "local_ref buf, int voff, int vlen, local_ref out, int out_off, int width",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_ecdsa_der_to_raw",
+     "line": 612,
+     "params": "local_ref cert, int sig_off, int sig_len, local_ref raw, int width",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_pow256",
+     "line": 638,
+     "params": "int n",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_be_to_words",
+     "line": 646,
+     "params": "local_ref be, int boff, int blen, local_ref words, int n_words",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_words_to_be",
+     "line": 667,
+     "params": "local_ref words, int n_words, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_rsa_key_ok",
+     "line": 703,
+     "params": "local_ref key, int mod_off, int mod_len, int exp_off, int exp_len",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_rsa_verify",
+     "line": 731,
+     "params": "local_ref issuer, int mod_off, int mod_len, int exp_off, int exp_len, local_ref sig, int sig_off, int sig_len, local_ref hash, int hash_len",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_pow2",
+     "line": 818,
+     "params": "int n",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_rsa_pss_verify",
+     "line": 830,
+     "params": "local_ref key, int mod_off, int mod_len, int exp_off, int exp_len, local_ref sig, int sig_off, int sig_len, local_ref mhash",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_verify_signature",
+     "line": 953,
+     "params": "local_ref child, int child_len, local_ref cparsed, local_ref issuer, local_ref iparsed",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_spki_hash",
+     "line": 1022,
+     "params": "local_ref cert, local_ref info, local_ref digest_out",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_is_anchor",
+     "line": 1037,
+     "params": "local_ref digest, int ai, int ag, int count",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_load_cert",
+     "line": 1070,
+     "params": "int ci, int cg, int coff, int clen, int k, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_cert_count",
+     "line": 1094,
+     "params": "int ci, int cg, int coff, int clen",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_store_count",
+     "line": 1125,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_store_entry_is",
+     "line": 1135,
+     "params": "int si, int sg, int e, int field_off, local_ref digest",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_store_has_spki",
+     "line": 1145,
+     "params": "int si, int sg, local_ref digest",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_usage_ok",
+     "line": 1167,
+     "params": "local_ref cert, local_ref info, int is_ca",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_nc_dns_in",
+     "line": 1217,
+     "params": "local_ref ca, int coff, int clen, local_ref leaf, int noff, int nlen",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_nc_ip_in",
+     "line": 1237,
+     "params": "local_ref ca, int coff, int clen, local_ref leaf, int noff, int nlen",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_nc_subtrees",
+     "line": 1252,
+     "params": "local_ref ca, int p, int end, int tag, local_ref leaf, int noff, int nlen, local_ref seen, int excl",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_nc_name_ok",
+     "line": 1281,
+     "params": "local_ref ca, local_ref cainfo, int tag, local_ref leaf, int noff, int nlen",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_nc_ok",
+     "line": 1317,
+     "params": "local_ref ca, local_ref cainfo, local_ref leaf, local_ref linfo, local_ref lparsed",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_nc_cost",
+     "line": 1351,
+     "params": "local_ref ca, local_ref cainfo, local_ref leaf, local_ref linfo, local_ref lparsed",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_nc_check_leaf",
+     "line": 1398,
+     "params": "int ci, int cg, int coff, int clen, local_ref ca, local_ref cainfo, local_ref leaf, local_ref linfo, local_ref lparsed, local_ref budget",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_store_verify_top",
+     "line": 1434,
+     "params": "local_ref child, int child_len, local_ref cparsed, local_ref cinfo, int si, int sg, int now_date, int now_time, local_ref issuer, local_ref iparsed, int cas_below, int ci, int cg, int coff, int clen, local_ref nc_budget",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_verify_chain_store",
+     "line": 1526,
+     "params": "int ci, int cg, int coff, int clen, int host_idx, int host_gen, int host_len, int now_date, int now_time, int ai, int ag, int anchor_count, int si, int sg, local_ref depth_out",
+     "returns": "int"
+    },
+    {
+     "name": "x509t_verify_chain",
+     "line": 1629,
+     "params": "int ci, int cg, int coff, int clen, int host_idx, int host_gen, int host_len, int now_date, int now_time, int ai, int ag, int anchor_count, local_ref depth_out",
+     "returns": "int"
+    }
+   ]
+  }
+ ]
+}

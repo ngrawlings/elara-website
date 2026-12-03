@@ -1,0 +1,96 @@
+{
+ "kernel": "elara.os.console_view",
+ "entry": "elara-os/epa/io/frame/console/console_view.e",
+ "kernelAt": "elara-os/epa/io/frame/console/console_view.e:69",
+ "images": [
+  "firmware",
+  "kernel"
+ ],
+ "files": 1,
+ "lines": 165,
+ "builtFrom": [
+  "std/common"
+ ],
+ "workers": [
+  {
+   "name": "console_ingress",
+   "id": 1,
+   "accepts": [
+    "ConsoleViewRequest"
+   ],
+   "at": "elara-os/epa/io/frame/console/console_view.e:122"
+  }
+ ],
+ "types": {
+  "ConsoleViewRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int"
+    },
+    {
+     "name": "sequence",
+     "type": "int"
+    },
+    {
+     "name": "cursor_x",
+     "type": "int"
+    },
+    {
+     "name": "cursor_y",
+     "type": "int"
+    },
+    {
+     "name": "target_port",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    }
+   ],
+   "at": "elara-os/epa/io/frame/console/console_view.e:19"
+  }
+ },
+ "acl": [
+  {
+   "from": "elara.os.boot",
+   "worker": "console_ingress"
+  },
+  {
+   "from": "elara.os.filesystem",
+   "worker": "console_ingress"
+  },
+  {
+   "from": "elara.os.io_chipset.hid",
+   "worker": "console_ingress"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "console_ingress"
+  }
+ ],
+ "gsm": [],
+ "gsmReads": [],
+ "sends": {
+  "elara.os.entry": [
+   {
+    "worker": "dynamic_acl_authority",
+    "type": "DynamicACLRequest",
+    "at": [
+     "elara-os/epa/io/frame/console/console_view.e:136"
+    ]
+   }
+  ],
+  "elara.os.frame_io": [
+   {
+    "worker": "manager_ingress",
+    "type": "FrameManagerFrame",
+    "at": [
+     "elara-os/epa/io/frame/console/console_view.e:149",
+     "elara-os/epa/io/frame/console/console_view.e:160"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 0,
+ "replies": []
+}

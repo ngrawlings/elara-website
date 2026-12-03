@@ -1,0 +1,992 @@
+{
+ "kernel": "elara.os.tcp",
+ "entry": "elara-os/epa/io/stream/network/tcp_authority.e",
+ "kernelAt": "elara-os/epa/io/stream/network/tcp_authority.e:435",
+ "images": [
+  "firmware",
+  "kernel"
+ ],
+ "files": 8,
+ "lines": 9611,
+ "builtFrom": [
+  "std/common"
+ ],
+ "workers": [
+  {
+   "name": "tcp_ingress",
+   "id": 1,
+   "accepts": [
+    "TcpConnectRequest",
+    "TcpListenRequest",
+    "TcpUnlistenRequest",
+    "TcpSendRequest",
+    "TcpCloseRequest",
+    "TcpSegmentReceived",
+    "TcpRetransmitTick",
+    "TcpOwnerTerminated",
+    "TcpRecvFlowRequest",
+    "TcpHandoffRequest"
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_authority.e:504"
+  },
+  {
+   "name": "process_lifecycle_ingress",
+   "id": 2,
+   "accepts": [
+    "ProcessLifecycleEvent"
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_authority.e:2506"
+  },
+  {
+   "name": "tcp_entry_ready_wait_ingress",
+   "id": 3,
+   "accepts": [
+    "TcpEntryReadyWaitTick",
+    "ElaraEntryReady"
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_authority.e:2547"
+  },
+  {
+   "name": "tcp_timer_ingress",
+   "id": 4,
+   "accepts": [
+    "IoChipsetTimerEvent"
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_authority.e:2597"
+  }
+ ],
+ "types": {
+  "ElaraEntryReady": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 7357101,
+     "max": 7357101
+    },
+    {
+     "name": "generation",
+     "type": "int",
+     "min": 1,
+     "max": 1
+    }
+   ],
+   "at": "elara-os/epa/boot_protocol.em:452"
+  },
+  "IoChipsetTimerEvent": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 7357702,
+     "max": 7357702
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 4
+    },
+    {
+     "name": "target_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "target_kernel_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "target_kernel_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "target_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "fired_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "monotonic_ms_lo",
+     "type": "int"
+    },
+    {
+     "name": "monotonic_ms_hi",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "unix_seconds_lo",
+     "type": "int"
+    },
+    {
+     "name": "unix_seconds_hi",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "nanoseconds",
+     "type": "int",
+     "min": 0,
+     "max": 999999999
+    },
+    {
+     "name": "year",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "month",
+     "type": "int",
+     "min": 1,
+     "max": 12
+    },
+    {
+     "name": "day",
+     "type": "int",
+     "min": 1,
+     "max": 31
+    },
+    {
+     "name": "hour",
+     "type": "int",
+     "min": 0,
+     "max": 23
+    },
+    {
+     "name": "minute",
+     "type": "int",
+     "min": 0,
+     "max": 59
+    },
+    {
+     "name": "second",
+     "type": "int",
+     "min": 0,
+     "max": 60
+    },
+    {
+     "name": "weekday",
+     "type": "int",
+     "min": 0,
+     "max": 6
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 3
+    }
+   ],
+   "at": "elara-os/epa/io/chipset/io_chipset_protocol.em:544"
+  },
+  "ProcessLifecycleEvent": {
+   "fields": [
+    {
+     "name": "event_kind",
+     "type": "int",
+     "min": 1,
+     "max": 2
+    },
+    {
+     "name": "pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "app_id",
+     "type": "int",
+     "min": 0,
+     "max": 0
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 0
+    }
+   ],
+   "at": "elara-os/epa/registry/process/process_lifecycle_protocol.em:19"
+  },
+  "TcpAcceptedEvent": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "listen_id",
+     "type": "int",
+     "min": -1,
+     "max": 31
+    },
+    {
+     "name": "connection_id",
+     "type": "int",
+     "min": 0,
+     "max": 1990000000
+    },
+    {
+     "name": "remote_ip0",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "remote_ip1",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "remote_ip2",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "remote_ip3",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "remote_port",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "local_port",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1232"
+  },
+  "TcpCloseRequest": {
+   "fields": [
+    {
+     "name": "connection_id",
+     "type": "int"
+    },
+    {
+     "name": "close_reply_pid",
+     "type": "int"
+    },
+    {
+     "name": "close_reply_worker",
+     "type": "int"
+    },
+    {
+     "name": "close_request_id",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1593"
+  },
+  "TcpCloseResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 5
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1726"
+  },
+  "TcpClosedEvent": {
+   "fields": [
+    {
+     "name": "connection_id",
+     "type": "int",
+     "min": 0,
+     "max": 1990000000
+    },
+    {
+     "name": "reason",
+     "type": "int",
+     "min": 0,
+     "max": 5
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1805"
+  },
+  "TcpConnectRequest": {
+   "fields": [
+    {
+     "name": "remote_ip0",
+     "type": "int"
+    },
+    {
+     "name": "remote_ip1",
+     "type": "int"
+    },
+    {
+     "name": "remote_ip2",
+     "type": "int"
+    },
+    {
+     "name": "remote_ip3",
+     "type": "int"
+    },
+    {
+     "name": "remote_port",
+     "type": "int"
+    },
+    {
+     "name": "reply_pid",
+     "type": "int"
+    },
+    {
+     "name": "reply_worker",
+     "type": "int"
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1344"
+  },
+  "TcpConnectResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 5
+    },
+    {
+     "name": "connection_id",
+     "type": "int",
+     "min": 0,
+     "max": 1990000000
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1393"
+  },
+  "TcpEntryReadyWaitTick": {
+   "fields": [
+    {
+     "name": "attempt",
+     "type": "int",
+     "min": 0,
+     "max": 1200
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:2479"
+  },
+  "TcpHandoffRequest": {
+   "fields": [
+    {
+     "name": "connection_id",
+     "type": "int"
+    },
+    {
+     "name": "new_owner_pid",
+     "type": "int"
+    },
+    {
+     "name": "new_owner_worker",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1699"
+  },
+  "TcpListenRequest": {
+   "fields": [
+    {
+     "name": "listen_port",
+     "type": "int"
+    },
+    {
+     "name": "listen_reply_pid",
+     "type": "int"
+    },
+    {
+     "name": "listen_reply_worker",
+     "type": "int"
+    },
+    {
+     "name": "listen_request_id",
+     "type": "int"
+    },
+    {
+     "name": "listen_bind_ip0",
+     "type": "int"
+    },
+    {
+     "name": "listen_bind_ip1",
+     "type": "int"
+    },
+    {
+     "name": "listen_bind_ip2",
+     "type": "int"
+    },
+    {
+     "name": "listen_bind_ip3",
+     "type": "int"
+    },
+    {
+     "name": "listen_device_id",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1012"
+  },
+  "TcpListenResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 5
+    },
+    {
+     "name": "listen_id",
+     "type": "int",
+     "min": -1,
+     "max": 31
+    },
+    {
+     "name": "local_port",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "bind_ip0",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "bind_ip1",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "bind_ip2",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "bind_ip3",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "bind_device_id",
+     "type": "int",
+     "min": 0,
+     "max": 2
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1069"
+  },
+  "TcpOwnerTerminated": {
+   "fields": [
+    {
+     "name": "pid",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:2048"
+  },
+  "TcpRecvEvent": {
+   "fields": [
+    {
+     "name": "connection_id",
+     "type": "int",
+     "min": 0,
+     "max": 1990000000
+    },
+    {
+     "name": "payload_size",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "payload_data",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1769"
+  },
+  "TcpRecvFlowRequest": {
+   "fields": [
+    {
+     "name": "connection_id",
+     "type": "int"
+    },
+    {
+     "name": "consumed_total",
+     "type": "int"
+    },
+    {
+     "name": "target",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1654"
+  },
+  "TcpRetransmitTick": {
+   "fields": [
+    {
+     "name": "tick",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:2022"
+  },
+  "TcpSegmentReceived": {
+   "fields": [
+    {
+     "name": "src_ip0",
+     "type": "int"
+    },
+    {
+     "name": "src_ip1",
+     "type": "int"
+    },
+    {
+     "name": "src_ip2",
+     "type": "int"
+    },
+    {
+     "name": "src_ip3",
+     "type": "int"
+    },
+    {
+     "name": "dst_ip0",
+     "type": "int"
+    },
+    {
+     "name": "dst_ip1",
+     "type": "int"
+    },
+    {
+     "name": "dst_ip2",
+     "type": "int"
+    },
+    {
+     "name": "dst_ip3",
+     "type": "int"
+    },
+    {
+     "name": "src_port",
+     "type": "int"
+    },
+    {
+     "name": "dst_port",
+     "type": "int"
+    },
+    {
+     "name": "seq_num",
+     "type": "int"
+    },
+    {
+     "name": "ack_num",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "header_bytes",
+     "type": "int"
+    },
+    {
+     "name": "data_len",
+     "type": "int"
+    },
+    {
+     "name": "window",
+     "type": "int"
+    },
+    {
+     "name": "peer_mss",
+     "type": "int"
+    },
+    {
+     "name": "peer_sack_ok",
+     "type": "int"
+    },
+    {
+     "name": "sack_count",
+     "type": "int"
+    },
+    {
+     "name": "sack_lo0",
+     "type": "int"
+    },
+    {
+     "name": "sack_hi0",
+     "type": "int"
+    },
+    {
+     "name": "sack_lo1",
+     "type": "int"
+    },
+    {
+     "name": "sack_hi1",
+     "type": "int"
+    },
+    {
+     "name": "sack_lo2",
+     "type": "int"
+    },
+    {
+     "name": "sack_hi2",
+     "type": "int"
+    },
+    {
+     "name": "sack_lo3",
+     "type": "int"
+    },
+    {
+     "name": "sack_hi3",
+     "type": "int"
+    },
+    {
+     "name": "segment_data",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1860"
+  },
+  "TcpSendRequest": {
+   "fields": [
+    {
+     "name": "connection_id",
+     "type": "int"
+    },
+    {
+     "name": "payload_size",
+     "type": "int"
+    },
+    {
+     "name": "send_reply_pid",
+     "type": "int"
+    },
+    {
+     "name": "send_reply_worker",
+     "type": "int"
+    },
+    {
+     "name": "send_request_id",
+     "type": "int"
+    },
+    {
+     "name": "payload_data",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1452"
+  },
+  "TcpSendResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 7
+    },
+    {
+     "name": "diag_seq_expected",
+     "type": "int"
+    },
+    {
+     "name": "diag_seq_actual",
+     "type": "int"
+    },
+    {
+     "name": "diag_ack_expected",
+     "type": "int"
+    },
+    {
+     "name": "diag_ack_actual",
+     "type": "int"
+    },
+    {
+     "name": "send_space",
+     "type": "int",
+     "min": 0,
+     "max": 65536
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1533"
+  },
+  "TcpUnlistenRequest": {
+   "fields": [
+    {
+     "name": "unlisten_id",
+     "type": "int"
+    },
+    {
+     "name": "unlisten_reply_pid",
+     "type": "int"
+    },
+    {
+     "name": "unlisten_reply_worker",
+     "type": "int"
+    },
+    {
+     "name": "unlisten_request_id",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1173"
+  },
+  "TcpUnlistenResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 5
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1205"
+  }
+ },
+ "acl": [
+  {
+   "from": "*",
+   "worker": "tcp_ingress"
+  },
+  {
+   "from": "elara.os.network",
+   "worker": "tcp_ingress"
+  },
+  {
+   "from": "elara.os.tcp",
+   "worker": "tcp_ingress"
+  },
+  {
+   "from": "elara.os.io_chipset.timer",
+   "worker": "tcp_timer_ingress"
+  },
+  {
+   "from": "elara.os.entry",
+   "worker": "process_lifecycle_ingress"
+  },
+  {
+   "from": "elara.os.tcp",
+   "worker": "tcp_entry_ready_wait_ingress"
+  },
+  {
+   "from": "elara.os.entry",
+   "worker": "tcp_entry_ready_wait_ingress"
+  }
+ ],
+ "gsm": [
+  {
+   "key": "elara.os.tcp.last_connect_diag",
+   "who": "*.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.tcp.owner_terminated_diag",
+   "who": "*.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.tcp.entry_ready_wait_diag",
+   "who": "*.*",
+   "mode": "r"
+  }
+ ],
+ "gsmReads": [
+  "elara.os.entry.ready",
+  "elara.os.exlog.config",
+  "elara.os.network.iface_info"
+ ],
+ "sends": {
+  "elara.os.entry": [
+   {
+    "worker": "process_lifecycle_authority",
+    "type": "ProcessLifecycleSubscription",
+    "at": [
+     "elara-os/epa/io/stream/network/tcp_authority.e:2572"
+    ]
+   }
+  ],
+  "elara.os.io_chipset.timer": [
+   {
+    "worker": "io_chipset_timer_request_ingress",
+    "type": "IoChipsetTimerRequest",
+    "at": [
+     "elara-os/epa/io/stream/network/tcp_authority.e:127"
+    ]
+   }
+  ],
+  "elara.os.network": [
+   {
+    "worker": "network_ip_send_ingress",
+    "type": "NetworkSendIpRequest",
+    "at": [
+     "elara-os/epa/io/stream/network/tcp_authority.e:97",
+     "elara-os/epa/io/stream/network/tcp_authority.e:941",
+     "elara-os/epa/io/stream/network/tcp_authority.e:1697",
+     "elara-os/epa/io/stream/network/tcp_authority.e:1894",
+     "elara-os/epa/io/stream/network/tcp_authority.e:1945",
+     "elara-os/epa/io/stream/network/tcp_authority.e:2240"
+    ]
+   },
+   {
+    "worker": "tcp_segment_sink_worker",
+    "type": "NetworkSendIpRequest",
+    "at": [
+     "elara-os/epa/io/stream/network/tcp_send_buffer.em:94"
+    ]
+   }
+  ],
+  "elara.os.system_logger": [
+   {
+    "worker": "system_log_append_ingress",
+    "workerId": 1,
+    "type": "SystemLogAppendRequest",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/exlog.em:411"
+    ]
+   }
+  ],
+  "elara.os.tcp": [
+   {
+    "worker": "tcp_entry_ready_wait_ingress",
+    "type": "TcpEntryReadyWaitTick",
+    "at": [
+     "elara-os/epa/io/stream/network/tcp_authority.e:451"
+    ]
+   },
+   {
+    "worker": "tcp_ingress",
+    "type": "TcpOwnerTerminated",
+    "at": [
+     "elara-os/epa/io/stream/network/tcp_authority.e:2515"
+    ]
+   },
+   {
+    "worker": "tcp_ingress",
+    "type": "TcpRetransmitTick",
+    "at": [
+     "elara-os/epa/io/stream/network/tcp_authority.e:2609"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 20,
+ "replies": [
+  {
+   "type": "TcpAcceptedEvent",
+   "at": [
+    "elara-os/epa/io/stream/network/tcp_authority.e:1394",
+    "elara-os/epa/io/stream/network/tcp_authority.e:1969"
+   ]
+  },
+  {
+   "type": "TcpCloseResult",
+   "at": [
+    "elara-os/epa/io/stream/network/tcp_authority.e:1302"
+   ]
+  },
+  {
+   "type": "TcpClosedEvent",
+   "at": [
+    "elara-os/epa/io/stream/network/tcp_authority.e:429",
+    "elara-os/epa/io/stream/network/tcp_authority.e:1814",
+    "elara-os/epa/io/stream/network/tcp_authority.e:2260",
+    "elara-os/epa/io/stream/network/tcp_send_buffer.em:1300"
+   ]
+  },
+  {
+   "type": "TcpConnectResult",
+   "at": [
+    "elara-os/epa/io/stream/network/tcp_authority.e:781",
+    "elara-os/epa/io/stream/network/tcp_authority.e:1804",
+    "elara-os/epa/io/stream/network/tcp_authority.e:1901",
+    "elara-os/epa/io/stream/network/tcp_authority.e:2202"
+   ]
+  },
+  {
+   "type": "TcpListenResult",
+   "at": [
+    "elara-os/epa/io/stream/network/tcp_authority.e:1102"
+   ]
+  },
+  {
+   "type": "TcpRecvEvent",
+   "at": [
+    "elara-os/epa/io/stream/network/tcp_recv_buffer.em:167"
+   ]
+  },
+  {
+   "type": "TcpSendResult",
+   "at": [
+    "elara-os/epa/io/stream/network/tcp_authority.e:1188",
+    "elara-os/epa/io/stream/network/tcp_authority.e:1203",
+    "elara-os/epa/io/stream/network/tcp_authority.e:1219",
+    "elara-os/epa/io/stream/network/tcp_authority.e:1261",
+    "elara-os/epa/io/stream/network/tcp_send_buffer.em:928"
+   ]
+  },
+  {
+   "type": "TcpUnlistenResult",
+   "at": [
+    "elara-os/epa/io/stream/network/tcp_authority.e:1145"
+   ]
+  }
+ ]
+}

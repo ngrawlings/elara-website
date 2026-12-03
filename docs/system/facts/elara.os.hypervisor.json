@@ -1,0 +1,728 @@
+{
+ "kernel": "elara.os.hypervisor",
+ "entry": "elara-os/epa/registry/hypervisor/hypervisor.e",
+ "kernelAt": "elara-os/epa/registry/hypervisor/hypervisor.e:131",
+ "images": [
+  "firmware",
+  "kernel"
+ ],
+ "files": 2,
+ "lines": 1197,
+ "builtFrom": [
+  "std/common"
+ ],
+ "workers": [
+  {
+   "name": "hv_ingress",
+   "id": 1,
+   "accepts": [
+    "HvBootRequest",
+    "HvLaunchRequest",
+    "HvStartRequest",
+    "HvExitRecord",
+    "HvFuzzInject",
+    "HvFuzzStop",
+    "IoChipsetTimerEvent"
+   ],
+   "at": "elara-os/epa/registry/hypervisor/hypervisor.e:194",
+   "mailbox": 4096
+  }
+ ],
+ "types": {
+  "CommandStartRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "stdout_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "stdout_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "stderr_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "stderr_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "stdin_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "stdin_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "argv_len",
+     "type": "int",
+     "min": 0,
+     "max": 256
+    },
+    {
+     "name": "argc",
+     "type": "int",
+     "min": 0,
+     "max": 256
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "argv",
+     "type": "byte[256]"
+    },
+    {
+     "name": "cwd_len",
+     "type": "int",
+     "min": 0,
+     "max": 120
+    },
+    {
+     "name": "cwd",
+     "type": "byte[120]"
+    }
+   ],
+   "at": "elara-os/epa/app/cli/command_protocol.em:22"
+  },
+  "HvBootRequest": {
+   "fields": [
+    {
+     "name": "reserved",
+     "type": "int",
+     "min": 0,
+     "max": 0
+    }
+   ],
+   "at": "elara-os/epa/registry/hypervisor/hypervisor_protocol.em:27"
+  },
+  "HvExitRecord": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 1480939080,
+     "max": 1480939080
+    },
+    {
+     "name": "version",
+     "type": "int",
+     "min": 1,
+     "max": 1
+    },
+    {
+     "name": "kind",
+     "type": "int",
+     "min": 1,
+     "max": 3
+    },
+    {
+     "name": "opcode",
+     "type": "int"
+    },
+    {
+     "name": "token",
+     "type": "int"
+    },
+    {
+     "name": "pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "kernel_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "kernel_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "worker_id",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "hvgroup",
+     "type": "int",
+     "min": 0,
+     "max": 1000
+    },
+    {
+     "name": "hvpriv",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "owner_uid",
+     "type": "int",
+     "min": -2,
+     "max": 2147483647
+    },
+    {
+     "name": "fault_code",
+     "type": "int"
+    },
+    {
+     "name": "csc0",
+     "type": "int"
+    },
+    {
+     "name": "csc1",
+     "type": "int"
+    },
+    {
+     "name": "csc2",
+     "type": "int"
+    },
+    {
+     "name": "csc3",
+     "type": "int"
+    },
+    {
+     "name": "sys0",
+     "type": "int"
+    },
+    {
+     "name": "sys1",
+     "type": "int"
+    },
+    {
+     "name": "sys2",
+     "type": "int"
+    },
+    {
+     "name": "sys3",
+     "type": "int"
+    },
+    {
+     "name": "sys4",
+     "type": "int"
+    },
+    {
+     "name": "sys5",
+     "type": "int"
+    },
+    {
+     "name": "sys6",
+     "type": "int"
+    },
+    {
+     "name": "sys7",
+     "type": "int"
+    },
+    {
+     "name": "operands",
+     "type": "byte[16]"
+    },
+    {
+     "name": "operand_len",
+     "type": "int",
+     "min": 0,
+     "max": 16
+    },
+    {
+     "name": "rel_pc",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "block_type",
+     "type": "int"
+    },
+    {
+     "name": "block_id",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/registry/hypervisor/hypervisor_protocol.em:272"
+  },
+  "HvFuzzEvent": {
+   "fields": [
+    {
+     "name": "group",
+     "type": "int"
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "kind",
+     "type": "int",
+     "min": 1,
+     "max": 6
+    },
+    {
+     "name": "reason",
+     "type": "int"
+    },
+    {
+     "name": "fault_code",
+     "type": "int"
+    },
+    {
+     "name": "policy",
+     "type": "int"
+    },
+    {
+     "name": "kernel_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "kernel_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "worker_id",
+     "type": "int"
+    },
+    {
+     "name": "rel_pc",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/registry/hypervisor/hypervisor_protocol.em:509"
+  },
+  "HvFuzzInject": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 1313430086,
+     "max": 1313430086
+    },
+    {
+     "name": "group",
+     "type": "int",
+     "min": 1,
+     "max": 1000
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "worker_id",
+     "type": "int",
+     "min": 1,
+     "max": 255
+    },
+    {
+     "name": "type_id",
+     "type": "int"
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 4096
+    },
+    {
+     "name": "kernel_len",
+     "type": "int",
+     "min": 1,
+     "max": 64
+    },
+    {
+     "name": "kernel_id",
+     "type": "byte[64]"
+    },
+    {
+     "name": "payload",
+     "type": "byte[4096]"
+    }
+   ],
+   "at": "elara-os/epa/registry/hypervisor/hypervisor_protocol.em:469"
+  },
+  "HvFuzzStop": {
+   "fields": [
+    {
+     "name": "group",
+     "type": "int",
+     "min": 1,
+     "max": 1000
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/registry/hypervisor/hypervisor_protocol.em:500"
+  },
+  "HvGuestReport": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "group",
+     "type": "int",
+     "min": 0,
+     "max": 1000
+    },
+    {
+     "name": "guest_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "completed",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "refused",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "delivered",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "route_drops",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "last_query_value",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/registry/hypervisor/hypervisor_protocol.em:204"
+  },
+  "HvLaunchRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "group",
+     "type": "int",
+     "min": 1,
+     "max": 1000
+    },
+    {
+     "name": "path_len",
+     "type": "int",
+     "min": 0,
+     "max": 120
+    },
+    {
+     "name": "reserved",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "path",
+     "type": "byte[120]"
+    }
+   ],
+   "at": "elara-os/epa/registry/hypervisor/hypervisor_protocol.em:49"
+  },
+  "HvLaunchResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 1,
+     "max": 4
+    },
+    {
+     "name": "group",
+     "type": "int"
+    },
+    {
+     "name": "guest_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    }
+   ],
+   "at": "elara-os/epa/registry/hypervisor/hypervisor_protocol.em:168"
+  },
+  "HvStartRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "guest_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "stdout_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "stdout_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "stderr_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "stderr_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    }
+   ],
+   "at": "elara-os/epa/registry/hypervisor/hypervisor_protocol.em:97"
+  },
+  "IoChipsetTimerEvent": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 7357702,
+     "max": 7357702
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 4
+    },
+    {
+     "name": "target_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "target_kernel_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "target_kernel_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "target_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "fired_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "monotonic_ms_lo",
+     "type": "int"
+    },
+    {
+     "name": "monotonic_ms_hi",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "unix_seconds_lo",
+     "type": "int"
+    },
+    {
+     "name": "unix_seconds_hi",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "nanoseconds",
+     "type": "int",
+     "min": 0,
+     "max": 999999999
+    },
+    {
+     "name": "year",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "month",
+     "type": "int",
+     "min": 1,
+     "max": 12
+    },
+    {
+     "name": "day",
+     "type": "int",
+     "min": 1,
+     "max": 31
+    },
+    {
+     "name": "hour",
+     "type": "int",
+     "min": 0,
+     "max": 23
+    },
+    {
+     "name": "minute",
+     "type": "int",
+     "min": 0,
+     "max": 59
+    },
+    {
+     "name": "second",
+     "type": "int",
+     "min": 0,
+     "max": 60
+    },
+    {
+     "name": "weekday",
+     "type": "int",
+     "min": 0,
+     "max": 6
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 3
+    }
+   ],
+   "at": "elara-os/epa/io/chipset/io_chipset_protocol.em:544"
+  }
+ },
+ "acl": [
+  {
+   "from": "*",
+   "worker": "hv_ingress"
+  }
+ ],
+ "gsm": [],
+ "gsmReads": [
+  "elara.os.exlog.config"
+ ],
+ "sends": {
+  "elara.os.io_chipset.timer": [
+   {
+    "worker": "io_chipset_timer_request_ingress",
+    "workerId": 2,
+    "type": "IoChipsetTimerRequest",
+    "at": [
+     "elara-os/epa/registry/hypervisor/hypervisor.e:91"
+    ]
+   }
+  ],
+  "elara.os.process": [
+   {
+    "worker": "process_authority_ingress",
+    "workerId": 2,
+    "type": "ProcessPathLaunchInternalRequest",
+    "at": [
+     "elara-os/epa/registry/hypervisor/hypervisor.e:485"
+    ]
+   },
+   {
+    "worker": "process_authority_ingress",
+    "workerId": 2,
+    "type": "ProcessTerminateRequest",
+    "at": [
+     "elara-os/epa/registry/hypervisor/hypervisor.e:127"
+    ]
+   }
+  ],
+  "elara.os.system_logger": [
+   {
+    "worker": "system_log_append_ingress",
+    "workerId": 1,
+    "type": "SystemLogAppendRequest",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/exlog.em:411"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 5,
+ "replies": [
+  {
+   "type": "CommandStartRequest",
+   "at": [
+    "elara-os/epa/registry/hypervisor/hypervisor.e:664"
+   ]
+  },
+  {
+   "type": "HvFuzzEvent",
+   "at": [
+    "elara-os/epa/registry/hypervisor/hypervisor.e:113"
+   ]
+  },
+  {
+   "type": "HvGuestReport",
+   "at": [
+    "elara-os/epa/registry/hypervisor/hypervisor.e:382",
+    "elara-os/epa/registry/hypervisor/hypervisor.e:590"
+   ]
+  },
+  {
+   "type": "HvLaunchResult",
+   "at": [
+    "elara-os/epa/registry/hypervisor/hypervisor.e:493"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1287 @@
+{
+ "kernel": "elara.os.process",
+ "entry": "elara-os/epa/registry/process/process_authority.e",
+ "kernelAt": "elara-os/epa/registry/process/process_authority.e:356",
+ "images": [
+  "firmware",
+  "kernel"
+ ],
+ "files": 4,
+ "lines": 7793,
+ "builtFrom": [
+  "lib/archive",
+  "lib/crypto",
+  "lib/install",
+  "lib/json",
+  "lib/store",
+  "lib/text",
+  "std/common",
+  "std/num"
+ ],
+ "workers": [
+  {
+   "name": "process_path_launch_ingress",
+   "id": 1,
+   "accepts": [
+    "ProcessPathLaunchRequest"
+   ],
+   "at": "elara-os/epa/registry/process/process_authority.e:427",
+   "mailbox": 256
+  },
+  {
+   "name": "process_authority_ingress",
+   "id": 2,
+   "accepts": [
+    "ProcessLaunchRequest",
+    "ProcessPathLaunchInternalRequest",
+    "ProcessAuthRequest",
+    "UserAuthResult",
+    "ProcessQueryRequest",
+    "ProcessKillInternalRequest",
+    "FileIoResponse",
+    "FileIoDataResponse",
+    "FileIoLargeDataResponse",
+    "ProcessTerminateRequest",
+    "ProcessPathLaunchResult"
+   ],
+   "at": "elara-os/epa/registry/process/process_authority.e:490",
+   "mailbox": 4096
+  },
+  {
+   "name": "process_sudo_path_launch_ingress",
+   "id": 3,
+   "accepts": [
+    "ProcessPathLaunchRequest"
+   ],
+   "at": "elara-os/epa/registry/process/process_authority.e:3184",
+   "mailbox": 256
+  },
+  {
+   "name": "process_kill_request_ingress",
+   "id": 4,
+   "accepts": [
+    "ProcessKillRequest"
+   ],
+   "at": "elara-os/epa/registry/process/process_authority.e:3261",
+   "mailbox": 256
+  },
+  {
+   "name": "process_key_launch_ingress",
+   "id": 5,
+   "accepts": [
+    "ProcessKeyLaunchRequest"
+   ],
+   "at": "elara-os/epa/registry/process/process_authority.e:3296",
+   "mailbox": 256
+  },
+  {
+   "name": "process_context_change_ingress",
+   "id": 6,
+   "accepts": [
+    "ProcessContextChangeRequest"
+   ],
+   "at": "elara-os/epa/registry/process/process_authority.e:3351",
+   "mailbox": 256
+  },
+  {
+   "name": "process_path_launch_as_ingress",
+   "id": 7,
+   "accepts": [
+    "ProcessPathLaunchAsRequest"
+   ],
+   "at": "elara-os/epa/registry/process/process_authority.e:3447",
+   "mailbox": 256
+  },
+  {
+   "name": "process_launch_token_ingress",
+   "id": 8,
+   "accepts": [
+    "ProcessLaunchTokenGrant",
+    "ProcessLaunchTokenCheck"
+   ],
+   "at": "elara-os/epa/registry/process/process_authority.e:3668",
+   "mailbox": 256
+  }
+ ],
+ "types": {
+  "CommandExitEvent": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "exit_code",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "reserved",
+     "type": "int",
+     "min": 0,
+     "max": 0
+    }
+   ],
+   "at": "elara-os/epa/app/cli/command_protocol.em:257"
+  },
+  "FileIoDataResponse": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 512
+    },
+    {
+     "name": "data",
+     "type": "int[128]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:1153"
+  },
+  "FileIoLargeDataResponse": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 65536
+    },
+    {
+     "name": "data",
+     "type": "int[16384]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:1280"
+  },
+  "FileIoResponse": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "arg2",
+     "type": "int"
+    },
+    {
+     "name": "inode_number",
+     "type": "int"
+    },
+    {
+     "name": "file_type",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "uid",
+     "type": "int"
+    },
+    {
+     "name": "gid",
+     "type": "int"
+    },
+    {
+     "name": "mode",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "link_count",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "mtime",
+     "type": "int"
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "block_count_512",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:364"
+  },
+  "ProcessAuthRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "shell_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "login_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "username_len",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "username_ic0",
+     "type": "int"
+    },
+    {
+     "name": "username_ic1",
+     "type": "int"
+    },
+    {
+     "name": "username_ic2",
+     "type": "int"
+    },
+    {
+     "name": "username_ic3",
+     "type": "int"
+    },
+    {
+     "name": "password_len",
+     "type": "int",
+     "min": 0,
+     "max": 128
+    },
+    {
+     "name": "password_ic0",
+     "type": "int"
+    },
+    {
+     "name": "password_ic1",
+     "type": "int"
+    },
+    {
+     "name": "password_ic2",
+     "type": "int"
+    },
+    {
+     "name": "password_ic3",
+     "type": "int"
+    },
+    {
+     "name": "selected_session",
+     "type": "int",
+     "min": 0,
+     "max": 2
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 0
+    },
+    {
+     "name": "password_tail",
+     "type": "byte[112]"
+    }
+   ],
+   "at": "elara-os/epa/registry/process/process_protocol.em:1151"
+  },
+  "ProcessContextChangeRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int",
+     "min": 7357700,
+     "max": 7357703
+    },
+    {
+     "name": "pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "field",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "value",
+     "type": "int",
+     "min": -1,
+     "max": 30000000
+    }
+   ],
+   "at": "elara-os/epa/registry/process/process_protocol.em:1717"
+  },
+  "ProcessKeyLaunchRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "requested_pid",
+     "type": "int",
+     "min": -2147483648,
+     "max": 30000000
+    },
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "key_len",
+     "type": "int",
+     "min": 0,
+     "max": 64
+    },
+    {
+     "name": "key",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "elara-os/epa/registry/process/process_protocol.em:176"
+  },
+  "ProcessKillInternalRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "pid",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 0
+    },
+    {
+     "name": "reply_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "source_owner_uid",
+     "type": "int",
+     "min": -2,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/registry/process/process_protocol.em:1034"
+  },
+  "ProcessKillRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "pid",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 0
+    },
+    {
+     "name": "reply_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    }
+   ],
+   "at": "elara-os/epa/registry/process/process_protocol.em:980"
+  },
+  "ProcessKillResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "pid",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -2,
+     "max": 0
+    },
+    {
+     "name": "was_running",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    }
+   ],
+   "at": "elara-os/epa/registry/process/process_protocol.em:1096"
+  },
+  "ProcessLaunchRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "app_id",
+     "type": "int",
+     "min": 0,
+     "max": 13
+    },
+    {
+     "name": "requested_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "session_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    }
+   ],
+   "at": "elara-os/epa/registry/process/process_protocol.em:27"
+  },
+  "ProcessLaunchTokenCheck": {
+   "fields": [
+    {
+     "name": "uid",
+     "type": "int",
+     "min": -2,
+     "max": 2147483647
+    },
+    {
+     "name": "holder_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "token_lo",
+     "type": "int"
+    },
+    {
+     "name": "token_hi",
+     "type": "int"
+    },
+    {
+     "name": "result",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    }
+   ],
+   "at": "elara-os/epa/registry/process/process_protocol.em:1877"
+  },
+  "ProcessLaunchTokenGrant": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "uid",
+     "type": "int",
+     "min": -2,
+     "max": 2147483647
+    },
+    {
+     "name": "holder_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "reply_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    }
+   ],
+   "at": "elara-os/epa/registry/process/process_protocol.em:1806"
+  },
+  "ProcessLaunchTokenNotice": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 1,
+     "max": 2
+    },
+    {
+     "name": "uid",
+     "type": "int",
+     "min": -2,
+     "max": 2147483647
+    },
+    {
+     "name": "token_lo",
+     "type": "int"
+    },
+    {
+     "name": "token_hi",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/registry/process/process_protocol.em:1851"
+  },
+  "ProcessPathLaunchAsRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "requested_pid",
+     "type": "int",
+     "min": -2147483648,
+     "max": 30000000
+    },
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "path_len",
+     "type": "int",
+     "min": 0,
+     "max": 120
+    },
+    {
+     "name": "target_uid",
+     "type": "int",
+     "min": -2,
+     "max": 2147483647
+    },
+    {
+     "name": "token_lo",
+     "type": "int"
+    },
+    {
+     "name": "token_hi",
+     "type": "int"
+    },
+    {
+     "name": "path",
+     "type": "byte[120]"
+    }
+   ],
+   "at": "elara-os/epa/registry/process/process_protocol.em:1912"
+  },
+  "ProcessPathLaunchInternalRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "requested_pid",
+     "type": "int",
+     "min": -2147483648,
+     "max": 30000000
+    },
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "path_len",
+     "type": "int",
+     "min": 0,
+     "max": 120
+    },
+    {
+     "name": "reply_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": -1,
+     "max": 255
+    },
+    {
+     "name": "source_owner_uid",
+     "type": "int",
+     "min": -2,
+     "max": 2147483647
+    },
+    {
+     "name": "path",
+     "type": "byte[120]"
+    },
+    {
+     "name": "gsm_session_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    }
+   ],
+   "at": "elara-os/epa/registry/process/process_protocol.em:244"
+  },
+  "ProcessPathLaunchRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "requested_pid",
+     "type": "int",
+     "min": -2147483648,
+     "max": 30000000
+    },
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "path_len",
+     "type": "int",
+     "min": 0,
+     "max": 120
+    },
+    {
+     "name": "path",
+     "type": "byte[120]"
+    }
+   ],
+   "at": "elara-os/epa/registry/process/process_protocol.em:103"
+  },
+  "ProcessPathLaunchResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "requested_pid",
+     "type": "int",
+     "min": -2147483648,
+     "max": 30000000
+    },
+    {
+     "name": "spawned_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -31,
+     "max": 0
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "image_size",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/registry/process/process_protocol.em:340"
+  },
+  "ProcessQueryRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 4
+    },
+    {
+     "name": "arg0",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "arg1",
+     "type": "int",
+     "min": 0,
+     "max": 0
+    },
+    {
+     "name": "reply_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    }
+   ],
+   "at": "elara-os/epa/registry/process/process_protocol.em:819"
+  },
+  "ProcessQueryResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 4
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -1,
+     "max": 0
+    },
+    {
+     "name": "count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "owner_uid",
+     "type": "int",
+     "min": -2,
+     "max": 2147483647
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "path_len",
+     "type": "int",
+     "min": 0,
+     "max": 120
+    },
+    {
+     "name": "path",
+     "type": "byte[120]"
+    }
+   ],
+   "at": "elara-os/epa/registry/process/process_protocol.em:887"
+  },
+  "ProcessTerminateRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/registry/process/process_protocol.em:1669"
+  },
+  "UserAuthResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "authenticated",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "uid",
+     "type": "int",
+     "min": -2,
+     "max": 2147483647
+    },
+    {
+     "name": "gid",
+     "type": "int",
+     "min": -2,
+     "max": 2147483647
+    },
+    {
+     "name": "name_len",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "name_ic0",
+     "type": "int"
+    },
+    {
+     "name": "name_ic1",
+     "type": "int"
+    },
+    {
+     "name": "name_ic2",
+     "type": "int"
+    },
+    {
+     "name": "name_ic3",
+     "type": "int"
+    },
+    {
+     "name": "kind",
+     "type": "int",
+     "min": 1,
+     "max": 6
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "arg2",
+     "type": "int"
+    },
+    {
+     "name": "arg3",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/registry/user/user_protocol.em:577"
+  }
+ },
+ "acl": [
+  {
+   "from": "elara.os.entry",
+   "worker": "process_authority_ingress"
+  },
+  {
+   "from": "elara.os.filesystem",
+   "worker": "process_authority_ingress"
+  },
+  {
+   "from": "elara.os.shell_router",
+   "worker": "process_authority_ingress"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "process_authority_ingress"
+  },
+  {
+   "from": "elara.os.process",
+   "worker": "process_authority_ingress"
+  },
+  {
+   "from": "elara.bin.sudo",
+   "worker": "process_sudo_path_launch_ingress"
+  },
+  {
+   "from": "elara.app.gsudo",
+   "worker": "process_sudo_path_launch_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "process_authority_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "process_path_launch_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "process_kill_request_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "process_key_launch_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "process_context_change_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "process_path_launch_as_ingress"
+  },
+  {
+   "from": "elara.os.user",
+   "worker": "process_launch_token_ingress"
+  }
+ ],
+ "gsm": [
+  {
+   "key": "elara.os.libraries.pid1",
+   "who": "*.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.process.dep_bindings",
+   "who": "*.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.policy.exe_signatures",
+   "who": "*.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.process.exe_sig_cache",
+   "who": "elara.os.process.*",
+   "mode": "r"
+  }
+ ],
+ "gsmReads": [
+  "elara.os.exlog.config",
+  "elara.os.io_chipset.timer.wall_clock",
+  "elara.os.libraries.pid1",
+  "elara.os.policy.exe_signatures",
+  "elara.os.process.dep_bindings",
+  "elara.os.process.exe_sig_cache"
+ ],
+ "sends": {
+  "elara.os.filesystem": [
+   {
+    "worker": "file_io_close_ingress",
+    "at": []
+   },
+   {
+    "worker": "file_io_close_ingress",
+    "type": "FileIoRequest",
+    "at": [
+     "elara-os/epa/registry/process/process_authority.e:2037",
+     "elara-os/epa/registry/process/process_authority.e:2148",
+     "elara-os/epa/registry/process/process_authority.e:2200",
+     "elara-os/epa/registry/process/process_authority.e:2258",
+     "elara-os/epa/registry/process/process_authority.e:2396",
+     "elara-os/epa/registry/process/process_dependencies.em:621"
+    ]
+   },
+   {
+    "worker": "file_io_open_ingress",
+    "type": "FileIoOpenRequest",
+    "at": [
+     "elara-os/epa/registry/process/process_authority.e:1370",
+     "elara-os/epa/registry/process/process_dependencies.em:584",
+     "elara-os/epa/registry/process/process_dependencies.em:689"
+    ]
+   },
+   {
+    "worker": "file_io_read_ingress",
+    "at": []
+   },
+   {
+    "worker": "file_io_read_ingress",
+    "type": "FileIoRequest",
+    "at": [
+     "elara-os/epa/registry/process/process_authority.e:2078",
+     "elara-os/epa/registry/process/process_authority.e:2187",
+     "elara-os/epa/registry/process/process_authority.e:2239",
+     "elara-os/epa/registry/process/process_authority.e:2297",
+     "elara-os/epa/registry/process/process_authority.e:2454",
+     "elara-os/epa/registry/process/process_authority.e:2491",
+     "elara-os/epa/registry/process/process_authority.e:2693",
+     "elara-os/epa/registry/process/process_authority.e:2715",
+     "elara-os/epa/registry/process/process_authority.e:3093",
+     "elara-os/epa/registry/process/process_dependencies.em:602"
+    ]
+   }
+  ],
+  "elara.os.process": [
+   {
+    "worker": "process_authority_ingress",
+    "at": []
+   },
+   {
+    "worker": "process_authority_ingress",
+    "type": "ProcessKillInternalRequest",
+    "at": [
+     "elara-os/epa/registry/process/process_authority.e:3275"
+    ]
+   },
+   {
+    "worker": "process_authority_ingress",
+    "type": "ProcessPathLaunchInternalRequest",
+    "at": [
+     "elara-os/epa/registry/process/process_authority.e:471",
+     "elara-os/epa/registry/process/process_authority.e:3243",
+     "elara-os/epa/registry/process/process_authority.e:3336",
+     "elara-os/epa/registry/process/process_authority.e:3509"
+    ]
+   },
+   {
+    "worker": "process_authority_ingress",
+    "type": "ProcessPathLaunchResult",
+    "at": [
+     "elara-os/epa/registry/process/process_authority.e:316",
+     "elara-os/epa/registry/process/process_authority.e:3046"
+    ]
+   },
+   {
+    "worker": "process_authority_ingress",
+    "type": "ProcessTerminateRequest",
+    "at": [
+     "elara-os/epa/registry/process/process_authority.e:2847",
+     "elara-os/epa/registry/process/process_authority.e:2861"
+    ]
+   }
+  ],
+  "elara.os.shell": [
+   {
+    "worker": "shell_boot_login_check_ingress",
+    "type": "ShellBootLoginRequest",
+    "at": [
+     "elara-os/epa/registry/process/process_authority.e:2642"
+    ]
+   },
+   {
+    "worker": "shell_os_message_dispatch_ingress",
+    "type": "ProcessAuthResult",
+    "at": [
+     "elara-os/epa/registry/process/process_authority.e:1530",
+     "elara-os/epa/registry/process/process_authority.e:1590"
+    ]
+   }
+  ],
+  "elara.os.system_logger": [
+   {
+    "worker": "system_log_append_ingress",
+    "workerId": 1,
+    "type": "SystemLogAppendRequest",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/exlog.em:411"
+    ]
+   }
+  ],
+  "elara.os.user": [
+   {
+    "worker": "user_auth_ingress",
+    "workerId": 7,
+    "type": "UserAuthRequest",
+    "at": [
+     "elara-os/epa/registry/process/process_authority.e:1510"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 17,
+ "replies": [
+  {
+   "type": "CommandExitEvent",
+   "at": [
+    "elara-os/epa/registry/process/process_authority.e:1894"
+   ]
+  },
+  {
+   "type": "ProcessKillResult",
+   "at": [
+    "elara-os/epa/registry/process/process_authority.e:1951"
+   ]
+  },
+  {
+   "type": "ProcessLaunchTokenNotice",
+   "at": [
+    "elara-os/epa/registry/process/process_authority.e:3712"
+   ]
+  },
+  {
+   "type": "ProcessPathLaunchResult",
+   "at": [
+    "elara-os/epa/registry/process/process_authority.e:336",
+    "elara-os/epa/registry/process/process_authority.e:471",
+    "elara-os/epa/registry/process/process_authority.e:1081",
+    "elara-os/epa/registry/process/process_authority.e:3243",
+    "elara-os/epa/registry/process/process_authority.e:3336",
+    "elara-os/epa/registry/process/process_authority.e:3482",
+    "elara-os/epa/registry/process/process_authority.e:3509"
+   ]
+  },
+  {
+   "type": "ProcessQueryResult",
+   "at": [
+    "elara-os/epa/registry/process/process_authority.e:1772",
+    "elara-os/epa/registry/process/process_authority.e:1781"
+   ]
+  }
+ ]
+}

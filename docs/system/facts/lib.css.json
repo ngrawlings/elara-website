@@ -1,0 +1,2197 @@
+{
+ "library": "lib/css",
+ "entry": "elara-os/epa/lib/css",
+ "functionCount": 360,
+ "files": [
+  {
+   "file": "elara-os/epa/lib/css/css_animate.em",
+   "lines": 1348,
+   "functions": [
+    {
+     "name": "css_anim_set_clock",
+     "line": 60,
+     "params": "local_ref ctx, int ms",
+     "returns": "int"
+    },
+    {
+     "name": "css_anim_running",
+     "line": 70,
+     "params": "local_ref ctx",
+     "returns": "int"
+    },
+    {
+     "name": "css_anim_time_ms",
+     "line": 77,
+     "params": "int vi, int vg",
+     "returns": "int"
+    },
+    {
+     "name": "css_anim_default",
+     "line": 83,
+     "params": "local_ref rec",
+     "returns": "int"
+    },
+    {
+     "name": "css_anim_time",
+     "line": 101,
+     "params": "int s, int g, int end, int pos, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "css_anim_curve",
+     "line": 118,
+     "params": "local_ref rec, int x1, int y1, int x2, int y2, int steps",
+     "returns": "int"
+    },
+    {
+     "name": "css_anim_word",
+     "line": 129,
+     "params": "int s, int g, int end, int pos, local_ref rec, int field",
+     "returns": "int"
+    },
+    {
+     "name": "css_anim_parse",
+     "line": 219,
+     "params": "local_ref ctx, int rule, int field, int s, int g, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_kf_take",
+     "line": 276,
+     "params": "local_ref ctx, int rule, local_ref rec, int at",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_keyframes",
+     "line": 333,
+     "params": "local_ref ctx, int s, int g, int prelude_end, int open, int close",
+     "returns": "int"
+    },
+    {
+     "name": "css_kf_find",
+     "line": 455,
+     "params": "int vi, int vg, int name",
+     "returns": "int"
+    },
+    {
+     "name": "css_anim_ease",
+     "line": 480,
+     "params": "int vi, int vg, int off, int p",
+     "returns": "int"
+    },
+    {
+     "name": "css_anim_bezier",
+     "line": 519,
+     "params": "local_ref m, int t, int a, int b, int out",
+     "returns": "int"
+    },
+    {
+     "name": "css_anim_mix",
+     "line": 547,
+     "params": "int a, int b, int p",
+     "returns": "int"
+    },
+    {
+     "name": "css_anim_mix_colour",
+     "line": 552,
+     "params": "int a, int b, int p",
+     "returns": "int"
+    },
+    {
+     "name": "css_anim_as_list",
+     "line": 561,
+     "params": "int vi, int vg, int v, local_ref rec",
+     "returns": "int"
+    },
+    {
+     "name": "css_anim_len",
+     "line": 587,
+     "params": "int v",
+     "returns": "int"
+    },
+    {
+     "name": "css_anim_len_enc",
+     "line": 593,
+     "params": "int v",
+     "returns": "int"
+    },
+    {
+     "name": "css_anim_identity_of",
+     "line": 599,
+     "params": "local_ref from, local_ref to",
+     "returns": "int"
+    },
+    {
+     "name": "css_anim_mix_lists",
+     "line": 619,
+     "params": "local_ref la, local_ref lb, int p, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "css_anim_list_value",
+     "line": 657,
+     "params": "local_ref ctx, local_ref l",
+     "returns": "int"
+    },
+    {
+     "name": "css_anim_mix_transform",
+     "line": 676,
+     "params": "local_ref ctx, int a, int b, int p",
+     "returns": "int"
+    },
+    {
+     "name": "css_anim_progress",
+     "line": 693,
+     "params": "int vi, int vg, int off, int t",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_animate",
+     "line": 739,
+     "params": "local_ref ctx, int node, local_ref cs",
+     "returns": "int"
+    },
+    {
+     "name": "css_anim_value",
+     "line": 789,
+     "params": "int vi, int vg, local_ref cs, int bit, int fa, int word",
+     "returns": "int"
+    },
+    {
+     "name": "css_anim_apply",
+     "line": 808,
+     "params": "local_ref ctx, int vi, int vg, local_ref cs, int bit, int a, int b, int q",
+     "returns": "int"
+    },
+    {
+     "name": "css_tr_set_state",
+     "line": 876,
+     "params": "local_ref ctx, int bi, int bg, int fresh",
+     "returns": "int"
+    },
+    {
+     "name": "css_tr_clear",
+     "line": 890,
+     "params": "int bi, int bg",
+     "returns": "int"
+    },
+    {
+     "name": "css_tr_mask",
+     "line": 901,
+     "params": "int s, int g, int off, int len",
+     "returns": "int"
+    },
+    {
+     "name": "css_tr_entry_default",
+     "line": 915,
+     "params": "local_ref rec, int at",
+     "returns": "int"
+    },
+    {
+     "name": "css_tr_parse",
+     "line": 931,
+     "params": "local_ref ctx, int rule, int field, int s, int g, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_tr_get",
+     "line": 1039,
+     "params": "local_ref cs, int bit, int w",
+     "returns": "int"
+    },
+    {
+     "name": "css_tr_set",
+     "line": 1070,
+     "params": "local_ref cs, int bit, int a0, int a1, int b0, int b1, int q",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_transition",
+     "line": 1097,
+     "params": "local_ref ctx, int node, int tag, local_ref cs",
+     "returns": "int"
+    },
+    {
+     "name": "css_tr_list_load",
+     "line": 1196,
+     "params": "int bi, int bg, int at, local_ref l",
+     "returns": "int"
+    },
+    {
+     "name": "css_tr_list_store",
+     "line": 1205,
+     "params": "int bi, int bg, int at, local_ref l",
+     "returns": "int"
+    },
+    {
+     "name": "css_tr_transform",
+     "line": 1215,
+     "params": "local_ref ctx, int vi, int vg, int bi, int bg, int node, int seen, int tr, int now, int fresh, local_ref cs",
+     "returns": "int"
+    },
+    {
+     "name": "css_tr_list_load_local",
+     "line": 1298,
+     "params": "local_ref src, local_ref dst",
+     "returns": "int"
+    },
+    {
+     "name": "css_tr_progress",
+     "line": 1308,
+     "params": "int vi, int vg, int e, int start, int now",
+     "returns": "int"
+    },
+    {
+     "name": "css_tr_shown",
+     "line": 1320,
+     "params": "int vi, int vg, int bi, int bg, int at, int tr, int now, int bit, local_ref out",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/css/css_intermediate.em",
+   "lines": 1144,
+   "functions": [
+    {
+     "name": "css_ir_scalar_property_term_id",
+     "line": 194,
+     "params": "int property_index",
+     "returns": "int"
+    },
+    {
+     "name": "css_ir_term_id_to_scalar_property",
+     "line": 234,
+     "params": "int term_id",
+     "returns": "int"
+    },
+    {
+     "name": "css_ir_chain_term_id",
+     "line": 274,
+     "params": "int which",
+     "returns": "int"
+    },
+    {
+     "name": "css_ir_term_id_to_chain_index",
+     "line": 279,
+     "params": "int term_id",
+     "returns": "int"
+    },
+    {
+     "name": "css_ir_render_layer_offset",
+     "line": 298,
+     "params": "int layer_index, int field_offset",
+     "returns": "int"
+    },
+    {
+     "name": "css_ir_clamp255",
+     "line": 302,
+     "params": "int value",
+     "returns": "int"
+    },
+    {
+     "name": "css_ir_rgb_r",
+     "line": 308,
+     "params": "int rgb",
+     "returns": "int"
+    },
+    {
+     "name": "css_ir_rgb_g",
+     "line": 312,
+     "params": "int rgb",
+     "returns": "int"
+    },
+    {
+     "name": "css_ir_rgb_b",
+     "line": 316,
+     "params": "int rgb",
+     "returns": "int"
+    },
+    {
+     "name": "css_ir_max2",
+     "line": 320,
+     "params": "int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "css_ir_any_radius",
+     "line": 325,
+     "params": "int tl, int tr, int br, int bl",
+     "returns": "int"
+    },
+    {
+     "name": "css_ir_clamp_nonnegative",
+     "line": 333,
+     "params": "int value",
+     "returns": "int"
+    },
+    {
+     "name": "css_ir_border_has_side",
+     "line": 338,
+     "params": "int top, int right, int bottom, int left",
+     "returns": "int"
+    },
+    {
+     "name": "css_ir_composed_alpha",
+     "line": 346,
+     "params": "local_ref computed_style, int base_alpha",
+     "returns": "int"
+    },
+    {
+     "name": "css_ir_gradient_all_stops_opaque",
+     "line": 352,
+     "params": "local_ref computed_style",
+     "returns": "int"
+    },
+    {
+     "name": "css_ir_write_layer_gradient",
+     "line": 368,
+     "params": "local_ref out_layers, int layer_index, local_ref computed_style",
+     "returns": "int"
+    },
+    {
+     "name": "css_ir_widget_has_boundary_layer",
+     "line": 378,
+     "params": "int widget_kind",
+     "returns": "int"
+    },
+    {
+     "name": "css_ir_widget_has_text_layer",
+     "line": 392,
+     "params": "int widget_kind",
+     "returns": "int"
+    },
+    {
+     "name": "css_ir_widget_shading_alpha",
+     "line": 404,
+     "params": "int state",
+     "returns": "int"
+    },
+    {
+     "name": "css_ir_write_render_layer",
+     "line": 422,
+     "params": "local_ref out_layers, int layer_index, int kind, int flags, int x, int y, int w, int h, int r, int g, int b, int a, int radius_tl, int radius_tr, int radius_br, int radius_bl, int border_width_top, int border_width_right, int border_width_bottom, int border_width_left, int border_style, int border_r, int border_g, int border_b, int border_a, int text_x, int text_y, int text_size, int text_align",
+     "returns": "int"
+    },
+    {
+     "name": "css_ir_layer_intersects_rect",
+     "line": 483,
+     "params": "local_ref layers, int layer_index, int x, int y, int w, int h",
+     "returns": "int"
+    },
+    {
+     "name": "css_ir_layer_covers_rect",
+     "line": 503,
+     "params": "local_ref layers, int layer_index, int x, int y, int w, int h",
+     "returns": "int"
+    },
+    {
+     "name": "css_ir_invalidation_start_layer",
+     "line": 532,
+     "params": "local_ref layers, int layer_count, int x, int y, int w, int h",
+     "returns": "int"
+    },
+    {
+     "name": "css_ir_invalidation_needs_background",
+     "line": 550,
+     "params": "local_ref layers, int layer_count, int x, int y, int w, int h",
+     "returns": "int"
+    },
+    {
+     "name": "css_ir_layers_need_background",
+     "line": 571,
+     "params": "local_ref layers, int layer_count",
+     "returns": "int"
+    },
+    {
+     "name": "css_ir_plan_widget_layers",
+     "line": 599,
+     "params": "local_ref computed_style, int widget_kind, int state, int x, int y, int w, int h, int value_len, local_ref out_layers, int capacity",
+     "returns": "int"
+    },
+    {
+     "name": "css_ir_chain_count",
+     "line": 787,
+     "params": "local_ref computed_style, int which",
+     "returns": "int"
+    },
+    {
+     "name": "css_ir_write_computed_element",
+     "line": 811,
+     "params": "local_ref out_blob, int capacity, int element_id, int tag, local_ref computed_style",
+     "returns": "int"
+    },
+    {
+     "name": "css_ir_flatten_dom_element",
+     "line": 938,
+     "params": "local_ref ctx, int node, local_ref parent_style, int element_id, local_ref out_blob, int capacity",
+     "returns": "int"
+    },
+    {
+     "name": "css_ir_scalar_is_set_ghs",
+     "line": 965,
+     "params": "int blob_idx, int blob_gen, int blob_len, int property_index",
+     "returns": "int"
+    },
+    {
+     "name": "css_ir_decode_element_ghs",
+     "line": 987,
+     "params": "int blob_idx, int blob_gen, int blob_len, int expected_element_id, local_ref out_style",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/css/css_parser.em",
+   "lines": 3594,
+   "functions": [
+    {
+     "name": "css_is_ws",
+     "line": 57,
+     "params": "int ch",
+     "returns": "int"
+    },
+    {
+     "name": "css_is_ident_start",
+     "line": 65,
+     "params": "int ch",
+     "returns": "int"
+    },
+    {
+     "name": "css_is_ident_char",
+     "line": 73,
+     "params": "int ch",
+     "returns": "int"
+    },
+    {
+     "name": "css_is_digit",
+     "line": 79,
+     "params": "int ch",
+     "returns": "int"
+    },
+    {
+     "name": "css_clamp255",
+     "line": 84,
+     "params": "int v",
+     "returns": "int"
+    },
+    {
+     "name": "css_hex_digit_value",
+     "line": 90,
+     "params": "int ch",
+     "returns": "int"
+    },
+    {
+     "name": "css_skip_comment",
+     "line": 110,
+     "params": "int src_idx, int src_gen, int src_len, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_skip_ws",
+     "line": 122,
+     "params": "int src_idx, int src_gen, int src_len, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_scan_ident",
+     "line": 165,
+     "params": "int src_idx, int src_gen, int src_len, int start, local_ref out_result",
+     "returns": "int"
+    },
+    {
+     "name": "css_scan_ident_end",
+     "line": 198,
+     "params": "int src_idx, int src_gen, int src_len, int start",
+     "returns": "int"
+    },
+    {
+     "name": "css_ident_hash_equals",
+     "line": 214,
+     "params": "int src_idx, int src_gen, int offset, int len, int expected_hash, int expected_len",
+     "returns": "int"
+    },
+    {
+     "name": "css_scan_number_fixed1000",
+     "line": 235,
+     "params": "int src_idx, int src_gen, int src_len, int start, local_ref out_result",
+     "returns": "int"
+    },
+    {
+     "name": "css_named_color",
+     "line": 345,
+     "params": "int src_idx, int src_gen, int offset, int len",
+     "returns": "int"
+    },
+    {
+     "name": "css_color_fn_kind",
+     "line": 717,
+     "params": "int src_idx, int src_gen, int offset, int len",
+     "returns": "int"
+    },
+    {
+     "name": "css_color_fn_kind4",
+     "line": 735,
+     "params": "int src_idx, int src_gen, int offset, int len",
+     "returns": "int"
+    },
+    {
+     "name": "css_f64_mix3",
+     "line": 750,
+     "params": "local_ref m, int dst, int k0, int x0, int k1, int x1, int k2, int x2",
+     "returns": "int"
+    },
+    {
+     "name": "css_f64_srgb_byte",
+     "line": 765,
+     "params": "local_ref m, int x",
+     "returns": "int"
+    },
+    {
+     "name": "css_oklab_rgb",
+     "line": 804,
+     "params": "int lm, int am, int bm",
+     "returns": "int"
+    },
+    {
+     "name": "css_oklch_rgb",
+     "line": 836,
+     "params": "int lm, int cm, int hue",
+     "returns": "int"
+    },
+    {
+     "name": "css_polar_a",
+     "line": 859,
+     "params": "int c, int hue",
+     "returns": "int"
+    },
+    {
+     "name": "css_polar_b",
+     "line": 874,
+     "params": "int c, int hue",
+     "returns": "int"
+    },
+    {
+     "name": "css_lab_rgb",
+     "line": 880,
+     "params": "int l1000, int a1000, int b1000",
+     "returns": "int"
+    },
+    {
+     "name": "css_hsl_channel",
+     "line": 938,
+     "params": "int hp, int c, int m",
+     "returns": "int"
+    },
+    {
+     "name": "css_scan_color_fn",
+     "line": 962,
+     "params": "int src_idx, int src_gen, int src_len, int pos, int hsl, local_ref out_result",
+     "returns": "int"
+    },
+    {
+     "name": "css_lower",
+     "line": 1171,
+     "params": "int ch",
+     "returns": "int"
+    },
+    {
+     "name": "css_lit_eq",
+     "line": 1176,
+     "params": "int src_idx, int src_gen, int offset, int len, local_ref lit, int lit_len",
+     "returns": "int"
+    },
+    {
+     "name": "css_f64_srgb_lin",
+     "line": 1187,
+     "params": "local_ref m, int dst, int v",
+     "returns": "int"
+    },
+    {
+     "name": "css_rgb_oklab",
+     "line": 1213,
+     "params": "int rgb, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "css_mix_operand",
+     "line": 1245,
+     "params": "int src_idx, int src_gen, int src_len, int pos, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "css_scan_color_mix",
+     "line": 1273,
+     "params": "int src_idx, int src_gen, int src_len, int pos, local_ref out_result",
+     "returns": "int"
+    },
+    {
+     "name": "css_pow256",
+     "line": 1364,
+     "params": "int n",
+     "returns": "int"
+    },
+    {
+     "name": "css_mix_div",
+     "line": 1371,
+     "params": "int x, int p, int y, int q",
+     "returns": "int"
+    },
+    {
+     "name": "css_scan_color",
+     "line": 1385,
+     "params": "int src_idx, int src_gen, int src_len, int start, local_ref out_result",
+     "returns": "int"
+    },
+    {
+     "name": "css_scan_length",
+     "line": 1515,
+     "params": "int src_idx, int src_gen, int src_len, int start, local_ref out_result",
+     "returns": "int"
+    },
+    {
+     "name": "css_filter_op_for_ident",
+     "line": 1569,
+     "params": "int src_idx, int src_gen, int offset, int len",
+     "returns": "int"
+    },
+    {
+     "name": "css_transform_op_for_ident",
+     "line": 1582,
+     "params": "int src_idx, int src_gen, int offset, int len",
+     "returns": "int"
+    },
+    {
+     "name": "css_parse_chain",
+     "line": 1593,
+     "params": "local_ref ctx, int rule, int which, int src_idx, int src_gen, int src_len, int start",
+     "returns": "int"
+    },
+    {
+     "name": "css_gradient_clamp1000",
+     "line": 1743,
+     "params": "int value",
+     "returns": "int"
+    },
+    {
+     "name": "css_gradient_normalize_degrees",
+     "line": 1749,
+     "params": "int degrees",
+     "returns": "int"
+    },
+    {
+     "name": "css_scan_angle_degrees",
+     "line": 1759,
+     "params": "int src_idx, int src_gen, int src_len, int start, local_ref out_result",
+     "returns": "int"
+    },
+    {
+     "name": "css_gradient_kind_for_ident",
+     "line": 1811,
+     "params": "int src_idx, int src_gen, int offset, int len",
+     "returns": "int"
+    },
+    {
+     "name": "css_gradient_side_bit",
+     "line": 1821,
+     "params": "int src_idx, int src_gen, int offset, int len",
+     "returns": "int"
+    },
+    {
+     "name": "css_gradient_angle_from_sides",
+     "line": 1829,
+     "params": "int sides",
+     "returns": "int"
+    },
+    {
+     "name": "css_gradient_stop_position_from_length",
+     "line": 1845,
+     "params": "local_ref length",
+     "returns": "int"
+    },
+    {
+     "name": "css_gradient_stop_value",
+     "line": 1854,
+     "params": "local_ref length",
+     "returns": "int"
+    },
+    {
+     "name": "css_skip_gradient_to_comma_or_close",
+     "line": 1866,
+     "params": "int src_idx, int src_gen, int src_len, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_parse_gradient_position",
+     "line": 1895,
+     "params": "int src_idx, int src_gen, int src_len, int start, local_ref out_result",
+     "returns": "int"
+    },
+    {
+     "name": "css_rule_normalize_gradient_positions",
+     "line": 1993,
+     "params": "local_ref ctx, int rule, int count",
+     "returns": "int"
+    },
+    {
+     "name": "css_parse_gradient_color_stops",
+     "line": 2048,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int src_len, int start",
+     "returns": "int"
+    },
+    {
+     "name": "css_parse_linear_gradient_prelude",
+     "line": 2175,
+     "params": "int src_idx, int src_gen, int src_len, int start, local_ref out_result",
+     "returns": "int"
+    },
+    {
+     "name": "css_parse_radial_gradient_prelude",
+     "line": 2262,
+     "params": "int src_idx, int src_gen, int src_len, int start, local_ref out_result",
+     "returns": "int"
+    },
+    {
+     "name": "css_parse_conic_gradient_prelude",
+     "line": 2331,
+     "params": "int src_idx, int src_gen, int src_len, int start, local_ref out_result",
+     "returns": "int"
+    },
+    {
+     "name": "css_parse_gradient_value",
+     "line": 2452,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int src_len, int start",
+     "returns": "int"
+    },
+    {
+     "name": "css_apply_shorthand_box",
+     "line": 2529,
+     "params": "local_ref ctx, int rule, int top_prop, int right_prop, int bottom_prop, int left_prop, int value",
+     "returns": "int"
+    },
+    {
+     "name": "css_parse_declaration",
+     "line": 2540,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int src_len, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_parse_border_shorthand",
+     "line": 2777,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int src_len, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_apply_shorthand_box_values",
+     "line": 2841,
+     "params": "local_ref ctx, int rule, int top_prop, int right_prop, int bottom_prop, int left_prop, int v0, int v1, int v2, int v3, int count",
+     "returns": "int"
+    },
+    {
+     "name": "css_parse_border_width_shorthand",
+     "line": 2868,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int src_len, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_parse_border_side_shorthand",
+     "line": 2919,
+     "params": "local_ref ctx, int rule, int width_prop, int src_idx, int src_gen, int src_len, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_skip_to_after",
+     "line": 2988,
+     "params": "int src_idx, int src_gen, int src_len, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_parse_pseudo",
+     "line": 3060,
+     "params": "int src_idx, int src_gen, int src_len, int pos, local_ref out_mask_and_pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_parse_compound_selector",
+     "line": 3095,
+     "params": "int src_idx, int src_gen, int src_len, int pos, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "css_dom_tag_for_ident",
+     "line": 3156,
+     "params": "int src_idx, int src_gen, int offset, int len",
+     "returns": "int"
+    },
+    {
+     "name": "css_parse_pseudos_scalar",
+     "line": 3191,
+     "params": "int src_idx, int src_gen, int src_len, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_parse_selector_scalar",
+     "line": 3215,
+     "params": "local_ref ctx, int src_idx, int src_gen, int src_len, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_parse_selector",
+     "line": 3338,
+     "params": "local_ref ctx, int src_idx, int src_gen, int src_len, int pos, local_ref new_pos_out",
+     "returns": "int"
+    },
+    {
+     "name": "css_parse_lexical_error_offset",
+     "line": 3447,
+     "params": "int idx, int gen, int len",
+     "returns": "int"
+    },
+    {
+     "name": "css_parse_report_finish",
+     "line": 3477,
+     "params": "local_ref report, int status, int count, int offset",
+     "returns": "int"
+    },
+    {
+     "name": "css_parse_stylesheet_core",
+     "line": 3498,
+     "params": "local_ref ctx, int src_idx, int src_gen, int src_len, local_ref report",
+     "returns": "int"
+    },
+    {
+     "name": "css_parse_stylesheet_report",
+     "line": 3582,
+     "params": "local_ref ctx, int src_idx, int src_gen, int src_len, local_ref report",
+     "returns": "int"
+    },
+    {
+     "name": "css_parse_stylesheet",
+     "line": 3588,
+     "params": "local_ref ctx, int src_idx, int src_gen, int src_len",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/css/css_terms.em",
+   "lines": 1235,
+   "functions": [
+    {
+     "name": "css_term_resolve",
+     "line": 1230,
+     "params": "string term",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/css/css_web.em",
+   "lines": 8561,
+   "functions": [
+    {
+     "name": "css_lit_at",
+     "line": 131,
+     "params": "int src_idx, int src_gen, int limit, int pos, local_ref lit, int lit_len",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_lower_hash",
+     "line": 135,
+     "params": "int src_idx, int src_gen, int offset, int len",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_name_hash",
+     "line": 147,
+     "params": "int src_idx, int src_gen, int offset, int len",
+     "returns": "int"
+    },
+    {
+     "name": "css_hex_digit",
+     "line": 158,
+     "params": "int ch",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_ident_end_esc",
+     "line": 167,
+     "params": "int src_idx, int src_gen, int limit, int start",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_lower_hash_esc",
+     "line": 192,
+     "params": "int src_idx, int src_gen, int offset, int len",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_tag_for_span",
+     "line": 228,
+     "params": "int src_idx, int src_gen, int offset, int len",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_set_viewport",
+     "line": 246,
+     "params": "local_ref ctx, int w, int h",
+     "returns": "int"
+    },
+    {
+     "name": "css_number_fourth_digit",
+     "line": 256,
+     "params": "int src_idx, int src_gen, int end, int start",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_percent_clamp",
+     "line": 275,
+     "params": "int v",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_scan_length",
+     "line": 280,
+     "params": "int src_idx, int src_gen, int limit, int pos, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "css_calc_mul",
+     "line": 386,
+     "params": "int x, int n",
+     "returns": "int"
+    },
+    {
+     "name": "css_calc_div",
+     "line": 390,
+     "params": "int x, int n",
+     "returns": "int"
+    },
+    {
+     "name": "css_calc_apply",
+     "line": 398,
+     "params": "local_ref vals, int top, int op",
+     "returns": "int"
+    },
+    {
+     "name": "css_calc_pick",
+     "line": 447,
+     "params": "local_ref vals, int top, int fn",
+     "returns": "int"
+    },
+    {
+     "name": "css_calc_kind",
+     "line": 482,
+     "params": "local_ref vals, int i",
+     "returns": "int"
+    },
+    {
+     "name": "css_calc_needs_defer",
+     "line": 499,
+     "params": "local_ref vals, int top, int count",
+     "returns": "int"
+    },
+    {
+     "name": "css_calc_defer",
+     "line": 520,
+     "params": "local_ref ctx, local_ref vals, int top, int count, int op",
+     "returns": "int"
+    },
+    {
+     "name": "css_calc_prec",
+     "line": 544,
+     "params": "int op",
+     "returns": "int"
+    },
+    {
+     "name": "css_calc_trig",
+     "line": 553,
+     "params": "int src_idx, int src_gen, int limit, int pos, int which, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_calc",
+     "line": 593,
+     "params": "local_ref ctx, int src_idx, int src_gen, int limit, int pos, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_scan_len",
+     "line": 780,
+     "params": "local_ref ctx, int src_idx, int src_gen, int limit, int pos, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_value_end",
+     "line": 810,
+     "params": "int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_length_valid",
+     "line": 820,
+     "params": "local_ref len, int allow_auto, int allow_negative",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_box_shorthand",
+     "line": 828,
+     "params": "local_ref ctx, int rule, int top_prop, int src_idx, int src_gen, int limit, int pos, int allow_auto, int allow_negative",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_first_component_end",
+     "line": 877,
+     "params": "int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_logical_pair",
+     "line": 891,
+     "params": "local_ref ctx, int rule, int first, int second, int web_props, int src_idx, int src_gen, int limit, int pos, int allow_auto, int allow_negative",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_single_length",
+     "line": 904,
+     "params": "local_ref ctx, int rule, int prop, int src_idx, int src_gen, int limit, int pos, int allow_auto, int allow_negative",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_width_keyword",
+     "line": 916,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_display_value",
+     "line": 951,
+     "params": "int src_idx, int src_gen, int offset, int len",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_is_function",
+     "line": 975,
+     "params": "int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_font_size",
+     "line": 982,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_line_height",
+     "line": 1016,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_font_weight",
+     "line": 1035,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_bind_fonts",
+     "line": 1101,
+     "params": "local_ref ctx, int idx, int gen",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_fonts_bound",
+     "line": 1109,
+     "params": "local_ref ctx",
+     "returns": "int"
+    },
+    {
+     "name": "cwf_get",
+     "line": 1114,
+     "params": "local_ref ctx, int off",
+     "returns": "int"
+    },
+    {
+     "name": "cwf_set",
+     "line": 1118,
+     "params": "local_ref ctx, int off, int v",
+     "returns": "int"
+    },
+    {
+     "name": "cwf_face_off",
+     "line": 1123,
+     "params": "int k, int field",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_font_family_index",
+     "line": 1128,
+     "params": "local_ref ctx, int h",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_family_name_hash",
+     "line": 1141,
+     "params": "int src_idx, int src_gen, int pos, int end",
+     "returns": "int"
+    },
+    {
+     "name": "cwf_range_hex",
+     "line": 1180,
+     "params": "int src_idx, int src_gen, int end, int pos, int hi, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "cwf_range_useful",
+     "line": 1205,
+     "params": "int src_idx, int src_gen, int pos, int end",
+     "returns": "int"
+    },
+    {
+     "name": "cwf_src",
+     "line": 1232,
+     "params": "local_ref ctx, int k, int src_idx, int src_gen, int pos, int end",
+     "returns": "int"
+    },
+    {
+     "name": "cwf_weight",
+     "line": 1308,
+     "params": "int src_idx, int src_gen, int end, int pos, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "cwf_add_face",
+     "line": 1340,
+     "params": "local_ref ctx, int src_idx, int src_gen, int open, int close",
+     "returns": "int"
+    },
+    {
+     "name": "css_scan_table",
+     "line": 1410,
+     "params": "local_ref t, int c1, int c2, int c3, int c4, int c5, int c6, int c7",
+     "returns": "int"
+    },
+    {
+     "name": "css_scan_to",
+     "line": 1427,
+     "params": "int src_idx, int src_gen, int pos, int limit, local_ref t",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_scan_font_faces",
+     "line": 1442,
+     "params": "local_ref ctx, int src_idx, int src_gen, int src_len",
+     "returns": "int"
+    },
+    {
+     "name": "css_lit_lower_hash",
+     "line": 1494,
+     "params": "local_ref lit, int lit_len",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_family_for_hash",
+     "line": 1505,
+     "params": "int h",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_font_family",
+     "line": 1523,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_keyword_index",
+     "line": 1596,
+     "params": "int src_idx, int src_gen, int offset, int len, local_ref list, int list_len",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_keyword_prop",
+     "line": 1621,
+     "params": "local_ref ctx, int rule, int web_prop, int src_idx, int src_gen, int limit, int pos, local_ref list, int list_len",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_place",
+     "line": 1653,
+     "params": "local_ref ctx, int rule, int prop_a, int prop_b, int src_idx, int src_gen, int limit, int pos, local_ref list_a, int len_a, local_ref list_b, int len_b",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_border_color_value",
+     "line": 1695,
+     "params": "local_ref color",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_border_apply_side",
+     "line": 1699,
+     "params": "local_ref ctx, int rule, int side, int width_value, int width_kind, int style, int color",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_border_shorthand",
+     "line": 1707,
+     "params": "local_ref ctx, int rule, int first_side, int last_side, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_border_sides",
+     "line": 1765,
+     "params": "local_ref ctx, int rule, int which, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_border_side_of",
+     "line": 1851,
+     "params": "int src_idx, int src_gen, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_border_one_side",
+     "line": 1860,
+     "params": "local_ref ctx, int rule, int which, int side, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_min_max",
+     "line": 1901,
+     "params": "local_ref ctx, int rule, int web_prop, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_spacing",
+     "line": 1920,
+     "params": "local_ref ctx, int rule, int web_prop, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_content_intern",
+     "line": 1942,
+     "params": "local_ref ctx, local_ref text, int len",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_shadow",
+     "line": 2006,
+     "params": "local_ref ctx, int rule, int web_prop, int src_idx, int src_gen, int limit, int pos, int box",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_content_intern_src",
+     "line": 2097,
+     "params": "local_ref ctx, int src_idx, int src_gen, int start, int len",
+     "returns": "int"
+    },
+    {
+     "name": "css_put_utf8",
+     "line": 2150,
+     "params": "local_ref text, int n, int cap, int cp",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_drop_shadow",
+     "line": 2179,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_gradient_copy",
+     "line": 2196,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int end, int pos, local_ref rec",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_bg_layers",
+     "line": 2221,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_mask_image",
+     "line": 2262,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_tab_size",
+     "line": 2285,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_quotes",
+     "line": 2303,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_content",
+     "line": 2350,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_grid_breadth",
+     "line": 2486,
+     "params": "int src_idx, int src_gen, int end, int pos, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_grid_skip",
+     "line": 2528,
+     "params": "int src_idx, int src_gen, int end, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_grid_fn",
+     "line": 2538,
+     "params": "int src_idx, int src_gen, int end, int pos, local_ref name, int name_len",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_grid_track",
+     "line": 2546,
+     "params": "int src_idx, int src_gen, int end, int pos, local_ref buf, int t",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_grid_columns",
+     "line": 2592,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_grid_tracks",
+     "line": 2596,
+     "params": "local_ref ctx, int rule, int prop, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_grid_line",
+     "line": 2706,
+     "params": "int src_idx, int src_gen, int end, int pos, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_grid_placement",
+     "line": 2746,
+     "params": "local_ref ctx, int rule, int prop, int part, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_grid_area",
+     "line": 2778,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_grid_areas",
+     "line": 2817,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_angle_milli",
+     "line": 2883,
+     "params": "int src_idx, int src_gen, int limit, int pos, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_transform_list",
+     "line": 2908,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int end, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_clip_pos",
+     "line": 3040,
+     "params": "local_ref ctx, int src_idx, int src_gen, int end, int pos, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_clip_path",
+     "line": 3074,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_text_decoration_parts",
+     "line": 3188,
+     "params": "local_ref ctx, int rule, int which, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_clip_rect",
+     "line": 3269,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_radius_v",
+     "line": 3319,
+     "params": "local_ref ctx, int rule, int corner, int src_idx, int src_gen, int limit, int pos, int given",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_outline",
+     "line": 3367,
+     "params": "local_ref ctx, int rule, int which, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_individual_xf",
+     "line": 3439,
+     "params": "local_ref ctx, int rule, int web_prop, int op, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_translate",
+     "line": 3508,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos, int property",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_translate_value",
+     "line": 3594,
+     "params": "local_ref ctx, int value, int kind",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_position_pair",
+     "line": 3610,
+     "params": "local_ref ctx, int rule, int web_prop, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_translate_add",
+     "line": 3666,
+     "params": "int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_flex_number",
+     "line": 3676,
+     "params": "local_ref ctx, int rule, int web_prop, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_columns",
+     "line": 3691,
+     "params": "local_ref ctx, int rule, int which, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_container",
+     "line": 3737,
+     "params": "local_ref ctx, int rule, int which, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_order",
+     "line": 3775,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_aspect_ratio",
+     "line": 3785,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_counter",
+     "line": 3817,
+     "params": "local_ref ctx, int rule, int web_prop, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_line_clamp",
+     "line": 3843,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_offset",
+     "line": 3860,
+     "params": "local_ref ctx, int rule, int web_prop, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_bg_url",
+     "line": 3891,
+     "params": "local_ref ctx, int src_idx, int src_gen, int end, int pos, local_ref out_end",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_bg_token",
+     "line": 3931,
+     "params": "local_ref ctx, int src_idx, int src_gen, int end, int pos, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_bg_pair",
+     "line": 3972,
+     "params": "local_ref ctx, int rule, int prop, int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_bg_set_position",
+     "line": 3992,
+     "params": "local_ref ctx, int rule, int n, local_ref kinds, local_ref vals",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_bg_set_size",
+     "line": 4051,
+     "params": "local_ref ctx, int rule, int n, int k0, int v0, int k1, int v1",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_bg_repeat_kw",
+     "line": 4060,
+     "params": "int src_idx, int src_gen, int end, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_bg_pos_or_size",
+     "line": 4072,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos, int size",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_bg_repeat",
+     "line": 4095,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_image_set_first",
+     "line": 4116,
+     "params": "int src_idx, int src_gen, int end, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_bg_image",
+     "line": 4122,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_background_shorthand",
+     "line": 4140,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_flex_shorthand",
+     "line": 4250,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_gap",
+     "line": 4298,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_inset",
+     "line": 4317,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_overflow",
+     "line": 4346,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_border_spacing",
+     "line": 4369,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_font_shorthand",
+     "line": 4387,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_quirk_length_prop",
+     "line": 4487,
+     "params": "int src_idx, int src_gen, int pos, int len",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_border_logical",
+     "line": 4501,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int pos, int name_len, int limit, int value_pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_parse_declaration_web_inner",
+     "line": 4528,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_rule_props_build",
+     "line": 5058,
+     "params": "local_ref ctx",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_free_copy",
+     "line": 5099,
+     "params": "int vi, int vg, int at",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_drop_copy",
+     "line": 5109,
+     "params": "int vi, int vg, int at",
+     "returns": "int"
+    },
+    {
+     "name": "browser_css_init_web_vars",
+     "line": 5117,
+     "params": "int idx, int gen",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_vars_reset",
+     "line": 5127,
+     "params": "local_ref ctx",
+     "returns": "int"
+    },
+    {
+     "name": "browser_css_bind_web_vars",
+     "line": 5168,
+     "params": "local_ref ctx, int idx, int gen",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_vars_bound",
+     "line": 5174,
+     "params": "local_ref ctx",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_contains_var",
+     "line": 5179,
+     "params": "int src_idx, int src_gen, int start, int end",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_declaration_end",
+     "line": 5191,
+     "params": "int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_name_covers",
+     "line": 5206,
+     "params": "int si, int sg, int p, int plen, int d, int dlen",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_record_var_declaration",
+     "line": 5242,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos, int important",
+     "returns": "int"
+    },
+    {
+     "name": "css_var_index_build",
+     "line": 5356,
+     "params": "local_ref ctx",
+     "returns": "int"
+    },
+    {
+     "name": "css_deferred_index_build",
+     "line": 5442,
+     "params": "local_ref ctx",
+     "returns": "int"
+    },
+    {
+     "name": "css_var_index_release",
+     "line": 5474,
+     "params": "local_ref ctx",
+     "returns": "int"
+    },
+    {
+     "name": "css_var_marks_fill",
+     "line": 5490,
+     "params": "local_ref ctx, int node",
+     "returns": "int"
+    },
+    {
+     "name": "css_var_marked",
+     "line": 5534,
+     "params": "local_ref ctx, int xi, int xg, int rule, int node",
+     "returns": "int"
+    },
+    {
+     "name": "css_var_index_first",
+     "line": 5549,
+     "params": "local_ref ctx, int name_hash",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_lookup_var",
+     "line": 5567,
+     "params": "local_ref ctx, int node, int name_hash, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_copy_span",
+     "line": 5664,
+     "params": "int si, int sg, int off, int len, int di, int dg, int dpos, int dcap",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_substitute_once",
+     "line": 5675,
+     "params": "local_ref ctx, int node, int si, int sg, int off, int len, int di, int dg, int dbase, local_ref found_out",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_substitute",
+     "line": 5735,
+     "params": "local_ref ctx, int node, int si, int sg, int off, int len, local_ref base_out",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_wide_keyword",
+     "line": 5766,
+     "params": "int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_wide_try",
+     "line": 5788,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int pos, int name_len, local_ref lit, int lit_len",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_wide_declaration",
+     "line": 5827,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos, int kind, int important",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_has_important",
+     "line": 5902,
+     "params": "int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_pseudo_redirect",
+     "line": 5915,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_parse_declaration_web",
+     "line": 5944,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_apply_deferred",
+     "line": 6016,
+     "params": "local_ref ctx, int node, int at, int rule",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_apply_vars",
+     "line": 6135,
+     "params": "local_ref ctx, int node",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_skip_balanced",
+     "line": 6193,
+     "params": "int src_idx, int src_gen, int limit, int pos, int open, int close",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_parse_compound",
+     "line": 6208,
+     "params": "int src_idx, int src_gen, int limit, int pos, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "css_skip_to_after_quote",
+     "line": 6294,
+     "params": "int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_skip_selector",
+     "line": 6307,
+     "params": "int src_idx, int src_gen, int limit, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_parse_selector_simple",
+     "line": 6322,
+     "params": "local_ref ctx, int src_idx, int src_gen, int limit, int pos, local_ref new_pos_out",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_parse_nth",
+     "line": 6376,
+     "params": "int src_idx, int src_gen, int start, int end, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_cw",
+     "line": 6421,
+     "params": "local_ref out, int word, int value",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_compound_full",
+     "line": 6426,
+     "params": "local_ref ctx, int src_idx, int src_gen, int limit, int pos, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_parse_selector",
+     "line": 6715,
+     "params": "local_ref ctx, int src_idx, int src_gen, int limit, int pos, local_ref new_pos_out",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_find_is",
+     "line": 6810,
+     "params": "int src_idx, int src_gen, int pos, int end, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_copy_to_scratch",
+     "line": 6836,
+     "params": "int si, int sg, int from, int to, int vi, int vg, int out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_parse_is_selector",
+     "line": 6847,
+     "params": "local_ref ctx, int src_idx, int src_gen, int limit, int pos, int is_at, int where, local_ref new_pos_out",
+     "returns": "int"
+    },
+    {
+     "name": "css_hint_attr",
+     "line": 6905,
+     "params": "local_ref ctx, int node, local_ref name, int name_len",
+     "returns": "int"
+    },
+    {
+     "name": "css_hint_attr_off",
+     "line": 6910,
+     "params": "local_ref ctx, int attr",
+     "returns": "int"
+    },
+    {
+     "name": "css_hint_attr_len",
+     "line": 6914,
+     "params": "local_ref ctx, int attr",
+     "returns": "int"
+    },
+    {
+     "name": "css_hint_dimension",
+     "line": 6919,
+     "params": "local_ref ctx, int attr, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "css_hint_free",
+     "line": 6949,
+     "params": "local_ref ctx, int node, int prop",
+     "returns": "int"
+    },
+    {
+     "name": "css_hint_free_web",
+     "line": 6956,
+     "params": "local_ref ctx, int node, int web_prop",
+     "returns": "int"
+    },
+    {
+     "name": "css_hint_mask_clear",
+     "line": 6963,
+     "params": "local_ref style, int offset, int prop",
+     "returns": "int"
+    },
+    {
+     "name": "css_hint_set_length",
+     "line": 6977,
+     "params": "local_ref out_style, int prop, int value, int percent",
+     "returns": "int"
+    },
+    {
+     "name": "css_hint_dimension_prop",
+     "line": 6991,
+     "params": "local_ref ctx, int node, local_ref out_style, local_ref name, int name_len, int prop",
+     "returns": "int"
+    },
+    {
+     "name": "css_hint_color",
+     "line": 7000,
+     "params": "local_ref ctx, int node, local_ref out_style, local_ref name, int name_len, int prop",
+     "returns": "int"
+    },
+    {
+     "name": "css_hint_keyword",
+     "line": 7015,
+     "params": "local_ref ctx, int node, local_ref name, int name_len, local_ref list, int list_len",
+     "returns": "int"
+    },
+    {
+     "name": "css_hint_cell_table",
+     "line": 7022,
+     "params": "local_ref ctx, int node",
+     "returns": "int"
+    },
+    {
+     "name": "css_hint_borders",
+     "line": 7035,
+     "params": "local_ref ctx, int node, local_ref out_style, int width, int style",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_apply_hints",
+     "line": 7048,
+     "params": "local_ref ctx, int node, local_ref out_style",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_block_end",
+     "line": 7182,
+     "params": "int src_idx, int src_gen, int limit, int open_pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_media_px",
+     "line": 7207,
+     "params": "int src_idx, int src_gen, int limit, int pos, local_ref out_end",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_media_op",
+     "line": 7219,
+     "params": "int src_idx, int src_gen, int limit, int pos, local_ref out_end",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_media_cmp",
+     "line": 7240,
+     "params": "int a, int op, int b",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_media_range",
+     "line": 7250,
+     "params": "int src_idx, int src_gen, int limit, int pos, int viewport_w",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_media_feature",
+     "line": 7279,
+     "params": "int src_idx, int src_gen, int limit, int pos, int viewport_w",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_media_matches",
+     "line": 7323,
+     "params": "int src_idx, int src_gen, int start, int end, int viewport_w",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_copy_var_records",
+     "line": 7384,
+     "params": "local_ref ctx, int from_rule, int to_rule, int count_word, int base, int bytes, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "css_rule_copy_declarations",
+     "line": 7411,
+     "params": "local_ref ctx, int from_rule, int to_rule",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_synthetic_rule",
+     "line": 7457,
+     "params": "local_ref ctx, int spec, int pseudo_element",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_add_custom",
+     "line": 7476,
+     "params": "local_ref ctx, int rule, int src_idx, int src_gen, int name, int name_len, int value, int value_len",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_at_property",
+     "line": 7496,
+     "params": "local_ref ctx, int src_idx, int src_gen, int prelude, int open, int close",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_layer_name",
+     "line": 7557,
+     "params": "local_ref lnames, int parent, int hash",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_layer_rank",
+     "line": 7563,
+     "params": "local_ref lnames, int nlayers, int hash, int mode",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_supports_decl",
+     "line": 7580,
+     "params": "int src_idx, int src_gen, int start, int end",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_supports",
+     "line": 7609,
+     "params": "int src_idx, int src_gen, int start, int end",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_has_nesting",
+     "line": 7697,
+     "params": "int src_idx, int src_gen, int src_len",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_is_group_at",
+     "line": 7748,
+     "params": "int src_idx, int src_gen, int src_len, int name",
+     "returns": "int"
+    },
+    {
+     "name": "css_nest_put",
+     "line": 7759,
+     "params": "int oi, int og, int cap, int o, int ch",
+     "returns": "int"
+    },
+    {
+     "name": "css_nest_copy",
+     "line": 7765,
+     "params": "int ai, int ag, int a, int b, int oi, int og, int cap, int o",
+     "returns": "int"
+    },
+    {
+     "name": "css_nest_stmt_end",
+     "line": 7774,
+     "params": "int src_idx, int src_gen, int src_len, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_nest_compose",
+     "line": 7797,
+     "params": "int src_idx, int src_gen, int a, int b, int ci, int cg, int ccap, int p, int plen, int sp",
+     "returns": "int"
+    },
+    {
+     "name": "css_nest_parent",
+     "line": 7853,
+     "params": "int ci, int cg, int ccap, int p, int plen, int list, int sp",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_flatten",
+     "line": 7872,
+     "params": "int src_idx, int src_gen, int src_len, int oi, int og, int cap, int ci, int cg, int ccap",
+     "returns": "int"
+    },
+    {
+     "name": "css_cq_set_rule",
+     "line": 7981,
+     "params": "local_ref ctx, int rule, int cond",
+     "returns": "int"
+    },
+    {
+     "name": "css_cq_feature",
+     "line": 7995,
+     "params": "int src_idx, int src_gen, int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "css_cq_op",
+     "line": 8005,
+     "params": "int src_idx, int src_gen, int end, int pos, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "css_cq_length",
+     "line": 8029,
+     "params": "local_ref ctx, int src_idx, int src_gen, int end, int pos, local_ref out_pos",
+     "returns": "int"
+    },
+    {
+     "name": "css_cq_clause",
+     "line": 8043,
+     "params": "int vi, int vg, int c, int feature, int op, int value",
+     "returns": "int"
+    },
+    {
+     "name": "css_cq_parse",
+     "line": 8056,
+     "params": "local_ref ctx, int src_idx, int src_gen, int pos, int end",
+     "returns": "int"
+    },
+    {
+     "name": "css_find_byte",
+     "line": 8142,
+     "params": "int src_idx, int src_gen, int pos, int limit, int b",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_has_comment",
+     "line": 8166,
+     "params": "int src_idx, int src_gen, int src_len",
+     "returns": "int"
+    },
+    {
+     "name": "css_nest_copy_blocks",
+     "line": 8190,
+     "params": "int ai, int ag, int a, int b, int oi, int og, int cap, int o",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_strip_comments",
+     "line": 8209,
+     "params": "int src_idx, int src_gen, int src_len, int oi, int og",
+     "returns": "int"
+    },
+    {
+     "name": "css_parse_stylesheet_web",
+     "line": 8245,
+     "params": "local_ref ctx, int src_idx, int src_gen, int src_len, int viewport_w, local_ref report",
+     "returns": "int"
+    },
+    {
+     "name": "css_parse_stylesheet_web_flat",
+     "line": 8287,
+     "params": "local_ref ctx, int src_idx, int src_gen, int src_len, int viewport_w, local_ref report",
+     "returns": "int"
+    },
+    {
+     "name": "css_web_add_inline_styles",
+     "line": 8504,
+     "params": "local_ref ctx",
+     "returns": "int"
+    }
+   ]
+  }
+ ]
+}

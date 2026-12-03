@@ -1,0 +1,301 @@
+{
+ "library": "lib/compress",
+ "entry": "elara-os/epa/lib/compress",
+ "functionCount": 47,
+ "files": [
+  {
+   "file": "elara-os/epa/lib/compress/brotli.em",
+   "lines": 901,
+   "functions": [
+    {
+     "name": "bst_get",
+     "line": 81,
+     "params": "local_ref st, int f",
+     "returns": "int"
+    },
+    {
+     "name": "bst_set",
+     "line": 82,
+     "params": "local_ref st, int f, int v",
+     "returns": "int"
+    },
+    {
+     "name": "brotli_fail",
+     "line": 84,
+     "params": "local_ref st, int code",
+     "returns": "int"
+    },
+    {
+     "name": "brotli_bits",
+     "line": 90,
+     "params": "local_ref st, int n",
+     "returns": "int"
+    },
+    {
+     "name": "brotli_bit",
+     "line": 105,
+     "params": "local_ref st",
+     "returns": "int"
+    },
+    {
+     "name": "brotli_ar",
+     "line": 112,
+     "params": "local_ref st, int off",
+     "returns": "int"
+    },
+    {
+     "name": "brotli_hd",
+     "line": 116,
+     "params": "local_ref st, int off",
+     "returns": "int"
+    },
+    {
+     "name": "brotli_hd_set",
+     "line": 120,
+     "params": "local_ref st, int off, int v",
+     "returns": "int"
+    },
+    {
+     "name": "brotli_tab_u8",
+     "line": 125,
+     "params": "local_ref st, int off",
+     "returns": "int"
+    },
+    {
+     "name": "brotli_sym",
+     "line": 130,
+     "params": "local_ref st, int at",
+     "returns": "int"
+    },
+    {
+     "name": "brotli_build",
+     "line": 167,
+     "params": "local_ref st, int at, int lbase, int alpha",
+     "returns": "int"
+    },
+    {
+     "name": "brotli_digit",
+     "line": 254,
+     "params": "int i, local_ref text",
+     "returns": "int"
+    },
+    {
+     "name": "brotli_code",
+     "line": 259,
+     "params": "local_ref st, int at, int alpha",
+     "returns": "int"
+    },
+    {
+     "name": "brotli_peek4",
+     "line": 393,
+     "params": "local_ref st",
+     "returns": "int"
+    },
+    {
+     "name": "brotli_varlen8",
+     "line": 400,
+     "params": "local_ref st",
+     "returns": "int"
+    },
+    {
+     "name": "brotli_block_len",
+     "line": 409,
+     "params": "local_ref st, int tree",
+     "returns": "int"
+    },
+    {
+     "name": "brotli_switch",
+     "line": 425,
+     "params": "local_ref st, int c",
+     "returns": "int"
+    },
+    {
+     "name": "brotli_context_map",
+     "line": 441,
+     "params": "local_ref st, int at, int n, int ntrees, int top",
+     "returns": "int"
+    },
+    {
+     "name": "brotli_header",
+     "line": 508,
+     "params": "local_ref st",
+     "returns": "int"
+    },
+    {
+     "name": "brotli_out_byte",
+     "line": 570,
+     "params": "local_ref st, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "brotli_dictionary",
+     "line": 576,
+     "params": "local_ref st, int len, int address",
+     "returns": "int"
+    },
+    {
+     "name": "brotli_commands",
+     "line": 651,
+     "params": "local_ref st, int mlen",
+     "returns": "int"
+    },
+    {
+     "name": "brotli_decode",
+     "line": 771,
+     "params": "int si, int sg, int soff, int slen, int di, int dg, int dcap",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/compress/brotli_tables.em",
+   "lines": 545,
+   "functions": [
+    {
+     "name": "brt_text",
+     "line": 30,
+     "params": "int gi, int gg, int pos, int count, local_ref text, int text_len",
+     "returns": "int"
+    },
+    {
+     "name": "brt_fill_0",
+     "line": 56,
+     "params": "int gi, int gg, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "brt_fill_1",
+     "line": 77,
+     "params": "int gi, int gg, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "brt_fill_2",
+     "line": 98,
+     "params": "int gi, int gg, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "brt_fill_3",
+     "line": 119,
+     "params": "int gi, int gg, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "brt_fill_4",
+     "line": 140,
+     "params": "int gi, int gg, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "brt_fill_5",
+     "line": 161,
+     "params": "int gi, int gg, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "brt_fill_6",
+     "line": 182,
+     "params": "int gi, int gg, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "brt_fill_7",
+     "line": 203,
+     "params": "int gi, int gg, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "brt_fill_8",
+     "line": 224,
+     "params": "int gi, int gg, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "brt_fill_9",
+     "line": 245,
+     "params": "int gi, int gg, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "brt_fill_10",
+     "line": 266,
+     "params": "int gi, int gg, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "brt_fill_11",
+     "line": 287,
+     "params": "int gi, int gg, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "brt_fill_12",
+     "line": 308,
+     "params": "int gi, int gg, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "brt_fill_13",
+     "line": 329,
+     "params": "int gi, int gg, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "brt_fill_14",
+     "line": 350,
+     "params": "int gi, int gg, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "brt_fill_15",
+     "line": 371,
+     "params": "int gi, int gg, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "brt_fill_16",
+     "line": 392,
+     "params": "int gi, int gg, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "brt_fill_17",
+     "line": 413,
+     "params": "int gi, int gg, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "brt_fill_18",
+     "line": 434,
+     "params": "int gi, int gg, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "brt_fill_19",
+     "line": 455,
+     "params": "int gi, int gg, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "brt_fill_20",
+     "line": 476,
+     "params": "int gi, int gg, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "brt_fill_21",
+     "line": 497,
+     "params": "int gi, int gg, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "brt_tables_fill",
+     "line": 517,
+     "params": "int gi, int gg",
+     "returns": "int"
+    }
+   ]
+  }
+ ]
+}

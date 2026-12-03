@@ -1,0 +1,858 @@
+{
+ "library": "lib/ui",
+ "entry": "elara-os/epa/lib/ui",
+ "functionCount": 134,
+ "files": [
+  {
+   "file": "elara-os/epa/lib/ui/rich_text_client.em",
+   "lines": 633,
+   "functions": [
+    {
+     "name": "rtc_reset",
+     "line": 89,
+     "params": "int bi, int bg",
+     "returns": "int"
+    },
+    {
+     "name": "rtc_used",
+     "line": 101,
+     "params": "int bi, int bg",
+     "returns": "int"
+    },
+    {
+     "name": "rtc_fits",
+     "line": 109,
+     "params": "int bi, int bg, int extra",
+     "returns": "int"
+    },
+    {
+     "name": "rtc_error",
+     "line": 118,
+     "params": "int bi, int bg",
+     "returns": "int"
+    },
+    {
+     "name": "rtc_rect",
+     "line": 131,
+     "params": "int bi, int bg, int x, int y, int w, int h, int rgba",
+     "returns": "int"
+    },
+    {
+     "name": "rtc_run_header",
+     "line": 162,
+     "params": "int bi, int bg, int x, int baseline, int px, int face, int flags, int rgba, int text_at, int len",
+     "returns": "int"
+    },
+    {
+     "name": "rtc_run",
+     "line": 183,
+     "params": "int bi, int bg, int x, int baseline, int px, int face, int flags, int rgba, local_ref s, int len",
+     "returns": "int"
+    },
+    {
+     "name": "rtc_run_ghs",
+     "line": 202,
+     "params": "int bi, int bg, int x, int baseline, int px, int face, int flags, int rgba, int si, int sg, int soff, int len",
+     "returns": "int"
+    },
+    {
+     "name": "rtc_path_end",
+     "line": 238,
+     "params": "int bi, int bg",
+     "returns": "int"
+    },
+    {
+     "name": "rtc_path_begin",
+     "line": 259,
+     "params": "int bi, int bg, int kind, int rgba, int width16",
+     "returns": "int"
+    },
+    {
+     "name": "rtc_path_break",
+     "line": 285,
+     "params": "int bi, int bg",
+     "returns": "int"
+    },
+    {
+     "name": "rtc_path_point",
+     "line": 291,
+     "params": "int bi, int bg, int x16, int y16",
+     "returns": "int"
+    },
+    {
+     "name": "rtc_image",
+     "line": 323,
+     "params": "int bi, int bg, int image_id, int x16, int y16, int w16, int h16",
+     "returns": "int"
+    },
+    {
+     "name": "rtc_image_clipped",
+     "line": 332,
+     "params": "int bi, int bg, int image_id, int x16, int y16, int w16, int h16, int cx16, int cy16, int cw16, int ch16",
+     "returns": "int"
+    },
+    {
+     "name": "rtc_blur_rrect",
+     "line": 344,
+     "params": "int bi, int bg, int inset, int rgba, int x16, int y16, int w16, int h16, int r16, int sigma16, int cx16, int cy16, int cw16, int ch16, int cr16",
+     "returns": "int"
+    },
+    {
+     "name": "rtc_layer_begin_blur",
+     "line": 362,
+     "params": "int bi, int bg, int alpha, int sigma16, int x16, int y16, int w16, int h16",
+     "returns": "int"
+    },
+    {
+     "name": "rtc_layer_begin_transform",
+     "line": 372,
+     "params": "int bi, int bg, int alpha, int x16, int y16, int w16, int h16, local_ref m",
+     "returns": "int"
+    },
+    {
+     "name": "rtc_layer_begin_mask",
+     "line": 387,
+     "params": "int bi, int bg, int alpha, int x16, int y16, int w16, int h16, int kind, local_ref geo, local_ref stops, int n",
+     "returns": "int"
+    },
+    {
+     "name": "rtc_layer_begin_shadow",
+     "line": 408,
+     "params": "int bi, int bg, int alpha, int x16, int y16, int w16, int h16, int dx16, int dy16, int sigma16, int rgba",
+     "returns": "int"
+    },
+    {
+     "name": "rtc_layer_begin_clip",
+     "line": 419,
+     "params": "int bi, int bg, int alpha, int x16, int y16, int w16, int h16",
+     "returns": "int"
+    },
+    {
+     "name": "rtc_layer_begin_color",
+     "line": 428,
+     "params": "int bi, int bg, int alpha, int x16, int y16, int w16, int h16, local_ref m",
+     "returns": "int"
+    },
+    {
+     "name": "rtc_gradient",
+     "line": 444,
+     "params": "int bi, int bg, int kind, int x16, int y16, int w16, int h16, int cx16, int cy16, int cw16, int ch16, int r16, local_ref geo, local_ref tile, local_ref stops, int n",
+     "returns": "int"
+    },
+    {
+     "name": "rtc_layer_begin",
+     "line": 468,
+     "params": "int bi, int bg, int alpha, int x16, int y16, int w16, int h16",
+     "returns": "int"
+    },
+    {
+     "name": "rtc_layer_end",
+     "line": 473,
+     "params": "int bi, int bg",
+     "returns": "int"
+    },
+    {
+     "name": "rtc_polygon_begin",
+     "line": 481,
+     "params": "int bi, int bg, int rgba",
+     "returns": "int"
+    },
+    {
+     "name": "rtc_polyline_begin",
+     "line": 486,
+     "params": "int bi, int bg, int rgba, int width16",
+     "returns": "int"
+    },
+    {
+     "name": "rtc_line",
+     "line": 491,
+     "params": "int bi, int bg, int x0, int y0, int x1, int y1, int width16, int rgba",
+     "returns": "int"
+    },
+    {
+     "name": "rtc_trigger",
+     "line": 512,
+     "params": "local_ref trigger, int bi, int bg, int child_id, int x, int y, int width, int height, int generation",
+     "returns": "int"
+    },
+    {
+     "name": "rtc_pipeline_fill",
+     "line": 526,
+     "params": "local_ref t, int my_i, int my_g",
+     "returns": "int"
+    },
+    {
+     "name": "rtc_publish",
+     "line": 587,
+     "params": "local_ref t, int pipeline_worker",
+     "returns": "int"
+    },
+    {
+     "name": "rtc_pipeline_wm_pid",
+     "line": 597,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "rtc_measure",
+     "line": 613,
+     "params": "int request_id, int reply_worker, int face, int px, local_ref s, int len",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/ui/surface_client.em",
+   "lines": 162,
+   "functions": [
+    {
+     "name": "sfc_rgba",
+     "line": 52,
+     "params": "int r, int g, int b, int a",
+     "returns": "int"
+    },
+    {
+     "name": "sfc_trigger",
+     "line": 64,
+     "params": "local_ref trigger, int atlas_idx, int atlas_gen, int child_id, int origin_x, int origin_y, int view_w, int view_h, int atlas_w, int atlas_h, int cell_x, int cell_y, int generation",
+     "returns": "int"
+    },
+    {
+     "name": "sfc_pipeline_fill",
+     "line": 84,
+     "params": "local_ref t, int my_i, int my_g",
+     "returns": "int"
+    },
+    {
+     "name": "sfc_publish",
+     "line": 121,
+     "params": "local_ref t, int pipeline_worker",
+     "returns": "int"
+    },
+    {
+     "name": "sfc_shaped_update",
+     "line": 141,
+     "params": "int x, int y, int width, int height, int child_id, int child_x, int child_y, int cell_x, int cell_y, int remove_child_id",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/ui/ui_icon_paint.em",
+   "lines": 551,
+   "functions": [
+    {
+     "name": "ui_icon_draw_folder",
+     "line": 44,
+     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b",
+     "returns": "int"
+    },
+    {
+     "name": "ui_icon_draw_file",
+     "line": 56,
+     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b, int bg_r, int bg_g, int bg_b",
+     "returns": "int"
+    },
+    {
+     "name": "ui_icon_draw_triangle_left",
+     "line": 87,
+     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b",
+     "returns": "int"
+    },
+    {
+     "name": "ui_icon_draw_triangle_right",
+     "line": 103,
+     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b",
+     "returns": "int"
+    },
+    {
+     "name": "ui_icon_draw_triangle_up",
+     "line": 119,
+     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b",
+     "returns": "int"
+    },
+    {
+     "name": "ui_icon_draw_refresh",
+     "line": 146,
+     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b, int bg_r, int bg_g, int bg_b",
+     "returns": "int"
+    },
+    {
+     "name": "ui_icon_draw_new_folder",
+     "line": 161,
+     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b",
+     "returns": "int"
+    },
+    {
+     "name": "ui_icon_draw_delete",
+     "line": 178,
+     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b",
+     "returns": "int"
+    },
+    {
+     "name": "ui_icon_draw_view_list",
+     "line": 215,
+     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b",
+     "returns": "int"
+    },
+    {
+     "name": "ui_icon_draw_view_grid",
+     "line": 232,
+     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b",
+     "returns": "int"
+    },
+    {
+     "name": "ui_icon_draw_close",
+     "line": 245,
+     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b",
+     "returns": "int"
+    },
+    {
+     "name": "ui_icon_draw_save",
+     "line": 267,
+     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b, int bg_r, int bg_g, int bg_b",
+     "returns": "int"
+    },
+    {
+     "name": "ui_icon_draw_new_file",
+     "line": 280,
+     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b, int bg_r, int bg_g, int bg_b",
+     "returns": "int"
+    },
+    {
+     "name": "ui_icon_draw_search",
+     "line": 297,
+     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b, int bg_r, int bg_g, int bg_b",
+     "returns": "int"
+    },
+    {
+     "name": "ui_icon_draw_branch",
+     "line": 326,
+     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b",
+     "returns": "int"
+    },
+    {
+     "name": "ui_icon_draw_auto",
+     "line": 342,
+     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b, int bg_r, int bg_g, int bg_b",
+     "returns": "int"
+    },
+    {
+     "name": "ui_icon_draw_key",
+     "line": 354,
+     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b, int bg_r, int bg_g, int bg_b",
+     "returns": "int"
+    },
+    {
+     "name": "ui_icon_draw_glyph",
+     "line": 383,
+     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int cx, int cy, int size, int cp, int flags, int r, int g, int b",
+     "returns": "int"
+    },
+    {
+     "name": "ui_icon_draw_align",
+     "line": 412,
+     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int align, int r, int g, int b",
+     "returns": "int"
+    },
+    {
+     "name": "ui_icon_draw_open",
+     "line": 433,
+     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b, int bg_r, int bg_g, int bg_b",
+     "returns": "int"
+    },
+    {
+     "name": "ui_icon_draw_power",
+     "line": 454,
+     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b, int bg_r, int bg_g, int bg_b",
+     "returns": "int"
+    },
+    {
+     "name": "ui_icon_draw_settings",
+     "line": 469,
+     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b, int bg_r, int bg_g, int bg_b",
+     "returns": "int"
+    },
+    {
+     "name": "ui_icon_paint",
+     "line": 511,
+     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int cx, int cy, int size_in, int icon_id, int r, int g, int b, int bg_r, int bg_g, int bg_b",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/ui/ui_icons.em",
+   "lines": 23,
+   "functions": []
+  },
+  {
+   "file": "elara-os/epa/lib/ui/ui_runtime.em",
+   "lines": 766,
+   "functions": [
+    {
+     "name": "ui_handle_event",
+     "line": 60,
+     "params": "int ui_idx, int ui_gen, int event_type",
+     "returns": "int"
+    },
+    {
+     "name": "ui_wire_state",
+     "line": 149,
+     "params": "int ui_idx, int ui_gen, int index",
+     "returns": "int"
+    },
+    {
+     "name": "ui_extended_flags",
+     "line": 177,
+     "params": "int ui_idx, int ui_gen, int index, int kind",
+     "returns": "int"
+    },
+    {
+     "name": "ui_send_text_cut",
+     "line": 215,
+     "params": "int ui_idx, int ui_gen, int index, int first, int len, int text_len",
+     "returns": "int"
+    },
+    {
+     "name": "ui_send_title_cut",
+     "line": 236,
+     "params": "int ui_idx, int ui_gen, int len, int title_len",
+     "returns": "int"
+    },
+    {
+     "name": "ui_send_text_word",
+     "line": 256,
+     "params": "int ui_idx, int ui_gen, int index, int first, int len, int at",
+     "returns": "int"
+    },
+    {
+     "name": "ui_send_icon_value",
+     "line": 280,
+     "params": "int ui_idx, int ui_gen, int index, local_ref node",
+     "returns": "int"
+    },
+    {
+     "name": "ui_send_node",
+     "line": 322,
+     "params": "int ui_idx, int ui_gen, int index, int frame_id",
+     "returns": "int"
+    },
+    {
+     "name": "ui_window_menu_root",
+     "line": 428,
+     "params": "int ui_idx, int ui_gen, int index",
+     "returns": "int"
+    },
+    {
+     "name": "ui_window_menu_menu",
+     "line": 441,
+     "params": "int ui_idx, int ui_gen, int index",
+     "returns": "int"
+    },
+    {
+     "name": "ui_window_menu_submenu",
+     "line": 455,
+     "params": "int ui_idx, int ui_gen, int index",
+     "returns": "int"
+    },
+    {
+     "name": "ui_window_menu_item",
+     "line": 461,
+     "params": "int ui_idx, int ui_gen, int index",
+     "returns": "int"
+    },
+    {
+     "name": "ui_send_window_menu_item",
+     "line": 482,
+     "params": "int ui_idx, int ui_gen, int frame_id, int index, int parent_wid, int order",
+     "returns": "int"
+    },
+    {
+     "name": "ui_window_menu_count",
+     "line": 540,
+     "params": "int ui_idx, int ui_gen",
+     "returns": "int"
+    },
+    {
+     "name": "ui_send_window_menu",
+     "line": 558,
+     "params": "int ui_idx, int ui_gen, int frame_id",
+     "returns": "int"
+    },
+    {
+     "name": "ui_send_title",
+     "line": 604,
+     "params": "int ui_idx, int ui_gen, int frame_id",
+     "returns": "int"
+    },
+    {
+     "name": "ui_paint",
+     "line": 646,
+     "params": "int ui_idx, int ui_gen",
+     "returns": "int"
+    },
+    {
+     "name": "ui_paint_if_dirty",
+     "line": 701,
+     "params": "int ui_idx, int ui_gen",
+     "returns": "int"
+    },
+    {
+     "name": "ui_close_window",
+     "line": 724,
+     "params": "int ui_idx, int ui_gen",
+     "returns": "int"
+    },
+    {
+     "name": "ui_register_app",
+     "line": 747,
+     "params": "int app_id, int surface_id, int worker_ordinal, int window_x, int window_y, int width, int height, int route_flags",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/ui/ui_textarea.em",
+   "lines": 947,
+   "functions": [
+    {
+     "name": "ui_ta_is",
+     "line": 64,
+     "params": "int ui_idx, int ui_gen, int ta_index",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_len",
+     "line": 71,
+     "params": "int ui_idx, int ui_gen, int ta_index",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_byte_at",
+     "line": 75,
+     "params": "int ui_idx, int ui_gen, int ta_index, int ta_pos",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_store_at",
+     "line": 79,
+     "params": "int ui_idx, int ui_gen, int ta_index, int ta_pos, int ta_byte",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_advance",
+     "line": 84,
+     "params": "int ui_idx, int ui_gen, int ta_index",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_cols",
+     "line": 91,
+     "params": "int ui_idx, int ui_gen, int ta_index",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_visible_rows",
+     "line": 98,
+     "params": "int ui_idx, int ui_gen, int ta_index",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_wraps",
+     "line": 105,
+     "params": "int ui_idx, int ui_gen, int ta_index",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_decode",
+     "line": 111,
+     "params": "int ui_idx, int ui_gen, int ta_index, int ta_pos",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_step",
+     "line": 116,
+     "params": "int ta_packed",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_prev",
+     "line": 123,
+     "params": "int ui_idx, int ui_gen, int ta_index, int ta_pos",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_zero_width_at",
+     "line": 134,
+     "params": "int ui_idx, int ui_gen, int ta_index, int ta_pos",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_row",
+     "line": 157,
+     "params": "int ui_idx, int ui_gen, int ta_index, int ta_start",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_row_end",
+     "line": 193,
+     "params": "int ta_row",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_row_next",
+     "line": 197,
+     "params": "int ta_row",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_col_of",
+     "line": 202,
+     "params": "int ui_idx, int ui_gen, int ta_index, int ta_start, int ta_pos",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_row_index_of",
+     "line": 218,
+     "params": "int ui_idx, int ui_gen, int ta_index, int ta_pos",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_row_start",
+     "line": 233,
+     "params": "int ui_idx, int ui_gen, int ta_index, int ta_rowno",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_row_count",
+     "line": 247,
+     "params": "int ui_idx, int ui_gen, int ta_index",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_pos_at_col",
+     "line": 253,
+     "params": "int ui_idx, int ui_gen, int ta_index, int ta_start, int ta_goal",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_follow_caret",
+     "line": 283,
+     "params": "int ui_idx, int ui_gen, int ta_index",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_set_caret",
+     "line": 299,
+     "params": "int ui_idx, int ui_gen, int ta_index, int ta_pos, int ta_keep_goal",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_move_rows",
+     "line": 314,
+     "params": "int ui_idx, int ui_gen, int ta_index, int ta_delta",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_insert_cp",
+     "line": 340,
+     "params": "int ui_idx, int ui_gen, int ta_index, int ta_cp",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_remove",
+     "line": 363,
+     "params": "int ui_idx, int ui_gen, int ta_index, int ta_pos, int ta_n",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_key_cp",
+     "line": 382,
+     "params": "int ta_keyval",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_key",
+     "line": 402,
+     "params": "int ui_idx, int ui_gen, int ta_index, int ta_keyval",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_pointer",
+     "line": 478,
+     "params": "int ui_idx, int ui_gen, int ta_index, int ta_x, int ta_y",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_scroll_by",
+     "line": 492,
+     "params": "int ui_idx, int ui_gen, int ta_index, int ta_rows",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_node_wid",
+     "line": 508,
+     "params": "int ui_idx, int ui_gen, int ta_index, int ta_n",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_owner_of_node",
+     "line": 513,
+     "params": "int ui_idx, int ui_gen, int ta_wid",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_node_offset",
+     "line": 522,
+     "params": "int ui_idx, int ui_gen, int ta_index, int ta_wid, int ta_want_y",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_activate",
+     "line": 560,
+     "params": "int ui_idx, int ui_gen, int ta_index, int ta_x, int ta_y",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_activation",
+     "line": 570,
+     "params": "int ui_idx, int ui_gen, int ta_wid, int ta_x, int ta_y",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_at_point",
+     "line": 587,
+     "params": "int ui_idx, int ui_gen, int ta_x, int ta_y",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_wheel",
+     "line": 607,
+     "params": "int ui_idx, int ui_gen, int ta_x, int ta_y, int ta_dy",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_emit",
+     "line": 628,
+     "params": "int ui_idx, int ui_gen, int ta_index, int frame_id, int ta_n, int ta_kind, int ta_x, int ta_y, int ta_w, int ta_h, int ta_style, local_ref ta_bytes, int ta_nbytes",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_zero16",
+     "line": 658,
+     "params": "local_ref ta_bytes",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_send_row",
+     "line": 679,
+     "params": "int ui_idx, int ui_gen, int ta_index, int frame_id, int ta_vrow, int ta_start, int ta_end",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_send_nodes",
+     "line": 744,
+     "params": "int ui_idx, int ui_gen, int ta_index, int frame_id",
+     "returns": "int"
+    },
+    {
+     "name": "ui_textarea_init",
+     "line": 814,
+     "params": "int ui_idx, int ui_gen, int ta_index, int ta_store, int ta_cap",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_cut",
+     "line": 832,
+     "params": "int ui_idx, int ui_gen, int ta_index, int ta_n, int ta_full",
+     "returns": "int"
+    },
+    {
+     "name": "ui_ta_finish_set",
+     "line": 848,
+     "params": "int ui_idx, int ui_gen, int ta_index, int ta_n, int ta_full",
+     "returns": "int"
+    },
+    {
+     "name": "ui_textarea_windex_set",
+     "line": 867,
+     "params": "int ui_idx, int ui_gen, int ta_index, local_ref ta_text, int ta_text_len",
+     "returns": "int"
+    },
+    {
+     "name": "ui_textarea_set",
+     "line": 881,
+     "params": "int ui_idx, int ui_gen, int wid, local_ref ta_text, int ta_text_len",
+     "returns": "int"
+    },
+    {
+     "name": "ui_textarea_set_ghs",
+     "line": 886,
+     "params": "int ui_idx, int ui_gen, int wid, int ta_src_idx, int ta_src_gen, int ta_src_off, int ta_src_len",
+     "returns": "int"
+    },
+    {
+     "name": "ui_textarea_len",
+     "line": 901,
+     "params": "int ui_idx, int ui_gen, int wid",
+     "returns": "int"
+    },
+    {
+     "name": "ui_textarea_byte",
+     "line": 908,
+     "params": "int ui_idx, int ui_gen, int wid, int ta_k",
+     "returns": "int"
+    },
+    {
+     "name": "ui_textarea_copy_to_ghs",
+     "line": 917,
+     "params": "int ui_idx, int ui_gen, int wid, int ta_dst_idx, int ta_dst_gen, int ta_dst_off, int ta_dst_cap",
+     "returns": "int"
+    },
+    {
+     "name": "ui_textarea_clear",
+     "line": 932,
+     "params": "int ui_idx, int ui_gen, int wid",
+     "returns": "int"
+    },
+    {
+     "name": "ui_textarea_capacity",
+     "line": 940,
+     "params": "int ui_idx, int ui_gen, int wid",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/ui/ui_tool.em",
+   "lines": 74,
+   "functions": [
+    {
+     "name": "ui_tool_pack",
+     "line": 40,
+     "params": "local_ref out, int icon_id, int label_len, int ic0, int ic1, int ic2, int ic3, int ic4, int ic5, int ic6, int ic7",
+     "returns": "int"
+    },
+    {
+     "name": "ui_tool_flags",
+     "line": 71,
+     "params": "",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/ui/view3d_client.em",
+   "lines": 79,
+   "functions": [
+    {
+     "name": "view3d_publish",
+     "line": 33,
+     "params": "int kind, int slot, local_ref record, int bytes",
+     "returns": "int"
+    }
+   ]
+  }
+ ]
+}

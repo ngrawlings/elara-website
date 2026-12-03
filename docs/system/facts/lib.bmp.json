@@ -1,0 +1,78 @@
+{
+ "library": "lib/bmp",
+ "entry": "elara-os/epa/lib/bmp",
+ "functionCount": 10,
+ "files": [
+  {
+   "file": "elara-os/epa/lib/bmp/bmp_decode.em",
+   "lines": 401,
+   "functions": [
+    {
+     "name": "bmpd_u8",
+     "line": 52,
+     "params": "int i, int g, int off",
+     "returns": "int"
+    },
+    {
+     "name": "bmpd_u16",
+     "line": 56,
+     "params": "int i, int g, int off",
+     "returns": "int"
+    },
+    {
+     "name": "bmpd_u32",
+     "line": 60,
+     "params": "int i, int g, int off",
+     "returns": "int"
+    },
+    {
+     "name": "bmpd_mask_info",
+     "line": 65,
+     "params": "int mask, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "bmpd_channel",
+     "line": 86,
+     "params": "int v, int shift, int bits",
+     "returns": "int"
+    },
+    {
+     "name": "bmpd_put",
+     "line": 111,
+     "params": "int oi, int og, int o, int r, int g, int b, int a",
+     "returns": "int"
+    },
+    {
+     "name": "bmpd_put_pal",
+     "line": 120,
+     "params": "int si, int sg, int pal_off, int es, int npal, int k, int oi, int og, int o",
+     "returns": "int"
+    },
+    {
+     "name": "bmpd_out_row",
+     "line": 127,
+     "params": "int fy, int h, int top_down",
+     "returns": "int"
+    },
+    {
+     "name": "bmpd_rle",
+     "line": 151,
+     "params": "int si, int sg, int off, int size, int bpp, int w, int h, int top_down, int pal_off, int es, int npal, int oi, int og",
+     "returns": "int"
+    },
+    {
+     "name": "bmpd_decode",
+     "line": 231,
+     "params": "int si, int sg, int slen, int max_pixels, local_ref result",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/bmp/bmp_protocol.em",
+   "lines": 181,
+   "functions": []
+  }
+ ]
+}

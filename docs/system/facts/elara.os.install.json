@@ -1,0 +1,505 @@
+{
+ "kernel": "elara.os.install",
+ "entry": "elara-os/epa/registry/install/install_authority.e",
+ "kernelAt": "elara-os/epa/registry/install/install_authority.e:27",
+ "images": [
+  "firmware",
+  "kernel"
+ ],
+ "files": 2,
+ "lines": 506,
+ "builtFrom": [
+  "std/common"
+ ],
+ "workers": [
+  {
+   "name": "install_fs_ingress",
+   "id": 1,
+   "accepts": [
+    "FileIoOpenRequest",
+    "FileIoCreateRequest",
+    "FileIoUnlinkRequest",
+    "FileIoRmdirRequest",
+    "FileIoRenameRequest",
+    "FileIoMetadataChangeRequest"
+   ],
+   "at": "elara-os/epa/registry/install/install_authority.e:243",
+   "mailbox": 256
+  },
+  {
+   "name": "install_verify_ingress",
+   "id": 2,
+   "accepts": [
+    "ProcessQueryResult"
+   ],
+   "at": "elara-os/epa/registry/install/install_authority.e:309",
+   "mailbox": 64
+  }
+ ],
+ "types": {
+  "FileIoCreateRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "session_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "parent_path_hash",
+     "type": "int"
+    },
+    {
+     "name": "new_path_hash",
+     "type": "int"
+    },
+    {
+     "name": "mode",
+     "type": "int",
+     "min": 0,
+     "max": 131071
+    },
+    {
+     "name": "name_len",
+     "type": "int",
+     "min": 0,
+     "max": 64
+    },
+    {
+     "name": "name",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:1690"
+  },
+  "FileIoMetadataChangeRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int"
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "session_id",
+     "type": "int"
+    },
+    {
+     "name": "mount_id",
+     "type": "int"
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "change_mask",
+     "type": "int"
+    },
+    {
+     "name": "mode",
+     "type": "int"
+    },
+    {
+     "name": "uid",
+     "type": "int"
+    },
+    {
+     "name": "gid",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:1780"
+  },
+  "FileIoOpenRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "session_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "offset",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "path_len",
+     "type": "int",
+     "min": 0,
+     "max": 120
+    },
+    {
+     "name": "path",
+     "type": "byte[120]"
+    },
+    {
+     "name": "credential_valid",
+     "type": "int",
+     "min": 0,
+     "max": 2
+    },
+    {
+     "name": "credential_uid",
+     "type": "int",
+     "min": -2,
+     "max": 2147483647
+    },
+    {
+     "name": "credential_group_member",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:137"
+  },
+  "FileIoRenameRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "session_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "parent_path_hash",
+     "type": "int"
+    },
+    {
+     "name": "new_parent_path_hash",
+     "type": "int"
+    },
+    {
+     "name": "old_path_hash",
+     "type": "int"
+    },
+    {
+     "name": "new_path_hash",
+     "type": "int"
+    },
+    {
+     "name": "old_name_len",
+     "type": "int",
+     "min": 0,
+     "max": 64
+    },
+    {
+     "name": "old_name",
+     "type": "byte[64]"
+    },
+    {
+     "name": "new_name_len",
+     "type": "int",
+     "min": 0,
+     "max": 64
+    },
+    {
+     "name": "new_name",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:2020"
+  },
+  "FileIoRmdirRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "session_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "parent_path_hash",
+     "type": "int"
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "name_len",
+     "type": "int",
+     "min": 0,
+     "max": 64
+    },
+    {
+     "name": "name",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:1862"
+  },
+  "FileIoUnlinkRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "session_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "parent_path_hash",
+     "type": "int"
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "name_len",
+     "type": "int",
+     "min": 0,
+     "max": 64
+    },
+    {
+     "name": "name",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:1602"
+  },
+  "ProcessQueryResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 4
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -1,
+     "max": 0
+    },
+    {
+     "name": "count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "owner_uid",
+     "type": "int",
+     "min": -2,
+     "max": 2147483647
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "path_len",
+     "type": "int",
+     "min": 0,
+     "max": 120
+    },
+    {
+     "name": "path",
+     "type": "byte[120]"
+    }
+   ],
+   "at": "elara-os/epa/registry/process/process_protocol.em:887"
+  }
+ },
+ "acl": [
+  {
+   "from": "elara.bin.eos",
+   "worker": "install_fs_ingress"
+  },
+  {
+   "from": "elara.os.process",
+   "worker": "install_verify_ingress"
+  }
+ ],
+ "gsm": [
+  {
+   "key": "elara.os.install.verified",
+   "who": "*.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.install.parked",
+   "who": "*.*",
+   "mode": "rw"
+  }
+ ],
+ "gsmReads": [
+  "elara.os.install.parked",
+  "elara.os.install.verified",
+  "elara.os.io_chipset.timer.wall_clock"
+ ],
+ "sends": {
+  "elara.os.filesystem": [
+   {
+    "worker": "file_io_create_ingress",
+    "type": "FileIoCreateRequest",
+    "at": [
+     "elara-os/epa/registry/install/install_authority.e:202"
+    ]
+   },
+   {
+    "worker": "file_io_metadata_change_ingress",
+    "type": "FileIoMetadataChangeRequest",
+    "at": [
+     "elara-os/epa/registry/install/install_authority.e:226"
+    ]
+   },
+   {
+    "worker": "file_io_open_ingress",
+    "type": "FileIoOpenRequest",
+    "at": [
+     "elara-os/epa/registry/install/install_authority.e:196"
+    ]
+   },
+   {
+    "worker": "file_io_rename_ingress",
+    "type": "FileIoRenameRequest",
+    "at": [
+     "elara-os/epa/registry/install/install_authority.e:220"
+    ]
+   },
+   {
+    "worker": "file_io_rmdir_ingress",
+    "type": "FileIoRmdirRequest",
+    "at": [
+     "elara-os/epa/registry/install/install_authority.e:214"
+    ]
+   },
+   {
+    "worker": "file_io_unlink_ingress",
+    "type": "FileIoUnlinkRequest",
+    "at": [
+     "elara-os/epa/registry/install/install_authority.e:208"
+    ]
+   }
+  ],
+  "elara.os.process": [
+   {
+    "worker": "process_authority_ingress",
+    "workerId": 2,
+    "type": "ProcessQueryRequest",
+    "at": [
+     "elara-os/epa/registry/install/install_authority.e:291"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 0,
+ "replies": []
+}

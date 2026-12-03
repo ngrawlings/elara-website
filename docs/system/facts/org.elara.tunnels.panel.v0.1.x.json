@@ -1,0 +1,506 @@
+{
+ "kernel": "org.elara.tunnels.panel.v0.1.x",
+ "entry": "standalone-apps/elara-tunnels/panel/entry.e",
+ "kernelAt": "standalone-apps/elara-tunnels/panel/entry.e:794",
+ "images": [],
+ "files": 1,
+ "lines": 926,
+ "builtFrom": [
+  "lib/crypto",
+  "lib/net",
+  "lib/ssh",
+  "std/common"
+ ],
+ "workers": [
+  {
+   "name": "tunnels_panel_ingress",
+   "id": 1,
+   "accepts": [
+    "ControlPanelPluginAttach",
+    "ControlPanelPluginAction",
+    "TunnelsControlResult"
+   ],
+   "at": "standalone-apps/elara-tunnels/panel/entry.e:823"
+  },
+  {
+   "name": "default_fault_handler",
+   "id": 2,
+   "accepts": [
+    "EpaFaultEvent"
+   ],
+   "at": "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:246",
+   "mailbox": 512
+  }
+ ],
+ "types": {
+  "ControlPanelPluginAction": {
+   "fields": [
+    {
+     "name": "protocol_magic",
+     "type": "int"
+    },
+    {
+     "name": "plugin_slot",
+     "type": "int"
+    },
+    {
+     "name": "action_id",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/control_panel/control_panel_plugin_protocol.em:101"
+  },
+  "ControlPanelPluginAttach": {
+   "fields": [
+    {
+     "name": "protocol_magic",
+     "type": "int"
+    },
+    {
+     "name": "parent_pid",
+     "type": "int"
+    },
+    {
+     "name": "parent_worker",
+     "type": "int"
+    },
+    {
+     "name": "plugin_slot",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/control_panel/control_panel_plugin_protocol.em:59"
+  },
+  "ControlPanelPluginCommit": {
+   "fields": [
+    {
+     "name": "protocol_magic",
+     "type": "int"
+    },
+    {
+     "name": "plugin_slot",
+     "type": "int"
+    },
+    {
+     "name": "revision",
+     "type": "int"
+    },
+    {
+     "name": "row_count",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/control_panel/control_panel_plugin_protocol.em:342"
+  },
+  "ControlPanelPluginRow": {
+   "fields": [
+    {
+     "name": "protocol_magic",
+     "type": "int"
+    },
+    {
+     "name": "plugin_slot",
+     "type": "int"
+    },
+    {
+     "name": "revision",
+     "type": "int"
+    },
+    {
+     "name": "row_index",
+     "type": "int"
+    },
+    {
+     "name": "kind",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "label_len",
+     "type": "int"
+    },
+    {
+     "name": "label_w0",
+     "type": "int"
+    },
+    {
+     "name": "label_w1",
+     "type": "int"
+    },
+    {
+     "name": "label_w2",
+     "type": "int"
+    },
+    {
+     "name": "label_w3",
+     "type": "int"
+    },
+    {
+     "name": "label_w4",
+     "type": "int"
+    },
+    {
+     "name": "label_w5",
+     "type": "int"
+    },
+    {
+     "name": "label_w6",
+     "type": "int"
+    },
+    {
+     "name": "label_w7",
+     "type": "int"
+    },
+    {
+     "name": "value_len",
+     "type": "int"
+    },
+    {
+     "name": "value_w0",
+     "type": "int"
+    },
+    {
+     "name": "value_w1",
+     "type": "int"
+    },
+    {
+     "name": "value_w2",
+     "type": "int"
+    },
+    {
+     "name": "value_w3",
+     "type": "int"
+    },
+    {
+     "name": "value_w4",
+     "type": "int"
+    },
+    {
+     "name": "value_w5",
+     "type": "int"
+    },
+    {
+     "name": "value_w6",
+     "type": "int"
+    },
+    {
+     "name": "value_w7",
+     "type": "int"
+    },
+    {
+     "name": "button1_len",
+     "type": "int"
+    },
+    {
+     "name": "button1_w0",
+     "type": "int"
+    },
+    {
+     "name": "button1_w1",
+     "type": "int"
+    },
+    {
+     "name": "button1_w2",
+     "type": "int"
+    },
+    {
+     "name": "button1_w3",
+     "type": "int"
+    },
+    {
+     "name": "button1_action",
+     "type": "int"
+    },
+    {
+     "name": "button2_len",
+     "type": "int"
+    },
+    {
+     "name": "button2_w0",
+     "type": "int"
+    },
+    {
+     "name": "button2_w1",
+     "type": "int"
+    },
+    {
+     "name": "button2_w2",
+     "type": "int"
+    },
+    {
+     "name": "button2_w3",
+     "type": "int"
+    },
+    {
+     "name": "button2_action",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/control_panel/control_panel_plugin_protocol.em:146"
+  },
+  "EpaFaultEvent": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 1162235973,
+     "max": 1162235973
+    },
+    {
+     "name": "version",
+     "type": "int",
+     "min": 2,
+     "max": 2
+    },
+    {
+     "name": "code",
+     "type": "int"
+    },
+    {
+     "name": "policy",
+     "type": "int",
+     "min": 1,
+     "max": 3
+    },
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "source_owner_uid",
+     "type": "int",
+     "min": -2,
+     "max": 2147483647
+    },
+    {
+     "name": "source_kernel_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "source_kernel_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "source_worker_id",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "block_type",
+     "type": "int"
+    },
+    {
+     "name": "block_id",
+     "type": "int"
+    },
+    {
+     "name": "rel_pc",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "descriptor_off",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "descriptor_len",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "message_len",
+     "type": "int",
+     "min": 0,
+     "max": 64
+    },
+    {
+     "name": "soft_recovered",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "fault_seq",
+     "type": "int"
+    },
+    {
+     "name": "message",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "elara-os/epa/common/fault_protocol.em:291"
+  },
+  "TunnelsControlRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "reply_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "command",
+     "type": "int",
+     "min": 1,
+     "max": 8
+    },
+    {
+     "name": "tunnel_index",
+     "type": "int",
+     "min": 0,
+     "max": 15
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "standalone-apps/elara-tunnels/protocol/tunnels_protocol.em:564"
+  },
+  "TunnelsControlResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 5
+    },
+    {
+     "name": "tunnel_index",
+     "type": "int",
+     "min": 0,
+     "max": 15
+    },
+    {
+     "name": "detail",
+     "type": "int"
+    }
+   ],
+   "at": "standalone-apps/elara-tunnels/protocol/tunnels_protocol.em:634"
+  }
+ },
+ "acl": [
+  {
+   "from": "elara.os.entry",
+   "worker": "default_fault_handler"
+  },
+  {
+   "from": "*",
+   "worker": "tunnels_panel_ingress"
+  }
+ ],
+ "gsm": [],
+ "gsmReads": [
+  "elara.os.exlog.config",
+  "org.elara.tor.onion.0",
+  "org.elara.tor.onion.1",
+  "org.elara.tor.status",
+  "org.elara.tunnels.status",
+  "org.elara.tunnels.t0",
+  "org.elara.tunnels.t1",
+  "org.elara.tunnels.t10",
+  "org.elara.tunnels.t11",
+  "org.elara.tunnels.t12",
+  "org.elara.tunnels.t13",
+  "org.elara.tunnels.t14",
+  "org.elara.tunnels.t15",
+  "org.elara.tunnels.t2",
+  "org.elara.tunnels.t3",
+  "org.elara.tunnels.t4",
+  "org.elara.tunnels.t5",
+  "org.elara.tunnels.t6",
+  "org.elara.tunnels.t7",
+  "org.elara.tunnels.t8",
+  "org.elara.tunnels.t9"
+ ],
+ "sends": {
+  "elara.os.entry": [
+   {
+    "worker": "fault_handler_decision_ingress",
+    "type": "FaultHandlerDecision",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:140",
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:155"
+    ]
+   },
+   {
+    "worker": "fault_handler_registration_ingress",
+    "type": "FaultHandlerRegistration",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:50"
+    ]
+   }
+  ],
+  "elara.os.system_logger": [
+   {
+    "worker": "system_log_append_ingress",
+    "workerId": 1,
+    "type": "SystemLogAppendRequest",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/exlog.em:411"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 3,
+ "replies": [
+  {
+   "type": "ControlPanelPluginCommit",
+   "at": [
+    "standalone-apps/elara-tunnels/panel/entry.e:304"
+   ]
+  },
+  {
+   "type": "ControlPanelPluginRow",
+   "at": [
+    "standalone-apps/elara-tunnels/panel/entry.e:293"
+   ]
+  },
+  {
+   "type": "TunnelsControlRequest",
+   "at": [
+    "standalone-apps/elara-tunnels/panel/entry.e:770"
+   ]
+  }
+ ]
+}

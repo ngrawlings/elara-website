@@ -1,0 +1,811 @@
+{
+ "library": "lib/xml",
+ "entry": "elara-os/epa/lib/xml",
+ "functionCount": 130,
+ "files": [
+  {
+   "file": "elara-os/epa/lib/xml/xml_html_rules.em",
+   "lines": 432,
+   "functions": [
+    {
+     "name": "xml_html_tag_class",
+     "line": 51,
+     "params": "int h",
+     "returns": "int"
+    },
+    {
+     "name": "xml_html_entity_codepoint",
+     "line": 142,
+     "params": "int h",
+     "returns": "int"
+    },
+    {
+     "name": "xml_html_numeric_codepoint",
+     "line": 399,
+     "params": "int v",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/xml/xml_parser.em",
+   "lines": 1835,
+   "functions": [
+    {
+     "name": "xml_nodes_bytes",
+     "line": 292,
+     "params": "int node_cap",
+     "returns": "int"
+    },
+    {
+     "name": "xml_attrs_bytes",
+     "line": 296,
+     "params": "int attr_cap",
+     "returns": "int"
+    },
+    {
+     "name": "xml_stack_bytes",
+     "line": 300,
+     "params": "int stack_cap",
+     "returns": "int"
+    },
+    {
+     "name": "xml_context_bind",
+     "line": 304,
+     "params": "local_ref ctx, int nodes_idx, int nodes_gen, int nodes_cap, int strings_idx, int strings_gen, int strings_cap, int attrs_idx, int attrs_gen, int attrs_cap, int stack_idx, int stack_gen, int stack_cap",
+     "returns": "int"
+    },
+    {
+     "name": "xml_context_set_html_mode",
+     "line": 342,
+     "params": "local_ref ctx, int on",
+     "returns": "int"
+    },
+    {
+     "name": "xml_context_clear",
+     "line": 347,
+     "params": "local_ref ctx",
+     "returns": "int"
+    },
+    {
+     "name": "xml_context_set_error",
+     "line": 357,
+     "params": "local_ref ctx",
+     "returns": "int"
+    },
+    {
+     "name": "xml_node_offset",
+     "line": 362,
+     "params": "int node, int field_offset",
+     "returns": "int"
+    },
+    {
+     "name": "xml_attr_offset",
+     "line": 366,
+     "params": "int attr, int field_offset",
+     "returns": "int"
+    },
+    {
+     "name": "xml_context_node_count",
+     "line": 370,
+     "params": "local_ref ctx",
+     "returns": "int"
+    },
+    {
+     "name": "xml_context_attr_count",
+     "line": 374,
+     "params": "local_ref ctx",
+     "returns": "int"
+    },
+    {
+     "name": "xml_context_root_node",
+     "line": 378,
+     "params": "local_ref ctx",
+     "returns": "int"
+    },
+    {
+     "name": "xml_context_error",
+     "line": 382,
+     "params": "local_ref ctx",
+     "returns": "int"
+    },
+    {
+     "name": "xml_lower",
+     "line": 397,
+     "params": "int ch",
+     "returns": "int"
+    },
+    {
+     "name": "xml_is_space",
+     "line": 406,
+     "params": "int ch",
+     "returns": "int"
+    },
+    {
+     "name": "xml_is_name_break",
+     "line": 414,
+     "params": "int ch",
+     "returns": "int"
+    },
+    {
+     "name": "xml_skip_spaces",
+     "line": 423,
+     "params": "int src_idx, int src_gen, int pos, int limit",
+     "returns": "int"
+    },
+    {
+     "name": "xml_hash_step",
+     "line": 441,
+     "params": "int h, int ch",
+     "returns": "int"
+    },
+    {
+     "name": "xml_name_hash",
+     "line": 446,
+     "params": "local_ref text, int text_len",
+     "returns": "int"
+    },
+    {
+     "name": "xml_hash_ghs_span",
+     "line": 456,
+     "params": "int src_idx, int src_gen, int start, int end",
+     "returns": "int"
+    },
+    {
+     "name": "xml_ghs_ci_eq",
+     "line": 466,
+     "params": "int src_idx, int src_gen, int pos, int limit, local_ref lit, int lit_len",
+     "returns": "int"
+    },
+    {
+     "name": "xml_scan_name_end",
+     "line": 484,
+     "params": "int src_idx, int src_gen, int pos, int limit",
+     "returns": "int"
+    },
+    {
+     "name": "xml_tag_end",
+     "line": 512,
+     "params": "int src_idx, int src_gen, int pos, int limit",
+     "returns": "int"
+    },
+    {
+     "name": "xml_tag_is_self_closing",
+     "line": 533,
+     "params": "int src_idx, int src_gen, int tag_gt",
+     "returns": "int"
+    },
+    {
+     "name": "xml_open_tag_matches",
+     "line": 567,
+     "params": "int src_idx, int src_gen, int pos, int limit, local_ref tag, int tag_len",
+     "returns": "int"
+    },
+    {
+     "name": "xml_close_tag_matches",
+     "line": 591,
+     "params": "int src_idx, int src_gen, int pos, int limit, local_ref tag, int tag_len",
+     "returns": "int"
+    },
+    {
+     "name": "xml_find_open_tag_content_start",
+     "line": 609,
+     "params": "int src_idx, int src_gen, int start, int limit, local_ref tag, int tag_len",
+     "returns": "int"
+    },
+    {
+     "name": "xml_find_close_tag_start",
+     "line": 625,
+     "params": "int src_idx, int src_gen, int start, int limit, local_ref tag, int tag_len",
+     "returns": "int"
+    },
+    {
+     "name": "xml_http_body_offset",
+     "line": 636,
+     "params": "int src_idx, int src_gen, int src_len",
+     "returns": "int"
+    },
+    {
+     "name": "xml_entity_scan",
+     "line": 671,
+     "params": "int src_idx, int src_gen, int pos, int limit, local_ref out_result",
+     "returns": "int"
+    },
+    {
+     "name": "xml_store_name_span",
+     "line": 763,
+     "params": "local_ref ctx, int src_idx, int src_gen, int start, int end",
+     "returns": "int"
+    },
+    {
+     "name": "xml_store_utf8",
+     "line": 790,
+     "params": "int idx, int gen, int out, int cp",
+     "returns": "int"
+    },
+    {
+     "name": "xml_store_decoded_span",
+     "line": 813,
+     "params": "local_ref ctx, int src_idx, int src_gen, int start, int end",
+     "returns": "int"
+    },
+    {
+     "name": "xml_text_has_non_space",
+     "line": 858,
+     "params": "int src_idx, int src_gen, int start, int end",
+     "returns": "int"
+    },
+    {
+     "name": "xml_node_read",
+     "line": 881,
+     "params": "local_ref ctx, int node, int field_offset",
+     "returns": "int"
+    },
+    {
+     "name": "xml_attr_read",
+     "line": 890,
+     "params": "local_ref ctx, int attr, int field_offset",
+     "returns": "int"
+    },
+    {
+     "name": "xml_node_kind",
+     "line": 899,
+     "params": "local_ref ctx, int node",
+     "returns": "int"
+    },
+    {
+     "name": "xml_node_name_hash",
+     "line": 903,
+     "params": "local_ref ctx, int node",
+     "returns": "int"
+    },
+    {
+     "name": "xml_node_parent",
+     "line": 907,
+     "params": "local_ref ctx, int node",
+     "returns": "int"
+    },
+    {
+     "name": "xml_node_first_child",
+     "line": 911,
+     "params": "local_ref ctx, int node",
+     "returns": "int"
+    },
+    {
+     "name": "xml_node_next_sibling",
+     "line": 915,
+     "params": "local_ref ctx, int node",
+     "returns": "int"
+    },
+    {
+     "name": "xml_node_text_offset",
+     "line": 919,
+     "params": "local_ref ctx, int node",
+     "returns": "int"
+    },
+    {
+     "name": "xml_node_text_len",
+     "line": 923,
+     "params": "local_ref ctx, int node",
+     "returns": "int"
+    },
+    {
+     "name": "xml_node_attr_first",
+     "line": 927,
+     "params": "local_ref ctx, int node",
+     "returns": "int"
+    },
+    {
+     "name": "xml_attr_next",
+     "line": 931,
+     "params": "local_ref ctx, int attr",
+     "returns": "int"
+    },
+    {
+     "name": "xml_attr_name_hash",
+     "line": 935,
+     "params": "local_ref ctx, int attr",
+     "returns": "int"
+    },
+    {
+     "name": "xml_attr_value_offset",
+     "line": 939,
+     "params": "local_ref ctx, int attr",
+     "returns": "int"
+    },
+    {
+     "name": "xml_attr_value_len",
+     "line": 943,
+     "params": "local_ref ctx, int attr",
+     "returns": "int"
+    },
+    {
+     "name": "xml_node_attr_find",
+     "line": 958,
+     "params": "local_ref ctx, int node, local_ref name, int name_len",
+     "returns": "int"
+    },
+    {
+     "name": "xml_attr_value_hash",
+     "line": 970,
+     "params": "local_ref ctx, int attr",
+     "returns": "int"
+    },
+    {
+     "name": "xml_attr_value_token_hash",
+     "line": 986,
+     "params": "local_ref ctx, int attr, int token_index",
+     "returns": "int"
+    },
+    {
+     "name": "xml_append_node",
+     "line": 1040,
+     "params": "local_ref ctx, int kind, int parent, int name_hash, int name_offset, int name_len, int text_offset, int text_len, int flags, int source_start, int source_end",
+     "returns": "int"
+    },
+    {
+     "name": "xml_append_attr",
+     "line": 1099,
+     "params": "local_ref ctx, int owner_node, int name_hash, int name_offset, int name_len, int value_offset, int value_len",
+     "returns": "int"
+    },
+    {
+     "name": "xml_stack_push",
+     "line": 1154,
+     "params": "local_ref ctx, int node",
+     "returns": "int"
+    },
+    {
+     "name": "xml_stack_top",
+     "line": 1168,
+     "params": "local_ref ctx",
+     "returns": "int"
+    },
+    {
+     "name": "xml_stack_pop",
+     "line": 1178,
+     "params": "local_ref ctx",
+     "returns": "int"
+    },
+    {
+     "name": "xml_parse_attrs",
+     "line": 1198,
+     "params": "local_ref ctx, int src_idx, int src_gen, int element, int pos, int tag_gt",
+     "returns": "int"
+    },
+    {
+     "name": "xml_skip_comment",
+     "line": 1306,
+     "params": "int src_idx, int src_gen, int pos, int limit",
+     "returns": "int"
+    },
+    {
+     "name": "xml_store_raw_span",
+     "line": 1335,
+     "params": "local_ref ctx, int src_idx, int src_gen, int start, int end",
+     "returns": "int"
+    },
+    {
+     "name": "xml_stack_at",
+     "line": 1355,
+     "params": "local_ref ctx, int depth_index",
+     "returns": "int"
+    },
+    {
+     "name": "xml_html_is_special",
+     "line": 1360,
+     "params": "int h",
+     "returns": "int"
+    },
+    {
+     "name": "xml_html_find_open",
+     "line": 1369,
+     "params": "local_ref ctx, int h, int h2, int stop",
+     "returns": "int"
+    },
+    {
+     "name": "xml_stack_pop_to",
+     "line": 1386,
+     "params": "local_ref ctx, int depth_index",
+     "returns": "int"
+    },
+    {
+     "name": "xml_html_close_implied",
+     "line": 1393,
+     "params": "local_ref ctx, int h",
+     "returns": "int"
+    },
+    {
+     "name": "xml_html_reopen",
+     "line": 1432,
+     "params": "local_ref ctx, int original",
+     "returns": "int"
+    },
+    {
+     "name": "xml_html_end_tag",
+     "line": 1449,
+     "params": "local_ref ctx, int h",
+     "returns": "int"
+    },
+    {
+     "name": "xml_html_raw_text_end",
+     "line": 1494,
+     "params": "int src_idx, int src_gen, int pos, int limit, int name_start, int name_end",
+     "returns": "int"
+    },
+    {
+     "name": "xml_parse_fragment",
+     "line": 1536,
+     "params": "local_ref ctx, int src_idx, int src_gen, int start, int limit",
+     "returns": "int"
+    },
+    {
+     "name": "xml_node_is_descendant",
+     "line": 1733,
+     "params": "local_ref ctx, int candidate, int ancestor",
+     "returns": "int"
+    },
+    {
+     "name": "xml_copy_text_node_to_ghs",
+     "line": 1744,
+     "params": "local_ref ctx, int node, int dst_idx, int dst_gen, int dst_cap, int dst_used, int last_space",
+     "returns": "int"
+    },
+    {
+     "name": "xml_copy_text_subtree",
+     "line": 1787,
+     "params": "local_ref ctx, int node, int dst_idx, int dst_gen, int dst_cap, int dst_used",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/xml/xml_reader.em",
+   "lines": 1127,
+   "functions": [
+    {
+     "name": "xr_get",
+     "line": 125,
+     "params": "local_ref xr, int f",
+     "returns": "int"
+    },
+    {
+     "name": "xr_set",
+     "line": 129,
+     "params": "local_ref xr, int f, int v",
+     "returns": "int"
+    },
+    {
+     "name": "xr_src",
+     "line": 134,
+     "params": "local_ref xr, int off",
+     "returns": "int"
+    },
+    {
+     "name": "xr_w32",
+     "line": 138,
+     "params": "local_ref xr, int off",
+     "returns": "int"
+    },
+    {
+     "name": "xr_w32_set",
+     "line": 142,
+     "params": "local_ref xr, int off, int v",
+     "returns": "int"
+    },
+    {
+     "name": "xr_pool_byte",
+     "line": 147,
+     "params": "local_ref xr, int off",
+     "returns": "int"
+    },
+    {
+     "name": "xr_is_space",
+     "line": 151,
+     "params": "int c",
+     "returns": "int"
+    },
+    {
+     "name": "xr_is_name_start",
+     "line": 156,
+     "params": "int c",
+     "returns": "int"
+    },
+    {
+     "name": "xr_is_name_char",
+     "line": 163,
+     "params": "int c",
+     "returns": "int"
+    },
+    {
+     "name": "xr_fail",
+     "line": 183,
+     "params": "local_ref xr, int code, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "xr_charge",
+     "line": 192,
+     "params": "local_ref xr, int units, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "xr_src_is",
+     "line": 200,
+     "params": "local_ref xr, int off, local_ref lit, int n",
+     "returns": "int"
+    },
+    {
+     "name": "xr_find",
+     "line": 211,
+     "params": "local_ref xr, int from, local_ref lit, int n",
+     "returns": "int"
+    },
+    {
+     "name": "xr_pool_put_literal",
+     "line": 224,
+     "params": "local_ref xr, local_ref lit, int n",
+     "returns": "int"
+    },
+    {
+     "name": "xr_begin",
+     "line": 252,
+     "params": "local_ref xr, int si, int sg, int soff, int slen, int wi, int wg, int wcap",
+     "returns": "int"
+    },
+    {
+     "name": "xr_decode",
+     "line": 308,
+     "params": "local_ref xr, int off, int len, int attr, int cdata, int di, int dg, int doff, int dcap",
+     "returns": "int"
+    },
+    {
+     "name": "xr_resolve",
+     "line": 411,
+     "params": "local_ref xr, int poff, int plen, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "xr_uri_canonical",
+     "line": 457,
+     "params": "local_ref xr, int uoff, int ulen",
+     "returns": "int"
+    },
+    {
+     "name": "xr_prefix_len",
+     "line": 496,
+     "params": "local_ref xr, int qoff, int qlen",
+     "returns": "int"
+    },
+    {
+     "name": "xr_scan_name",
+     "line": 525,
+     "params": "local_ref xr, int p",
+     "returns": "int"
+    },
+    {
+     "name": "xr_skip_space",
+     "line": 534,
+     "params": "local_ref xr, int p",
+     "returns": "int"
+    },
+    {
+     "name": "xr_start_tag",
+     "line": 562,
+     "params": "local_ref xr, int p",
+     "returns": "int"
+    },
+    {
+     "name": "xr_pop",
+     "line": 782,
+     "params": "local_ref xr",
+     "returns": "int"
+    },
+    {
+     "name": "xr_end_tag",
+     "line": 808,
+     "params": "local_ref xr, int p",
+     "returns": "int"
+    },
+    {
+     "name": "xr_skip_doctype",
+     "line": 844,
+     "params": "local_ref xr, int p",
+     "returns": "int"
+    },
+    {
+     "name": "xr_next",
+     "line": 887,
+     "params": "local_ref xr",
+     "returns": "int"
+    },
+    {
+     "name": "xr_depth",
+     "line": 992,
+     "params": "local_ref xr",
+     "returns": "int"
+    },
+    {
+     "name": "xr_attr_count",
+     "line": 996,
+     "params": "local_ref xr",
+     "returns": "int"
+    },
+    {
+     "name": "xr_uri_span_is",
+     "line": 1001,
+     "params": "local_ref xr, int uoff, int ulen, local_ref uri, int n",
+     "returns": "int"
+    },
+    {
+     "name": "xr_span_is",
+     "line": 1012,
+     "params": "local_ref xr, int off, int len, local_ref lit, int n",
+     "returns": "int"
+    },
+    {
+     "name": "xr_name_is",
+     "line": 1018,
+     "params": "local_ref xr, local_ref uri, int un, local_ref local_name, int ln",
+     "returns": "int"
+    },
+    {
+     "name": "xr_attr_find",
+     "line": 1024,
+     "params": "local_ref xr, local_ref uri, int un, local_ref local_name, int ln",
+     "returns": "int"
+    },
+    {
+     "name": "xr_attr_is_decl",
+     "line": 1040,
+     "params": "local_ref xr, int k",
+     "returns": "int"
+    },
+    {
+     "name": "xr_attr_field",
+     "line": 1047,
+     "params": "local_ref xr, int k, int field",
+     "returns": "int"
+    },
+    {
+     "name": "xr_attr_value",
+     "line": 1072,
+     "params": "local_ref xr, int k, int di, int dg, int doff, int dcap",
+     "returns": "int"
+    },
+    {
+     "name": "xr_text",
+     "line": 1079,
+     "params": "local_ref xr, int di, int dg, int doff, int dcap",
+     "returns": "int"
+    },
+    {
+     "name": "xr_text_raw_len",
+     "line": 1083,
+     "params": "local_ref xr",
+     "returns": "int"
+    },
+    {
+     "name": "xr_skip",
+     "line": 1101,
+     "params": "local_ref xr",
+     "returns": "int"
+    },
+    {
+     "name": "xr_line",
+     "line": 1114,
+     "params": "local_ref xr",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/xml/xml_writer.em",
+   "lines": 293,
+   "functions": [
+    {
+     "name": "xw_begin",
+     "line": 50,
+     "params": "local_ref xw, int oi, int og, int ooff, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "xw_err",
+     "line": 60,
+     "params": "local_ref xw",
+     "returns": "int"
+    },
+    {
+     "name": "xw_pos",
+     "line": 65,
+     "params": "local_ref xw",
+     "returns": "int"
+    },
+    {
+     "name": "xw_fail",
+     "line": 69,
+     "params": "local_ref xw, int code",
+     "returns": "int"
+    },
+    {
+     "name": "xw_byte",
+     "line": 74,
+     "params": "local_ref xw, int c",
+     "returns": "int"
+    },
+    {
+     "name": "xw_raw",
+     "line": 84,
+     "params": "local_ref xw, local_ref lit, int n",
+     "returns": "int"
+    },
+    {
+     "name": "xw_close_open",
+     "line": 94,
+     "params": "local_ref xw",
+     "returns": "int"
+    },
+    {
+     "name": "xw_decl",
+     "line": 116,
+     "params": "local_ref xw",
+     "returns": "int"
+    },
+    {
+     "name": "xw_start",
+     "line": 122,
+     "params": "local_ref xw, local_ref name, int n",
+     "returns": "int"
+    },
+    {
+     "name": "xw_end",
+     "line": 132,
+     "params": "local_ref xw, local_ref name, int n",
+     "returns": "int"
+    },
+    {
+     "name": "xw_escaped",
+     "line": 160,
+     "params": "local_ref xw, int c, int attr",
+     "returns": "int"
+    },
+    {
+     "name": "xw_attr",
+     "line": 189,
+     "params": "local_ref xw, local_ref name, int n, local_ref value, int vn",
+     "returns": "int"
+    },
+    {
+     "name": "xw_attr_ghs",
+     "line": 204,
+     "params": "local_ref xw, local_ref name, int n, int vi, int vg, int voff, int vlen",
+     "returns": "int"
+    },
+    {
+     "name": "xw_attr_int",
+     "line": 219,
+     "params": "local_ref xw, local_ref name, int n, int value",
+     "returns": "int"
+    },
+    {
+     "name": "xw_text",
+     "line": 262,
+     "params": "local_ref xw, local_ref text, int n",
+     "returns": "int"
+    },
+    {
+     "name": "xw_text_ghs",
+     "line": 274,
+     "params": "local_ref xw, int ti, int tg, int toff, int tlen",
+     "returns": "int"
+    },
+    {
+     "name": "xw_finish",
+     "line": 286,
+     "params": "local_ref xw",
+     "returns": "int"
+    }
+   ]
+  }
+ ]
+}

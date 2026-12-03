@@ -1,0 +1,80 @@
+{
+ "kernel": "elara.os.security",
+ "entry": "elara-os/epa/registry/security/security_authority.e",
+ "kernelAt": "elara-os/epa/registry/security/security_authority.e:71",
+ "images": [
+  "firmware",
+  "kernel"
+ ],
+ "files": 1,
+ "lines": 108,
+ "builtFrom": [
+  "std/common"
+ ],
+ "workers": [
+  {
+   "name": "security_ingress",
+   "id": 1,
+   "accepts": [
+    "SecurityRequest"
+   ],
+   "at": "elara-os/epa/registry/security/security_authority.e:88"
+  }
+ ],
+ "types": {
+  "SecurityRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int"
+    },
+    {
+     "name": "subject_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "subject_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "object_id",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/registry/security/security_authority.e:19"
+  }
+ },
+ "acl": [
+  {
+   "from": "elara.os.boot",
+   "worker": "security_ingress"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "security_ingress"
+  },
+  {
+   "from": "elara.os.frame_io",
+   "worker": "security_ingress"
+  },
+  {
+   "from": "elara.os.storage",
+   "worker": "security_ingress"
+  }
+ ],
+ "gsm": [],
+ "gsmReads": [],
+ "sends": {
+  "elara.os.entry": [
+   {
+    "worker": "dynamic_acl_authority",
+    "type": "DynamicACLRequest",
+    "at": [
+     "elara-os/epa/registry/security/security_authority.e:99"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 0,
+ "replies": []
+}

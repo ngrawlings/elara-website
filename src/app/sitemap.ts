@@ -3,11 +3,13 @@ import { archSlugs } from "@/content/architecture";
 import { devSlugs } from "@/content/developer";
 import { osContent } from "@/content/elara-os";
 import { locales, lp } from "@/i18n/config";
+import { site, SYSTEM_PATH } from "@/lib/system/site";
 
 const BASE = "https://elaracore.eu";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const { apps, guides } = osContent("en");
+  const system = site();
   const paths = [
     "/",
     "/architecture",
@@ -28,6 +30,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/elara-os/platform",
     "/elara-os/developer",
     ...devSlugs.map((s) => `/elara-os/developer/${s}`),
+    SYSTEM_PATH,
+    ...system.flows.map((f) => `${SYSTEM_PATH}/flows/${f.id}`),
+    ...system.nodes.map((n) => `${SYSTEM_PATH}/${n.id}`),
     "/elara-os/community",
   ];
   // Every page in every language, each entry pointing at its translation.

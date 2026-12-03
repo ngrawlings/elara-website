@@ -1,0 +1,322 @@
+{
+ "kernel": "modules.png",
+ "entry": "elara-os/epa/lib/png/entry.e",
+ "kernelAt": "elara-os/epa/lib/png/png_lib.e:25",
+ "images": [],
+ "files": 4,
+ "lines": 3088,
+ "builtFrom": [
+  "lib/git",
+  "lib/png",
+  "std/common"
+ ],
+ "workers": [
+  {
+   "name": "png_header_decode_ingress",
+   "id": 1,
+   "accepts": [
+    "PngHeaderDecodeRequest"
+   ],
+   "at": "elara-os/epa/lib/png/png_lib.e:1090",
+   "mailbox": 256
+  },
+  {
+   "name": "png_image_decode_ingress",
+   "id": 2,
+   "accepts": [
+    "PngImageDecodeRequestWire"
+   ],
+   "at": "elara-os/epa/lib/png/png_lib.e:1564",
+   "mailbox": 4096
+  }
+ ],
+ "types": {
+  "PngHeaderDecodeRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 6
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "input_size",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "reply_route",
+     "type": "int",
+     "min": 1,
+     "max": 2
+    },
+    {
+     "name": "data",
+     "type": "int[128]"
+    }
+   ],
+   "at": "elara-os/epa/lib/png/png_protocol.em:15"
+  },
+  "PngImageDecodeProgress": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 6
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "result_code",
+     "type": "int",
+     "min": -9,
+     "max": 2
+    },
+    {
+     "name": "chunk_offset",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "bytes_loaded",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "total_size",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/lib/png/png_protocol.em:468"
+  },
+  "PngImageDecodeRequestWire": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int"
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "total_size",
+     "type": "int"
+    },
+    {
+     "name": "chunk_offset",
+     "type": "int"
+    },
+    {
+     "name": "byte_count",
+     "type": "int"
+    },
+    {
+     "name": "reply_worker",
+     "type": "int"
+    },
+    {
+     "name": "reply_result_worker",
+     "type": "int"
+    },
+    {
+     "name": "data",
+     "type": "int[16384]"
+    }
+   ],
+   "at": "elara-os/epa/lib/png/png_lib.e:1212"
+  },
+  "PngRasterChunkResult": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 6
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "result_code",
+     "type": "int",
+     "min": -9,
+     "max": 2
+    },
+    {
+     "name": "width",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "height",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "total_bytes",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "chunk_offset",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 2048
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 3
+    },
+    {
+     "name": "data",
+     "type": "int[512]"
+    }
+   ],
+   "at": "elara-os/epa/lib/png/png_protocol.em:282"
+  },
+  "PngRasterGhsResult": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 6
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "result_code",
+     "type": "int",
+     "min": -9,
+     "max": 2
+    },
+    {
+     "name": "width",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "height",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "total_bytes",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "chunk_offset",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 3
+    },
+    {
+     "name": "data",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/lib/png/png_protocol.em:375"
+  }
+ },
+ "acl": [
+  {
+   "from": "elara.os.shell",
+   "worker": "png_header_decode_ingress"
+  },
+  {
+   "from": "elara.os.graphics_probe",
+   "worker": "png_header_decode_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "png_image_decode_ingress"
+  }
+ ],
+ "gsm": [],
+ "gsmReads": [
+  "elara.os.io_chipset.timer.wall_clock"
+ ],
+ "sends": {
+  "elara.os.graphics_probe": [
+   {
+    "worker": "graphics_probe_png_header_result_ingress",
+    "workerId": 3,
+    "type": "PngHeaderDecodeResult",
+    "at": [
+     "elara-os/epa/lib/png/png_lib.e:1187"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 4,
+ "replies": [
+  {
+   "type": "PngImageDecodeProgress",
+   "at": [
+    "elara-os/epa/lib/png/png_lib.e:412"
+   ]
+  },
+  {
+   "type": "PngRasterChunkResult",
+   "at": [
+    "elara-os/epa/lib/png/png_lib.e:262",
+    "elara-os/epa/lib/png/png_lib.e:367"
+   ]
+  },
+  {
+   "type": "PngRasterGhsResult",
+   "at": [
+    "elara-os/epa/lib/png/png_lib.e:1862"
+   ]
+  }
+ ]
+}

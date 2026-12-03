@@ -1,0 +1,403 @@
+{
+ "library": "lib/archive",
+ "entry": "elara-os/epa/lib/archive",
+ "functionCount": 62,
+ "files": [
+  {
+   "file": "elara-os/epa/lib/archive/deflate.em",
+   "lines": 1008,
+   "functions": [
+    {
+     "name": "deflate_bound",
+     "line": 79,
+     "params": "int slen",
+     "returns": "int"
+    },
+    {
+     "name": "dfl_wget",
+     "line": 83,
+     "params": "int wi, int wg, int base, int i",
+     "returns": "int"
+    },
+    {
+     "name": "dfl_wset",
+     "line": 87,
+     "params": "int wi, int wg, int base, int i, int v",
+     "returns": "int"
+    },
+    {
+     "name": "dfl_put",
+     "line": 110,
+     "params": "local_ref bw, int di, int dg, int doff, int value, int nbits",
+     "returns": "int"
+    },
+    {
+     "name": "dfl_align",
+     "line": 137,
+     "params": "local_ref bw, int di, int dg, int doff",
+     "returns": "int"
+    },
+    {
+     "name": "dfl_tables",
+     "line": 160,
+     "params": "int wi, int wg",
+     "returns": "int"
+    },
+    {
+     "name": "dfl_dist_code",
+     "line": 192,
+     "params": "int wi, int wg, int dist",
+     "returns": "int"
+    },
+    {
+     "name": "dfl_build_lengths",
+     "line": 227,
+     "params": "int wi, int wg, int freq_base, int len_base, int n, int limit",
+     "returns": "int"
+    },
+    {
+     "name": "dfl_build_codes",
+     "line": 401,
+     "params": "int wi, int wg, int len_base, int code_base, int n",
+     "returns": "int"
+    },
+    {
+     "name": "dfl_fixed_lengths",
+     "line": 450,
+     "params": "int wi, int wg",
+     "returns": "int"
+    },
+    {
+     "name": "dfl_data_bits",
+     "line": 480,
+     "params": "int wi, int wg, int nsyms",
+     "returns": "int"
+    },
+    {
+     "name": "dfl_write_data",
+     "line": 502,
+     "params": "local_ref bw, int di, int dg, int doff, int wi, int wg, int nsyms",
+     "returns": "int"
+    },
+    {
+     "name": "dfl_rle_len_at",
+     "line": 539,
+     "params": "int wi, int wg, int i, int hlit",
+     "returns": "int"
+    },
+    {
+     "name": "dfl_rle_add",
+     "line": 544,
+     "params": "int wi, int wg, int n, int sym, int extra",
+     "returns": "int"
+    },
+    {
+     "name": "dfl_rle_lengths",
+     "line": 553,
+     "params": "int wi, int wg, int hlit, int hdist",
+     "returns": "int"
+    },
+    {
+     "name": "dfl_clen_order",
+     "line": 598,
+     "params": "int i",
+     "returns": "int"
+    },
+    {
+     "name": "dfl_rle_extra_bits",
+     "line": 620,
+     "params": "int sym",
+     "returns": "int"
+    },
+    {
+     "name": "dfl_write_stored",
+     "line": 643,
+     "params": "local_ref bw, int si, int sg, int soff, int di, int dg, int doff, int bstart, int bend, int last",
+     "returns": "int"
+    },
+    {
+     "name": "dfl_flush_block",
+     "line": 690,
+     "params": "local_ref bw, int si, int sg, int soff, int di, int dg, int doff, int wi, int wg, int nsyms, int bstart, int bend, int last",
+     "returns": "int"
+    },
+    {
+     "name": "dfl_hash",
+     "line": 787,
+     "params": "int si, int sg, int p",
+     "returns": "int"
+    },
+    {
+     "name": "dfl_insert",
+     "line": 792,
+     "params": "int si, int sg, int soff, int wi, int wg, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "dfl_longest",
+     "line": 801,
+     "params": "int si, int sg, int soff, int slen, int wi, int wg, int pos, int max_chain, local_ref found",
+     "returns": "int"
+    },
+    {
+     "name": "dfl_chain_for_level",
+     "line": 837,
+     "params": "int level",
+     "returns": "int"
+    },
+    {
+     "name": "deflate_raw",
+     "line": 868,
+     "params": "int si, int sg, int soff, int slen, int di, int dg, int doff, int dcap, int level, local_ref result",
+     "returns": "int"
+    },
+    {
+     "name": "zlib_deflate",
+     "line": 978,
+     "params": "int si, int sg, int soff, int slen, int di, int dg, int doff, int dcap, int level, local_ref result",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/archive/gzip.em",
+   "lines": 176,
+   "functions": [
+    {
+     "name": "gzip_load_le32",
+     "line": 54,
+     "params": "int gi, int gg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "gzip_isize",
+     "line": 65,
+     "params": "int si, int sg, int slen",
+     "returns": "int"
+    },
+    {
+     "name": "gzip_skip_zstring",
+     "line": 77,
+     "params": "int si, int sg, int slen, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "gzip_header_len",
+     "line": 87,
+     "params": "int si, int sg, int slen",
+     "returns": "int"
+    },
+    {
+     "name": "gzip_fail",
+     "line": 128,
+     "params": "local_ref result, int code",
+     "returns": "int"
+    },
+    {
+     "name": "gzip_decompress",
+     "line": 138,
+     "params": "int si, int sg, int slen, int di, int dg, int dcap, local_ref result",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/archive/tar.em",
+   "lines": 499,
+   "functions": [
+    {
+     "name": "tar_block_zero",
+     "line": 75,
+     "params": "int bi, int bg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "tar_checksum_ok",
+     "line": 85,
+     "params": "int bi, int bg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "tar_number",
+     "line": 137,
+     "params": "int bi, int bg, int off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "tar_field_len",
+     "line": 202,
+     "params": "int bi, int bg, int off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "tar_magic_kind",
+     "line": 212,
+     "params": "int bi, int bg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "tar_header_check",
+     "line": 227,
+     "params": "int bi, int bg, int len, int off",
+     "returns": "int"
+    },
+    {
+     "name": "tar_entry_at",
+     "line": 261,
+     "params": "int bi, int bg, int len, int off, local_ref entry",
+     "returns": "int"
+    },
+    {
+     "name": "tar_entry_name_copy",
+     "line": 368,
+     "params": "local_ref entry, int gi, int gg, int goff",
+     "returns": "int"
+    },
+    {
+     "name": "tar_entry_name_is",
+     "line": 380,
+     "params": "local_ref entry, local_ref s, int n",
+     "returns": "int"
+    },
+    {
+     "name": "tar_path_safe",
+     "line": 415,
+     "params": "local_ref buf, int off, int n, int is_dir",
+     "returns": "int"
+    },
+    {
+     "name": "tar_entry_path_safe",
+     "line": 456,
+     "params": "local_ref entry",
+     "returns": "int"
+    },
+    {
+     "name": "tar_check_bundle",
+     "line": 476,
+     "params": "int bi, int bg, int len",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/archive/zip.em",
+   "lines": 630,
+   "functions": [
+    {
+     "name": "zip_u8",
+     "line": 104,
+     "params": "int ai, int ag, int off",
+     "returns": "int"
+    },
+    {
+     "name": "zip_u16",
+     "line": 108,
+     "params": "int ai, int ag, int off",
+     "returns": "int"
+    },
+    {
+     "name": "zip_u32",
+     "line": 113,
+     "params": "int ai, int ag, int off",
+     "returns": "int"
+    },
+    {
+     "name": "zip_put16",
+     "line": 117,
+     "params": "int oi, int og, int off, int v",
+     "returns": "int"
+    },
+    {
+     "name": "zip_put32",
+     "line": 123,
+     "params": "int oi, int og, int off, int v",
+     "returns": "int"
+    },
+    {
+     "name": "zip_u64_small",
+     "line": 132,
+     "params": "int ai, int ag, int off",
+     "returns": "int"
+    },
+    {
+     "name": "zip_open",
+     "line": 157,
+     "params": "int ai, int ag, int alen, local_ref z",
+     "returns": "int"
+    },
+    {
+     "name": "zip_first",
+     "line": 206,
+     "params": "local_ref z",
+     "returns": "int"
+    },
+    {
+     "name": "zip_entry_zip64",
+     "line": 227,
+     "params": "int ai, int ag, int xoff, int xlen, local_ref e",
+     "returns": "int"
+    },
+    {
+     "name": "zip_entry_at",
+     "line": 268,
+     "params": "int ai, int ag, int alen, int cd_pos, local_ref e",
+     "returns": "int"
+    },
+    {
+     "name": "zip_name_is",
+     "line": 325,
+     "params": "int ai, int ag, local_ref e, local_ref name, int n",
+     "returns": "int"
+    },
+    {
+     "name": "zip_find",
+     "line": 337,
+     "params": "int ai, int ag, local_ref z, local_ref name, int n, local_ref e",
+     "returns": "int"
+    },
+    {
+     "name": "zip_name_safe",
+     "line": 366,
+     "params": "int ai, int ag, local_ref e",
+     "returns": "int"
+    },
+    {
+     "name": "zip_extract",
+     "line": 411,
+     "params": "int ai, int ag, local_ref e, int di, int dg, int doff, int dcap",
+     "returns": "int"
+    },
+    {
+     "name": "zip_writer_begin",
+     "line": 464,
+     "params": "local_ref zw, int ocap, int ccap, int dos_time, int dos_date",
+     "returns": "int"
+    },
+    {
+     "name": "zip_dos_time",
+     "line": 474,
+     "params": "int hour, int minute, int second",
+     "returns": "int"
+    },
+    {
+     "name": "zip_dos_date",
+     "line": 478,
+     "params": "int year, int month, int day",
+     "returns": "int"
+    },
+    {
+     "name": "zip_writer_add",
+     "line": 501,
+     "params": "local_ref zw, int oi, int og, int ci, int cg, local_ref name, int n, int si, int sg, int soff, int slen, int method, int level",
+     "returns": "int"
+    },
+    {
+     "name": "zip_writer_finish",
+     "line": 605,
+     "params": "local_ref zw, int oi, int og, int ci, int cg",
+     "returns": "int"
+    }
+   ]
+  }
+ ]
+}

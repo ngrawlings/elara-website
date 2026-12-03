@@ -1,0 +1,1021 @@
+{
+ "library": "lib/game3d",
+ "entry": "elara-os/epa/lib/game3d",
+ "functionCount": 158,
+ "files": [
+  {
+   "file": "elara-os/epa/lib/game3d/eg_camera.em",
+   "lines": 170,
+   "functions": [
+    {
+     "name": "eg_cam_clamp_pitch",
+     "line": 45,
+     "params": "int pitch",
+     "returns": "int"
+    },
+    {
+     "name": "eg_cam_place_orbit",
+     "line": 51,
+     "params": "local_ref cam",
+     "returns": "int"
+    },
+    {
+     "name": "eg_cam_orbit",
+     "line": 62,
+     "params": "local_ref cam, int tx, int ty, int tz, int yaw, int pitch, int dist",
+     "returns": "int"
+    },
+    {
+     "name": "eg_cam_init",
+     "line": 75,
+     "params": "local_ref cam",
+     "returns": "int"
+    },
+    {
+     "name": "eg_cam_turn",
+     "line": 83,
+     "params": "local_ref cam, int dyaw, int dpitch, int factor",
+     "returns": "int"
+    },
+    {
+     "name": "eg_cam_follow",
+     "line": 96,
+     "params": "local_ref cam, int tx, int ty, int tz, int yaw, int dist, int height",
+     "returns": "int"
+    },
+    {
+     "name": "eg_cam_first_person",
+     "line": 122,
+     "params": "local_ref cam, int x, int y, int z, int yaw, int pitch",
+     "returns": "int"
+    },
+    {
+     "name": "eg_cam_look_at",
+     "line": 134,
+     "params": "local_ref cam, local_ref v, int eo, int to",
+     "returns": "int"
+    },
+    {
+     "name": "eg_cam_auto_clip",
+     "line": 145,
+     "params": "local_ref cam, int reach",
+     "returns": "int"
+    },
+    {
+     "name": "eg_cam_matrices",
+     "line": 153,
+     "params": "local_ref cam, local_ref view, int vo, local_ref proj, int po, int vw, int vh",
+     "returns": "int"
+    },
+    {
+     "name": "eg_cam_load",
+     "line": 161,
+     "params": "int si, int sg, local_ref cam",
+     "returns": "int"
+    },
+    {
+     "name": "eg_cam_save",
+     "line": 165,
+     "params": "int si, int sg, local_ref cam",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/game3d/eg_clock.em",
+   "lines": 137,
+   "functions": [
+    {
+     "name": "eg_clock_get",
+     "line": 47,
+     "params": "int si, int sg, int field",
+     "returns": "int"
+    },
+    {
+     "name": "eg_clock_set",
+     "line": 51,
+     "params": "int si, int sg, int field, int value",
+     "returns": "int"
+    },
+    {
+     "name": "eg_clock_init",
+     "line": 56,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "eg_clock_configure",
+     "line": 67,
+     "params": "int si, int sg, int interval_ms, int step_ms, int render_every",
+     "returns": "int"
+    },
+    {
+     "name": "eg_clock_start",
+     "line": 78,
+     "params": "int si, int sg, int target_worker",
+     "returns": "int"
+    },
+    {
+     "name": "eg_clock_steps",
+     "line": 99,
+     "params": "int si, int sg, int now_ms",
+     "returns": "int"
+    },
+    {
+     "name": "eg_clock_should_render",
+     "line": 121,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "eg_clock_dt",
+     "line": 132,
+     "params": "int si, int sg",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/game3d/eg_engine.em",
+   "lines": 150,
+   "functions": [
+    {
+     "name": "eg_set_light",
+     "line": 33,
+     "params": "int si, int sg, int ar, int ag, int ab, int lr, int lg, int lb, int dx, int dy, int dz",
+     "returns": "int"
+    },
+    {
+     "name": "eg_init",
+     "line": 52,
+     "params": "int si, int sg, int capacity, int app_id, int surface, int slot, int win_w, int win_h, int top",
+     "returns": "int"
+    },
+    {
+     "name": "eg_set_app_meshes",
+     "line": 79,
+     "params": "int si, int sg, int generation",
+     "returns": "int"
+    },
+    {
+     "name": "eg_set_clear_colour",
+     "line": 84,
+     "params": "int si, int sg, int rgb",
+     "returns": "int"
+    },
+    {
+     "name": "eg_set_pixel_scale",
+     "line": 90,
+     "params": "int si, int sg, int scale",
+     "returns": "int"
+    },
+    {
+     "name": "eg_set_controls",
+     "line": 98,
+     "params": "int si, int sg, int mode",
+     "returns": "int"
+    },
+    {
+     "name": "eg_set_fullscreen",
+     "line": 103,
+     "params": "int si, int sg, int on",
+     "returns": "int"
+    },
+    {
+     "name": "eg_window_resized",
+     "line": 108,
+     "params": "int si, int sg, int win_w, int win_h",
+     "returns": "int"
+    },
+    {
+     "name": "eg_handle_input",
+     "line": 114,
+     "params": "int si, int sg, int opcode, int arg0, int arg1, int arg2",
+     "returns": "int"
+    },
+    {
+     "name": "eg_tick",
+     "line": 126,
+     "params": "int si, int sg, int now_ms",
+     "returns": "int"
+    },
+    {
+     "name": "eg_tick_end",
+     "line": 132,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "eg_next_frame",
+     "line": 137,
+     "params": "int si, int sg, int seen",
+     "returns": "int"
+    },
+    {
+     "name": "eg_status",
+     "line": 145,
+     "params": "int si, int sg",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/game3d/eg_input.em",
+   "lines": 367,
+   "functions": [
+    {
+     "name": "eg_input_get",
+     "line": 97,
+     "params": "int si, int sg, int field",
+     "returns": "int"
+    },
+    {
+     "name": "eg_input_set",
+     "line": 101,
+     "params": "int si, int sg, int field, int value",
+     "returns": "int"
+    },
+    {
+     "name": "eg_input_init",
+     "line": 106,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "eg_input_key_bit",
+     "line": 112,
+     "params": "int keyval",
+     "returns": "int"
+    },
+    {
+     "name": "eg_input_key_action",
+     "line": 133,
+     "params": "int bit",
+     "returns": "int"
+    },
+    {
+     "name": "eg_input_axis_of",
+     "line": 143,
+     "params": "int keys, int neg_bits, int pos_bits",
+     "returns": "int"
+    },
+    {
+     "name": "eg_input_update_axes",
+     "line": 151,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "eg_input_press_action",
+     "line": 164,
+     "params": "int si, int sg, int act",
+     "returns": "int"
+    },
+    {
+     "name": "eg_input_release_action",
+     "line": 171,
+     "params": "int si, int sg, int act",
+     "returns": "int"
+    },
+    {
+     "name": "eg_input_key",
+     "line": 179,
+     "params": "int si, int sg, int keyval, int down, int first",
+     "returns": "int"
+    },
+    {
+     "name": "eg_input_classify",
+     "line": 203,
+     "params": "int si, int sg, int x, int y",
+     "returns": "int"
+    },
+    {
+     "name": "eg_input_stick_update",
+     "line": 217,
+     "params": "int si, int sg, int x, int y",
+     "returns": "int"
+    },
+    {
+     "name": "eg_input_pointer_end",
+     "line": 234,
+     "params": "int si, int sg, int x, int y",
+     "returns": "int"
+    },
+    {
+     "name": "eg_input_pointer",
+     "line": 259,
+     "params": "int si, int sg, int opcode, int x, int y, int arg2",
+     "returns": "int"
+    },
+    {
+     "name": "eg_input_event",
+     "line": 320,
+     "params": "int si, int sg, int opcode, int arg0, int arg1, int arg2",
+     "returns": "int"
+    },
+    {
+     "name": "eg_input_tick",
+     "line": 327,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "eg_input_end_tick",
+     "line": 335,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "eg_input_move_x",
+     "line": 346,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "eg_input_move_y",
+     "line": 347,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "eg_input_look_dx",
+     "line": 348,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "eg_input_look_dy",
+     "line": 349,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "eg_input_held",
+     "line": 351,
+     "params": "int si, int sg, int act",
+     "returns": "int"
+    },
+    {
+     "name": "eg_input_pressed",
+     "line": 356,
+     "params": "int si, int sg, int act",
+     "returns": "int"
+    },
+    {
+     "name": "eg_input_wheel",
+     "line": 361,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "eg_input_tapped",
+     "line": 363,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "eg_input_source",
+     "line": 364,
+     "params": "int si, int sg",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/game3d/eg_layout.em",
+   "lines": 131,
+   "functions": [
+    {
+     "name": "eg_layout_get",
+     "line": 49,
+     "params": "int si, int sg, int field",
+     "returns": "int"
+    },
+    {
+     "name": "eg_layout_set",
+     "line": 53,
+     "params": "int si, int sg, int field, int value",
+     "returns": "int"
+    },
+    {
+     "name": "eg_layout_compute",
+     "line": 59,
+     "params": "int si, int sg, int win_w, int win_h, int top",
+     "returns": "int"
+    },
+    {
+     "name": "eg_layout_controls",
+     "line": 100,
+     "params": "int si, int sg, int mode, int source",
+     "returns": "int"
+    },
+    {
+     "name": "eg_layout_in_viewport",
+     "line": 112,
+     "params": "int si, int sg, int x, int y",
+     "returns": "int"
+    },
+    {
+     "name": "eg_layout_in_circle",
+     "line": 123,
+     "params": "int x, int y, int cx, int cy, int r",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/game3d/eg_math.em",
+   "lines": 212,
+   "functions": [
+    {
+     "name": "eg_wrap_angle",
+     "line": 43,
+     "params": "int a",
+     "returns": "int"
+    },
+    {
+     "name": "eg_forward",
+     "line": 57,
+     "params": "local_ref out, int oo, int yaw, int pitch",
+     "returns": "int"
+    },
+    {
+     "name": "eg_right",
+     "line": 68,
+     "params": "local_ref out, int oo, int yaw",
+     "returns": "int"
+    },
+    {
+     "name": "eg_m4_trs",
+     "line": 76,
+     "params": "local_ref m, int mo, int tx, int ty, int tz, int yaw, int pitch, int roll, int sx, int sy, int sz",
+     "returns": "int"
+    },
+    {
+     "name": "eg_view_look",
+     "line": 85,
+     "params": "local_ref m, int mo, local_ref v, int eo, int fo",
+     "returns": "int"
+    },
+    {
+     "name": "eg_block_load",
+     "line": 121,
+     "params": "int si, int sg, int at, local_ref dst, int dst_off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "eg_block_save",
+     "line": 131,
+     "params": "int si, int sg, int at, local_ref src, int so, int n",
+     "returns": "int"
+    },
+    {
+     "name": "eg_block_zero",
+     "line": 141,
+     "params": "int si, int sg, int at, int n",
+     "returns": "int"
+    },
+    {
+     "name": "eg_dist2",
+     "line": 151,
+     "params": "int ax, int ay, int az, int bx, int by, int bz",
+     "returns": "int"
+    },
+    {
+     "name": "eg_atan_unit",
+     "line": 166,
+     "params": "int x",
+     "returns": "int"
+    },
+    {
+     "name": "eg_atan",
+     "line": 178,
+     "params": "int x",
+     "returns": "int"
+    },
+    {
+     "name": "eg_atan2",
+     "line": 188,
+     "params": "int y, int x",
+     "returns": "int"
+    },
+    {
+     "name": "eg_approach",
+     "line": 204,
+     "params": "int x, int target, int step",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/game3d/eg_mesh.em",
+   "lines": 406,
+   "functions": [
+    {
+     "name": "eg_mesh_bit",
+     "line": 45,
+     "params": "int id",
+     "returns": "int"
+    },
+    {
+     "name": "eg_mesh_tri",
+     "line": 58,
+     "params": "local_ref rec, int p, int i, int a, int b, int c",
+     "returns": "int"
+    },
+    {
+     "name": "eg_mesh_write_box",
+     "line": 66,
+     "params": "local_ref rec, int id",
+     "returns": "int"
+    },
+    {
+     "name": "eg_mesh_sphere_ring",
+     "line": 101,
+     "params": "int k, int j, int slices",
+     "returns": "int"
+    },
+    {
+     "name": "eg_mesh_write_sphere",
+     "line": 106,
+     "params": "local_ref rec, int id, int slices, int stacks",
+     "returns": "int"
+    },
+    {
+     "name": "eg_mesh_write_plane",
+     "line": 160,
+     "params": "local_ref rec, int id",
+     "returns": "int"
+    },
+    {
+     "name": "eg_mesh_angle",
+     "line": 173,
+     "params": "int j, int n",
+     "returns": "int"
+    },
+    {
+     "name": "eg_mesh_write_cylinder",
+     "line": 179,
+     "params": "local_ref rec, int id, int n",
+     "returns": "int"
+    },
+    {
+     "name": "eg_mesh_write_cone",
+     "line": 211,
+     "params": "local_ref rec, int id, int n",
+     "returns": "int"
+    },
+    {
+     "name": "eg_mesh_write_quad",
+     "line": 236,
+     "params": "local_ref rec, int id",
+     "returns": "int"
+    },
+    {
+     "name": "eg_mesh_write_disc",
+     "line": 249,
+     "params": "local_ref rec, int id, int n",
+     "returns": "int"
+    },
+    {
+     "name": "eg_mesh_write_ring",
+     "line": 272,
+     "params": "local_ref rec, int id, int n, int inner",
+     "returns": "int"
+    },
+    {
+     "name": "eg_mesh_write_standard_one",
+     "line": 297,
+     "params": "local_ref rec, int id",
+     "returns": "int"
+    },
+    {
+     "name": "eg_mesh_write_box_edges",
+     "line": 312,
+     "params": "local_ref rec, int id",
+     "returns": "int"
+    },
+    {
+     "name": "eg_mesh_write_grid",
+     "line": 345,
+     "params": "local_ref rec, int id, int half",
+     "returns": "int"
+    },
+    {
+     "name": "eg_mesh_write_standard",
+     "line": 371,
+     "params": "local_ref rec, int mask",
+     "returns": "int"
+    },
+    {
+     "name": "eg_mesh_bytes",
+     "line": 385,
+     "params": "int id",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/game3d/eg_render.em",
+   "lines": 630,
+   "functions": [
+    {
+     "name": "eg_render_next_serial",
+     "line": 57,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "eg_render_mesh_mask",
+     "line": 64,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "eg_render_keep",
+     "line": 77,
+     "params": "int si, int sg, int at_i, int at_g, local_ref record",
+     "returns": "int"
+    },
+    {
+     "name": "eg_resources_build",
+     "line": 99,
+     "params": "int si, int sg, local_ref res",
+     "returns": "int"
+    },
+    {
+     "name": "eg_resources_stale",
+     "line": 108,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "eg_resources_begin",
+     "line": 118,
+     "params": "int si, int sg, local_ref res",
+     "returns": "int"
+    },
+    {
+     "name": "eg_resources_end",
+     "line": 127,
+     "params": "int si, int sg, local_ref res",
+     "returns": "int"
+    },
+    {
+     "name": "eg_resources_publish",
+     "line": 142,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "eg_render_begin",
+     "line": 152,
+     "params": "int si, int sg, local_ref rec",
+     "returns": "int"
+    },
+    {
+     "name": "eg_render_material",
+     "line": 158,
+     "params": "local_ref rec, local_ref mats, int rgb, int alpha, int shading, int cull",
+     "returns": "int"
+    },
+    {
+     "name": "eg_render_view_centre",
+     "line": 191,
+     "params": "int si, int sg, int i, local_ref vm, local_ref out, int oo",
+     "returns": "int"
+    },
+    {
+     "name": "eg_render_culled",
+     "line": 208,
+     "params": "local_ref c, int co, int rad, local_ref fr",
+     "returns": "int"
+    },
+    {
+     "name": "eg_render_frustum",
+     "line": 226,
+     "params": "local_ref cam, int vw, int vh, local_ref fr",
+     "returns": "int"
+    },
+    {
+     "name": "eg_render_entity_mat",
+     "line": 242,
+     "params": "int si, int sg, local_ref rec, local_ref mats, int i",
+     "returns": "int"
+    },
+    {
+     "name": "eg_render_entity_trs",
+     "line": 257,
+     "params": "int si, int sg, local_ref mm, int i",
+     "returns": "int"
+    },
+    {
+     "name": "eg_render_entity_draw",
+     "line": 267,
+     "params": "int si, int sg, local_ref rec, local_ref mm, int i, int mat",
+     "returns": "int"
+    },
+    {
+     "name": "eg_render_opaque",
+     "line": 282,
+     "params": "int si, int sg, local_ref rec, local_ref mm, local_ref opq, local_ref omat, int n",
+     "returns": "int"
+    },
+    {
+     "name": "eg_render_entity",
+     "line": 341,
+     "params": "int si, int sg, local_ref rec, local_ref mats, local_ref mm, int i",
+     "returns": "int"
+    },
+    {
+     "name": "eg_render_scene",
+     "line": 349,
+     "params": "int si, int sg, local_ref rec, local_ref cam",
+     "returns": "int"
+    },
+    {
+     "name": "eg_pick_sphere",
+     "line": 428,
+     "params": "int si, int sg, int px, int py",
+     "returns": "int"
+    },
+    {
+     "name": "eg_pick_pixel",
+     "line": 484,
+     "params": "int si, int sg, int px, int py",
+     "returns": "int"
+    },
+    {
+     "name": "eg_pick",
+     "line": 520,
+     "params": "int si, int sg, int px, int py",
+     "returns": "int"
+    },
+    {
+     "name": "eg_render_overlay_shape",
+     "line": 527,
+     "params": "local_ref rec, int mesh, int mat, int cx, int cy, int r",
+     "returns": "int"
+    },
+    {
+     "name": "eg_render_controls",
+     "line": 534,
+     "params": "int si, int sg, local_ref rec",
+     "returns": "int"
+    },
+    {
+     "name": "eg_render_status",
+     "line": 575,
+     "params": "int si, int sg, local_ref rec",
+     "returns": "int"
+    },
+    {
+     "name": "eg_render_send",
+     "line": 584,
+     "params": "int si, int sg, local_ref rec",
+     "returns": "int"
+    },
+    {
+     "name": "eg_render_passes",
+     "line": 592,
+     "params": "int si, int sg, local_ref rec",
+     "returns": "int"
+    },
+    {
+     "name": "eg_render_frame",
+     "line": 603,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "eg_render",
+     "line": 619,
+     "params": "int si, int sg",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/game3d/eg_scene.em",
+   "lines": 244,
+   "functions": [
+    {
+     "name": "eg_ent_off",
+     "line": 21,
+     "params": "int i",
+     "returns": "int"
+    },
+    {
+     "name": "eg_scene_count",
+     "line": 25,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "eg_scene_mesh_mask",
+     "line": 29,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "eg_scene_init",
+     "line": 34,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "eg_ent_get",
+     "line": 43,
+     "params": "int si, int sg, int i, int field",
+     "returns": "int"
+    },
+    {
+     "name": "eg_ent_set",
+     "line": 47,
+     "params": "int si, int sg, int i, int field, int value",
+     "returns": "int"
+    },
+    {
+     "name": "eg_scene_add",
+     "line": 54,
+     "params": "int si, int sg, int mesh, int rgb, int x, int y, int z",
+     "returns": "int"
+    },
+    {
+     "name": "eg_scene_remove",
+     "line": 90,
+     "params": "int si, int sg, int i",
+     "returns": "int"
+    },
+    {
+     "name": "eg_scene_find",
+     "line": 111,
+     "params": "int si, int sg, int id",
+     "returns": "int"
+    },
+    {
+     "name": "eg_scene_find_tag",
+     "line": 122,
+     "params": "int si, int sg, int tag, int from",
+     "returns": "int"
+    },
+    {
+     "name": "eg_ent_set_pos",
+     "line": 133,
+     "params": "int si, int sg, int i, int x, int y, int z",
+     "returns": "int"
+    },
+    {
+     "name": "eg_ent_set_rot",
+     "line": 141,
+     "params": "int si, int sg, int i, int yaw, int pitch, int roll",
+     "returns": "int"
+    },
+    {
+     "name": "eg_ent_set_scale",
+     "line": 150,
+     "params": "int si, int sg, int i, int sx, int sy, int sz",
+     "returns": "int"
+    },
+    {
+     "name": "eg_ent_set_colour",
+     "line": 159,
+     "params": "int si, int sg, int i, int rgb, int alpha",
+     "returns": "int"
+    },
+    {
+     "name": "eg_ent_flag",
+     "line": 169,
+     "params": "int si, int sg, int i, int flag, int on",
+     "returns": "int"
+    },
+    {
+     "name": "eg_ent_move",
+     "line": 182,
+     "params": "int si, int sg, int i, int dx, int dy, int dz",
+     "returns": "int"
+    },
+    {
+     "name": "eg_ent_walk",
+     "line": 191,
+     "params": "int si, int sg, int i, int forward, int right",
+     "returns": "int"
+    },
+    {
+     "name": "eg_ent_face",
+     "line": 203,
+     "params": "int si, int sg, int i, int x, int z",
+     "returns": "int"
+    },
+    {
+     "name": "eg_ent_dist2",
+     "line": 211,
+     "params": "int si, int sg, int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "eg_ent_touching",
+     "line": 220,
+     "params": "int si, int sg, int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "eg_scene_first_touching",
+     "line": 227,
+     "params": "int si, int sg, int i, int tag",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/game3d/eg_state.em",
+   "lines": 114,
+   "functions": [
+    {
+     "name": "eg_state_bytes",
+     "line": 107,
+     "params": "int capacity",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/game3d/eg_window.em",
+   "lines": 235,
+   "functions": [
+    {
+     "name": "eg_window_set_title",
+     "line": 37,
+     "params": "int si, int sg, local_ref text, int n",
+     "returns": "int"
+    },
+    {
+     "name": "eg_window_title_word",
+     "line": 55,
+     "params": "int si, int sg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "eg_window_send_title",
+     "line": 74,
+     "params": "int si, int sg, int frame_id",
+     "returns": "int"
+    },
+    {
+     "name": "eg_window_send_node",
+     "line": 94,
+     "params": "int si, int sg, int frame_id, int widget_id, int kind, int x, int y, int w, int h, int style, int value_len, int ic0, int ic1, int ic2, int ic3, int ic4, int ic5, int ic6, int ic7, int flags",
+     "returns": "int"
+    },
+    {
+     "name": "eg_window_begin",
+     "line": 125,
+     "params": "int si, int sg, int frame_id, int focused",
+     "returns": "int"
+    },
+    {
+     "name": "eg_window_viewport",
+     "line": 145,
+     "params": "int si, int sg, int frame_id, int bg_widget_id, int scene_widget_id",
+     "returns": "int"
+    },
+    {
+     "name": "eg_window_word",
+     "line": 154,
+     "params": "local_ref buf, int n, int k",
+     "returns": "int"
+    },
+    {
+     "name": "eg_window_label",
+     "line": 167,
+     "params": "int si, int sg, int frame_id, int widget_id, int x, int y, int w, int style, local_ref text, int n",
+     "returns": "int"
+    },
+    {
+     "name": "eg_window_label_vp",
+     "line": 175,
+     "params": "int si, int sg, int frame_id, int widget_id, int x, int y, int w, int style, local_ref text, int n",
+     "returns": "int"
+    },
+    {
+     "name": "eg_window_commit",
+     "line": 179,
+     "params": "int si, int sg, int frame_id",
+     "returns": "int"
+    },
+    {
+     "name": "eg_text_put",
+     "line": 192,
+     "params": "local_ref buf, int at, string text, int n",
+     "returns": "int"
+    },
+    {
+     "name": "eg_text_put_int",
+     "line": 205,
+     "params": "local_ref buf, int at, int v",
+     "returns": "int"
+    }
+   ]
+  }
+ ]
+}

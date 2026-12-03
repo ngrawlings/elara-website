@@ -1,0 +1,172 @@
+{
+ "library": "lib/js",
+ "entry": "elara-os/epa/lib/js",
+ "functionCount": 1662,
+ "files": [
+  {
+   "file": "elara-os/epa/lib/js/ejs_ast_dump.em",
+   "lines": 358,
+   "count": 6
+  },
+  {
+   "file": "elara-os/epa/lib/js/ejs_atom.em",
+   "lines": 277,
+   "count": 15
+  },
+  {
+   "file": "elara-os/epa/lib/js/ejs_bigint.em",
+   "lines": 894,
+   "count": 36
+  },
+  {
+   "file": "elara-os/epa/lib/js/ejs_builtins.em",
+   "lines": 3120,
+   "count": 78
+  },
+  {
+   "file": "elara-os/epa/lib/js/ejs_bytecode.em",
+   "lines": 424,
+   "count": 9
+  },
+  {
+   "file": "elara-os/epa/lib/js/ejs_cache.em",
+   "lines": 745,
+   "count": 23
+  },
+  {
+   "file": "elara-os/epa/lib/js/ejs_codegen.em",
+   "lines": 4183,
+   "count": 149
+  },
+  {
+   "file": "elara-os/epa/lib/js/ejs_collections.em",
+   "lines": 682,
+   "count": 23
+  },
+  {
+   "file": "elara-os/epa/lib/js/ejs_date.em",
+   "lines": 205,
+   "count": 6
+  },
+  {
+   "file": "elara-os/epa/lib/js/ejs_disasm.em",
+   "lines": 222,
+   "count": 5
+  },
+  {
+   "file": "elara-os/epa/lib/js/ejs_fdlibm.em",
+   "lines": 9635,
+   "count": 44
+  },
+  {
+   "file": "elara-os/epa/lib/js/ejs_gc.em",
+   "lines": 412,
+   "count": 11
+  },
+  {
+   "file": "elara-os/epa/lib/js/ejs_heap.em",
+   "lines": 176,
+   "count": 5
+  },
+  {
+   "file": "elara-os/epa/lib/js/ejs_inspect.em",
+   "lines": 1490,
+   "count": 44
+  },
+  {
+   "file": "elara-os/epa/lib/js/ejs_interp.em",
+   "lines": 6894,
+   "count": 85
+  },
+  {
+   "file": "elara-os/epa/lib/js/ejs_json.em",
+   "lines": 667,
+   "count": 15
+  },
+  {
+   "file": "elara-os/epa/lib/js/ejs_lexer.em",
+   "lines": 1284,
+   "count": 28
+  },
+  {
+   "file": "elara-os/epa/lib/js/ejs_mathx.em",
+   "lines": 88,
+   "count": 3
+  },
+  {
+   "file": "elara-os/epa/lib/js/ejs_module.em",
+   "lines": 305,
+   "count": 12
+  },
+  {
+   "file": "elara-os/epa/lib/js/ejs_natives.em",
+   "lines": 1490,
+   "count": 49
+  },
+  {
+   "file": "elara-os/epa/lib/js/ejs_object.em",
+   "lines": 1023,
+   "count": 31
+  },
+  {
+   "file": "elara-os/epa/lib/js/ejs_parser.em",
+   "lines": 3338,
+   "count": 96
+  },
+  {
+   "file": "elara-os/epa/lib/js/ejs_prelude.em",
+   "lines": 10156,
+   "count": 304
+  },
+  {
+   "file": "elara-os/epa/lib/js/ejs_regexp.em",
+   "lines": 2635,
+   "count": 77
+  },
+  {
+   "file": "elara-os/epa/lib/js/ejs_runtime.em",
+   "lines": 784,
+   "count": 27
+  },
+  {
+   "file": "elara-os/epa/lib/js/ejs_scope.em",
+   "lines": 1227,
+   "count": 31
+  },
+  {
+   "file": "elara-os/epa/lib/js/ejs_snapshot.em",
+   "lines": 135,
+   "count": 6
+  },
+  {
+   "file": "elara-os/epa/lib/js/ejs_string.em",
+   "lines": 691,
+   "count": 27
+  },
+  {
+   "file": "elara-os/epa/lib/js/ejs_typed.em",
+   "lines": 390,
+   "count": 8
+  },
+  {
+   "file": "elara-os/epa/lib/js/ejs_typed_elems.em",
+   "lines": 303,
+   "count": 12
+  },
+  {
+   "file": "elara-os/epa/lib/js/ejs_unicode_case.em",
+   "lines": 5140,
+   "count": 8
+  },
+  {
+   "file": "elara-os/epa/lib/js/ejs_unicode_props.em",
+   "lines": 7498,
+   "count": 364
+  },
+  {
+   "file": "elara-os/epa/lib/js/ejs_value.em",
+   "lines": 356,
+   "count": 25
+  }
+ ]
+}

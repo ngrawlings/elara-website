@@ -1,0 +1,1459 @@
+{
+ "library": "lib/text",
+ "entry": "elara-os/epa/lib/text",
+ "functionCount": 227,
+ "files": [
+  {
+   "file": "elara-os/epa/lib/text/bidi.em",
+   "lines": 785,
+   "functions": [
+    {
+     "name": "bidi_is_strong_rtl",
+     "line": 57,
+     "params": "int cls",
+     "returns": "int"
+    },
+    {
+     "name": "bidi_is_isolate_initiator",
+     "line": 63,
+     "params": "int cls",
+     "returns": "int"
+    },
+    {
+     "name": "bidi_is_neutral",
+     "line": 70,
+     "params": "int t",
+     "returns": "int"
+    },
+    {
+     "name": "bidi_strong_dir",
+     "line": 83,
+     "params": "int t",
+     "returns": "int"
+    },
+    {
+     "name": "bidi_line_needs_work",
+     "line": 104,
+     "params": "local_ref cps, int count",
+     "returns": "int"
+    },
+    {
+     "name": "bidi_first_strong",
+     "line": 147,
+     "params": "local_ref cls, int count, int start, int stop_at_pdi, int default_level",
+     "returns": "int"
+    },
+    {
+     "name": "bidi_resolve_run",
+     "line": 185,
+     "params": "local_ref types, local_ref levels, local_ref run, int n, int level, int sos, int eos",
+     "returns": "int"
+    },
+    {
+     "name": "bidi_resolve",
+     "line": 350,
+     "params": "local_ref cps, int count, int base_dir, local_ref levels_out",
+     "returns": "int"
+    },
+    {
+     "name": "bidi_visual_order",
+     "line": 570,
+     "params": "local_ref cps, local_ref levels, int count, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "arabic_neighbour_joining",
+     "line": 667,
+     "params": "local_ref cps, int count, int i, int step",
+     "returns": "int"
+    },
+    {
+     "name": "arabic_shape",
+     "line": 680,
+     "params": "local_ref cps, int count, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "bidi_prepare_line",
+     "line": 761,
+     "params": "local_ref cps, int count, int base_dir, local_ref out, local_ref para_out",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/text/glob.em",
+   "lines": 376,
+   "functions": [
+    {
+     "name": "glob_lower",
+     "line": 32,
+     "params": "int c",
+     "returns": "int"
+    },
+    {
+     "name": "glob_posix",
+     "line": 39,
+     "params": "int ti, int tg, int off, int len, int c",
+     "returns": "int"
+    },
+    {
+     "name": "glob_set",
+     "line": 113,
+     "params": "int pi, int pg, int po, int pl, int p0, int c, int icase, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "glob_match",
+     "line": 216,
+     "params": "int pi, int pg, int po, int pl, int ti, int tg, int to, int tl, int flags",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/text/keyboard.em",
+   "lines": 167,
+   "functions": [
+    {
+     "name": "keyboard_is_altgr_keysym",
+     "line": 41,
+     "params": "int keysym",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_dead_keysym_mark",
+     "line": 50,
+     "params": "int keysym",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_spacing_accent",
+     "line": 70,
+     "params": "int mark",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_keysym_to_cp",
+     "line": 87,
+     "params": "int keysym",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_cp_to_keysym",
+     "line": 117,
+     "params": "int cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_translate",
+     "line": 127,
+     "params": "int layout, int keysym, int altgr_down",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_dead_first",
+     "line": 147,
+     "params": "int mark, int cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_dead_second",
+     "line": 158,
+     "params": "int mark, int cp",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/text/keyboard_layout_tables.em",
+   "lines": 3838,
+   "functions": [
+    {
+     "name": "keyboard_layout_de_plain",
+     "line": 12,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_de_altgr",
+     "line": 47,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_es_plain",
+     "line": 145,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_es_altgr",
+     "line": 176,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_fr_plain",
+     "line": 274,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_fr_altgr",
+     "line": 327,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_gb_plain",
+     "line": 425,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_gb_altgr",
+     "line": 435,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_ie_plain",
+     "line": 533,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_ie_altgr",
+     "line": 543,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_at_plain",
+     "line": 633,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_at_altgr",
+     "line": 668,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_be_plain",
+     "line": 766,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_be_altgr",
+     "line": 822,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_ch_plain",
+     "line": 920,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_ch_altgr",
+     "line": 957,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_ch_fr_plain",
+     "line": 1055,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_ch_fr_altgr",
+     "line": 1092,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_ca_plain",
+     "line": 1190,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_ca_altgr",
+     "line": 1211,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_latam_plain",
+     "line": 1241,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_latam_altgr",
+     "line": 1271,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_it_plain",
+     "line": 1369,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_it_altgr",
+     "line": 1400,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_pt_plain",
+     "line": 1498,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_pt_altgr",
+     "line": 1528,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_gr_plain",
+     "line": 1626,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_gr_altgr",
+     "line": 1684,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_bg_plain",
+     "line": 1758,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_bg_altgr",
+     "line": 1843,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_hr_plain",
+     "line": 1885,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_hr_altgr",
+     "line": 1917,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_cz_plain",
+     "line": 2015,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_cz_altgr",
+     "line": 2063,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_dk_plain",
+     "line": 2123,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_dk_altgr",
+     "line": 2154,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_ee_plain",
+     "line": 2252,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_ee_altgr",
+     "line": 2283,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_fi_plain",
+     "line": 2381,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_fi_altgr",
+     "line": 2412,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_se_plain",
+     "line": 2503,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_se_altgr",
+     "line": 2534,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_hu_plain",
+     "line": 2632,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_hu_altgr",
+     "line": 2670,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_lv_plain",
+     "line": 2768,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_lv_altgr",
+     "line": 2772,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_lt_plain",
+     "line": 2870,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_lt_altgr",
+     "line": 2894,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_mt_plain",
+     "line": 2992,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_mt_altgr",
+     "line": 3007,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_pl_plain",
+     "line": 3105,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_pl_altgr",
+     "line": 3109,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_ro_plain",
+     "line": 3207,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_ro_altgr",
+     "line": 3211,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_sk_plain",
+     "line": 3252,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_sk_altgr",
+     "line": 3300,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_si_plain",
+     "line": 3360,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_si_altgr",
+     "line": 3392,
+     "params": "int us_cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_map",
+     "line": 3490,
+     "params": "int layout, int us_cp, int altgr",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_lsgt",
+     "line": 3612,
+     "params": "int layout, int level",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_from_code5",
+     "line": 3758,
+     "params": "int c0, int c1, int c2, int c3, int c4, int len",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_badge_word",
+     "line": 3798,
+     "params": "int layout",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_layout_from_code",
+     "line": 3833,
+     "params": "int c0, int c1",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/text/keyboard_raw.em",
+   "lines": 296,
+   "functions": [
+    {
+     "name": "keyboard_raw_us_char",
+     "line": 49,
+     "params": "int usage, int shift",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_raw_function_keysym",
+     "line": 92,
+     "params": "int usage",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_raw_modifier_bit",
+     "line": 127,
+     "params": "int usage",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_out_push",
+     "line": 140,
+     "params": "local_ref out, int count, int keysym, int value",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_out_char",
+     "line": 149,
+     "params": "local_ref out, int count, int cp",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_apply_caps",
+     "line": 156,
+     "params": "int cp, int mods",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_typed_down",
+     "line": 168,
+     "params": "local_ref state, local_ref out, int count, int typed, int keysym_if_unchanged, int value",
+     "returns": "int"
+    },
+    {
+     "name": "keyboard_process",
+     "line": 206,
+     "params": "int kind, int code, int value, int layout, local_ref state, local_ref out",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/text/punycode.em",
+   "lines": 235,
+   "functions": [
+    {
+     "name": "punycode_digit",
+     "line": 34,
+     "params": "int d",
+     "returns": "int"
+    },
+    {
+     "name": "punycode_adapt",
+     "line": 39,
+     "params": "int delta, int numpoints, int first",
+     "returns": "int"
+    },
+    {
+     "name": "punycode_encode_label",
+     "line": 56,
+     "params": "local_ref cps, int count, int oi, int og, int off, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "idna_to_ascii_ghs",
+     "line": 142,
+     "params": "int si, int sg, int soff, int slen, int di, int dg, int doff, int dcap",
+     "returns": "int"
+    },
+    {
+     "name": "idna_needs_conversion_ghs",
+     "line": 225,
+     "params": "int si, int sg, int soff, int slen",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/text/regex.em",
+   "lines": 1525,
+   "functions": [
+    {
+     "name": "rx_is_word",
+     "line": 97,
+     "params": "int c",
+     "returns": "int"
+    },
+    {
+     "name": "rx_lower",
+     "line": 105,
+     "params": "int c",
+     "returns": "int"
+    },
+    {
+     "name": "rx_pf_emit",
+     "line": 137,
+     "params": "int si, int sg, int code, int val",
+     "returns": "int"
+    },
+    {
+     "name": "rx_atom_push",
+     "line": 149,
+     "params": "int si, int sg, int start",
+     "returns": "int"
+    },
+    {
+     "name": "rx_atom_pop",
+     "line": 160,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "rx_atom_top",
+     "line": 166,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "rx_class_new",
+     "line": 185,
+     "params": "int pi, int pg, int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "rx_class_set",
+     "line": 200,
+     "params": "int pi, int pg, int k, int c, int icase",
+     "returns": "int"
+    },
+    {
+     "name": "rx_class_range",
+     "line": 209,
+     "params": "int pi, int pg, int k, int lo, int hi, int icase",
+     "returns": "int"
+    },
+    {
+     "name": "rx_class_short",
+     "line": 219,
+     "params": "int pi, int pg, int k, int kind",
+     "returns": "int"
+    },
+    {
+     "name": "rx_class_invert",
+     "line": 234,
+     "params": "int pi, int pg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "rx_class_posix",
+     "line": 259,
+     "params": "int ti, int tg, int off, int len, int pi, int pg, int k, int icase",
+     "returns": "int"
+    },
+    {
+     "name": "rx_parse_bracket",
+     "line": 354,
+     "params": "int ti, int tg, int off, int len, int i0, int pi, int pg, int si, int sg, int escapes, local_ref kout",
+     "returns": "int"
+    },
+    {
+     "name": "rx_operand",
+     "line": 456,
+     "params": "int si, int sg, int natom, int code, int val",
+     "returns": "int"
+    },
+    {
+     "name": "rx_repeat",
+     "line": 471,
+     "params": "int si, int sg, int start, int mn, int mx",
+     "returns": "int"
+    },
+    {
+     "name": "rx_reduce_level",
+     "line": 522,
+     "params": "int si, int sg, int natom, int nalt",
+     "returns": "int"
+    },
+    {
+     "name": "rx_hex_digit",
+     "line": 554,
+     "params": "int c",
+     "returns": "int"
+    },
+    {
+     "name": "rx_interval",
+     "line": 569,
+     "params": "int ti, int tg, int off, int len, int i0, int mode, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "rx_save_wrap",
+     "line": 636,
+     "params": "int si, int sg, int g",
+     "returns": "int"
+    },
+    {
+     "name": "rx_parse",
+     "line": 672,
+     "params": "int ti, int tg, int off, int len, int mode, int pi, int pg, int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "rx_inst_new",
+     "line": 973,
+     "params": "int pi, int pg, int op, int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "rx_slot_get",
+     "line": 983,
+     "params": "int pi, int pg, int slot",
+     "returns": "int"
+    },
+    {
+     "name": "rx_slot_set",
+     "line": 987,
+     "params": "int pi, int pg, int slot, int v",
+     "returns": "int"
+    },
+    {
+     "name": "rx_patch",
+     "line": 992,
+     "params": "int pi, int pg, int list, int target",
+     "returns": "int"
+    },
+    {
+     "name": "rx_append",
+     "line": 1003,
+     "params": "int pi, int pg, int l1, int l2",
+     "returns": "int"
+    },
+    {
+     "name": "rx_build",
+     "line": 1029,
+     "params": "int pi, int pg, int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "rx_first_set",
+     "line": 1155,
+     "params": "int pi, int pg",
+     "returns": "int"
+    },
+    {
+     "name": "rx_compile",
+     "line": 1234,
+     "params": "int ti, int tg, int off, int len, int mode, int icase, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "rx_free",
+     "line": 1280,
+     "params": "int pi, int pg",
+     "returns": "int"
+    },
+    {
+     "name": "rx_assert_ok",
+     "line": 1300,
+     "params": "int wi, int wg, int op, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "rx_add",
+     "line": 1342,
+     "params": "int wi, int wg, int pi, int pg, int lpc, int lst, int pc, int st, int pos, int stamp, int count0",
+     "returns": "int"
+    },
+    {
+     "name": "rx_search",
+     "line": 1398,
+     "params": "int pi, int pg, int ti, int tg, int toff, int tlen, int from, local_ref out",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/text/regex_caps.em",
+   "lines": 244,
+   "functions": [
+    {
+     "name": "rxc_work_bytes",
+     "line": 20,
+     "params": "int ni, int ncap",
+     "returns": "int"
+    },
+    {
+     "name": "rxc_add",
+     "line": 39,
+     "params": "int wi, int wg, int pi, int pg, int ni, int ncap, int lpc, int lcp, int pc0, int src_off, int pos, int stamp, int count0",
+     "returns": "int"
+    },
+    {
+     "name": "rx_match_caps",
+     "line": 130,
+     "params": "int pi, int pg, int ti, int tg, int toff, int tlen, int start, int end, int oi, int og, local_ref ngout",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/text/text_input.em",
+   "lines": 116,
+   "functions": [
+    {
+     "name": "text_input_key_cp",
+     "line": 25,
+     "params": "int keysym",
+     "returns": "int"
+    },
+    {
+     "name": "text_input_insert_local",
+     "line": 33,
+     "params": "local_ref buf, int len, int cap, int caret, int cp",
+     "returns": "int"
+    },
+    {
+     "name": "text_input_insert_ghs",
+     "line": 48,
+     "params": "int idx, int gen, int len, int cap, int caret, int cp",
+     "returns": "int"
+    },
+    {
+     "name": "text_input_delete_local",
+     "line": 64,
+     "params": "local_ref buf, int len, int from, int to",
+     "returns": "int"
+    },
+    {
+     "name": "text_input_delete_ghs",
+     "line": 81,
+     "params": "int idx, int gen, int len, int from, int to",
+     "returns": "int"
+    },
+    {
+     "name": "text_input_left_local",
+     "line": 99,
+     "params": "local_ref buf, int len, int caret",
+     "returns": "int"
+    },
+    {
+     "name": "text_input_right_local",
+     "line": 103,
+     "params": "local_ref buf, int len, int caret",
+     "returns": "int"
+    },
+    {
+     "name": "text_input_left_ghs",
+     "line": 107,
+     "params": "int idx, int gen, int len, int caret",
+     "returns": "int"
+    },
+    {
+     "name": "text_input_right_ghs",
+     "line": 111,
+     "params": "int idx, int gen, int len, int caret",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/text/unicode_bidi_tables.em",
+   "lines": 2882,
+   "functions": [
+    {
+     "name": "unicode_bidi_class",
+     "line": 42,
+     "params": "int cp",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_bidi_mirror",
+     "line": 1536,
+     "params": "int cp",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_arabic_joining",
+     "line": 2202,
+     "params": "int cp",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_arabic_form",
+     "line": 2355,
+     "params": "int cp, int form",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_arabic_lam_alef",
+     "line": 2860,
+     "params": "int alef, int form",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/text/unicode_case.em",
+   "lines": 200,
+   "functions": [
+    {
+     "name": "unicode_upper",
+     "line": 24,
+     "params": "int cp",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_lower",
+     "line": 28,
+     "params": "int cp",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_fold",
+     "line": 32,
+     "params": "int cp",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_is_upper",
+     "line": 36,
+     "params": "int cp",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_is_lower",
+     "line": 41,
+     "params": "int cp",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_is_letter",
+     "line": 48,
+     "params": "int cp",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_is_word",
+     "line": 67,
+     "params": "int cp",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_case_emit",
+     "line": 76,
+     "params": "int mode, int cp, int di, int dg, int out, int dcap",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_case_convert_ghs",
+     "line": 110,
+     "params": "int mode, int si, int sg, int soff, int slen, int di, int dg, int doff, int dcap",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_upper_ghs",
+     "line": 139,
+     "params": "int si, int sg, int soff, int slen, int di, int dg, int doff, int dcap",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_lower_ghs",
+     "line": 143,
+     "params": "int si, int sg, int soff, int slen, int di, int dg, int doff, int dcap",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_fold_ghs",
+     "line": 147,
+     "params": "int si, int sg, int soff, int slen, int di, int dg, int doff, int dcap",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_case_scratch_cap",
+     "line": 153,
+     "params": "int len",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_caseless_key_ghs",
+     "line": 159,
+     "params": "int si, int sg, int soff, int slen, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_equal_fold_ghs",
+     "line": 178,
+     "params": "int ai, int ag, int aoff, int alen, int bi, int bg, int boff, int blen",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/text/unicode_case_tables.em",
+   "lines": 873,
+   "functions": [
+    {
+     "name": "unicode_case_simple_upper",
+     "line": 11,
+     "params": "int cp",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_case_simple_lower",
+     "line": 285,
+     "params": "int cp",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_case_simple_fold",
+     "line": 471,
+     "params": "int cp",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_case_full_upper_len",
+     "line": 682,
+     "params": "int cp",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_case_full_upper_special_cp",
+     "line": 705,
+     "params": "int cp, int i",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_case_full_fold_len",
+     "line": 772,
+     "params": "int cp",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_case_full_fold_special_cp",
+     "line": 797,
+     "params": "int cp, int i",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/text/unicode_norm.em",
+   "lines": 224,
+   "functions": [
+    {
+     "name": "unicode_norm_decomp_base_full",
+     "line": 30,
+     "params": "int cp",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_norm_decompose_into",
+     "line": 41,
+     "params": "int cp, local_ref seg, int count",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_norm_reorder",
+     "line": 72,
+     "params": "local_ref seg, int from, int count",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_norm_compose_segment",
+     "line": 92,
+     "params": "local_ref seg, int count",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_norm_flush",
+     "line": 124,
+     "params": "local_ref seg, int count, int compose, int di, int dg, int out, int dcap",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_normalize_ghs",
+     "line": 153,
+     "params": "int compose, int si, int sg, int soff, int slen, int di, int dg, int doff, int dcap",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_nfc_ghs",
+     "line": 209,
+     "params": "int si, int sg, int soff, int slen, int di, int dg, int doff, int dcap",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_nfd_ghs",
+     "line": 213,
+     "params": "int si, int sg, int soff, int slen, int di, int dg, int doff, int dcap",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_compose_pair",
+     "line": 219,
+     "params": "int base, int mark",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/text/unicode_norm_tables.em",
+   "lines": 3556,
+   "functions": [
+    {
+     "name": "unicode_norm_ccc",
+     "line": 9,
+     "params": "int cp",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_norm_decomp_base",
+     "line": 90,
+     "params": "int cp",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_norm_decomp_mark",
+     "line": 1257,
+     "params": "int cp",
+     "returns": "int"
+    },
+    {
+     "name": "unicode_norm_compose",
+     "line": 2400,
+     "params": "int base, int mark",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/text/utf8.em",
+   "lines": 695,
+   "functions": [
+    {
+     "name": "utf8_byte_norm",
+     "line": 46,
+     "params": "int b",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_is_cont",
+     "line": 51,
+     "params": "int b",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_lead_len",
+     "line": 61,
+     "params": "int b",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_second_lo",
+     "line": 72,
+     "params": "int b",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_second_hi",
+     "line": 78,
+     "params": "int b",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_pack",
+     "line": 84,
+     "params": "int cp, int len, int invalid",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_packed_cp",
+     "line": 88,
+     "params": "int packed",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_packed_len",
+     "line": 92,
+     "params": "int packed",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_packed_invalid",
+     "line": 96,
+     "params": "int packed",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_encode_len",
+     "line": 114,
+     "params": "int cp",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_is_scalar",
+     "line": 126,
+     "params": "int cp",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_encode_byte",
+     "line": 133,
+     "params": "int cp, int i",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_encode_ghs",
+     "line": 155,
+     "params": "int idx, int gen, int off, int cap, int cp",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_encode_local",
+     "line": 167,
+     "params": "local_ref out, int off, int cap, int cp",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_decode_bytes",
+     "line": 194,
+     "params": "int b0, int b1, int b2, int b3, int avail",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_decode_ghs",
+     "line": 226,
+     "params": "int idx, int gen, int off, int len, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_decode_local",
+     "line": 244,
+     "params": "local_ref buf, int off, int len, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_next_ghs",
+     "line": 275,
+     "params": "int idx, int gen, int off, int len, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_next_local",
+     "line": 282,
+     "params": "local_ref buf, int off, int len, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_prev_ghs",
+     "line": 292,
+     "params": "int idx, int gen, int off, int len, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_prev_local",
+     "line": 312,
+     "params": "local_ref buf, int off, int len, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_align_ghs",
+     "line": 334,
+     "params": "int idx, int gen, int off, int len, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_count_ghs",
+     "line": 352,
+     "params": "int idx, int gen, int off, int len",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_count_local",
+     "line": 363,
+     "params": "local_ref buf, int off, int len",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_offset_of_char_ghs",
+     "line": 375,
+     "params": "int idx, int gen, int off, int len, int n",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_offset_of_char_local",
+     "line": 387,
+     "params": "local_ref buf, int off, int len, int n",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_validate_ghs",
+     "line": 412,
+     "params": "int idx, int gen, int off, int len",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_validate_local",
+     "line": 424,
+     "params": "local_ref buf, int off, int len",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_truncate_len_ghs",
+     "line": 438,
+     "params": "int idx, int gen, int off, int len",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_incomplete_tail_local",
+     "line": 455,
+     "params": "local_ref buf, int off, int len",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_is_combining",
+     "line": 492,
+     "params": "int cp",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_is_zero_width_format",
+     "line": 505,
+     "params": "int cp",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_is_bidi_control",
+     "line": 515,
+     "params": "int cp",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_is_wide",
+     "line": 523,
+     "params": "int cp",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_display_width",
+     "line": 542,
+     "params": "int cp",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_display_width_ghs",
+     "line": 554,
+     "params": "int idx, int gen, int off, int len",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_display_width_local",
+     "line": 567,
+     "params": "local_ref buf, int off, int len",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_grapheme_next_ghs",
+     "line": 594,
+     "params": "int idx, int gen, int off, int len, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_grapheme_prev_ghs",
+     "line": 608,
+     "params": "int idx, int gen, int off, int len, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_grapheme_next_local",
+     "line": 621,
+     "params": "local_ref buf, int off, int len, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_grapheme_prev_local",
+     "line": 635,
+     "params": "local_ref buf, int off, int len, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_sanitize_ghs",
+     "line": 661,
+     "params": "int si, int sg, int soff, int slen, int di, int dg, int doff, int dcap",
+     "returns": "int"
+    },
+    {
+     "name": "utf8_encode_word",
+     "line": 690,
+     "params": "int cp",
+     "returns": "int"
+    }
+   ]
+  }
+ ]
+}

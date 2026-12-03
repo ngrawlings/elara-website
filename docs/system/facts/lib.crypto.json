@@ -1,0 +1,2466 @@
+{
+ "library": "lib/crypto",
+ "entry": "elara-os/epa/lib/crypto",
+ "functionCount": 385,
+ "files": [
+  {
+   "file": "elara-os/epa/lib/crypto/aes128.em",
+   "lines": 629,
+   "functions": [
+    {
+     "name": "aes128_sbox_init",
+     "line": 33,
+     "params": "local_ref sbox",
+     "returns": "int"
+    },
+    {
+     "name": "aes_sub_word",
+     "line": 115,
+     "params": "int w, local_ref sbox",
+     "returns": "int"
+    },
+    {
+     "name": "aes128_key_expand",
+     "line": 124,
+     "params": "local_ref key, local_ref sched, local_ref sbox",
+     "returns": "int"
+    },
+    {
+     "name": "aes_encrypt_block_rounds",
+     "line": 170,
+     "params": "local_ref sched, local_ref block, local_ref sbox, int rounds",
+     "returns": "int"
+    },
+    {
+     "name": "aes128_encrypt_block",
+     "line": 237,
+     "params": "local_ref sched, local_ref block, local_ref sbox",
+     "returns": "int"
+    },
+    {
+     "name": "aes_t0_init",
+     "line": 257,
+     "params": "local_ref t0",
+     "returns": "int"
+    },
+    {
+     "name": "aes_encrypt_block_t",
+     "line": 518,
+     "params": "local_ref sched, local_ref block, local_ref sbox, local_ref t0, int rounds",
+     "returns": "int"
+    },
+    {
+     "name": "aes128_encrypt_block_t",
+     "line": 568,
+     "params": "local_ref sched, local_ref block, local_ref sbox, local_ref t0",
+     "returns": "int"
+    },
+    {
+     "name": "aes256_key_expand",
+     "line": 585,
+     "params": "local_ref key, local_ref sched, local_ref sbox",
+     "returns": "int"
+    },
+    {
+     "name": "aes256_encrypt_block",
+     "line": 624,
+     "params": "local_ref sched, local_ref block, local_ref sbox",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/crypto/bignum.em",
+   "lines": 398,
+   "functions": [
+    {
+     "name": "bignum_zero_tail",
+     "line": 34,
+     "params": "local_ref buf, int from, int n",
+     "returns": "int"
+    },
+    {
+     "name": "bignum_copy_words",
+     "line": 46,
+     "params": "local_ref dst, int dst_off, local_ref src, int src_off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "bignum_reduce_2n",
+     "line": 82,
+     "params": "local_ref value2n, local_ref modulus, local_ref out, int n",
+     "returns": "int"
+    },
+    {
+     "name": "bignum_modmul",
+     "line": 109,
+     "params": "local_ref a, local_ref b, local_ref modulus, local_ref out, int n",
+     "returns": "int"
+    },
+    {
+     "name": "bignum_modexp_slow",
+     "line": 133,
+     "params": "local_ref base_in, local_ref exp, local_ref modulus, local_ref out, int n",
+     "returns": "int"
+    },
+    {
+     "name": "mask_for_bit",
+     "line": 189,
+     "params": "int b",
+     "returns": "int"
+    },
+    {
+     "name": "bignum_mont_mul",
+     "line": 199,
+     "params": "local_ref a, local_ref b, local_ref m, local_ref np, local_ref out, int n",
+     "returns": "int"
+    },
+    {
+     "name": "bignum_modexp",
+     "line": 255,
+     "params": "local_ref base_in, local_ref exp, local_ref modulus, local_ref out, int n",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/crypto/ed25519.em",
+   "lines": 1629,
+   "functions": [
+    {
+     "name": "ed25519_set_p",
+     "line": 22,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_set_p_minus_2",
+     "line": 34,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_set_l",
+     "line": 40,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_set_d",
+     "line": 52,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_set_sqrt_m1",
+     "line": 64,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_set_sqrt_exp",
+     "line": 76,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_set_base_x",
+     "line": 88,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_set_base_y",
+     "line": 100,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_zero",
+     "line": 126,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_one",
+     "line": 135,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_copy",
+     "line": 141,
+     "params": "local_ref src, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_equal",
+     "line": 153,
+     "params": "local_ref a, local_ref b",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_canon",
+     "line": 164,
+     "params": "local_ref w, int carry, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_fadd",
+     "line": 187,
+     "params": "local_ref a, local_ref b, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_fsub",
+     "line": 202,
+     "params": "local_ref a, local_ref b, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_reduce_product",
+     "line": 230,
+     "params": "local_ref product, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_fmul",
+     "line": 251,
+     "params": "local_ref a, local_ref b, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_fsqr",
+     "line": 261,
+     "params": "local_ref a, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_fneg",
+     "line": 276,
+     "params": "local_ref a, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_fsqr_n",
+     "line": 284,
+     "params": "local_ref a, int n, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_pow_2_250_1",
+     "line": 296,
+     "params": "local_ref z, local_ref z11, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_finv",
+     "line": 329,
+     "params": "local_ref a, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_fpow_sqrt",
+     "line": 339,
+     "params": "local_ref a, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_fpow",
+     "line": 349,
+     "params": "local_ref a, local_ref exp, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_point_identity",
+     "line": 380,
+     "params": "local_ref x, local_ref y, local_ref z, local_ref t",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_point_base",
+     "line": 389,
+     "params": "local_ref x, local_ref y, local_ref z, local_ref t",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_point_copy",
+     "line": 398,
+     "params": "local_ref x, local_ref y, local_ref z, local_ref t, local_ref ox, local_ref oy, local_ref oz, local_ref ot",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_point_add",
+     "line": 421,
+     "params": "local_ref x1, local_ref y1, local_ref z1, local_ref t1, local_ref x2, local_ref y2, local_ref z2, local_ref t2, local_ref ox, local_ref oy, local_ref oz, local_ref ot",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_point_double",
+     "line": 472,
+     "params": "local_ref x, local_ref y, local_ref z, local_ref t, local_ref ox, local_ref oy, local_ref oz, local_ref ot",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_scalar_bit",
+     "line": 522,
+     "params": "local_ref scalar, int bit",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_scalar_nibble",
+     "line": 528,
+     "params": "local_ref scalar, int i",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_tab_store",
+     "line": 532,
+     "params": "local_ref tab, int base, local_ref x, local_ref y, local_ref z, local_ref t",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_tab_load",
+     "line": 568,
+     "params": "local_ref tab, int base, local_ref x, local_ref y, local_ref z, local_ref t",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_tab_select_ct",
+     "line": 604,
+     "params": "local_ref tab, int digit, local_ref x, local_ref y, local_ref z, local_ref t",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_tab_build",
+     "line": 627,
+     "params": "local_ref px, local_ref py, local_ref pz, local_ref pt, local_ref tab",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_base_tab_set",
+     "line": 646,
+     "params": "local_ref tab",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_scalar_mult_tab",
+     "line": 1165,
+     "params": "local_ref tab, local_ref scalar, local_ref ox, local_ref oy, local_ref oz, local_ref ot",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_scalar_mult_base",
+     "line": 1191,
+     "params": "local_ref scalar, local_ref ox, local_ref oy, local_ref oz, local_ref ot",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_scalar_mult",
+     "line": 1198,
+     "params": "local_ref px, local_ref py, local_ref pz, local_ref pt, local_ref scalar, local_ref ox, local_ref oy, local_ref oz, local_ref ot",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_double_mult_tabs_vartime",
+     "line": 1210,
+     "params": "local_ref tab1, local_ref s1, local_ref tab2, local_ref s2, local_ref ox, local_ref oy, local_ref oz, local_ref ot",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_double_scalar_mult_vartime",
+     "line": 1249,
+     "params": "local_ref p1x, local_ref p1y, local_ref p1z, local_ref p1t, local_ref s1, local_ref p2x, local_ref p2y, local_ref p2z, local_ref p2t, local_ref s2, local_ref ox, local_ref oy, local_ref oz, local_ref ot",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_double_scalar_mult_base_vartime",
+     "line": 1263,
+     "params": "local_ref s1, local_ref p2x, local_ref p2y, local_ref p2z, local_ref p2t, local_ref s2, local_ref ox, local_ref oy, local_ref oz, local_ref ot",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_decode_point",
+     "line": 1287,
+     "params": "local_ref encoded, local_ref x, local_ref y, local_ref z, local_ref t",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_encode_point",
+     "line": 1346,
+     "params": "local_ref x, local_ref y, local_ref z, local_ref encoded",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_reduce_scalar",
+     "line": 1384,
+     "params": "local_ref wide, local_ref scalar",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_scalar_add",
+     "line": 1422,
+     "params": "local_ref a, local_ref b, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_scalar_mul",
+     "line": 1430,
+     "params": "local_ref a, local_ref b, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_public_from_seed",
+     "line": 1448,
+     "params": "local_ref seed, local_ref public_key_out",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_sign",
+     "line": 1481,
+     "params": "local_ref seed, local_ref public_key, local_ref message, int message_len, local_ref signature_out",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_point_projective_equal",
+     "line": 1565,
+     "params": "local_ref x1, local_ref y1, local_ref z1, local_ref x2, local_ref y2, local_ref z2",
+     "returns": "int"
+    },
+    {
+     "name": "ed25519_verify",
+     "line": 1579,
+     "params": "local_ref public_key, local_ref message, int message_len, local_ref signature",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/crypto/entropy_pool.em",
+   "lines": 256,
+   "functions": [
+    {
+     "name": "entropy_pool_init",
+     "line": 73,
+     "params": "int pi, int pg",
+     "returns": "int"
+    },
+    {
+     "name": "entropy_pool_valid",
+     "line": 83,
+     "params": "int pi, int pg",
+     "returns": "int"
+    },
+    {
+     "name": "entropy_pool_seeded",
+     "line": 88,
+     "params": "int pi, int pg",
+     "returns": "int"
+    },
+    {
+     "name": "entropy_pool_load_key",
+     "line": 93,
+     "params": "int pi, int pg, local_ref key",
+     "returns": "int"
+    },
+    {
+     "name": "entropy_pool_store_key",
+     "line": 102,
+     "params": "int pi, int pg, local_ref key",
+     "returns": "int"
+    },
+    {
+     "name": "entropy_pool_mix",
+     "line": 121,
+     "params": "int pi, int pg, int source, local_ref data, int len",
+     "returns": "int"
+    },
+    {
+     "name": "entropy_pool_set_seeded",
+     "line": 140,
+     "params": "int pi, int pg, int min_inputs",
+     "returns": "int"
+    },
+    {
+     "name": "entropy_pool_derive_with",
+     "line": 160,
+     "params": "int pi, int pg, local_ref states, local_ref ktab, int domain, int block, local_ref out32",
+     "returns": "int"
+    },
+    {
+     "name": "entropy_pool_derive",
+     "line": 171,
+     "params": "int pi, int pg, int domain, int block, local_ref out32",
+     "returns": "int"
+    },
+    {
+     "name": "entropy_pool_rekey",
+     "line": 188,
+     "params": "int pi, int pg",
+     "returns": "int"
+    },
+    {
+     "name": "entropy_pool_extract",
+     "line": 211,
+     "params": "int pi, int pg, local_ref out, int len",
+     "returns": "int"
+    },
+    {
+     "name": "entropy_pool_next_seed",
+     "line": 247,
+     "params": "int pi, int pg, local_ref seed32",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/crypto/gcm_fast.em",
+   "lines": 457,
+   "functions": [
+    {
+     "name": "gcmf_xtime",
+     "line": 39,
+     "params": "int b",
+     "returns": "int"
+    },
+    {
+     "name": "gcmf_sub_word",
+     "line": 43,
+     "params": "local_ref ctx, int w",
+     "returns": "int"
+    },
+    {
+     "name": "gcmf_aes_block",
+     "line": 51,
+     "params": "local_ref ctx, int w0, int w1, int w2, int w3, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "gcmf_ghash_block",
+     "line": 115,
+     "params": "local_ref ctx, local_ref y, local_ref x, int x_off",
+     "returns": "int"
+    },
+    {
+     "name": "gcmf_setup",
+     "line": 153,
+     "params": "local_ref key, local_ref ctx",
+     "returns": "int"
+    },
+    {
+     "name": "gcmf_tag",
+     "line": 254,
+     "params": "local_ref ctx, local_ref y, local_ref iv, int aad_len, int len, local_ref tag",
+     "returns": "int"
+    },
+    {
+     "name": "gcmf_aad",
+     "line": 271,
+     "params": "local_ref ctx, local_ref y, local_ref aad, int aad_len",
+     "returns": "int"
+    },
+    {
+     "name": "gcmf_tag_check",
+     "line": 293,
+     "params": "local_ref tag, local_ref want",
+     "returns": "int"
+    },
+    {
+     "name": "gcmf_crypt_ghs",
+     "line": 303,
+     "params": "local_ref ctx, local_ref iv, local_ref aad, int aad_len, int ii, int ig, int ioff, int len, int oi, int og, int ooff, int decrypt, local_ref tag",
+     "returns": "int"
+    },
+    {
+     "name": "gcmf_crypt_local",
+     "line": 380,
+     "params": "local_ref ctx, local_ref iv, local_ref aad, int aad_len, local_ref inb, int ioff, int len, local_ref out, int ooff, int decrypt, local_ref tag",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/crypto/ghash.em",
+   "lines": 822,
+   "functions": [
+    {
+     "name": "ghash_clmul_key",
+     "line": 41,
+     "params": "local_ref h, local_ref work",
+     "returns": "int"
+    },
+    {
+     "name": "ghash_mul_clmul",
+     "line": 56,
+     "params": "local_ref work, local_ref x, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ghash_mul",
+     "line": 175,
+     "params": "local_ref a, local_ref b, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "gcm_inc32",
+     "line": 197,
+     "params": "local_ref block",
+     "returns": "int"
+    },
+    {
+     "name": "aes128_gcm_encrypt",
+     "line": 223,
+     "params": "local_ref key, local_ref iv, local_ref aad, int aad_len, local_ref plaintext, int plaintext_len, local_ref ciphertext_out, local_ref tag_out",
+     "returns": "int"
+    },
+    {
+     "name": "aes128_gcm_decrypt",
+     "line": 386,
+     "params": "local_ref key, local_ref iv, local_ref aad, int aad_len, local_ref ciphertext, int ciphertext_len, local_ref tag_in, local_ref plaintext_out",
+     "returns": "int"
+    },
+    {
+     "name": "aes128_gcm_decrypt_ghs",
+     "line": 546,
+     "params": "local_ref key, local_ref iv, local_ref aad, int aad_len, int ci, int cg, int coff, int ciphertext_len, local_ref tag_in, int pi, int pg, int poff",
+     "returns": "int"
+    },
+    {
+     "name": "aes128_gcm_encrypt_ghs",
+     "line": 697,
+     "params": "local_ref key, local_ref iv, local_ref aad, int aad_len, int pi, int pg, int poff, int plaintext_len, int ci, int cg, int coff, local_ref tag_out",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/crypto/keccak.em",
+   "lines": 593,
+   "functions": [
+    {
+     "name": "keccak_f1600",
+     "line": 33,
+     "params": "local_ref st",
+     "returns": "int"
+    },
+    {
+     "name": "keccak_init",
+     "line": 485,
+     "params": "local_ref ctx, int rate",
+     "returns": "int"
+    },
+    {
+     "name": "keccak_xor_state_byte",
+     "line": 496,
+     "params": "local_ref ctx, int pos, int value",
+     "returns": "int"
+    },
+    {
+     "name": "keccak_absorb_byte",
+     "line": 501,
+     "params": "local_ref ctx, int value",
+     "returns": "int"
+    },
+    {
+     "name": "keccak_absorb_local",
+     "line": 517,
+     "params": "local_ref ctx, local_ref src, int off, int len",
+     "returns": "int"
+    },
+    {
+     "name": "keccak_absorb_ghs",
+     "line": 543,
+     "params": "local_ref ctx, int idx, int gen, int off, int len",
+     "returns": "int"
+    },
+    {
+     "name": "keccak_finish",
+     "line": 558,
+     "params": "local_ref ctx",
+     "returns": "int"
+    },
+    {
+     "name": "keccak_finish_sha3",
+     "line": 570,
+     "params": "local_ref ctx",
+     "returns": "int"
+    },
+    {
+     "name": "keccak_squeeze_byte",
+     "line": 580,
+     "params": "local_ref ctx",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/crypto/ml_dsa.em",
+   "lines": 1032,
+   "functions": [
+    {
+     "name": "mld_pow2",
+     "line": 44,
+     "params": "int n",
+     "returns": "int"
+    },
+    {
+     "name": "mld_get_bits",
+     "line": 49,
+     "params": "local_ref buf, int off, int bitpos, int nbits",
+     "returns": "int"
+    },
+    {
+     "name": "mld_add",
+     "line": 62,
+     "params": "int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "mld_sub",
+     "line": 68,
+     "params": "int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "mld_mont_mul",
+     "line": 78,
+     "params": "int a, int b, int ninv",
+     "returns": "int"
+    },
+    {
+     "name": "mld_get",
+     "line": 102,
+     "params": "local_ref p, int i",
+     "returns": "int"
+    },
+    {
+     "name": "mld_set",
+     "line": 103,
+     "params": "local_ref p, int i, int v",
+     "returns": "int"
+    },
+    {
+     "name": "mld_zeta_tables",
+     "line": 107,
+     "params": "local_ref zt",
+     "returns": "int"
+    },
+    {
+     "name": "mld_init_tables",
+     "line": 626,
+     "params": "local_ref zt, local_ref consts",
+     "returns": "int"
+    },
+    {
+     "name": "mld_ntt",
+     "line": 636,
+     "params": "local_ref a, local_ref zt, int ninv",
+     "returns": "int"
+    },
+    {
+     "name": "mld_ntt_inv",
+     "line": 694,
+     "params": "local_ref a, local_ref zt, int ninv, int f",
+     "returns": "int"
+    },
+    {
+     "name": "mld_rej_ntt_poly",
+     "line": 788,
+     "params": "local_ref pk, int s, int r, local_ref kc, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "mld_sample_in_ball",
+     "line": 818,
+     "params": "local_ref sig, local_ref kc, local_ref c",
+     "returns": "int"
+    },
+    {
+     "name": "mld_hint_unpack",
+     "line": 854,
+     "params": "local_ref sig, local_ref hint",
+     "returns": "int"
+    },
+    {
+     "name": "mld_use_hint",
+     "line": 886,
+     "params": "int h, int r",
+     "returns": "int"
+    },
+    {
+     "name": "mld65_verify",
+     "line": 901,
+     "params": "local_ref pk, local_ref msg, int msg_len, local_ref ctxs, int ctx_len, local_ref sig",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/crypto/p256.em",
+   "lines": 806,
+   "functions": [
+    {
+     "name": "p256_pow256",
+     "line": 23,
+     "params": "int n",
+     "returns": "int"
+    },
+    {
+     "name": "p256_zero",
+     "line": 30,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256_copy",
+     "line": 39,
+     "params": "local_ref src, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256_set_one",
+     "line": 44,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256_set_small",
+     "line": 50,
+     "params": "local_ref out, int value",
+     "returns": "int"
+    },
+    {
+     "name": "p256_is_zero",
+     "line": 56,
+     "params": "local_ref v",
+     "returns": "int"
+    },
+    {
+     "name": "p256_words_equal",
+     "line": 67,
+     "params": "local_ref a, local_ref b",
+     "returns": "int"
+    },
+    {
+     "name": "p256_set_prime",
+     "line": 89,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256_set_prime_minus_2",
+     "line": 101,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256_set_order",
+     "line": 113,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256_set_order_minus_2",
+     "line": 125,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256_set_b",
+     "line": 137,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256_set_gx",
+     "line": 149,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256_set_gy",
+     "line": 161,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256_be_bytes_to_words",
+     "line": 185,
+     "params": "local_ref be, int be_off, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256_words_to_be_bytes",
+     "line": 206,
+     "params": "local_ref words, local_ref out, int out_off",
+     "returns": "int"
+    },
+    {
+     "name": "p256_get_word_bit",
+     "line": 235,
+     "params": "local_ref words, int bit",
+     "returns": "int"
+    },
+    {
+     "name": "p256_reduce_prime_product",
+     "line": 266,
+     "params": "local_ref product, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256_mod_add",
+     "line": 337,
+     "params": "local_ref a, local_ref b, local_ref modulus, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256_mod_sub",
+     "line": 364,
+     "params": "local_ref a, local_ref b, local_ref modulus, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256_mod_mul",
+     "line": 375,
+     "params": "local_ref a, local_ref b, local_ref modulus, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256_mod_sqr",
+     "line": 388,
+     "params": "local_ref a, local_ref modulus, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256_mod_inv_prime",
+     "line": 409,
+     "params": "local_ref a, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256_mod_inv_order",
+     "line": 433,
+     "params": "local_ref a, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256_point_set_infinity",
+     "line": 452,
+     "params": "local_ref x, local_ref y, local_ref z",
+     "returns": "int"
+    },
+    {
+     "name": "p256_point_copy",
+     "line": 459,
+     "params": "local_ref x, local_ref y, local_ref z, local_ref out_x, local_ref out_y, local_ref out_z",
+     "returns": "int"
+    },
+    {
+     "name": "p256_point_set_affine",
+     "line": 467,
+     "params": "local_ref x, local_ref y, local_ref out_x, local_ref out_y, local_ref out_z",
+     "returns": "int"
+    },
+    {
+     "name": "p256_point_double",
+     "line": 486,
+     "params": "local_ref x1, local_ref y1, local_ref z1, local_ref x3, local_ref y3, local_ref z3",
+     "returns": "int"
+    },
+    {
+     "name": "p256_point_add",
+     "line": 557,
+     "params": "local_ref x1, local_ref y1, local_ref z1, local_ref x2, local_ref y2, local_ref z2, local_ref x3, local_ref y3, local_ref z3",
+     "returns": "int"
+    },
+    {
+     "name": "p256_scalar_mult_words",
+     "line": 637,
+     "params": "local_ref point_x, local_ref point_y, local_ref scalar, local_ref out_x, local_ref out_y, local_ref out_z",
+     "returns": "int"
+    },
+    {
+     "name": "p256_jacobian_to_affine",
+     "line": 664,
+     "params": "local_ref x, local_ref y, local_ref z, local_ref out_x, local_ref out_y",
+     "returns": "int"
+    },
+    {
+     "name": "p256_valid_point_words",
+     "line": 694,
+     "params": "local_ref x, local_ref y",
+     "returns": "int"
+    },
+    {
+     "name": "p256_valid_public_key",
+     "line": 742,
+     "params": "local_ref public_key",
+     "returns": "int"
+    },
+    {
+     "name": "p256_scalar_from_be_checked",
+     "line": 746,
+     "params": "local_ref be, int be_off, local_ref scalar_out",
+     "returns": "int"
+    },
+    {
+     "name": "p256_compute_public_key",
+     "line": 751,
+     "params": "local_ref private_key, local_ref public_key_out",
+     "returns": "int"
+    },
+    {
+     "name": "p256_make_key",
+     "line": 755,
+     "params": "local_ref public_key_out, local_ref private_key_out",
+     "returns": "int"
+    },
+    {
+     "name": "p256_shared_secret",
+     "line": 766,
+     "params": "local_ref peer_public_key, local_ref private_key, local_ref secret_out",
+     "returns": "int"
+    },
+    {
+     "name": "p256_hash_to_scalar_words",
+     "line": 781,
+     "params": "local_ref hash, int hash_len, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256_ecdsa_verify",
+     "line": 801,
+     "params": "local_ref public_key, local_ref hash, int hash_len, local_ref signature",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/crypto/p256_sign.em",
+   "lines": 183,
+   "functions": [
+    {
+     "name": "p256_rfc6979_mac",
+     "line": 27,
+     "params": "local_ref key, local_ref v, int sep, local_ref x, local_ref h, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256_rfc6979_nonce",
+     "line": 46,
+     "params": "local_ref d_be, local_ref hash_be, local_ref k_be",
+     "returns": "int"
+    },
+    {
+     "name": "p256_ecdsa_sign",
+     "line": 94,
+     "params": "local_ref d_be, local_ref hash_be, local_ref sig_out",
+     "returns": "int"
+    },
+    {
+     "name": "p256_der_int",
+     "line": 157,
+     "params": "local_ref src, int src_off, local_ref out, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "p256_ecdsa_sig_to_der",
+     "line": 173,
+     "params": "local_ref raw, local_ref out",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/crypto/p256f.em",
+   "lines": 1445,
+   "functions": [
+    {
+     "name": "p256f_zero",
+     "line": 35,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_copy",
+     "line": 47,
+     "params": "local_ref src, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_is_zero",
+     "line": 59,
+     "params": "local_ref v",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_words_equal",
+     "line": 68,
+     "params": "local_ref a, local_ref b",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_set_small",
+     "line": 73,
+     "params": "local_ref out, int value",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_be_bytes_to_words",
+     "line": 80,
+     "params": "local_ref be, int be_off, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_words_to_be_bytes",
+     "line": 93,
+     "params": "local_ref words, local_ref out, int out_off",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_get_word_bit",
+     "line": 108,
+     "params": "local_ref words, int bit",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_ct_fill32",
+     "line": 128,
+     "params": "local_ref buf, int mask",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_ct_fill96",
+     "line": 140,
+     "params": "local_ref buf, int mask",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_ct_zero96",
+     "line": 168,
+     "params": "local_ref buf",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_ct_is_zero",
+     "line": 174,
+     "params": "local_ref v",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_ct_eq_mask",
+     "line": 185,
+     "params": "int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_mod_add",
+     "line": 208,
+     "params": "local_ref a, local_ref b, local_ref m, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_mod_sub",
+     "line": 219,
+     "params": "local_ref a, local_ref b, local_ref m, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_mont_mul",
+     "line": 229,
+     "params": "local_ref a, local_ref b, local_ref m, local_ref np, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_mont_pow",
+     "line": 251,
+     "params": "local_ref a, local_ref e, local_ref m, local_ref np, local_ref one_m, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_mont_inv",
+     "line": 271,
+     "params": "local_ref a, local_ref m, local_ref np, local_ref one_m, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_point_double",
+     "line": 285,
+     "params": "local_ref x1, local_ref y1, local_ref z1, local_ref x3, local_ref y3, local_ref z3, local_ref p, local_ref pn",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_point_add",
+     "line": 342,
+     "params": "local_ref x1, local_ref y1, local_ref z1, local_ref x2, local_ref y2, local_ref z2, local_ref x3, local_ref y3, local_ref z3, local_ref p, local_ref pn",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_jacobian_to_affine",
+     "line": 408,
+     "params": "local_ref x, local_ref y, local_ref z, local_ref out_x, local_ref out_y, local_ref p, local_ref pn, local_ref one_m",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_valid_point_words",
+     "line": 429,
+     "params": "local_ref x, local_ref y",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_valid_public_key",
+     "line": 463,
+     "params": "local_ref public_key",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_ct_point_add",
+     "line": 486,
+     "params": "local_ref pa, local_ref pb, local_ref out, local_ref p, local_ref pn, local_ref bm",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_ct_point_double",
+     "line": 620,
+     "params": "local_ref pa, local_ref out, local_ref p, local_ref pn, local_ref bm",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_ct_table_select",
+     "line": 736,
+     "params": "local_ref table, int digit, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_ct_scalar_mult_affine",
+     "line": 758,
+     "params": "local_ref px, local_ref py, local_ref k, local_ref ox, local_ref oy",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_set_g_table",
+     "line": 829,
+     "params": "local_ref tab",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_tab_load",
+     "line": 1194,
+     "params": "local_ref tab, int off, local_ref x, local_ref y, local_ref z",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_tab_store",
+     "line": 1223,
+     "params": "local_ref tab, int off, local_ref x, local_ref y, local_ref z",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_scalar_valid",
+     "line": 1266,
+     "params": "local_ref k",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_compute_public_key",
+     "line": 1276,
+     "params": "local_ref private_key, local_ref public_key_out",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_shared_secret",
+     "line": 1292,
+     "params": "local_ref peer_public_key, local_ref private_key, local_ref secret_out",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_hash_to_words",
+     "line": 1311,
+     "params": "local_ref hash, int hash_len, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_ecdsa_verify",
+     "line": 1327,
+     "params": "local_ref public_key, local_ref hash, int hash_len, local_ref signature",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/crypto/p256f_params.em",
+   "lines": 97,
+   "functions": [
+    {
+     "name": "p256f_set_p",
+     "line": 8,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_set_p_np",
+     "line": 16,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_set_p_r2",
+     "line": 24,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_set_p_one",
+     "line": 32,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_set_n",
+     "line": 40,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_set_n_np",
+     "line": 48,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_set_n_r2",
+     "line": 56,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_set_n_one",
+     "line": 64,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_set_b",
+     "line": 72,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_set_gx",
+     "line": 80,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p256f_set_gy",
+     "line": 88,
+     "params": "local_ref out",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/crypto/p384.em",
+   "lines": 1923,
+   "functions": [
+    {
+     "name": "p384_zero",
+     "line": 33,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p384_copy",
+     "line": 49,
+     "params": "local_ref src, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p384_is_zero",
+     "line": 65,
+     "params": "local_ref v",
+     "returns": "int"
+    },
+    {
+     "name": "p384_words_equal",
+     "line": 74,
+     "params": "local_ref a, local_ref b",
+     "returns": "int"
+    },
+    {
+     "name": "p384_set_small",
+     "line": 79,
+     "params": "local_ref out, int value",
+     "returns": "int"
+    },
+    {
+     "name": "p384_be_bytes_to_words",
+     "line": 97,
+     "params": "local_ref be, int be_off, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p384_words_to_be_bytes",
+     "line": 107,
+     "params": "local_ref words, local_ref out, int out_off",
+     "returns": "int"
+    },
+    {
+     "name": "p384_get_word_bit",
+     "line": 118,
+     "params": "local_ref words, int bit",
+     "returns": "int"
+    },
+    {
+     "name": "p384_mod_add",
+     "line": 137,
+     "params": "local_ref a, local_ref b, local_ref m, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p384_mod_sub",
+     "line": 147,
+     "params": "local_ref a, local_ref b, local_ref m, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p384_mont_mul",
+     "line": 170,
+     "params": "local_ref a, local_ref b, local_ref m, local_ref np, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p384_mont_pow",
+     "line": 215,
+     "params": "local_ref a, local_ref e, local_ref m, local_ref np, local_ref one_m, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p384_mont_inv",
+     "line": 235,
+     "params": "local_ref a, local_ref m, local_ref np, local_ref one_m, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p384_point_double",
+     "line": 259,
+     "params": "local_ref x1, local_ref y1, local_ref z1, local_ref x3, local_ref y3, local_ref z3, local_ref p, local_ref pn",
+     "returns": "int"
+    },
+    {
+     "name": "p384_point_add",
+     "line": 328,
+     "params": "local_ref x1, local_ref y1, local_ref z1, local_ref x2, local_ref y2, local_ref z2, local_ref x3, local_ref y3, local_ref z3, local_ref p, local_ref pn",
+     "returns": "int"
+    },
+    {
+     "name": "p384_jacobian_to_affine",
+     "line": 405,
+     "params": "local_ref x, local_ref y, local_ref z, local_ref out_x, local_ref out_y, local_ref p, local_ref pn, local_ref one_m",
+     "returns": "int"
+    },
+    {
+     "name": "p384_valid_point_words",
+     "line": 438,
+     "params": "local_ref x, local_ref y",
+     "returns": "int"
+    },
+    {
+     "name": "p384_valid_public_key",
+     "line": 472,
+     "params": "local_ref public_key",
+     "returns": "int"
+    },
+    {
+     "name": "p384_scalar_mult_affine",
+     "line": 495,
+     "params": "local_ref px, local_ref py, local_ref k, local_ref ox, local_ref oy",
+     "returns": "int"
+    },
+    {
+     "name": "p384_ct_fill48",
+     "line": 550,
+     "params": "local_ref buf, int mask",
+     "returns": "int"
+    },
+    {
+     "name": "p384_ct_fill144",
+     "line": 566,
+     "params": "local_ref buf, int mask",
+     "returns": "int"
+    },
+    {
+     "name": "p384_ct_zero144",
+     "line": 606,
+     "params": "local_ref buf",
+     "returns": "int"
+    },
+    {
+     "name": "p384_ct_is_zero",
+     "line": 611,
+     "params": "local_ref v",
+     "returns": "int"
+    },
+    {
+     "name": "p384_ct_eq_mask",
+     "line": 621,
+     "params": "int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "p384_ct_mod_add",
+     "line": 625,
+     "params": "local_ref a, local_ref b, local_ref m, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p384_ct_mod_sub",
+     "line": 637,
+     "params": "local_ref a, local_ref b, local_ref m, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p384_ct_mont_mul",
+     "line": 647,
+     "params": "local_ref a, local_ref b, local_ref m, local_ref np, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p384_ct_mont_pow",
+     "line": 680,
+     "params": "local_ref a, local_ref e, local_ref m, local_ref np, local_ref one_m, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p384_ct_mont_inv",
+     "line": 699,
+     "params": "local_ref a, local_ref m, local_ref np, local_ref one_m, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p384_ct_point_add",
+     "line": 708,
+     "params": "local_ref pa, local_ref pb, local_ref out, local_ref p, local_ref pn, local_ref bm",
+     "returns": "int"
+    },
+    {
+     "name": "p384_ct_point_double",
+     "line": 878,
+     "params": "local_ref pa, local_ref out, local_ref p, local_ref pn, local_ref bm",
+     "returns": "int"
+    },
+    {
+     "name": "p384_ct_table_select",
+     "line": 999,
+     "params": "local_ref table, int digit, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p384_ct_scalar_mult_affine",
+     "line": 1022,
+     "params": "local_ref px, local_ref py, local_ref k, local_ref ox, local_ref oy",
+     "returns": "int"
+    },
+    {
+     "name": "p384_scalar_valid",
+     "line": 1103,
+     "params": "local_ref k",
+     "returns": "int"
+    },
+    {
+     "name": "p384_compute_public_key",
+     "line": 1111,
+     "params": "local_ref private_key, local_ref public_key_out",
+     "returns": "int"
+    },
+    {
+     "name": "p384_shared_secret",
+     "line": 1127,
+     "params": "local_ref peer_public_key, local_ref private_key, local_ref secret_out",
+     "returns": "int"
+    },
+    {
+     "name": "p384_set_g_table",
+     "line": 1147,
+     "params": "local_ref tab",
+     "returns": "int"
+    },
+    {
+     "name": "p384_tab_load",
+     "line": 1692,
+     "params": "local_ref tab, int off, local_ref x, local_ref y, local_ref z",
+     "returns": "int"
+    },
+    {
+     "name": "p384_tab_store",
+     "line": 1733,
+     "params": "local_ref tab, int off, local_ref x, local_ref y, local_ref z",
+     "returns": "int"
+    },
+    {
+     "name": "p384_hash_to_words",
+     "line": 1789,
+     "params": "local_ref hash, int hash_len, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p384_ecdsa_verify",
+     "line": 1805,
+     "params": "local_ref public_key, local_ref hash, int hash_len, local_ref signature",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/crypto/p384_params.em",
+   "lines": 119,
+   "functions": [
+    {
+     "name": "p384_set_p",
+     "line": 8,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p384_set_p_np",
+     "line": 18,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p384_set_p_r2",
+     "line": 28,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p384_set_p_one",
+     "line": 38,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p384_set_n",
+     "line": 48,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p384_set_n_np",
+     "line": 58,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p384_set_n_r2",
+     "line": 68,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p384_set_n_one",
+     "line": 78,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p384_set_b",
+     "line": 88,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p384_set_gx",
+     "line": 98,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "p384_set_gy",
+     "line": 108,
+     "params": "local_ref out",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/crypto/sha1.em",
+   "lines": 945,
+   "functions": [
+    {
+     "name": "sha1_ctx_init",
+     "line": 36,
+     "params": "local_ref ctx",
+     "returns": "int"
+    },
+    {
+     "name": "sha1_compress_block",
+     "line": 62,
+     "params": "local_ref state, local_ref message, int block_offset",
+     "returns": "int"
+    },
+    {
+     "name": "sha1_ctx_update",
+     "line": 796,
+     "params": "local_ref ctx, local_ref data, int data_len",
+     "returns": "int"
+    },
+    {
+     "name": "sha1_ctx_finish",
+     "line": 846,
+     "params": "local_ref ctx, local_ref digest_out",
+     "returns": "int"
+    },
+    {
+     "name": "sha1_hash",
+     "line": 921,
+     "params": "local_ref message, int message_len, local_ref digest_out",
+     "returns": "int"
+    },
+    {
+     "name": "sha1_ctx_update_ghs",
+     "line": 930,
+     "params": "local_ref ctx, int gi, int gg, int goff, int n",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/crypto/sha256.em",
+   "lines": 2024,
+   "functions": [
+    {
+     "name": "sha256_init",
+     "line": 51,
+     "params": "local_ref state",
+     "returns": "int"
+    },
+    {
+     "name": "sha256_k_table_init",
+     "line": 77,
+     "params": "local_ref k_table",
+     "returns": "int"
+    },
+    {
+     "name": "sha256_compress_block",
+     "line": 161,
+     "params": "local_ref state, local_ref message, int block_offset, local_ref k_table",
+     "returns": "int"
+    },
+    {
+     "name": "sha256_ctx_init",
+     "line": 1674,
+     "params": "local_ref ctx",
+     "returns": "int"
+    },
+    {
+     "name": "sha256_ctx_update_at",
+     "line": 1685,
+     "params": "local_ref ctx, local_ref k_table, local_ref data, int data_off, int data_len",
+     "returns": "int"
+    },
+    {
+     "name": "sha256_ctx_update",
+     "line": 1724,
+     "params": "local_ref ctx, local_ref k_table, local_ref data, int data_len",
+     "returns": "int"
+    },
+    {
+     "name": "sha256_ctx_finish",
+     "line": 1747,
+     "params": "local_ref ctx, local_ref k_table, local_ref digest_out",
+     "returns": "int"
+    },
+    {
+     "name": "sha256_hash",
+     "line": 1826,
+     "params": "local_ref message, int message_len, local_ref digest_out",
+     "returns": "int"
+    },
+    {
+     "name": "hmac_sha256_key_states",
+     "line": 1864,
+     "params": "local_ref key, int key_len, local_ref k_table, local_ref states",
+     "returns": "int"
+    },
+    {
+     "name": "hmac_sha256_ctx_from_state",
+     "line": 1931,
+     "params": "local_ref ctx, local_ref states, int off",
+     "returns": "int"
+    },
+    {
+     "name": "hmac_sha256_with_states",
+     "line": 1946,
+     "params": "local_ref states, local_ref k_table, local_ref message, int message_off, int message_len, local_ref mac_out",
+     "returns": "int"
+    },
+    {
+     "name": "hmac_sha256",
+     "line": 1959,
+     "params": "local_ref key, int key_len, local_ref message, int message_len, local_ref mac_out",
+     "returns": "int"
+    },
+    {
+     "name": "tls12_p_hash_sha256",
+     "line": 1988,
+     "params": "local_ref secret, int secret_len, local_ref seed, int seed_len, local_ref out, int out_len",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/crypto/sha512.em",
+   "lines": 5000,
+   "functions": [
+    {
+     "name": "sha512_u32_lt",
+     "line": 23,
+     "params": "int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "sha512_add64",
+     "line": 30,
+     "params": "int ahi, int alo, int bhi, int blo, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "sha512_add64_4",
+     "line": 39,
+     "params": "int ahi, int alo, int bhi, int blo, int chi, int clo, int dhi, int dlo, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "sha512_add64_5",
+     "line": 50,
+     "params": "int ahi, int alo, int bhi, int blo, int chi, int clo, int dhi, int dlo, int ehi, int elo, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "sha512_rotr",
+     "line": 71,
+     "params": "int hi, int lo, int count, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "sha512_shr",
+     "line": 94,
+     "params": "int hi, int lo, int count, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "sha512_xor3",
+     "line": 116,
+     "params": "local_ref a, local_ref b, local_ref c, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "sha512_big_sigma0",
+     "line": 138,
+     "params": "int hi, int lo, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "sha512_big_sigma1",
+     "line": 149,
+     "params": "int hi, int lo, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "sha512_small_sigma0",
+     "line": 160,
+     "params": "int hi, int lo, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "sha512_small_sigma1",
+     "line": 171,
+     "params": "int hi, int lo, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "sha512_k_init",
+     "line": 193,
+     "params": "local_ref k",
+     "returns": "int"
+    },
+    {
+     "name": "sha512_init",
+     "line": 277,
+     "params": "local_ref state",
+     "returns": "int"
+    },
+    {
+     "name": "sha512_compress_block",
+     "line": 304,
+     "params": "local_ref state, local_ref message, int block_offset, local_ref k",
+     "returns": "int"
+    },
+    {
+     "name": "sha384_init",
+     "line": 4856,
+     "params": "local_ref state",
+     "returns": "int"
+    },
+    {
+     "name": "sha512_family_hash",
+     "line": 4870,
+     "params": "local_ref message, int message_len, local_ref digest_out, int is384",
+     "returns": "int"
+    },
+    {
+     "name": "sha512_ctx_init",
+     "line": 4937,
+     "params": "local_ref ctx",
+     "returns": "int"
+    },
+    {
+     "name": "sha512_ctx_update",
+     "line": 4944,
+     "params": "local_ref ctx, local_ref k, local_ref data, int off, int len",
+     "returns": "int"
+    },
+    {
+     "name": "sha512_ctx_finish",
+     "line": 4961,
+     "params": "local_ref ctx, local_ref k, local_ref digest_out",
+     "returns": "int"
+    },
+    {
+     "name": "sha512_hash",
+     "line": 4989,
+     "params": "local_ref message, int message_len, local_ref digest_out",
+     "returns": "int"
+    },
+    {
+     "name": "sha384_hash",
+     "line": 4994,
+     "params": "local_ref message, int message_len, local_ref digest_out",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/crypto/slh_dsa.em",
+   "lines": 367,
+   "functions": [
+    {
+     "name": "slh_put_be32",
+     "line": 53,
+     "params": "local_ref buf, int off, int v",
+     "returns": "int"
+    },
+    {
+     "name": "slh_adrs_type",
+     "line": 62,
+     "params": "local_ref ac, int t",
+     "returns": "int"
+    },
+    {
+     "name": "slh_adrs_tree",
+     "line": 70,
+     "params": "local_ref ac, int layer, int tree_hi, int tree_lo",
+     "returns": "int"
+    },
+    {
+     "name": "slh_state_out",
+     "line": 78,
+     "params": "local_ref st, local_ref out, int out_off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "slh_midstate",
+     "line": 99,
+     "params": "local_ref pk, local_ref ktab, local_ref mid",
+     "returns": "int"
+    },
+    {
+     "name": "slh_thash",
+     "line": 118,
+     "params": "local_ref mid, local_ref ktab, local_ref ac, local_ref data, int data_off, int data_len, local_ref out, int out_off",
+     "returns": "int"
+    },
+    {
+     "name": "slh_wots_digits",
+     "line": 160,
+     "params": "local_ref m, int m_off, local_ref digits",
+     "returns": "int"
+    },
+    {
+     "name": "slh_xmss_root",
+     "line": 180,
+     "params": "local_ref mid, local_ref ktab, local_ref ac, int idx_leaf, local_ref sig, int sig_off, local_ref m, int m_off, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "slh_tree_shift",
+     "line": 245,
+     "params": "local_ref t",
+     "returns": "int"
+    },
+    {
+     "name": "slh128s_verify",
+     "line": 253,
+     "params": "local_ref pk, local_ref msg, int msg_len, local_ref ctxs, int ctx_len, local_ref sig",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/crypto/tls13_common.em",
+   "lines": 148,
+   "functions": [
+    {
+     "name": "tls13_hkdf_extract",
+     "line": 66,
+     "params": "local_ref salt, int salt_len, local_ref ikm, int ikm_len, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "tls13_expand_label",
+     "line": 71,
+     "params": "local_ref secret, local_ref label, int label_len, local_ref ctx, int ctx_len, local_ref out, int out_len",
+     "returns": "int"
+    },
+    {
+     "name": "tls13_derive_secret",
+     "line": 96,
+     "params": "local_ref secret, local_ref label, int label_len, local_ref th, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "tls13_derived",
+     "line": 102,
+     "params": "local_ref secret, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "tls13_traffic_keys",
+     "line": 110,
+     "params": "local_ref secret, local_ref key_out, local_ref iv_out",
+     "returns": "int"
+    },
+    {
+     "name": "tls13_finished_mac",
+     "line": 118,
+     "params": "local_ref base_secret, local_ref th, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "tls13_nonce_seq",
+     "line": 136,
+     "params": "local_ref iv, int seq, local_ref nonce",
+     "returns": "int"
+    },
+    {
+     "name": "tls13_put_text",
+     "line": 142,
+     "params": "local_ref out, int off, local_ref text, int text_len",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/crypto/tls13_server.em",
+   "lines": 749,
+   "functions": [
+    {
+     "name": "tls13_th_add",
+     "line": 81,
+     "params": "local_ref st, local_ref src, int off, int len",
+     "returns": "int"
+    },
+    {
+     "name": "tls13_th_add_ghs",
+     "line": 100,
+     "params": "local_ref st, int gi, int gg, int off, int len",
+     "returns": "int"
+    },
+    {
+     "name": "tls13_th_now",
+     "line": 124,
+     "params": "local_ref st, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "tls13_nonce",
+     "line": 151,
+     "params": "local_ref iv, int seq, local_ref nonce",
+     "returns": "int"
+    },
+    {
+     "name": "tls13_seal",
+     "line": 158,
+     "params": "local_ref st, int ctype, local_ref data, int data_off, int len, local_ref out, int out_off",
+     "returns": "int"
+    },
+    {
+     "name": "tls13_open_ghs",
+     "line": 189,
+     "params": "local_ref st, int gi, int gg, int off, int body_len",
+     "returns": "int"
+    },
+    {
+     "name": "tls13_g8",
+     "line": 247,
+     "params": "int gi, int gg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "tls13_g16",
+     "line": 251,
+     "params": "int gi, int gg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "tls13_ch_extension",
+     "line": 264,
+     "params": "int gi, int gg, int htype, int p, int len, local_ref res",
+     "returns": "int"
+    },
+    {
+     "name": "tls13_ch_parse",
+     "line": 322,
+     "params": "local_ref st, int gi, int gg, int off, int len, local_ref res",
+     "returns": "int"
+    },
+    {
+     "name": "tls13_hs_header",
+     "line": 393,
+     "params": "local_ref out, int off, int htype, int body_len",
+     "returns": "int"
+    },
+    {
+     "name": "tls13_plain_header",
+     "line": 401,
+     "params": "local_ref out, int off, int rtype, int len",
+     "returns": "int"
+    },
+    {
+     "name": "tls13_put_label",
+     "line": 410,
+     "params": "local_ref out, int off, local_ref label, int label_len",
+     "returns": "int"
+    },
+    {
+     "name": "tls13_put16",
+     "line": 415,
+     "params": "local_ref out, int off, int v",
+     "returns": "int"
+    },
+    {
+     "name": "tls13_ccs_record",
+     "line": 421,
+     "params": "local_ref out, int off",
+     "returns": "int"
+    },
+    {
+     "name": "tls13_server_hello",
+     "line": 429,
+     "params": "local_ref st, int retry, local_ref server_random, local_ref server_pub, local_ref out, int off",
+     "returns": "int"
+    },
+    {
+     "name": "tls13_chain_add",
+     "line": 490,
+     "params": "local_ref chain, int chain_len, local_ref der, int der_len",
+     "returns": "int"
+    },
+    {
+     "name": "tls13_srv_client_hello",
+     "line": 516,
+     "params": "local_ref st, int gi, int gg, int off, int len, local_ref eph_priv, local_ref server_random, local_ref chain, int chain_len, local_ref sign_key, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "tls13_srv_client_finished",
+     "line": 695,
+     "params": "local_ref st, int gi, int gg, int off, int len",
+     "returns": "int"
+    },
+    {
+     "name": "tls13_srv_init",
+     "line": 739,
+     "params": "local_ref st",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/crypto/tls_client.em",
+   "lines": 930,
+   "functions": [
+    {
+     "name": "tls_pow256",
+     "line": 41,
+     "params": "int n",
+     "returns": "int"
+    },
+    {
+     "name": "tls_be_bytes_to_words",
+     "line": 56,
+     "params": "local_ref be, int be_off, int be_len, local_ref words_out, int n_words",
+     "returns": "int"
+    },
+    {
+     "name": "tls_words_to_be_bytes",
+     "line": 84,
+     "params": "local_ref words_in, int n_words, local_ref be_out",
+     "returns": "int"
+    },
+    {
+     "name": "tls_pkcs1_v15_pad",
+     "line": 136,
+     "params": "local_ref message, int message_len, local_ref em_out, int modulus_bytes",
+     "returns": "int"
+    },
+    {
+     "name": "tls_rsa_pkcs1_encrypt",
+     "line": 173,
+     "params": "local_ref cert_buf, int modulus_off, int modulus_len, int exponent_off, int exponent_len, local_ref message, int message_len, local_ref cipher_out",
+     "returns": "int"
+    },
+    {
+     "name": "tls_prf",
+     "line": 228,
+     "params": "local_ref secret, int secret_len, local_ref label, int label_len, local_ref seed, int seed_len, local_ref out, int out_len",
+     "returns": "int"
+    },
+    {
+     "name": "tls_derive_master_secret_len",
+     "line": 237,
+     "params": "local_ref pre_master_secret, int pre_master_secret_len, local_ref client_random, local_ref server_random, local_ref master_secret_out",
+     "returns": "int"
+    },
+    {
+     "name": "tls_derive_master_secret",
+     "line": 254,
+     "params": "local_ref pre_master_secret, local_ref client_random, local_ref server_random, local_ref master_secret_out",
+     "returns": "int"
+    },
+    {
+     "name": "tls_derive_key_block",
+     "line": 264,
+     "params": "local_ref master_secret, local_ref client_random, local_ref server_random, local_ref key_block_out",
+     "returns": "int"
+    },
+    {
+     "name": "tls_compute_finished_verify_data",
+     "line": 277,
+     "params": "local_ref master_secret, local_ref label, int label_len, local_ref transcript_hash, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "tls_gcm_nonce",
+     "line": 299,
+     "params": "local_ref fixed_iv, int seq, local_ref nonce_out",
+     "returns": "int"
+    },
+    {
+     "name": "tls_gcm_aad",
+     "line": 309,
+     "params": "int seq, int record_type, int plaintext_len, local_ref aad_out",
+     "returns": "int"
+    },
+    {
+     "name": "tls_gcm_record_encrypt",
+     "line": 335,
+     "params": "local_ref write_key, local_ref fixed_iv, int seq, int record_type, local_ref plaintext, int plaintext_len, local_ref record_out",
+     "returns": "int"
+    },
+    {
+     "name": "tls_gcm_record_decrypt",
+     "line": 390,
+     "params": "local_ref read_key, local_ref fixed_iv, int seq, int record_type, local_ref record_body, int record_body_len, local_ref plaintext_out",
+     "returns": "int"
+    },
+    {
+     "name": "tls_store_u16",
+     "line": 436,
+     "params": "local_ref out, int off, int value",
+     "returns": "int"
+    },
+    {
+     "name": "tls_build_client_hello",
+     "line": 454,
+     "params": "local_ref client_random, int host_idx, int host_gen, int host_len, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "tls_build_client_hello13",
+     "line": 533,
+     "params": "local_ref client_random, int host_idx, int host_gen, int host_len, local_ref eph_pub, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "tls_build_ecdhe_client_key_exchange",
+     "line": 620,
+     "params": "local_ref client_public_key, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "tls_copy_der_int_to_fixed32",
+     "line": 645,
+     "params": "local_ref buf, int value_off, int value_len, local_ref out, int out_off",
+     "returns": "int"
+    },
+    {
+     "name": "tls_parse_ecdsa_der_signature",
+     "line": 704,
+     "params": "local_ref buf, int sig_off, int sig_len, local_ref raw_out",
+     "returns": "int"
+    },
+    {
+     "name": "tls_parse_ecdhe_server_key_exchange",
+     "line": 763,
+     "params": "local_ref body, int body_len, local_ref server_public_key_out, local_ref signature_raw_out, local_ref sig_alg_out",
+     "returns": "int"
+    },
+    {
+     "name": "tls_parse_ecdhe_rsa_server_key_exchange",
+     "line": 792,
+     "params": "local_ref body, int body_len, local_ref server_public_key_out, local_ref sig_info_out",
+     "returns": "int"
+    },
+    {
+     "name": "tls_hash_ecdhe_server_params",
+     "line": 810,
+     "params": "local_ref client_random, local_ref server_random, local_ref params, int params_len, local_ref hash_out",
+     "returns": "int"
+    },
+    {
+     "name": "tls_build_client_key_exchange",
+     "line": 839,
+     "params": "local_ref encrypted_pms, int encrypted_pms_len, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "tls_build_finished",
+     "line": 854,
+     "params": "local_ref verify_data, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "tls_parse_server_hello_random_and_suite",
+     "line": 879,
+     "params": "local_ref body, int body_len, local_ref random_out",
+     "returns": "int"
+    },
+    {
+     "name": "tls_parse_server_hello_random",
+     "line": 899,
+     "params": "local_ref body, int body_len, local_ref random_out",
+     "returns": "int"
+    },
+    {
+     "name": "tls_parse_certificate_leaf",
+     "line": 913,
+     "params": "local_ref body, int body_len, local_ref leaf_out, int leaf_out_cap",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/crypto/tls_ghs_bytes.em",
+   "lines": 59,
+   "functions": [
+    {
+     "name": "tls_ghs_load_bytes",
+     "line": 30,
+     "params": "int idx, int gen, int ghs_off, local_ref dst, int len",
+     "returns": "int"
+    },
+    {
+     "name": "tls_ghs_store_bytes",
+     "line": 45,
+     "params": "int idx, int gen, int ghs_off, local_ref src, int len",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/crypto/tls_session.em",
+   "lines": 77,
+   "functions": []
+  },
+  {
+   "file": "elara-os/epa/lib/crypto/tree_hash.em",
+   "lines": 148,
+   "functions": [
+    {
+     "name": "th_leaf_count",
+     "line": 30,
+     "params": "int size",
+     "returns": "int"
+    },
+    {
+     "name": "th_put_be32",
+     "line": 35,
+     "params": "local_ref out, int pos, int v",
+     "returns": "int"
+    },
+    {
+     "name": "th_begin",
+     "line": 44,
+     "params": "local_ref ctx, local_ref ktab, int tag, int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "th_leaf_ghs",
+     "line": 57,
+     "params": "int ii, int ig, int off, int index, int len, local_ref ktab, local_ref out, int out_off",
+     "returns": "int"
+    },
+    {
+     "name": "th_leaf_local",
+     "line": 77,
+     "params": "local_ref src, int src_off, int index, int len, local_ref ktab, local_ref out, int out_off",
+     "returns": "int"
+    },
+    {
+     "name": "th_master_begin",
+     "line": 89,
+     "params": "local_ref ctx, local_ref ktab, int size, int n",
+     "returns": "int"
+    },
+    {
+     "name": "th_master_add",
+     "line": 93,
+     "params": "local_ref ctx, local_ref ktab, local_ref leaf, int leaf_off",
+     "returns": "int"
+    },
+    {
+     "name": "th_master_end",
+     "line": 100,
+     "params": "local_ref ctx, local_ref ktab, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "th_digest_ghs",
+     "line": 106,
+     "params": "int ii, int ig, int off, int size, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "th_digest_local",
+     "line": 127,
+     "params": "local_ref src, int off, int size, local_ref out",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/crypto/tree_hash_parallel.em",
+   "lines": 125,
+   "functions": [
+    {
+     "name": "th_digest_ghs_parallel",
+     "line": 94,
+     "params": "ThJob job, int ii, int ig, int off, int size, int threads, local_ref out",
+     "returns": "int"
+    }
+   ]
+  }
+ ]
+}

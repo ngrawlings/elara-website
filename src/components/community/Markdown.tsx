@@ -5,7 +5,7 @@ import { HighlightE } from "@/components/dev/HighlightE";
  * A small, safe Markdown renderer for forum posts. It builds React elements directly, so no
  * HTML from a post is ever interpreted. Supported: paragraphs, line breaks, # headings,
  * - and 1. lists, > quotes, ``` fenced code (```e is highlighted as E), `inline code`,
- * **bold**, *italic*, [links](https://…) and bare https:// links.
+ * **bold**, *italic*, [links](https://…), bare https:// links and | tables |.
  */
 
 const SAFE_URL = /^(https?:\/\/|\/(?!\/)|#)/i;
@@ -53,7 +53,8 @@ function withBreaks(lines: string[], key: string): ReactNode[] {
   return lines.flatMap((l, i) => (i === 0 ? inline(l, `${key}-${i}`) : [<br key={`${key}-br${i}`} />, ...inline(l, `${key}-${i}`)]));
 }
 
-export function Markdown({ source }: { source: string }) {
+/** `headingShift`: how many levels a heading is pushed down ("## x" is an h4 by default, to sit under a post title). */
+export function Markdown({ source, headingShift = 2 }: { source: string; headingShift?: number }) {
   const lines = source.replace(/\r\n?/g, "\n").split("\n");
   const blocks: ReactNode[] = [];
   let i = 0;
@@ -88,8 +89,8 @@ export function Markdown({ source }: { source: string }) {
     }
     const h = line.match(/^(#{1,4})\s+(.*)$/);
     if (h) {
-      const level = Math.min(h[1].length + 2, 6);
-      const Tag = `h${level}` as "h3" | "h4" | "h5" | "h6";
+      const level = Math.min(h[1].length + headingShift, 6);
+      const Tag = `h${level}` as "h2" | "h3" | "h4" | "h5" | "h6";
       blocks.push(<Tag key={key}>{inline(h[2], key)}</Tag>);
       i++;
       continue;
@@ -101,6 +102,22 @@ export function Markdown({ source }: { source: string }) {
         <blockquote key={key}>
           <Markdown source={q.join("\n")} />
         </blockquote>,
+      );
+      continue;
+    }
+    if (/^\s*\|.*\|\s*$/.test(line) && /^\s*\|[\s:|-]+\|\s*$/.test(lines[i + 1] ?? "")) {
+      const cells = (l: string) => l.trim().slice(1, -1).split("|").map((c) => c.trim());
+      const head = cells(line);
+      const rows: string[][] = [];
+      i += 2;
+      while (i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i])) rows.push(cells(lines[i++]));
+      blocks.push(
+        <div key={key} className="md-table">
+          <table>
+            <thead><tr>{head.map((c, j) => <th key={j}>{inline(c, `${key}-h${j}`)}</th>)}</tr></thead>
+            <tbody>{rows.map((r, k) => <tr key={k}>{r.map((c, j) => <td key={j}>{inline(c, `${key}-${k}-${j}`)}</td>)}</tr>)}</tbody>
+          </table>
+        </div>,
       );
       continue;
     }

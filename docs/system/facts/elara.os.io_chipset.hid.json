@@ -1,0 +1,95 @@
+{
+ "kernel": "elara.os.io_chipset.hid",
+ "entry": "elara-os/epa/io/hid/hid_io_authority.e",
+ "kernelAt": "elara-os/epa/io/hid/hid_io_authority.e:23",
+ "images": [
+  "firmware",
+  "kernel"
+ ],
+ "files": 2,
+ "lines": 540,
+ "builtFrom": [
+  "std/common"
+ ],
+ "workers": [
+  {
+   "name": "hid_ingress",
+   "id": 1,
+   "accepts": [
+    "HidInputEvent"
+   ],
+   "at": "elara-os/epa/io/hid/hid_io_authority.e:81",
+   "mailbox": 4096
+  }
+ ],
+ "types": {
+  "HidInputEvent": {
+   "fields": [
+    {
+     "name": "kind",
+     "type": "int",
+     "min": 1,
+     "max": 5
+    },
+    {
+     "name": "code",
+     "type": "int"
+    },
+    {
+     "name": "value",
+     "type": "int"
+    },
+    {
+     "name": "target_surface",
+     "type": "int"
+    },
+    {
+     "name": "timestamp_ms_lo",
+     "type": "int"
+    },
+    {
+     "name": "timestamp_ms_hi",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/io/hid/hid_protocol.em:17"
+  }
+ },
+ "acl": [
+  {
+   "from": "elara.os.host",
+   "worker": "hid_ingress"
+  }
+ ],
+ "gsm": [],
+ "gsmReads": [
+  "elara.os.session.window_manager_view",
+  "elara.os.window_manager.screen_mode"
+ ],
+ "sends": {
+  "elara.os.display_dispatcher": [
+   {
+    "worker": "window_manager_hid_input_pipeline_ingress",
+    "type": "HidInputEvent",
+    "at": [
+     "elara-os/epa/io/hid/hid_io_authority.e:224",
+     "elara-os/epa/io/hid/hid_io_authority.e:227"
+    ]
+   }
+  ],
+  "elara.os.shell": [
+   {
+    "worker": "shell_os_message_dispatch_ingress",
+    "workerId": 11,
+    "type": "ShellInputEvent",
+    "at": [
+     "elara-os/epa/io/hid/hid_io_authority.e:154"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 0,
+ "replies": []
+}

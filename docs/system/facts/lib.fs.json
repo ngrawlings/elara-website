@@ -1,0 +1,211 @@
+{
+ "library": "lib/fs",
+ "entry": "elara-os/epa/lib/fs",
+ "functionCount": 33,
+ "files": [
+  {
+   "file": "elara-os/epa/lib/fs/app_file.em",
+   "lines": 829,
+   "functions": [
+    {
+     "name": "af_get",
+     "line": 154,
+     "params": "int fi, int fg, int f",
+     "returns": "int"
+    },
+    {
+     "name": "af_set",
+     "line": 155,
+     "params": "int fi, int fg, int f, int v",
+     "returns": "int"
+    },
+    {
+     "name": "af_init",
+     "line": 158,
+     "params": "int fi, int fg, int session, int rq_base",
+     "returns": "int"
+    },
+    {
+     "name": "af_set_credential",
+     "line": 171,
+     "params": "int fi, int fg, int uid",
+     "returns": "int"
+    },
+    {
+     "name": "af_busy",
+     "line": 177,
+     "params": "int fi, int fg",
+     "returns": "int"
+    },
+    {
+     "name": "af_status",
+     "line": 182,
+     "params": "int fi, int fg",
+     "returns": "int"
+    },
+    {
+     "name": "af_result_i",
+     "line": 184,
+     "params": "int fi, int fg",
+     "returns": "int"
+    },
+    {
+     "name": "af_result_g",
+     "line": 185,
+     "params": "int fi, int fg",
+     "returns": "int"
+    },
+    {
+     "name": "af_result_len",
+     "line": 186,
+     "params": "int fi, int fg",
+     "returns": "int"
+    },
+    {
+     "name": "af_set_path",
+     "line": 202,
+     "params": "int fi, int fg, local_ref s, int n",
+     "returns": "int"
+    },
+    {
+     "name": "af_set_path_ghs",
+     "line": 214,
+     "params": "int fi, int fg, int si, int sg, int off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "af_hash",
+     "line": 226,
+     "params": "int fi, int fg, int n",
+     "returns": "int"
+    },
+    {
+     "name": "af_dir_len",
+     "line": 238,
+     "params": "int fi, int fg",
+     "returns": "int"
+    },
+    {
+     "name": "af_next_rq",
+     "line": 259,
+     "params": "int fi, int fg",
+     "returns": "int"
+    },
+    {
+     "name": "af_open",
+     "line": 267,
+     "params": "int fi, int fg, int n, int flags",
+     "returns": "int"
+    },
+    {
+     "name": "af_simple",
+     "line": 297,
+     "params": "int fi, int fg, int opcode, int offset, int count, int flags",
+     "returns": "int"
+    },
+    {
+     "name": "af_close",
+     "line": 316,
+     "params": "int fi, int fg",
+     "returns": "int"
+    },
+    {
+     "name": "af_write_next",
+     "line": 334,
+     "params": "int fi, int fg",
+     "returns": "int"
+    },
+    {
+     "name": "af_truncate",
+     "line": 365,
+     "params": "int fi, int fg, int size",
+     "returns": "int"
+    },
+    {
+     "name": "af_set_create_mode",
+     "line": 391,
+     "params": "int fi, int fg, int mode",
+     "returns": "int"
+    },
+    {
+     "name": "af_create_mode",
+     "line": 398,
+     "params": "int fi, int fg",
+     "returns": "int"
+    },
+    {
+     "name": "af_create",
+     "line": 405,
+     "params": "int fi, int fg",
+     "returns": "int"
+    },
+    {
+     "name": "af_end",
+     "line": 452,
+     "params": "int fi, int fg, int status",
+     "returns": "int"
+    },
+    {
+     "name": "af_save_begin",
+     "line": 468,
+     "params": "int fi, int fg, int di, int dg, int len",
+     "returns": "int"
+    },
+    {
+     "name": "af_append_begin",
+     "line": 485,
+     "params": "int fi, int fg, int di, int dg, int len",
+     "returns": "int"
+    },
+    {
+     "name": "af_save_new_begin",
+     "line": 503,
+     "params": "int fi, int fg, int di, int dg, int len",
+     "returns": "int"
+    },
+    {
+     "name": "af_mkdir_begin",
+     "line": 509,
+     "params": "int fi, int fg, int mode",
+     "returns": "int"
+    },
+    {
+     "name": "af_rm_begin",
+     "line": 522,
+     "params": "int fi, int fg",
+     "returns": "int"
+    },
+    {
+     "name": "af_unlink",
+     "line": 533,
+     "params": "int fi, int fg",
+     "returns": "int"
+    },
+    {
+     "name": "af_load_begin",
+     "line": 564,
+     "params": "int fi, int fg, int max",
+     "returns": "int"
+    },
+    {
+     "name": "af_reply_sender_ok",
+     "line": 606,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "af_on_response",
+     "line": 613,
+     "params": "int fi, int fg",
+     "returns": "int"
+    },
+    {
+     "name": "af_on_data",
+     "line": 792,
+     "params": "int fi, int fg",
+     "returns": "int"
+    }
+   ]
+  }
+ ]
+}

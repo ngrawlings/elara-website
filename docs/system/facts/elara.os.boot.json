@@ -1,0 +1,780 @@
+{
+ "kernel": "elara.os.boot",
+ "entry": "elara-os/epa/boot.e",
+ "kernelAt": "elara-os/epa/boot.e:514",
+ "images": [
+  "firmware",
+  "kernel"
+ ],
+ "files": 27,
+ "lines": 37031,
+ "builtFrom": [
+  "lib/archive",
+  "lib/crypto",
+  "lib/store",
+  "std/common",
+  "std/num"
+ ],
+ "workers": [
+  {
+   "name": "boot_ingress",
+   "id": 1,
+   "accepts": [
+    "BootDeviceList"
+   ],
+   "at": "elara-os/epa/boot.e:573"
+  },
+  {
+   "name": "boot_kernel_ingress",
+   "id": 2,
+   "accepts": [
+    "BootKernelImage"
+   ],
+   "at": "elara-os/epa/boot.e:601"
+  },
+  {
+   "name": "boot_assets_ingress",
+   "id": 3,
+   "accepts": [
+    "BootAssets"
+   ],
+   "at": "elara-os/epa/boot.e:620"
+  },
+  {
+   "name": "boot_kernel_node_ingress",
+   "id": 4,
+   "accepts": [
+    "FileNodeInfo",
+    "BootKernelReadGet",
+    "BootKernelReadSet"
+   ],
+   "at": "elara-os/epa/boot.e:695"
+  },
+  {
+   "name": "boot_kernel_large_read_result_ingress",
+   "id": 5,
+   "accepts": [
+    "BootKernelDataResponse"
+   ],
+   "at": "elara-os/epa/boot.e:867"
+  },
+  {
+   "name": "boot_kernel_block_read_result_ingress",
+   "id": 6,
+   "accepts": [
+    "BlockIoReadResult"
+   ],
+   "at": "elara-os/epa/boot.e:1007"
+  },
+  {
+   "name": "boot_kernel_node_ready_ingress",
+   "id": 7,
+   "accepts": [
+    "FirmwareBootFileNodeReady"
+   ],
+   "at": "elara-os/epa/boot.e:1178"
+  },
+  {
+   "name": "boot_kernel_read_result_ingress",
+   "id": 8,
+   "accepts": [
+    "FileIoDataResponse"
+   ],
+   "at": "elara-os/epa/boot.e:1233"
+  },
+  {
+   "name": "boot_kernel_host_chunk_result_ingress",
+   "id": 9,
+   "accepts": [
+    "BootKernelHostChunkResult"
+   ],
+   "at": "elara-os/epa/boot.e:1371"
+  },
+  {
+   "name": "boot_kernel_verify_ingress",
+   "id": 10,
+   "accepts": [
+    "BootKernelVerifyRequest"
+   ],
+   "at": "elara-os/epa/boot.e:1504"
+  }
+ ],
+ "types": {
+  "BlockIoReadResult": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 5
+    },
+    {
+     "name": "drive_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "lba",
+     "type": "int"
+    },
+    {
+     "name": "block_count",
+     "type": "int",
+     "min": 0,
+     "max": 8192
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 4194304
+    },
+    {
+     "name": "phase",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "target_inode",
+     "type": "int"
+    },
+    {
+     "name": "block_size",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "inode_table_block",
+     "type": "int"
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "arg2",
+     "type": "int"
+    },
+    {
+     "name": "payload",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/io/block/storage_protocol.em:226"
+  },
+  "BootAssets": {
+   "fields": [
+    {
+     "name": "version",
+     "type": "int",
+     "min": 1,
+     "max": 1
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 4095
+    }
+   ],
+   "at": "elara-os/epa/boot_protocol.em:72"
+  },
+  "BootDeviceList": {
+   "fields": [
+    {
+     "name": "boot_mode",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "device_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "payload_size",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "payload",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/boot_protocol.em:25"
+  },
+  "BootKernelDataResponse": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 261632
+    },
+    {
+     "name": "data",
+     "type": "int[65408]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:1341"
+  },
+  "BootKernelHostChunkResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "state_slot",
+     "type": "int"
+    },
+    {
+     "name": "byte_count",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/boot.e:142"
+  },
+  "BootKernelImage": {
+   "fields": [
+    {
+     "name": "payload",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/boot.e:28"
+  },
+  "BootKernelReadGet": {
+   "fields": [
+    {
+     "name": "slot",
+     "type": "int",
+     "min": 0,
+     "max": 7
+    },
+    {
+     "name": "active",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "drive_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "image_idx",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "image_gen",
+     "type": "int"
+    },
+    {
+     "name": "image_size",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "bytes_loaded",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "block_size",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "chunk_size",
+     "type": "int",
+     "min": 0,
+     "max": 65536
+    }
+   ],
+   "at": "elara-os/epa/boot.e:195"
+  },
+  "BootKernelReadSet": {
+   "fields": [
+    {
+     "name": "slot",
+     "type": "int",
+     "min": 0,
+     "max": 7
+    },
+    {
+     "name": "active",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "drive_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "image_idx",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "image_gen",
+     "type": "int"
+    },
+    {
+     "name": "image_size",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "bytes_loaded",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "block_size",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "chunk_size",
+     "type": "int",
+     "min": 0,
+     "max": 65536
+    }
+   ],
+   "at": "elara-os/epa/boot.e:289"
+  },
+  "BootKernelVerifyRequest": {
+   "fields": [
+    {
+     "name": "image_idx",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "image_gen",
+     "type": "int"
+    },
+    {
+     "name": "image_size",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "drive_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "bytes_loaded",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "read_slot",
+     "type": "int",
+     "min": 0,
+     "max": 7
+    }
+   ],
+   "at": "elara-os/epa/boot.e:441"
+  },
+  "FileIoDataResponse": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 512
+    },
+    {
+     "name": "data",
+     "type": "int[128]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:1153"
+  },
+  "FileNodeInfo": {
+   "fields": [
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "inode_number",
+     "type": "int"
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "file_type",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "size",
+     "type": "int"
+    },
+    {
+     "name": "block_size",
+     "type": "int",
+     "min": 0,
+     "max": 65536
+    },
+    {
+     "name": "first_lba",
+     "type": "int"
+    },
+    {
+     "name": "first_lba_hi",
+     "type": "int"
+    },
+    {
+     "name": "first_block_lo",
+     "type": "int"
+    },
+    {
+     "name": "first_block_hi",
+     "type": "int"
+    },
+    {
+     "name": "inode_lba",
+     "type": "int"
+    },
+    {
+     "name": "inode_lba_hi",
+     "type": "int"
+    },
+    {
+     "name": "inode_offset",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "extent_block_count",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "extent_depth",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "inode_generation",
+     "type": "int"
+    },
+    {
+     "name": "uid",
+     "type": "int"
+    },
+    {
+     "name": "gid",
+     "type": "int"
+    },
+    {
+     "name": "mode",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "link_count",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "mtime",
+     "type": "int"
+    },
+    {
+     "name": "block_count_512",
+     "type": "int"
+    },
+    {
+     "name": "slot",
+     "type": "int",
+     "min": -1,
+     "max": 2147483647
+    },
+    {
+     "name": "path_check",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_protocol.em:117"
+  },
+  "FirmwareBootFileNodeReady": {
+   "fields": [
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "inode_number",
+     "type": "int"
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "file_type",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "size",
+     "type": "int"
+    },
+    {
+     "name": "block_size",
+     "type": "int",
+     "min": 0,
+     "max": 65536
+    },
+    {
+     "name": "first_lba",
+     "type": "int"
+    },
+    {
+     "name": "first_lba_hi",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/filesystem_protocol.em:2364"
+  }
+ },
+ "acl": [
+  {
+   "from": "elara.os.host",
+   "worker": "boot_ingress"
+  },
+  {
+   "from": "elara.os.security",
+   "worker": "boot_ingress"
+  },
+  {
+   "from": "elara.os.host",
+   "worker": "boot_assets_ingress"
+  },
+  {
+   "from": "elara.os.security",
+   "worker": "boot_assets_ingress"
+  },
+  {
+   "from": "elara.os.filesystem",
+   "worker": "boot_kernel_node_ingress"
+  },
+  {
+   "from": "elara.os.filesystem",
+   "worker": "boot_kernel_read_result_ingress"
+  },
+  {
+   "from": "elara.os.io_chipset.block",
+   "worker": "boot_kernel_read_result_ingress"
+  },
+  {
+   "from": "elara.os.io_chipset.block",
+   "worker": "boot_kernel_block_read_result_ingress"
+  },
+  {
+   "from": "elara.os.ext4_driver",
+   "worker": "boot_kernel_read_result_ingress"
+  },
+  {
+   "from": "elara.os.ext4_driver",
+   "worker": "boot_kernel_node_ready_ingress"
+  },
+  {
+   "from": "elara.os.ext4_driver",
+   "worker": "boot_kernel_large_read_result_ingress"
+  },
+  {
+   "from": "elara.os.boot",
+   "worker": "boot_kernel_node_ingress"
+  },
+  {
+   "from": "elara.os.boot",
+   "worker": "boot_kernel_verify_ingress"
+  }
+ ],
+ "gsm": [],
+ "gsmReads": [
+  "elara.os.boot.kernel_policy",
+  "elara.os.exlog.config"
+ ],
+ "sends": {
+  "elara.os.boot": [
+   {
+    "worker": "boot_kernel_node_ingress",
+    "type": "FileNodeInfo",
+    "at": [
+     "elara-os/epa/boot.e:1217"
+    ]
+   },
+   {
+    "worker": "boot_kernel_verify_ingress",
+    "type": "BootKernelVerifyRequest",
+    "at": [
+     "elara-os/epa/boot.e:499"
+    ]
+   }
+  ],
+  "elara.os.entry": [
+   {
+    "worker": "dynamic_acl_authority",
+    "type": "DynamicACLRequest",
+    "at": [
+     "elara-os/epa/boot.e:580"
+    ]
+   },
+   {
+    "worker": "entry_kernel_slot_ingress",
+    "type": "BootKernelSlot",
+    "at": [
+     "elara-os/epa/boot.e:672"
+    ]
+   }
+  ],
+  "elara.os.ext4_driver": [
+   {
+    "worker": "file_read_ingress",
+    "type": "FileIoRequest",
+    "at": [
+     "elara-os/epa/boot.e:847",
+     "elara-os/epa/boot.e:980",
+     "elara-os/epa/boot.e:1153",
+     "elara-os/epa/boot.e:1346",
+     "elara-os/epa/boot.e:1472"
+    ]
+   }
+  ],
+  "elara.os.filesystem": [
+   {
+    "worker": "firmware_boot_file_resolve_ingress",
+    "type": "FirmwareBootFileRequest",
+    "at": [
+     "elara-os/epa/boot.e:673"
+    ]
+   }
+  ],
+  "elara.os.frame_io": [
+   {
+    "worker": "publish_boot_frame",
+    "type": "FrameBoot",
+    "at": [
+     "elara-os/epa/boot.e:585"
+    ]
+   }
+  ],
+  "elara.os.system_logger": [
+   {
+    "worker": "system_log_append_ingress",
+    "workerId": 1,
+    "type": "SystemLogAppendRequest",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/exlog.em:411"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 1,
+ "replies": []
+}

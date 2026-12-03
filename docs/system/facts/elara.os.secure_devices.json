@@ -1,0 +1,536 @@
+{
+ "kernel": "elara.os.secure_devices",
+ "entry": "elara-os/epa/io/usb/secure/secure_device_service.e",
+ "kernelAt": "elara-os/epa/io/usb/secure/secure_device_service.e:27",
+ "images": [
+  "firmware",
+  "kernel"
+ ],
+ "files": 2,
+ "lines": 1793,
+ "builtFrom": [
+  "lib/crypto",
+  "std/common"
+ ],
+ "workers": [
+  {
+   "name": "secure_device_state_ingress",
+   "id": 1,
+   "accepts": [
+    "UsbIoEvent",
+    "SecureKeystoreReply",
+    "EntropyResponse",
+    "IoChipsetTimerEvent",
+    "SecureDeviceStamped"
+   ],
+   "at": "elara-os/epa/io/usb/secure/secure_device_service.e:783",
+   "mailbox": 16384
+  },
+  {
+   "name": "secure_device_request_ingress",
+   "id": 2,
+   "accepts": [
+    "SecureDeviceRequestWire"
+   ],
+   "at": "elara-os/epa/io/usb/secure/secure_device_service.e:1345"
+  },
+  {
+   "name": "secure_device_config_ingress",
+   "id": 3,
+   "accepts": [
+    "SecureDeviceConfigWire"
+   ],
+   "at": "elara-os/epa/io/usb/secure/secure_device_service.e:1454"
+  },
+  {
+   "name": "secure_device_bootstrap_ingress",
+   "id": 4,
+   "accepts": [
+    "SecureDeviceBootstrap"
+   ],
+   "at": "elara-os/epa/io/usb/secure/secure_device_service.e:1493"
+  }
+ ],
+ "types": {
+  "EntropyResponse": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int"
+    },
+    {
+     "name": "length",
+     "type": "int"
+    },
+    {
+     "name": "seed_state",
+     "type": "int"
+    },
+    {
+     "name": "served",
+     "type": "int"
+    },
+    {
+     "name": "data",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "elara-os/epa/registry/entropy/entropy_protocol.em:106"
+  },
+  "IoChipsetTimerEvent": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 7357702,
+     "max": 7357702
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 4
+    },
+    {
+     "name": "target_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "target_kernel_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "target_kernel_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "target_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "fired_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "monotonic_ms_lo",
+     "type": "int"
+    },
+    {
+     "name": "monotonic_ms_hi",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "unix_seconds_lo",
+     "type": "int"
+    },
+    {
+     "name": "unix_seconds_hi",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "nanoseconds",
+     "type": "int",
+     "min": 0,
+     "max": 999999999
+    },
+    {
+     "name": "year",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "month",
+     "type": "int",
+     "min": 1,
+     "max": 12
+    },
+    {
+     "name": "day",
+     "type": "int",
+     "min": 1,
+     "max": 31
+    },
+    {
+     "name": "hour",
+     "type": "int",
+     "min": 0,
+     "max": 23
+    },
+    {
+     "name": "minute",
+     "type": "int",
+     "min": 0,
+     "max": 59
+    },
+    {
+     "name": "second",
+     "type": "int",
+     "min": 0,
+     "max": 60
+    },
+    {
+     "name": "weekday",
+     "type": "int",
+     "min": 0,
+     "max": 6
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 3
+    }
+   ],
+   "at": "elara-os/epa/io/chipset/io_chipset_protocol.em:544"
+  },
+  "SecureDeviceBootstrap": {
+   "fields": [
+    {
+     "name": "value",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/usb/secure/secure_device_protocol.em:283"
+  },
+  "SecureDeviceConfigWire": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "opcode",
+     "type": "int"
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "usb_session",
+     "type": "int"
+    },
+    {
+     "name": "entry_id",
+     "type": "int"
+    },
+    {
+     "name": "reply_worker",
+     "type": "int"
+    },
+    {
+     "name": "payload_size",
+     "type": "int"
+    },
+    {
+     "name": "payload",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/io/usb/secure/secure_device_service.e:134"
+  },
+  "SecureDeviceRequestWire": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "opcode",
+     "type": "int"
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "entry_id",
+     "type": "int"
+    },
+    {
+     "name": "reply_worker",
+     "type": "int"
+    },
+    {
+     "name": "payload_size",
+     "type": "int"
+    },
+    {
+     "name": "payload",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/io/usb/secure/secure_device_service.e:120"
+  },
+  "SecureDeviceStamped": {
+   "fields": [
+    {
+     "name": "sender_pid",
+     "type": "int"
+    },
+    {
+     "name": "sender_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "sender_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "kind",
+     "type": "int"
+    },
+    {
+     "name": "opcode",
+     "type": "int"
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "entry_id",
+     "type": "int"
+    },
+    {
+     "name": "usb_session",
+     "type": "int"
+    },
+    {
+     "name": "reply_worker",
+     "type": "int"
+    },
+    {
+     "name": "payload_size",
+     "type": "int"
+    },
+    {
+     "name": "payload",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/io/usb/secure/secure_device_protocol.em:208"
+  },
+  "SecureKeystoreReply": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "opcode",
+     "type": "int"
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int"
+    },
+    {
+     "name": "table_size",
+     "type": "int"
+    },
+    {
+     "name": "table",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/io/usb/secure/secure_device_protocol.em:252"
+  },
+  "UsbIoEvent": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "channel",
+     "type": "int"
+    },
+    {
+     "name": "session_id",
+     "type": "int"
+    },
+    {
+     "name": "opcode",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int"
+    },
+    {
+     "name": "transfer_id",
+     "type": "int"
+    },
+    {
+     "name": "endpoint",
+     "type": "int"
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "payload_size",
+     "type": "int"
+    },
+    {
+     "name": "payload",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/io/usb/usb_io_protocol.em:217"
+  }
+ },
+ "acl": [
+  {
+   "from": "elara.os.io_chipset.usb",
+   "worker": "secure_device_state_ingress"
+  },
+  {
+   "from": "elara.os.io_chipset.timer",
+   "worker": "secure_device_state_ingress"
+  },
+  {
+   "from": "elara.os.entry",
+   "worker": "secure_device_state_ingress"
+  },
+  {
+   "from": "elara.os.entropy",
+   "worker": "secure_device_state_ingress"
+  },
+  {
+   "from": "elara.os.secure_devices",
+   "worker": "secure_device_state_ingress"
+  },
+  {
+   "from": "elara.os.secure_devices",
+   "worker": "secure_device_bootstrap_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "secure_device_request_ingress"
+  },
+  {
+   "from": "elara.app.control_panel",
+   "worker": "secure_device_config_ingress"
+  }
+ ],
+ "gsm": [
+  {
+   "key": "elara.os.secure_devices.status",
+   "who": "*.*",
+   "mode": "r"
+  }
+ ],
+ "gsmReads": [
+  "elara.os.exlog.config",
+  "elara.os.io_chipset.timer.wall_clock",
+  "elara.os.io_chipset.usb.devices"
+ ],
+ "sends": {
+  "elara.os.entropy": [
+   {
+    "worker": "entropy_request_ingress",
+    "workerId": 1,
+    "type": "EntropyRequest",
+    "at": [
+     "elara-os/epa/io/usb/secure/secure_device_service.e:267"
+    ]
+   }
+  ],
+  "elara.os.entry": [
+   {
+    "worker": "entry_secure_keystore",
+    "type": "SecureKeystoreRequest",
+    "at": [
+     "elara-os/epa/io/usb/secure/secure_device_service.e:290"
+    ]
+   }
+  ],
+  "elara.os.io_chipset.timer": [
+   {
+    "worker": "io_chipset_timer_request_ingress",
+    "workerId": 2,
+    "type": "IoChipsetTimerRequest",
+    "at": [
+     "elara-os/epa/io/usb/secure/secure_device_service.e:338"
+    ]
+   }
+  ],
+  "elara.os.io_chipset.usb": [
+   {
+    "worker": "usb_io_request_ingress",
+    "workerId": 2,
+    "type": "UsbIoRequest",
+    "at": [
+     "elara-os/epa/io/usb/secure/secure_device_service.e:254"
+    ]
+   }
+  ],
+  "elara.os.secure_devices": [
+   {
+    "worker": "secure_device_bootstrap_ingress",
+    "type": "SecureDeviceBootstrap",
+    "at": [
+     "elara-os/epa/io/usb/secure/secure_device_service.e:36"
+    ]
+   },
+   {
+    "worker": "secure_device_state_ingress",
+    "type": "SecureDeviceStamped",
+    "at": [
+     "elara-os/epa/io/usb/secure/secure_device_service.e:1448",
+     "elara-os/epa/io/usb/secure/secure_device_service.e:1485"
+    ]
+   }
+  ],
+  "elara.os.system_logger": [
+   {
+    "worker": "system_log_append_ingress",
+    "workerId": 1,
+    "type": "SystemLogAppendRequest",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/exlog.em:411"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 0,
+ "replies": []
+}

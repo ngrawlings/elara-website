@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { DEV_GROUPS, type DevGroup } from "@/content/developer/types";
+import { systemCopy } from "@/components/system/copy";
 import { lp, stripLang, type Lang } from "@/i18n/config";
 
 const copy = {
@@ -30,7 +31,7 @@ export function DevSideNav({ lang, pages }: { lang: Lang; pages: NavPage[] }) {
   const pathname = stripLang(usePathname());
   const t = copy[lang];
   const link = (href: string, label: string) => {
-    const active = pathname === href;
+    const active = pathname === href || (href.endsWith("/system") && pathname.startsWith(`${href}/`));
     return (
       <Link key={href} href={lp(lang, href)} className={active ? "active" : undefined} aria-current={active ? "page" : undefined}>
         {label}
@@ -44,6 +45,7 @@ export function DevSideNav({ lang, pages }: { lang: Lang; pages: NavPage[] }) {
         <summary>{current ? current.nav : t.home}</summary>
         <div className="dev-side-list">
           {link("/elara-os/developer", t.home)}
+          {link("/elara-os/developer/system", systemCopy[lang].mapLink)}
           {DEV_GROUPS.map((g) => (
             <div key={g} className="dev-side-group">
               <span>{t.groups[g]}</span>

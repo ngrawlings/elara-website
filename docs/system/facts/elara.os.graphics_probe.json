@@ -1,0 +1,861 @@
+{
+ "kernel": "elara.os.graphics_probe",
+ "entry": "elara-os/epa/app/graphics_probe/entry.e",
+ "kernelAt": "elara-os/epa/app/graphics_probe/entry.e:334",
+ "images": [],
+ "files": 1,
+ "lines": 1004,
+ "builtFrom": [
+  "lib/bmp",
+  "lib/font",
+  "lib/jpeg",
+  "lib/png",
+  "std/common"
+ ],
+ "workers": [
+  {
+   "name": "graphics_probe_file_io_open_result_ingress",
+   "id": 1,
+   "accepts": [
+    "FileIoResponse"
+   ],
+   "at": "elara-os/epa/app/graphics_probe/entry.e:449"
+  },
+  {
+   "name": "graphics_probe_file_io_data_response_ingress",
+   "id": 2,
+   "accepts": [
+    "FileIoDataResponse"
+   ],
+   "at": "elara-os/epa/app/graphics_probe/entry.e:530",
+   "mailbox": 600
+  },
+  {
+   "name": "graphics_probe_png_header_result_ingress",
+   "id": 3,
+   "accepts": [
+    "PngHeaderDecodeResult"
+   ],
+   "at": "elara-os/epa/app/graphics_probe/entry.e:784"
+  },
+  {
+   "name": "graphics_probe_jpeg_header_result_ingress",
+   "id": 4,
+   "accepts": [
+    "JpegHeaderDecodeResult"
+   ],
+   "at": "elara-os/epa/app/graphics_probe/entry.e:795"
+  },
+  {
+   "name": "graphics_probe_bmp_header_result_ingress",
+   "id": 5,
+   "accepts": [
+    "BmpHeaderDecodeResult"
+   ],
+   "at": "elara-os/epa/app/graphics_probe/entry.e:806"
+  },
+  {
+   "name": "graphics_probe_font_directory_result_ingress",
+   "id": 6,
+   "accepts": [
+    "FontDirectoryResult"
+   ],
+   "at": "elara-os/epa/app/graphics_probe/entry.e:828"
+  },
+  {
+   "name": "graphics_probe_font_table_slice_result_ingress",
+   "id": 7,
+   "accepts": [
+    "FontTableSliceResult"
+   ],
+   "at": "elara-os/epa/app/graphics_probe/entry.e:891"
+  },
+  {
+   "name": "graphics_probe_font_rasterize_glyph_result_ingress",
+   "id": 8,
+   "accepts": [
+    "FontRasterizeGlyphResult"
+   ],
+   "at": "elara-os/epa/app/graphics_probe/entry.e:988"
+  }
+ ],
+ "types": {
+  "BmpHeaderDecodeResult": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 1
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "result_code",
+     "type": "int",
+     "min": -5,
+     "max": 1
+    },
+    {
+     "name": "width",
+     "type": "int"
+    },
+    {
+     "name": "height",
+     "type": "int"
+    },
+    {
+     "name": "bits_per_pixel",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "compression",
+     "type": "int"
+    },
+    {
+     "name": "data_offset",
+     "type": "int"
+    },
+    {
+     "name": "dib_header_size",
+     "type": "int"
+    },
+    {
+     "name": "planes",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    }
+   ],
+   "at": "elara-os/epa/lib/bmp/bmp_protocol.em:65"
+  },
+  "FileIoDataResponse": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 512
+    },
+    {
+     "name": "data",
+     "type": "int[128]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:1153"
+  },
+  "FileIoResponse": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "arg2",
+     "type": "int"
+    },
+    {
+     "name": "inode_number",
+     "type": "int"
+    },
+    {
+     "name": "file_type",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "uid",
+     "type": "int"
+    },
+    {
+     "name": "gid",
+     "type": "int"
+    },
+    {
+     "name": "mode",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "link_count",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "mtime",
+     "type": "int"
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "block_count_512",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:364"
+  },
+  "FontDirectoryResult": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 3
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "result_code",
+     "type": "int",
+     "min": -16,
+     "max": 1
+    },
+    {
+     "name": "sfnt_version",
+     "type": "int"
+    },
+    {
+     "name": "num_tables",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "cmap_found",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "cmap_offset",
+     "type": "int"
+    },
+    {
+     "name": "cmap_length",
+     "type": "int"
+    },
+    {
+     "name": "glyf_found",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "glyf_offset",
+     "type": "int"
+    },
+    {
+     "name": "glyf_length",
+     "type": "int"
+    },
+    {
+     "name": "loca_found",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "loca_offset",
+     "type": "int"
+    },
+    {
+     "name": "loca_length",
+     "type": "int"
+    },
+    {
+     "name": "head_found",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "head_offset",
+     "type": "int"
+    },
+    {
+     "name": "head_length",
+     "type": "int"
+    },
+    {
+     "name": "hhea_found",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "hhea_offset",
+     "type": "int"
+    },
+    {
+     "name": "hhea_length",
+     "type": "int"
+    },
+    {
+     "name": "hmtx_found",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "hmtx_offset",
+     "type": "int"
+    },
+    {
+     "name": "hmtx_length",
+     "type": "int"
+    },
+    {
+     "name": "maxp_found",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "maxp_offset",
+     "type": "int"
+    },
+    {
+     "name": "maxp_length",
+     "type": "int"
+    },
+    {
+     "name": "kern_found",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "kern_offset",
+     "type": "int"
+    },
+    {
+     "name": "kern_length",
+     "type": "int"
+    },
+    {
+     "name": "gsub_found",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "gsub_offset",
+     "type": "int"
+    },
+    {
+     "name": "gsub_length",
+     "type": "int"
+    },
+    {
+     "name": "gpos_found",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "gpos_offset",
+     "type": "int"
+    },
+    {
+     "name": "gpos_length",
+     "type": "int"
+    },
+    {
+     "name": "inline_metrics_valid",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "units_per_em",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "index_to_loc_format",
+     "type": "int",
+     "min": -32768,
+     "max": 32767
+    },
+    {
+     "name": "num_glyphs",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "ascent",
+     "type": "int",
+     "min": -32768,
+     "max": 32767
+    },
+    {
+     "name": "descent",
+     "type": "int",
+     "min": -32768,
+     "max": 32767
+    },
+    {
+     "name": "line_gap",
+     "type": "int",
+     "min": -32768,
+     "max": 32767
+    },
+    {
+     "name": "num_h_metrics",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "gsub_found",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "gsub_offset",
+     "type": "int"
+    },
+    {
+     "name": "gsub_length",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/lib/font/font_protocol.em:367"
+  },
+  "FontRasterizeGlyphResult": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 3
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "result_code",
+     "type": "int",
+     "min": -16,
+     "max": 1
+    },
+    {
+     "name": "bitmap_width",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "bitmap_height",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "origin_x",
+     "type": "int"
+    },
+    {
+     "name": "origin_y",
+     "type": "int"
+    },
+    {
+     "name": "coverage",
+     "type": "byte[4096]"
+    }
+   ],
+   "at": "elara-os/epa/lib/font/font_protocol.em:1036"
+  },
+  "FontTableSliceResult": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 3
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "table_kind",
+     "type": "int",
+     "min": 1,
+     "max": 12
+    },
+    {
+     "name": "result_code",
+     "type": "int",
+     "min": -16,
+     "max": 1
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "arg2",
+     "type": "int"
+    },
+    {
+     "name": "arg3",
+     "type": "int"
+    },
+    {
+     "name": "arg4",
+     "type": "int"
+    },
+    {
+     "name": "arg5",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/lib/font/font_protocol.em:882"
+  },
+  "JpegHeaderDecodeResult": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 1
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "result_code",
+     "type": "int",
+     "min": -6,
+     "max": 1
+    },
+    {
+     "name": "width",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "height",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "precision",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "component_count",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "sof_marker",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "reserved0",
+     "type": "int",
+     "min": 0,
+     "max": 0
+    },
+    {
+     "name": "reserved1",
+     "type": "int",
+     "min": 0,
+     "max": 0
+    }
+   ],
+   "at": "elara-os/epa/lib/jpeg/jpeg_protocol.em:65"
+  },
+  "PngHeaderDecodeResult": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 6
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "result_code",
+     "type": "int",
+     "min": -9,
+     "max": 2
+    },
+    {
+     "name": "width",
+     "type": "int"
+    },
+    {
+     "name": "height",
+     "type": "int"
+    },
+    {
+     "name": "bit_depth",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "color_type",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "compression_method",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "filter_method",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "interlace_method",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    }
+   ],
+   "at": "elara-os/epa/lib/png/png_protocol.em:62"
+  }
+ },
+ "acl": [
+  {
+   "from": "elara.os.filesystem",
+   "worker": "graphics_probe_file_io_open_result_ingress"
+  },
+  {
+   "from": "elara.os.filesystem",
+   "worker": "graphics_probe_file_io_data_response_ingress"
+  },
+  {
+   "from": "modules.png",
+   "worker": "graphics_probe_png_header_result_ingress"
+  },
+  {
+   "from": "modules.jpeg",
+   "worker": "graphics_probe_jpeg_header_result_ingress"
+  },
+  {
+   "from": "modules.bmp",
+   "worker": "graphics_probe_bmp_header_result_ingress"
+  },
+  {
+   "from": "modules.font",
+   "worker": "graphics_probe_font_directory_result_ingress"
+  },
+  {
+   "from": "modules.font",
+   "worker": "graphics_probe_font_table_slice_result_ingress"
+  },
+  {
+   "from": "modules.font",
+   "worker": "graphics_probe_font_rasterize_glyph_result_ingress"
+  }
+ ],
+ "gsm": [
+  {
+   "key": "elara.os.graphics_probe.font_state",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  },
+  {
+   "key": "elara.os.graphics_probe.png_state",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  },
+  {
+   "key": "elara.os.graphics_probe.jpeg_state",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  },
+  {
+   "key": "elara.os.graphics_probe.bmp_state",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  }
+ ],
+ "gsmReads": [
+  "elara.os.graphics_probe.bmp_state",
+  "elara.os.graphics_probe.font_state",
+  "elara.os.graphics_probe.jpeg_state",
+  "elara.os.graphics_probe.png_state"
+ ],
+ "sends": {
+  "elara.os.filesystem": [
+   {
+    "worker": "filesystem_posix_open_ingress",
+    "workerId": 1,
+    "type": "FilePosixPathRequest",
+    "at": [
+     "elara-os/epa/io/filesystem/file_io_protocol.em:904"
+    ]
+   },
+   {
+    "worker": "filesystem_posix_read_ingress",
+    "workerId": 2,
+    "type": "FileIoRequest",
+    "at": [
+     "elara-os/epa/io/filesystem/file_io_protocol.em:958"
+    ]
+   }
+  ],
+  "modules.bmp": [
+   {
+    "worker": "bmp_header_decode_ingress",
+    "workerId": 1,
+    "type": "BmpHeaderDecodeRequest",
+    "at": [
+     "elara-os/epa/app/graphics_probe/entry.e:754"
+    ]
+   }
+  ],
+  "modules.font": [
+   {
+    "worker": "font_directory_decode_ingress",
+    "workerId": 1,
+    "type": "FontDirectoryRequest",
+    "at": [
+     "elara-os/epa/app/graphics_probe/entry.e:593"
+    ]
+   },
+   {
+    "worker": "font_rasterize_glyph_ingress",
+    "workerId": 3,
+    "type": "FontRasterizeGlyphRequest",
+    "at": [
+     "elara-os/epa/app/graphics_probe/entry.e:718"
+    ]
+   },
+   {
+    "worker": "font_table_slice_decode_ingress",
+    "workerId": 2,
+    "type": "FontTableSliceRequest",
+    "at": [
+     "elara-os/epa/app/graphics_probe/entry.e:611",
+     "elara-os/epa/app/graphics_probe/entry.e:629",
+     "elara-os/epa/app/graphics_probe/entry.e:647",
+     "elara-os/epa/app/graphics_probe/entry.e:665",
+     "elara-os/epa/app/graphics_probe/entry.e:683",
+     "elara-os/epa/app/graphics_probe/entry.e:701"
+    ]
+   }
+  ],
+  "modules.jpeg": [
+   {
+    "worker": "jpeg_header_decode_ingress",
+    "workerId": 1,
+    "type": "JpegHeaderDecodeRequest",
+    "at": [
+     "elara-os/epa/app/graphics_probe/entry.e:742"
+    ]
+   }
+  ],
+  "modules.png": [
+   {
+    "worker": "png_header_decode_ingress",
+    "workerId": 1,
+    "type": "PngHeaderDecodeRequest",
+    "at": [
+     "elara-os/epa/app/graphics_probe/entry.e:730"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 0,
+ "replies": []
+}

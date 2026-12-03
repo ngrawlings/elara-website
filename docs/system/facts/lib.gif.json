@@ -1,0 +1,61 @@
+{
+ "library": "lib/gif",
+ "entry": "elara-os/epa/lib/gif",
+ "functionCount": 8,
+ "files": [
+  {
+   "file": "elara-os/epa/lib/gif/gif_decode.em",
+   "lines": 331,
+   "functions": [
+    {
+     "name": "gifd_u8",
+     "line": 57,
+     "params": "int si, int sg, int slen, int off",
+     "returns": "int"
+    },
+    {
+     "name": "gifd_u16",
+     "line": 62,
+     "params": "int si, int sg, int slen, int off",
+     "returns": "int"
+    },
+    {
+     "name": "gifd_read_code",
+     "line": 67,
+     "params": "int si, int sg, int slen, local_ref st, int size",
+     "returns": "int"
+    },
+    {
+     "name": "gifd_row",
+     "line": 98,
+     "params": "int n, int fh, int interlaced",
+     "returns": "int"
+    },
+    {
+     "name": "gifd_put",
+     "line": 113,
+     "params": "int si, int sg, int slen, int pal, int npal, int trans, int k, int oi, int og, int o",
+     "returns": "int"
+    },
+    {
+     "name": "gifd_skip_blocks",
+     "line": 127,
+     "params": "int si, int sg, int slen, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "gifd_frame",
+     "line": 149,
+     "params": "int si, int sg, int slen, int pos, int sw, int sh, int fx, int fy, int fw, int fh, int interlaced, int pal, int npal, int trans, int oi, int og",
+     "returns": "int"
+    },
+    {
+     "name": "gifd_decode",
+     "line": 245,
+     "params": "int si, int sg, int slen, int max_pixels, local_ref result",
+     "returns": "int"
+    }
+   ]
+  }
+ ]
+}

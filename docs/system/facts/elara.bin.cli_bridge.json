@@ -1,0 +1,391 @@
+{
+ "kernel": "elara.bin.cli_bridge",
+ "entry": "elara-os/epa/app/cli/cli_bridge/entry.e",
+ "kernelAt": "elara-os/epa/app/cli/cli_bridge/entry.e:26",
+ "installed": [
+  "/usr/bin/cli_bridge"
+ ],
+ "images": [],
+ "files": 1,
+ "lines": 597,
+ "builtFrom": [
+  "std/common"
+ ],
+ "workers": [
+  {
+   "name": "cli_bridge_host_run_ingress",
+   "id": 1,
+   "accepts": [
+    "CliBridgeIngressWire"
+   ],
+   "at": "elara-os/epa/app/cli/cli_bridge/entry.e:158",
+   "mailbox": 1024
+  },
+  {
+   "name": "cli_bridge_host_stdin_ingress",
+   "id": 2,
+   "accepts": [
+    "CliBridgeIngressWire"
+   ],
+   "at": "elara-os/epa/app/cli/cli_bridge/entry.e:196",
+   "mailbox": 1024
+  },
+  {
+   "name": "cli_bridge_runner_ingress",
+   "id": 3,
+   "accepts": [
+    "CliBridgeIngressWire"
+   ],
+   "at": "elara-os/epa/app/cli/cli_bridge/entry.e:257",
+   "mailbox": 4096
+  },
+  {
+   "name": "cli_bridge_host_out",
+   "id": 4,
+   "accepts": [
+    "CliBridgeIngressWire"
+   ],
+   "at": "elara-os/epa/app/cli/cli_bridge/entry.e:540",
+   "mailbox": 4096
+  },
+  {
+   "name": "cli_bridge_fault_handler",
+   "id": 5,
+   "accepts": [
+    "EpaFaultEvent"
+   ],
+   "at": "elara-os/epa/app/cli/cli_bridge/entry.e:576",
+   "mailbox": 512
+  }
+ ],
+ "types": {
+  "CliBridgeIngressWire": {
+   "fields": [
+    {
+     "name": "word0",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/cli/cli_bridge/entry.e:99"
+  },
+  "CliBridgeInternalRunRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "argv_len",
+     "type": "int",
+     "min": 0,
+     "max": 256
+    },
+    {
+     "name": "argc",
+     "type": "int",
+     "min": 0,
+     "max": 256
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 0
+    },
+    {
+     "name": "argv",
+     "type": "byte[256]"
+    }
+   ],
+   "at": "elara-os/epa/diagnostics/cli_bridge_protocol.em:66"
+  },
+  "CommandStartRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "stdout_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "stdout_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "stderr_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "stderr_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "stdin_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "stdin_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "argv_len",
+     "type": "int",
+     "min": 0,
+     "max": 256
+    },
+    {
+     "name": "argc",
+     "type": "int",
+     "min": 0,
+     "max": 256
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "argv",
+     "type": "byte[256]"
+    },
+    {
+     "name": "cwd_len",
+     "type": "int",
+     "min": 0,
+     "max": 120
+    },
+    {
+     "name": "cwd",
+     "type": "byte[120]"
+    }
+   ],
+   "at": "elara-os/epa/app/cli/command_protocol.em:22"
+  },
+  "CommandStdinEvent": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 512
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "reserved",
+     "type": "int",
+     "min": 0,
+     "max": 0
+    },
+    {
+     "name": "payload",
+     "type": "byte[512]"
+    }
+   ],
+   "at": "elara-os/epa/app/cli/command_protocol.em:200"
+  },
+  "EpaFaultEvent": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 1162235973,
+     "max": 1162235973
+    },
+    {
+     "name": "version",
+     "type": "int",
+     "min": 2,
+     "max": 2
+    },
+    {
+     "name": "code",
+     "type": "int"
+    },
+    {
+     "name": "policy",
+     "type": "int",
+     "min": 1,
+     "max": 3
+    },
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "source_owner_uid",
+     "type": "int",
+     "min": -2,
+     "max": 2147483647
+    },
+    {
+     "name": "source_kernel_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "source_kernel_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "source_worker_id",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "block_type",
+     "type": "int"
+    },
+    {
+     "name": "block_id",
+     "type": "int"
+    },
+    {
+     "name": "rel_pc",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "descriptor_off",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "descriptor_len",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "message_len",
+     "type": "int",
+     "min": 0,
+     "max": 64
+    },
+    {
+     "name": "soft_recovered",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "fault_seq",
+     "type": "int"
+    },
+    {
+     "name": "message",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "elara-os/epa/common/fault_protocol.em:291"
+  }
+ },
+ "acl": [
+  {
+   "from": "elara.os.entry",
+   "worker": "cli_bridge_fault_handler"
+  },
+  {
+   "from": "*",
+   "worker": "cli_bridge_host_run_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "cli_bridge_host_stdin_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "cli_bridge_runner_ingress"
+  },
+  {
+   "from": "elara.bin.cli_bridge",
+   "worker": "cli_bridge_host_out"
+  }
+ ],
+ "gsm": [],
+ "gsmReads": [],
+ "sends": {
+  "elara.bin.cli_bridge": [
+   {
+    "worker": "cli_bridge_host_out",
+    "type": "CliBridgeHostEvent",
+    "at": [
+     "elara-os/epa/app/cli/cli_bridge/entry.e:138",
+     "elara-os/epa/app/cli/cli_bridge/entry.e:485"
+    ]
+   }
+  ],
+  "elara.os.entry": [
+   {
+    "worker": "fault_handler_decision_ingress",
+    "type": "FaultHandlerDecision",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:140",
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:155"
+    ]
+   },
+   {
+    "worker": "fault_handler_registration_ingress",
+    "type": "FaultHandlerRegistration",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:50"
+    ]
+   }
+  ],
+  "elara.os.process": [
+   {
+    "worker": "process_path_launch_ingress",
+    "workerId": 1,
+    "type": "ProcessPathLaunchRequest",
+    "at": [
+     "elara-os/epa/app/cli/cli_bridge/entry.e:412"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 4,
+ "replies": [
+  {
+   "type": "CliBridgeInternalRunRequest",
+   "at": [
+    "elara-os/epa/app/cli/cli_bridge/entry.e:185"
+   ]
+  },
+  {
+   "type": "CommandStartRequest",
+   "at": [
+    "elara-os/epa/app/cli/cli_bridge/entry.e:444"
+   ]
+  },
+  {
+   "type": "CommandStdinEvent",
+   "at": [
+    "elara-os/epa/app/cli/cli_bridge/entry.e:221",
+    "elara-os/epa/app/cli/cli_bridge/entry.e:514"
+   ]
+  }
+ ]
+}

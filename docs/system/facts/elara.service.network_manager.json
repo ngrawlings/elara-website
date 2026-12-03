@@ -1,0 +1,1204 @@
+{
+ "kernel": "elara.service.network_manager",
+ "entry": "elara-os/epa/app/service/network_manager/entry.e",
+ "kernelAt": "elara-os/epa/app/service/network_manager/entry.e:963",
+ "installed": [
+  "/usr/services/network_manager"
+ ],
+ "images": [],
+ "files": 1,
+ "lines": 2199,
+ "builtFrom": [
+  "lib/json",
+  "lib/text",
+  "std/common"
+ ],
+ "workers": [
+  {
+   "name": "network_manager_service_ingress",
+   "id": 1,
+   "accepts": [
+    "ServiceStartRequest",
+    "ServiceStopRequest",
+    "NetworkManagerConfigSetRequest",
+    "FileIoResponse",
+    "FileIoDataResponse",
+    "FileIoLargeDataResponse",
+    "NetworkDhcpResult",
+    "NetworkInterfaceConfigResult",
+    "IoChipsetTimerEvent",
+    "NetworkManagerInterfaceSetRequest",
+    "UserGroupMembershipResult",
+    "UserLookupResult"
+   ],
+   "at": "elara-os/epa/app/service/network_manager/entry.e:1001",
+   "mailbox": 2048
+  },
+  {
+   "name": "default_fault_handler",
+   "id": 2,
+   "accepts": [
+    "EpaFaultEvent"
+   ],
+   "at": "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:246",
+   "mailbox": 512
+  }
+ ],
+ "types": {
+  "EpaFaultEvent": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 1162235973,
+     "max": 1162235973
+    },
+    {
+     "name": "version",
+     "type": "int",
+     "min": 2,
+     "max": 2
+    },
+    {
+     "name": "code",
+     "type": "int"
+    },
+    {
+     "name": "policy",
+     "type": "int",
+     "min": 1,
+     "max": 3
+    },
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "source_owner_uid",
+     "type": "int",
+     "min": -2,
+     "max": 2147483647
+    },
+    {
+     "name": "source_kernel_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "source_kernel_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "source_worker_id",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "block_type",
+     "type": "int"
+    },
+    {
+     "name": "block_id",
+     "type": "int"
+    },
+    {
+     "name": "rel_pc",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "descriptor_off",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "descriptor_len",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "message_len",
+     "type": "int",
+     "min": 0,
+     "max": 64
+    },
+    {
+     "name": "soft_recovered",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "fault_seq",
+     "type": "int"
+    },
+    {
+     "name": "message",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "elara-os/epa/common/fault_protocol.em:291"
+  },
+  "FileIoDataResponse": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 512
+    },
+    {
+     "name": "data",
+     "type": "int[128]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:1153"
+  },
+  "FileIoLargeDataResponse": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 65536
+    },
+    {
+     "name": "data",
+     "type": "int[16384]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:1280"
+  },
+  "FileIoResponse": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "arg2",
+     "type": "int"
+    },
+    {
+     "name": "inode_number",
+     "type": "int"
+    },
+    {
+     "name": "file_type",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "uid",
+     "type": "int"
+    },
+    {
+     "name": "gid",
+     "type": "int"
+    },
+    {
+     "name": "mode",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "link_count",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "mtime",
+     "type": "int"
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "block_count_512",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:364"
+  },
+  "IoChipsetTimerEvent": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 7357702,
+     "max": 7357702
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 4
+    },
+    {
+     "name": "target_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "target_kernel_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "target_kernel_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "target_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "fired_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "monotonic_ms_lo",
+     "type": "int"
+    },
+    {
+     "name": "monotonic_ms_hi",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "unix_seconds_lo",
+     "type": "int"
+    },
+    {
+     "name": "unix_seconds_hi",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "nanoseconds",
+     "type": "int",
+     "min": 0,
+     "max": 999999999
+    },
+    {
+     "name": "year",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "month",
+     "type": "int",
+     "min": 1,
+     "max": 12
+    },
+    {
+     "name": "day",
+     "type": "int",
+     "min": 1,
+     "max": 31
+    },
+    {
+     "name": "hour",
+     "type": "int",
+     "min": 0,
+     "max": 23
+    },
+    {
+     "name": "minute",
+     "type": "int",
+     "min": 0,
+     "max": 59
+    },
+    {
+     "name": "second",
+     "type": "int",
+     "min": 0,
+     "max": 60
+    },
+    {
+     "name": "weekday",
+     "type": "int",
+     "min": 0,
+     "max": 6
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 3
+    }
+   ],
+   "at": "elara-os/epa/io/chipset/io_chipset_protocol.em:544"
+  },
+  "NetworkDhcpResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 2
+    },
+    {
+     "name": "device_id",
+     "type": "int",
+     "min": 1,
+     "max": 2
+    },
+    {
+     "name": "ip0",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "ip1",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "ip2",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "ip3",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "prefix",
+     "type": "int",
+     "min": 0,
+     "max": 32
+    },
+    {
+     "name": "gw0",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "gw1",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "gw2",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "gw3",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "mtu",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/network_protocol.em:1154"
+  },
+  "NetworkInterfaceConfigResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "device_id",
+     "type": "int",
+     "min": 1,
+     "max": 2
+    },
+    {
+     "name": "mode",
+     "type": "int",
+     "min": 1,
+     "max": 4
+    },
+    {
+     "name": "ip0",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "ip1",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "ip2",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "ip3",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "prefix",
+     "type": "int",
+     "min": 0,
+     "max": 32
+    },
+    {
+     "name": "gw0",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "gw1",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "gw2",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "gw3",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "mtu",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/network_protocol.em:1527"
+  },
+  "NetworkManagerConfigSetRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "reply_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "mode",
+     "type": "int",
+     "min": 1,
+     "max": 2
+    },
+    {
+     "name": "ip0",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "ip1",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "ip2",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "ip3",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "prefix",
+     "type": "int",
+     "min": 1,
+     "max": 32
+    },
+    {
+     "name": "gw0",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "gw1",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "gw2",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "gw3",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "mtu",
+     "type": "int",
+     "min": 576,
+     "max": 9000
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/service/service_protocol.em:733"
+  },
+  "NetworkManagerConfigSetResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 4
+    }
+   ],
+   "at": "elara-os/epa/app/service/service_protocol.em:897"
+  },
+  "NetworkManagerInterfaceSetRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "reply_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "device_id",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "enabled",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    }
+   ],
+   "at": "elara-os/epa/app/service/service_protocol.em:947"
+  },
+  "NetworkManagerInterfaceSetResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 5
+    },
+    {
+     "name": "device_id",
+     "type": "int"
+    },
+    {
+     "name": "enabled",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    }
+   ],
+   "at": "elara-os/epa/app/service/service_protocol.em:1007"
+  },
+  "ServiceStartRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "reply_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/service/service_protocol.em:30"
+  },
+  "ServiceStartResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 3
+    },
+    {
+     "name": "service_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "state",
+     "type": "int",
+     "min": 0,
+     "max": 18
+    },
+    {
+     "name": "detail",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/service/service_protocol.em:73"
+  },
+  "ServiceStopRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "reply_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/service/service_protocol.em:127"
+  },
+  "ServiceStopResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 3
+    },
+    {
+     "name": "service_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "state",
+     "type": "int",
+     "min": 0,
+     "max": 18
+    },
+    {
+     "name": "detail",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/service/service_protocol.em:170"
+  },
+  "UserGroupMembershipResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "uid",
+     "type": "int",
+     "min": -2,
+     "max": 2147483647
+    },
+    {
+     "name": "gid",
+     "type": "int"
+    },
+    {
+     "name": "found",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "member",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "kind",
+     "type": "int"
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "arg2",
+     "type": "int"
+    },
+    {
+     "name": "arg3",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/registry/user/user_protocol.em:102"
+  },
+  "UserLookupResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -2,
+     "max": 0
+    },
+    {
+     "name": "uid",
+     "type": "int",
+     "min": -2,
+     "max": 2147483647
+    },
+    {
+     "name": "gid",
+     "type": "int",
+     "min": -2,
+     "max": 2147483647
+    },
+    {
+     "name": "name_len",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "name_ic0",
+     "type": "int"
+    },
+    {
+     "name": "name_ic1",
+     "type": "int"
+    },
+    {
+     "name": "name_ic2",
+     "type": "int"
+    },
+    {
+     "name": "name_ic3",
+     "type": "int"
+    },
+    {
+     "name": "kind",
+     "type": "int"
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "arg2",
+     "type": "int"
+    },
+    {
+     "name": "arg3",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/registry/user/user_protocol.em:365"
+  }
+ },
+ "acl": [
+  {
+   "from": "elara.os.entry",
+   "worker": "default_fault_handler"
+  },
+  {
+   "from": "*",
+   "worker": "network_manager_service_ingress"
+  },
+  {
+   "from": "elara.service.network_manager",
+   "worker": "network_manager_service_ingress"
+  },
+  {
+   "from": "elara.os.filesystem",
+   "worker": "network_manager_service_ingress"
+  },
+  {
+   "from": "elara.os.network",
+   "worker": "network_manager_service_ingress"
+  },
+  {
+   "from": "elara.os.io_chipset.timer",
+   "worker": "network_manager_service_ingress"
+  }
+ ],
+ "gsm": [
+  {
+   "key": "elara.service.network_manager.status",
+   "who": "*.*",
+   "mode": "r"
+  }
+ ],
+ "gsmReads": [
+  "elara.os.exlog.config",
+  "elara.os.network.interfaces"
+ ],
+ "sends": {
+  "elara.os.entry": [
+   {
+    "worker": "fault_handler_decision_ingress",
+    "type": "FaultHandlerDecision",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:140",
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:155"
+    ]
+   },
+   {
+    "worker": "fault_handler_registration_ingress",
+    "type": "FaultHandlerRegistration",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:50"
+    ]
+   }
+  ],
+  "elara.os.filesystem": [
+   {
+    "worker": "file_io_close_ingress",
+    "type": "FileIoRequest",
+    "at": [
+     "elara-os/epa/app/service/network_manager/entry.e:693",
+     "elara-os/epa/app/service/network_manager/entry.e:1416",
+     "elara-os/epa/app/service/network_manager/entry.e:1436",
+     "elara-os/epa/app/service/network_manager/entry.e:1660"
+    ]
+   },
+   {
+    "worker": "file_io_open_ingress",
+    "type": "FileIoOpenRequest",
+    "at": [
+     "elara-os/epa/app/service/network_manager/entry.e:678",
+     "elara-os/epa/app/service/network_manager/entry.e:1222",
+     "elara-os/epa/app/service/network_manager/entry.e:2142"
+    ]
+   },
+   {
+    "worker": "file_io_read_ingress",
+    "type": "FileIoRequest",
+    "at": [
+     "elara-os/epa/app/service/network_manager/entry.e:691",
+     "elara-os/epa/app/service/network_manager/entry.e:1319",
+     "elara-os/epa/app/service/network_manager/entry.e:1631"
+    ]
+   },
+   {
+    "worker": "file_io_truncate_ingress",
+    "workerId": 10,
+    "type": "FileIoTruncateRequest",
+    "at": [
+     "elara-os/epa/app/service/network_manager/entry.e:1405"
+    ]
+   },
+   {
+    "worker": "file_io_write_ingress",
+    "workerId": 9,
+    "type": "NetworkManagerFileWriteRequest",
+    "at": [
+     "elara-os/epa/app/service/network_manager/entry.e:1382"
+    ]
+   }
+  ],
+  "elara.os.io_chipset.timer": [
+   {
+    "worker": "io_chipset_timer_request_ingress",
+    "type": "IoChipsetTimerRequest",
+    "at": [
+     "elara-os/epa/app/service/network_manager/entry.e:534",
+     "elara-os/epa/app/service/network_manager/entry.e:553",
+     "elara-os/epa/app/service/network_manager/entry.e:582"
+    ]
+   }
+  ],
+  "elara.os.network": [
+   {
+    "worker": "network_interface_info_ingress",
+    "workerId": 2,
+    "type": "NetworkDhcpRefreshRequest",
+    "at": [
+     "elara-os/epa/app/service/network_manager/entry.e:821"
+    ]
+   },
+   {
+    "worker": "network_interface_info_ingress",
+    "workerId": 2,
+    "type": "NetworkInterfaceConfigRequest",
+    "at": [
+     "elara-os/epa/app/service/network_manager/entry.e:614",
+     "elara-os/epa/app/service/network_manager/entry.e:1682",
+     "elara-os/epa/app/service/network_manager/entry.e:1767",
+     "elara-os/epa/app/service/network_manager/entry.e:2108"
+    ]
+   }
+  ],
+  "elara.os.process": [
+   {
+    "worker": "process_authority_ingress",
+    "workerId": 2,
+    "type": "ProcessTerminateRequest",
+    "at": [
+     "elara-os/epa/app/service/network_manager/entry.e:2185"
+    ]
+   }
+  ],
+  "elara.os.system_logger": [
+   {
+    "worker": "system_log_append_ingress",
+    "workerId": 1,
+    "type": "SystemLogAppendRequest",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/exlog.em:411"
+    ]
+   }
+  ],
+  "elara.os.user": [
+   {
+    "worker": "user_group_membership_query_ingress",
+    "workerId": 5,
+    "type": "UserGroupMembershipQueryRequest",
+    "at": [
+     "elara-os/epa/app/service/network_manager/entry.e:630"
+    ]
+   },
+   {
+    "worker": "user_lookup_ingress",
+    "workerId": 6,
+    "type": "UserLookupRequest",
+    "at": [
+     "elara-os/epa/app/service/network_manager/entry.e:652"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 7,
+ "replies": [
+  {
+   "type": "NetworkManagerConfigSetResult",
+   "at": [
+    "elara-os/epa/app/service/network_manager/entry.e:767",
+    "elara-os/epa/app/service/network_manager/entry.e:1389",
+    "elara-os/epa/app/service/network_manager/entry.e:1422",
+    "elara-os/epa/app/service/network_manager/entry.e:1446"
+   ]
+  },
+  {
+   "type": "NetworkManagerInterfaceSetResult",
+   "at": [
+    "elara-os/epa/app/service/network_manager/entry.e:755"
+   ]
+  },
+  {
+   "type": "ServiceStartResult",
+   "at": [
+    "elara-os/epa/app/service/network_manager/entry.e:480"
+   ]
+  },
+  {
+   "type": "ServiceStopResult",
+   "at": [
+    "elara-os/epa/app/service/network_manager/entry.e:499"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,727 @@
+{
+ "library": "lib/ssh",
+ "entry": "elara-os/epa/lib/ssh",
+ "functionCount": 114,
+ "files": [
+  {
+   "file": "elara-os/epa/lib/ssh/openssh_keys.em",
+   "lines": 432,
+   "functions": [
+    {
+     "name": "openssh_base64_value",
+     "line": 19,
+     "params": "int c",
+     "returns": "int"
+    },
+    {
+     "name": "openssh_is_space",
+     "line": 35,
+     "params": "int c",
+     "returns": "int"
+    },
+    {
+     "name": "openssh_u32_be",
+     "line": 43,
+     "params": "local_ref bytes, int off",
+     "returns": "int"
+    },
+    {
+     "name": "openssh_token_is_ed25519",
+     "line": 50,
+     "params": "local_ref source, int off, int len",
+     "returns": "int"
+    },
+    {
+     "name": "openssh_base64_decode",
+     "line": 77,
+     "params": "local_ref source, int off, int len, local_ref decoded, int decoded_cap",
+     "returns": "int"
+    },
+    {
+     "name": "openssh_decode_ed25519_blob",
+     "line": 130,
+     "params": "local_ref source, int off, int len, local_ref public_key_out",
+     "returns": "int"
+    },
+    {
+     "name": "openssh_authorized_keys_ed25519_at",
+     "line": 167,
+     "params": "local_ref source, int source_len, int requested_line, local_ref public_key_out",
+     "returns": "int"
+    },
+    {
+     "name": "openssh_bytes_equal_literal",
+     "line": 252,
+     "params": "local_ref source, int off, local_ref literal, int literal_len",
+     "returns": "int"
+    },
+    {
+     "name": "openssh_private_read_string",
+     "line": 264,
+     "params": "local_ref decoded, int decoded_len, int off, local_ref value_out, int value_cap",
+     "returns": "int"
+    },
+    {
+     "name": "openssh_parse_ed25519_private_seed",
+     "line": 296,
+     "params": "local_ref source, int source_len, local_ref seed_out, local_ref public_key_out",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/ssh/ssh_client.em",
+   "lines": 1684,
+   "functions": [
+    {
+     "name": "sc_get",
+     "line": 189,
+     "params": "int ci, int cg, int f",
+     "returns": "int"
+    },
+    {
+     "name": "sc_set",
+     "line": 193,
+     "params": "int ci, int cg, int f, int v",
+     "returns": "int"
+    },
+    {
+     "name": "sw_u32",
+     "line": 200,
+     "params": "int bi, int bg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "sw_put_u32",
+     "line": 204,
+     "params": "int bi, int bg, int off, int v",
+     "returns": "int"
+    },
+    {
+     "name": "sw_put_str",
+     "line": 213,
+     "params": "int bi, int bg, int off, int si, int sg, int soff, int slen",
+     "returns": "int"
+    },
+    {
+     "name": "sw_put_text",
+     "line": 224,
+     "params": "int bi, int bg, int off, local_ref text, int n",
+     "returns": "int"
+    },
+    {
+     "name": "sw_put_local",
+     "line": 235,
+     "params": "int bi, int bg, int off, local_ref src, int n",
+     "returns": "int"
+    },
+    {
+     "name": "sw_put_mpint",
+     "line": 246,
+     "params": "int bi, int bg, int off, local_ref be, int n",
+     "returns": "int"
+    },
+    {
+     "name": "sw_list_has",
+     "line": 269,
+     "params": "int bi, int bg, int off, int len, local_ref name, int nlen",
+     "returns": "int"
+    },
+    {
+     "name": "git_copy_bytes",
+     "line": 305,
+     "params": "int si, int sg, int soff, int di, int dg, int doff, int n",
+     "returns": "int"
+    },
+    {
+     "name": "git_log_put_lit",
+     "line": 314,
+     "params": "int di, int dg, int at, local_ref text, int n",
+     "returns": "int"
+    },
+    {
+     "name": "git_bytes_equal_g",
+     "line": 323,
+     "params": "int ai, int ag, int aoff, int bi, int bg, int boff, int n",
+     "returns": "int"
+    },
+    {
+     "name": "git_b64_char_ssh",
+     "line": 332,
+     "params": "int v",
+     "returns": "int"
+    },
+    {
+     "name": "sc_sha_update_ghs",
+     "line": 352,
+     "params": "local_ref ctx, local_ref ktab, int gi, int gg, int goff, int n",
+     "returns": "int"
+    },
+    {
+     "name": "sc_sha_update_string",
+     "line": 367,
+     "params": "local_ref ctx, local_ref ktab, int gi, int gg, int goff, int n",
+     "returns": "int"
+    },
+    {
+     "name": "sshc_new",
+     "line": 392,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "sshc_add_known",
+     "line": 488,
+     "params": "int ci, int cg, int bi, int bg, int boff, int blen",
+     "returns": "int"
+    },
+    {
+     "name": "sshc_set_user",
+     "line": 498,
+     "params": "int ci, int cg, int ui, int ug, int uoff, int ulen, int si, int sg, int soff, int pi, int pg, int poff",
+     "returns": "int"
+    },
+    {
+     "name": "sshc_set_command",
+     "line": 508,
+     "params": "int ci, int cg, int bi, int bg, int boff, int blen",
+     "returns": "int"
+    },
+    {
+     "name": "sshc_set_env",
+     "line": 516,
+     "params": "int ci, int cg, int ni, int ng, int noff, int nlen, int vi, int vg, int voff, int vlen",
+     "returns": "int"
+    },
+    {
+     "name": "sshc_set_insecure",
+     "line": 525,
+     "params": "int ci, int cg, int on",
+     "returns": "int"
+    },
+    {
+     "name": "sc_fail",
+     "line": 532,
+     "params": "int ci, int cg, int code",
+     "returns": "int"
+    },
+    {
+     "name": "sc_nonce_next",
+     "line": 554,
+     "params": "int ki, int kg, local_ref nonce",
+     "returns": "int"
+    },
+    {
+     "name": "sc_emit",
+     "line": 575,
+     "params": "int ci, int cg, int plen",
+     "returns": "int"
+    },
+    {
+     "name": "sc_build_kexinit",
+     "line": 644,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sshc_begin",
+     "line": 685,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sc_rx_drop",
+     "line": 721,
+     "params": "int ci, int cg, int n",
+     "returns": "int"
+    },
+    {
+     "name": "sc_rx_compact",
+     "line": 728,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sc_line_is_ident",
+     "line": 741,
+     "params": "int ri, int rg, int off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "sc_take_version",
+     "line": 753,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sc_next_packet",
+     "line": 802,
+     "params": "int ci, int cg, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "sc_mpint_local",
+     "line": 864,
+     "params": "local_ref be, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "sc_kdf",
+     "line": 890,
+     "params": "local_ref mk, int mk_len, local_ref h, int letter, int sidi, int sidg, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "sc_host_known",
+     "line": 906,
+     "params": "int ci, int cg, int bi, int bg, int off, int len",
+     "returns": "int"
+    },
+    {
+     "name": "sc_verify_host_signature",
+     "line": 937,
+     "params": "int ci, int cg, int ko, int kl, int so, int sl, local_ref h",
+     "returns": "int"
+    },
+    {
+     "name": "sc_handle_kexinit",
+     "line": 1056,
+     "params": "int ci, int cg, int plen",
+     "returns": "int"
+    },
+    {
+     "name": "sc_handle_ecdh_reply",
+     "line": 1109,
+     "params": "int ci, int cg, int plen",
+     "returns": "int"
+    },
+    {
+     "name": "sc_send_service_request",
+     "line": 1211,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sc_send_userauth",
+     "line": 1222,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sc_send_channel_open",
+     "line": 1275,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sc_send_exec",
+     "line": 1289,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sc_send_simple_channel",
+     "line": 1313,
+     "params": "int ci, int cg, int msg",
+     "returns": "int"
+    },
+    {
+     "name": "sc_len_fits",
+     "line": 1324,
+     "params": "int n, int room",
+     "returns": "int"
+    },
+    {
+     "name": "sc_dispatch",
+     "line": 1345,
+     "params": "int ci, int cg, int plen",
+     "returns": "int"
+    },
+    {
+     "name": "sshc_feed",
+     "line": 1498,
+     "params": "int ci, int cg, int bi, int bg, int boff, int n",
+     "returns": "int"
+    },
+    {
+     "name": "sshc_known_count",
+     "line": 1550,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sshc_phase",
+     "line": 1551,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sshc_error",
+     "line": 1552,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sshc_out_len",
+     "line": 1553,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sshc_out_i",
+     "line": 1554,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sshc_out_g",
+     "line": 1555,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sshc_out_clear",
+     "line": 1556,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sshc_in_len",
+     "line": 1557,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sshc_in_i",
+     "line": 1558,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sshc_in_g",
+     "line": 1559,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sshc_err_len",
+     "line": 1560,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sshc_err_i",
+     "line": 1561,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sshc_err_g",
+     "line": 1562,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sshc_exit_status",
+     "line": 1563,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sshc_exit_known",
+     "line": 1564,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sshc_closed",
+     "line": 1565,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sshc_eof_seen",
+     "line": 1566,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sshc_running",
+     "line": 1567,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sshc_in_clear",
+     "line": 1584,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sshc_err_clear",
+     "line": 1603,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sshc_send",
+     "line": 1607,
+     "params": "int ci, int cg, int si, int sg, int soff, int n",
+     "returns": "int"
+    },
+    {
+     "name": "sshc_send_eof",
+     "line": 1630,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sshc_send_close",
+     "line": 1634,
+     "params": "int ci, int cg",
+     "returns": "int"
+    },
+    {
+     "name": "sshc_hostkey_fingerprint",
+     "line": 1651,
+     "params": "int ci, int cg, int di, int dg, int doff",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/ssh/ssh_crypto.em",
+   "lines": 143,
+   "functions": [
+    {
+     "name": "ssh_aes128_ctr_increment",
+     "line": 23,
+     "params": "local_ref counter",
+     "returns": "int"
+    },
+    {
+     "name": "ssh_aes128_ctr_crypt",
+     "line": 41,
+     "params": "local_ref key, local_ref counter, local_ref bytes, int byte_len",
+     "returns": "int"
+    },
+    {
+     "name": "ssh_hmac_sha256_packet",
+     "line": 93,
+     "params": "local_ref key, int key_len, int sequence_number, local_ref packet, int packet_len, local_ref mac_out",
+     "returns": "int"
+    },
+    {
+     "name": "ssh_constant_time_equal",
+     "line": 128,
+     "params": "local_ref a, local_ref b, int len",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/ssh/ssh_known_hosts.em",
+   "lines": 170,
+   "functions": [
+    {
+     "name": "ssh_kh_host_matches",
+     "line": 19,
+     "params": "int ti, int tg, int s, int n, int hi, int hg, int hlen, int port",
+     "returns": "int"
+    },
+    {
+     "name": "ssh_kh_digits",
+     "line": 67,
+     "params": "int v",
+     "returns": "int"
+    },
+    {
+     "name": "ssh_kh_port_equals",
+     "line": 77,
+     "params": "int ti, int tg, int off, int n, int port",
+     "returns": "int"
+    },
+    {
+     "name": "ssh_kh_scan",
+     "line": 93,
+     "params": "int ci, int cg, int ti, int tg, int tlen, int hi, int hg, int hlen, int port",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/ssh/ssh_packet.em",
+   "lines": 132,
+   "functions": [
+    {
+     "name": "ssh_load_u32",
+     "line": 27,
+     "params": "local_ref bytes, int off",
+     "returns": "int"
+    },
+    {
+     "name": "ssh_store_u32",
+     "line": 34,
+     "params": "local_ref bytes, int off, int value",
+     "returns": "int"
+    },
+    {
+     "name": "ssh_store_string",
+     "line": 42,
+     "params": "local_ref out, int off, local_ref value, int value_len",
+     "returns": "int"
+    },
+    {
+     "name": "ssh_store_literal",
+     "line": 53,
+     "params": "local_ref out, int off, local_ref value, int value_len",
+     "returns": "int"
+    },
+    {
+     "name": "ssh_packet_build",
+     "line": 76,
+     "params": "local_ref payload, int payload_len, local_ref packet_out",
+     "returns": "int"
+    },
+    {
+     "name": "ssh_packet_payload_len",
+     "line": 116,
+     "params": "local_ref packet, int available",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/ssh/ssh_server.em",
+   "lines": 983,
+   "functions": [
+    {
+     "name": "ssh_server_publish_crypto_stage",
+     "line": 242,
+     "params": "int stage",
+     "returns": "int"
+    },
+    {
+     "name": "ssh_server_publish_exchange_hash",
+     "line": 249,
+     "params": "local_ref hash",
+     "returns": "int"
+    },
+    {
+     "name": "ssh_server_publish_signature",
+     "line": 263,
+     "params": "local_ref signature",
+     "returns": "int"
+    },
+    {
+     "name": "ssh_server_bytes_equal",
+     "line": 296,
+     "params": "local_ref a, int a_off, local_ref b, int b_off, int len",
+     "returns": "int"
+    },
+    {
+     "name": "ssh_server_string_len",
+     "line": 308,
+     "params": "local_ref payload, int payload_len, int off",
+     "returns": "int"
+    },
+    {
+     "name": "ssh_server_string_equals",
+     "line": 320,
+     "params": "local_ref payload, int payload_len, int off, local_ref expected, int expected_len",
+     "returns": "int"
+    },
+    {
+     "name": "ssh_server_name_list_contains",
+     "line": 328,
+     "params": "local_ref payload, int payload_len, int off, local_ref wanted, int wanted_len",
+     "returns": "int"
+    },
+    {
+     "name": "ssh_server_validate_client_kexinit",
+     "line": 369,
+     "params": "local_ref payload, int payload_len",
+     "returns": "int"
+    },
+    {
+     "name": "ssh_server_build_kexinit",
+     "line": 417,
+     "params": "local_ref payload",
+     "returns": "int"
+    },
+    {
+     "name": "ssh_server_build_host_key_blob",
+     "line": 458,
+     "params": "local_ref state, local_ref blob_out",
+     "returns": "int"
+    },
+    {
+     "name": "ssh_server_store_mpint",
+     "line": 472,
+     "params": "local_ref out, int off, local_ref secret, int secret_len",
+     "returns": "int"
+    },
+    {
+     "name": "ssh_server_exchange_hash",
+     "line": 513,
+     "params": "local_ref state, local_ref client_point, local_ref server_point, local_ref secret, local_ref hash_out",
+     "returns": "int"
+    },
+    {
+     "name": "ssh_server_kdf",
+     "line": 585,
+     "params": "local_ref secret, local_ref exchange_hash, int letter, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ssh_server_derive_keys",
+     "line": 606,
+     "params": "local_ref state, local_ref secret, local_ref exchange_hash",
+     "returns": "int"
+    },
+    {
+     "name": "ssh_server_build_ecdh_reply",
+     "line": 669,
+     "params": "local_ref state, local_ref client_point, local_ref payload_out",
+     "returns": "int"
+    },
+    {
+     "name": "ssh_server_password_matches",
+     "line": 755,
+     "params": "local_ref payload, int payload_len, int password_off",
+     "returns": "int"
+    },
+    {
+     "name": "ssh_server_user_matches",
+     "line": 760,
+     "params": "local_ref payload, int payload_len, int user_off",
+     "returns": "int"
+    },
+    {
+     "name": "ssh_server_build_userauth_failure",
+     "line": 765,
+     "params": "local_ref payload",
+     "returns": "int"
+    },
+    {
+     "name": "ssh_server_packet_available",
+     "line": 789,
+     "params": "local_ref buffer, int buffer_len, local_ref state",
+     "returns": "int"
+    },
+    {
+     "name": "ssh_server_decode_packet",
+     "line": 846,
+     "params": "local_ref buffer, int wire_len, local_ref state, local_ref payload_out",
+     "returns": "int"
+    },
+    {
+     "name": "ssh_server_verify_userauth_signature",
+     "line": 929,
+     "params": "local_ref state, local_ref payload, int payload_len, int signature_off, local_ref public_key",
+     "returns": "int"
+    }
+   ]
+  }
+ ]
+}

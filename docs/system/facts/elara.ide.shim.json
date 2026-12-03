@@ -1,0 +1,304 @@
+{
+ "kernel": "elara.ide.shim",
+ "entry": "standalone-apps/epadbg/hv/shim/shim.e",
+ "kernelAt": "standalone-apps/epadbg/hv/shim/shim.e:11",
+ "images": [],
+ "files": 3,
+ "lines": 454,
+ "builtFrom": [
+  "std/common"
+ ],
+ "workers": [
+  {
+   "name": "handler",
+   "id": 1,
+   "accepts": [
+    "EpaFaultEvent",
+    "HvAttach",
+    "HvDecide",
+    "IdeSetRoute"
+   ],
+   "at": "standalone-apps/epadbg/hv/shim/shim_handler.em:69",
+   "mailbox": 512
+  }
+ ],
+ "types": {
+  "EpaFaultEvent": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 1162235973,
+     "max": 1162235973
+    },
+    {
+     "name": "version",
+     "type": "int",
+     "min": 2,
+     "max": 2
+    },
+    {
+     "name": "code",
+     "type": "int"
+    },
+    {
+     "name": "policy",
+     "type": "int",
+     "min": 1,
+     "max": 3
+    },
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "source_owner_uid",
+     "type": "int",
+     "min": -2,
+     "max": 2147483647
+    },
+    {
+     "name": "source_kernel_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "source_kernel_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "source_worker_id",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "block_type",
+     "type": "int"
+    },
+    {
+     "name": "block_id",
+     "type": "int"
+    },
+    {
+     "name": "rel_pc",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "descriptor_off",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "descriptor_len",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "message_len",
+     "type": "int",
+     "min": 0,
+     "max": 64
+    },
+    {
+     "name": "soft_recovered",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "fault_seq",
+     "type": "int"
+    },
+    {
+     "name": "message",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "elara-os/epa/common/fault_protocol.em:291"
+  },
+  "HvAttach": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 1213612353,
+     "max": 1213612353
+    },
+    {
+     "name": "gid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "debugger_pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "exits_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "decision_timeout_ms",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "exits_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "exits_uid_hi",
+     "type": "int"
+    }
+   ],
+   "at": "standalone-apps/epadbg/hv/protocol/hv_protocol.em:74"
+  },
+  "HvDecide": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 1213613124,
+     "max": 1213613124
+    },
+    {
+     "name": "kind",
+     "type": "int",
+     "min": 1,
+     "max": 2
+    },
+    {
+     "name": "fault_seq",
+     "type": "int",
+     "min": 1,
+     "max": 2147483647
+    },
+    {
+     "name": "kernel_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "kernel_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "worker_id",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    }
+   ],
+   "at": "standalone-apps/epadbg/hv/protocol/hv_protocol.em:187"
+  },
+  "IdeSetRoute": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 1229214292,
+     "max": 1229214292
+    },
+    {
+     "name": "kernel_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "kernel_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "ordinal",
+     "type": "int",
+     "min": -1,
+     "max": 255
+    },
+    {
+     "name": "mode",
+     "type": "int",
+     "min": 0,
+     "max": 2
+    },
+    {
+     "name": "vm_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "vm_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "vm_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    }
+   ],
+   "at": "standalone-apps/epadbg/hv/protocol/hv_protocol.em:348"
+  }
+ },
+ "acl": [
+  {
+   "from": "*",
+   "worker": "handler"
+  }
+ ],
+ "gsm": [
+  {
+   "key": "elara.ide.routes",
+   "who": "*.*",
+   "mode": "rw"
+  }
+ ],
+ "gsmReads": [
+  "elara.ide.routes"
+ ],
+ "sends": {
+  "elara.hv.control": [
+   {
+    "worker": "events",
+    "workerId": 1,
+    "type": "HvEvent",
+    "at": [
+     "standalone-apps/epadbg/hv/shim/shim_handler.em:172",
+     "standalone-apps/epadbg/hv/shim/shim_handler.em:210"
+    ]
+   }
+  ],
+  "elara.os.entry": [
+   {
+    "worker": "fault_handler_decision_ingress",
+    "type": "FaultHandlerDecision",
+    "at": [
+     "standalone-apps/epadbg/hv/shim/shim_core.em:65"
+    ]
+   },
+   {
+    "worker": "fault_handler_registration_ingress",
+    "type": "FaultHandlerRegistration",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:62"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 0,
+ "replies": []
+}

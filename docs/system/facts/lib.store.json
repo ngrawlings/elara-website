@@ -1,0 +1,1549 @@
+{
+ "library": "lib/store",
+ "entry": "elara-os/epa/lib/store",
+ "functionCount": 249,
+ "files": [
+  {
+   "file": "elara-os/epa/lib/store/blob_store.em",
+   "lines": 737,
+   "functions": [
+    {
+     "name": "bs_w",
+     "line": 154,
+     "params": "int si, int sg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "bs_sw",
+     "line": 158,
+     "params": "int si, int sg, int off, int v",
+     "returns": "int"
+    },
+    {
+     "name": "bs_put_str",
+     "line": 163,
+     "params": "int si, int sg, int off, local_ref s, int n",
+     "returns": "int"
+    },
+    {
+     "name": "bs_get_str",
+     "line": 172,
+     "params": "int si, int sg, int off, int n, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "bs_fail",
+     "line": 182,
+     "params": "int si, int sg, int code, int detail",
+     "returns": "int"
+    },
+    {
+     "name": "bs_fail_cleanup",
+     "line": 190,
+     "params": "int si, int sg, int code, int detail",
+     "returns": "int"
+    },
+    {
+     "name": "bs_hash_init",
+     "line": 209,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "bs_hash_ghs",
+     "line": 216,
+     "params": "int si, int sg, int bi, int bg, int off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "bs_hash_finish",
+     "line": 237,
+     "params": "int si, int sg, int doff",
+     "returns": "int"
+    },
+    {
+     "name": "bs_blob_path",
+     "line": 260,
+     "params": "local_ref root, int rn, local_ref digest, int suffix, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "bs_final_path",
+     "line": 265,
+     "params": "int si, int sg, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "bs_set_root",
+     "line": 274,
+     "params": "int si, int sg, local_ref root, int rn",
+     "returns": "int"
+    },
+    {
+     "name": "bs_reset",
+     "line": 281,
+     "params": "int si, int sg, int mode",
+     "returns": "int"
+    },
+    {
+     "name": "bs_begin",
+     "line": 316,
+     "params": "int si, int sg, local_ref root, int rn, int n, int max_size",
+     "returns": "int"
+    },
+    {
+     "name": "bs_set_verify",
+     "line": 334,
+     "params": "int si, int sg, int verify",
+     "returns": "int"
+    },
+    {
+     "name": "bs_feed",
+     "line": 339,
+     "params": "int si, int sg, int bi, int bg, int off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "bs_finish",
+     "line": 356,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "bs_emit_write",
+     "line": 376,
+     "params": "int si, int sg, int i, int g, int off, int n, int flush",
+     "returns": "int"
+    },
+    {
+     "name": "bs_consume",
+     "line": 390,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "bs_set_fx",
+     "line": 429,
+     "params": "int si, int sg, int which, int at, int len",
+     "returns": "int"
+    },
+    {
+     "name": "bs_step",
+     "line": 436,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "bs_resume",
+     "line": 489,
+     "params": "int si, int sg, int status",
+     "returns": "int"
+    },
+    {
+     "name": "bs_same32",
+     "line": 555,
+     "params": "int si, int sg, int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "bs_verify_end",
+     "line": 565,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "bs_resume_read",
+     "line": 596,
+     "params": "int si, int sg, int status, int bi, int bg, int off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "bs_read_begin",
+     "line": 647,
+     "params": "int si, int sg, local_ref root, int rn, local_ref digest, int suffix, int verify",
+     "returns": "int"
+    },
+    {
+     "name": "bs_fx_path",
+     "line": 671,
+     "params": "int si, int sg, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "bs_fx_path2",
+     "line": 682,
+     "params": "int si, int sg, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "bs_fx_len",
+     "line": 686,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "bs_fx_offset",
+     "line": 690,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "bs_fx_data_idx",
+     "line": 694,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "bs_fx_data_gen",
+     "line": 698,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "bs_fx_data_off",
+     "line": 702,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "bs_fx_code",
+     "line": 706,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "bs_fx_detail",
+     "line": 710,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "bs_size",
+     "line": 715,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "bs_digest",
+     "line": 719,
+     "params": "int si, int sg, local_ref out32",
+     "returns": "int"
+    },
+    {
+     "name": "bs_suffix",
+     "line": 728,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "bs_dedup",
+     "line": 732,
+     "params": "int si, int sg",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/store/bundle_inspect.em",
+   "lines": 1219,
+   "functions": [
+    {
+     "name": "bi_u8",
+     "line": 205,
+     "params": "int gi, int gg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "bi_le32",
+     "line": 212,
+     "params": "int gi, int gg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "bi_rw",
+     "line": 217,
+     "params": "int ri, int rg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "bi_rsw",
+     "line": 221,
+     "params": "int ri, int rg, int off, int v",
+     "returns": "int"
+    },
+    {
+     "name": "bi_span_ok",
+     "line": 227,
+     "params": "int off, int n, int total",
+     "returns": "int"
+    },
+    {
+     "name": "bi_magic_is",
+     "line": 235,
+     "params": "int gi, int gg, int off, local_ref lit, int n",
+     "returns": "int"
+    },
+    {
+     "name": "bi_copy_out",
+     "line": 245,
+     "params": "int ri, int rg, int off, int n, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "bi_copy_in",
+     "line": 254,
+     "params": "int ri, int rg, int off, local_ref src, int n",
+     "returns": "int"
+    },
+    {
+     "name": "bi_kernel_uid_of_id",
+     "line": 277,
+     "params": "local_ref id, int n, local_ref uid_out",
+     "returns": "int"
+    },
+    {
+     "name": "bi_kernel_uid_of_ghs",
+     "line": 288,
+     "params": "int gi, int gg, int off, int n, local_ref uid_out",
+     "returns": "int"
+    },
+    {
+     "name": "bi_fail",
+     "line": 322,
+     "params": "int ri, int rg, int code, int detail, int detail2",
+     "returns": "int"
+    },
+    {
+     "name": "bi_fail_at",
+     "line": 330,
+     "params": "int ri, int rg, int k, local_ref e",
+     "returns": "int"
+    },
+    {
+     "name": "bi_result_init",
+     "line": 343,
+     "params": "int ri, int rg",
+     "returns": "int"
+    },
+    {
+     "name": "bi_blob_kernel_id",
+     "line": 371,
+     "params": "int gi, int gg, int off, int len, local_ref uid_out",
+     "returns": "int"
+    },
+    {
+     "name": "bi_add_uid",
+     "line": 443,
+     "params": "int ri, int rg, local_ref uid, int k, int j",
+     "returns": "int"
+    },
+    {
+     "name": "bi_epabndl",
+     "line": 488,
+     "params": "int gi, int gg, int off, int len, int ri, int rg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "bi_elxpe",
+     "line": 551,
+     "params": "int gi, int gg, int off, int len, int ri, int rg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "bi_header",
+     "line": 632,
+     "params": "int ri, int rg, int pi, int pg",
+     "returns": "int"
+    },
+    {
+     "name": "bi_summary_take",
+     "line": 686,
+     "params": "int di, int dg, int off, int len, int ri, int rg",
+     "returns": "int"
+    },
+    {
+     "name": "bi_is_trim",
+     "line": 713,
+     "params": "int c",
+     "returns": "int"
+    },
+    {
+     "name": "bi_decl_add",
+     "line": 719,
+     "params": "int gi, int gg, int s, int e, int ri, int rg",
+     "returns": "int"
+    },
+    {
+     "name": "bi_meta_parse",
+     "line": 751,
+     "params": "int gi, int gg, int off, int len, int ri, int rg",
+     "returns": "int"
+    },
+    {
+     "name": "bi_verify",
+     "line": 794,
+     "params": "int ri, int rg",
+     "returns": "int"
+    },
+    {
+     "name": "bi_name_is_epabin",
+     "line": 850,
+     "params": "local_ref e",
+     "returns": "int"
+    },
+    {
+     "name": "bi_tar_fail_entry",
+     "line": 884,
+     "params": "int di, int dg, int n, int ri, int rg",
+     "returns": "int"
+    },
+    {
+     "name": "bi_inspect_tar",
+     "line": 907,
+     "params": "int di, int dg, int n, int pi, int pg, int ri, int rg",
+     "returns": "int"
+    },
+    {
+     "name": "bi_inspect_signed",
+     "line": 1003,
+     "params": "int si, int sg, int slen, int max_unpacked, int ri, int rg, int check_sigs, int today, int vi, int vg, int vlen",
+     "returns": "int"
+    },
+    {
+     "name": "bi_inspect",
+     "line": 1049,
+     "params": "int si, int sg, int slen, int max_unpacked, int ri, int rg",
+     "returns": "int"
+    },
+    {
+     "name": "bi_status",
+     "line": 1066,
+     "params": "int ri, int rg",
+     "returns": "int"
+    },
+    {
+     "name": "bi_detail",
+     "line": 1067,
+     "params": "int ri, int rg",
+     "returns": "int"
+    },
+    {
+     "name": "bi_detail2",
+     "line": 1068,
+     "params": "int ri, int rg",
+     "returns": "int"
+    },
+    {
+     "name": "bi_fail_entry",
+     "line": 1070,
+     "params": "int ri, int rg",
+     "returns": "int"
+    },
+    {
+     "name": "bi_fail_name",
+     "line": 1071,
+     "params": "int ri, int rg, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "bi_entry_count",
+     "line": 1074,
+     "params": "int ri, int rg",
+     "returns": "int"
+    },
+    {
+     "name": "bi_binary_count",
+     "line": 1075,
+     "params": "int ri, int rg",
+     "returns": "int"
+    },
+    {
+     "name": "bi_generation",
+     "line": 1078,
+     "params": "int ri, int rg",
+     "returns": "int"
+    },
+    {
+     "name": "bi_id",
+     "line": 1081,
+     "params": "int ri, int rg, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "bi_version",
+     "line": 1084,
+     "params": "int ri, int rg, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "bi_summary",
+     "line": 1088,
+     "params": "int ri, int rg, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "bi_name",
+     "line": 1092,
+     "params": "int ri, int rg, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "bi_kind",
+     "line": 1095,
+     "params": "int ri, int rg, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "bi_elara",
+     "line": 1098,
+     "params": "int ri, int rg, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "bi_requires_count",
+     "line": 1102,
+     "params": "int ri, int rg",
+     "returns": "int"
+    },
+    {
+     "name": "bi_requires_id",
+     "line": 1103,
+     "params": "int ri, int rg, int k, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "bi_requires_range",
+     "line": 1108,
+     "params": "int ri, int rg, int k, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "bi_requires_from",
+     "line": 1114,
+     "params": "int ri, int rg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "bi_requires_load",
+     "line": 1119,
+     "params": "int ri, int rg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "bi_kernel_count",
+     "line": 1125,
+     "params": "int ri, int rg",
+     "returns": "int"
+    },
+    {
+     "name": "bi_kernel_uid128",
+     "line": 1127,
+     "params": "int ri, int rg, int k, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "bi_kernel_lo",
+     "line": 1136,
+     "params": "int ri, int rg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "bi_kernel_hi",
+     "line": 1137,
+     "params": "int ri, int rg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "bi_kernel_entry",
+     "line": 1139,
+     "params": "int ri, int rg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "bi_kernel_bundle_index",
+     "line": 1142,
+     "params": "int ri, int rg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "bi_kernel_declared",
+     "line": 1146,
+     "params": "int ri, int rg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "bi_meta_present",
+     "line": 1151,
+     "params": "int ri, int rg",
+     "returns": "int"
+    },
+    {
+     "name": "bi_declared_count",
+     "line": 1152,
+     "params": "int ri, int rg",
+     "returns": "int"
+    },
+    {
+     "name": "bi_declared_id",
+     "line": 1153,
+     "params": "int ri, int rg, int k, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "bi_declared_uid128",
+     "line": 1158,
+     "params": "int ri, int rg, int k, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "bi_declared_lo",
+     "line": 1167,
+     "params": "int ri, int rg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "bi_declared_hi",
+     "line": 1170,
+     "params": "int ri, int rg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "bi_declared_found",
+     "line": 1174,
+     "params": "int ri, int rg, int k",
+     "returns": "int"
+    },
+    {
+     "name": "bi_undeclared_count",
+     "line": 1178,
+     "params": "int ri, int rg",
+     "returns": "int"
+    },
+    {
+     "name": "bi_absent_count",
+     "line": 1179,
+     "params": "int ri, int rg",
+     "returns": "int"
+    },
+    {
+     "name": "bi_meta_verify",
+     "line": 1181,
+     "params": "int ri, int rg",
+     "returns": "int"
+    },
+    {
+     "name": "bi_sig_checked",
+     "line": 1190,
+     "params": "int ri, int rg",
+     "returns": "int"
+    },
+    {
+     "name": "bi_sig_status",
+     "line": 1192,
+     "params": "int ri, int rg",
+     "returns": "int"
+    },
+    {
+     "name": "bi_sig_detail",
+     "line": 1193,
+     "params": "int ri, int rg",
+     "returns": "int"
+    },
+    {
+     "name": "bi_sig_count",
+     "line": 1194,
+     "params": "int ri, int rg",
+     "returns": "int"
+    },
+    {
+     "name": "bi_sig_mock",
+     "line": 1195,
+     "params": "int ri, int rg",
+     "returns": "int"
+    },
+    {
+     "name": "bi_sig_fingerprint",
+     "line": 1197,
+     "params": "int ri, int rg, int k, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "bi_sig_first_name",
+     "line": 1208,
+     "params": "int ri, int rg, local_ref out, int cap",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/store/bundle_inspect_ops.em",
+   "lines": 47,
+   "functions": [
+    {
+     "name": "bi_op_param_len",
+     "line": 14,
+     "params": "int op",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/store/bundle_sign.em",
+   "lines": 1143,
+   "functions": [
+    {
+     "name": "bsig_fail",
+     "line": 77,
+     "params": "local_ref res, int code, int detail",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_hexdigit",
+     "line": 83,
+     "params": "int v",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_hex_put",
+     "line": 89,
+     "params": "local_ref src, int n, local_ref out, int outoff",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_hexval",
+     "line": 103,
+     "params": "int c",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_unhex",
+     "line": 110,
+     "params": "local_ref text, int pos, int n, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_copy_lit",
+     "line": 127,
+     "params": "local_ref out, local_ref lit, int n",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_unhex_lit",
+     "line": 136,
+     "params": "local_ref lit, int n, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_root_public",
+     "line": 140,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_system_root_public",
+     "line": 145,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_eq",
+     "line": 150,
+     "params": "local_ref text, int pos, local_ref lit, int n",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_clock_today",
+     "line": 173,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_real_developer_root_name_is",
+     "line": 192,
+     "params": "local_ref text, int pos, int len",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_real_developer_root_public",
+     "line": 196,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_uint",
+     "line": 202,
+     "params": "local_ref text, int pos, int n",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_put_uint",
+     "line": 219,
+     "params": "local_ref out, int pos, int v",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_eol",
+     "line": 234,
+     "params": "local_ref text, int len, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_field",
+     "line": 245,
+     "params": "local_ref text, int len, local_ref key, int klen, local_ref info",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_line_start",
+     "line": 265,
+     "params": "local_ref text, int len, local_ref key, int klen",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_listed",
+     "line": 273,
+     "params": "int ri, int rg, int rlen, local_ref text, int n",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_alg_id",
+     "line": 313,
+     "params": "local_ref text, int pos, int n",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_alg_public_len",
+     "line": 326,
+     "params": "int alg",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_alg_sig_len",
+     "line": 333,
+     "params": "int alg",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_alg_verify",
+     "line": 341,
+     "params": "int alg, local_ref pub, local_ref msg, int msg_len, local_ref sig",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_sha_update_ghs",
+     "line": 350,
+     "params": "local_ref ctx, local_ref ktab, int gi, int gg, int goff, int n",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_name_skip",
+     "line": 365,
+     "params": "local_ref e",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_name_is",
+     "line": 375,
+     "params": "local_ref e, int skip, local_ref lit, int n",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_name_starts",
+     "line": 386,
+     "params": "local_ref e, int skip, local_ref lit, int n",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_canon",
+     "line": 421,
+     "params": "local_ref e, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_name_hash",
+     "line": 464,
+     "params": "local_ref e, int p, int len",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_canon_eq",
+     "line": 475,
+     "params": "local_ref a, int pa, int la, local_ref b, int pb, int lb",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_tar_names_unique",
+     "line": 488,
+     "params": "int di, int dg, int n, local_ref res",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_is_cert_entry",
+     "line": 575,
+     "params": "local_ref e, int p, int len",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_unsigned_entry",
+     "line": 590,
+     "params": "local_ref e, int p, int len",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_digest_tar",
+     "line": 618,
+     "params": "int di, int dg, int n, local_ref digest, local_ref found, local_ref res",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_certs_all_signers",
+     "line": 697,
+     "params": "int di, int dg, int n, local_ref res",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_find_file",
+     "line": 740,
+     "params": "int di, int dg, int tn, local_ref lit, int n, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_cert_check",
+     "line": 769,
+     "params": "local_ref cert, int clen, local_ref hex, int today, int ri, int rg, int rlen, local_ref pub_out, local_ref meta, local_ref name_out",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_cert_check_at",
+     "line": 925,
+     "params": "local_ref cert, int clen, local_ref sigs, int at, int today, int ri, int rg, int rlen, local_ref pub_out, local_ref meta, local_ref name_out",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_check_signer",
+     "line": 937,
+     "params": "int di, int dg, int n, int today, int ri, int rg, int rlen, local_ref sigs, int start, int end, local_ref digest, int index, local_ref res",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_verify_tar",
+     "line": 1006,
+     "params": "int di, int dg, int n, int today, int ri, int rg, int rlen, local_ref res",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_verify_tar_for",
+     "line": 1012,
+     "params": "int purpose, int di, int dg, int n, int today, int ri, int rg, int rlen, local_ref res",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_days_from_civil",
+     "line": 1098,
+     "params": "int y, int m, int d",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_status",
+     "line": 1114,
+     "params": "local_ref res",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_detail",
+     "line": 1115,
+     "params": "local_ref res",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_signer_count",
+     "line": 1116,
+     "params": "local_ref res",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_any_mock",
+     "line": 1117,
+     "params": "local_ref res",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_signer_fingerprint",
+     "line": 1120,
+     "params": "local_ref res, int index, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_first_signer_name",
+     "line": 1132,
+     "params": "local_ref res, local_ref out, int cap",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/store/exe_sign.em",
+   "lines": 397,
+   "functions": [
+    {
+     "name": "xsig_ghs_u32",
+     "line": 38,
+     "params": "int ii, int ig, int off",
+     "returns": "int"
+    },
+    {
+     "name": "xsig_sha256_ghs",
+     "line": 44,
+     "params": "int ii, int ig, int off, int len, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "xsig_put_hex8",
+     "line": 63,
+     "params": "local_ref out, int pos, int v",
+     "returns": "int"
+    },
+    {
+     "name": "xsig_put_dec",
+     "line": 71,
+     "params": "local_ref out, int pos, int v",
+     "returns": "int"
+    },
+    {
+     "name": "xsig_scan",
+     "line": 96,
+     "params": "int ii, int ig, int n, local_ref info",
+     "returns": "int"
+    },
+    {
+     "name": "xsig_in_digest",
+     "line": 153,
+     "params": "int ii, int ig, int d",
+     "returns": "int"
+    },
+    {
+     "name": "xsig_listing_line",
+     "line": 162,
+     "params": "local_ref ctx, local_ref ktab, int ii, int ig, int d, local_ref h",
+     "returns": "int"
+    },
+    {
+     "name": "xsig_finish_info",
+     "line": 180,
+     "params": "int ii, int ig, local_ref info, local_ref h",
+     "returns": "int"
+    },
+    {
+     "name": "xsig_digest",
+     "line": 198,
+     "params": "int ii, int ig, local_ref info",
+     "returns": "int"
+    },
+    {
+     "name": "xsig_prepare",
+     "line": 217,
+     "params": "int ii, int ig, int n, local_ref info",
+     "returns": "int"
+    },
+    {
+     "name": "xsig_eq_at",
+     "line": 223,
+     "params": "local_ref a, local_ref b, int boff, int n",
+     "returns": "int"
+    },
+    {
+     "name": "xsig_find_cert",
+     "line": 234,
+     "params": "int ii, int ig, local_ref line, int at, local_ref cert, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "xsig_check_signer",
+     "line": 266,
+     "params": "int ii, int ig, int today, int ri, int rg, int rlen, local_ref line, int end, local_ref digest, int index, local_ref res",
+     "returns": "int"
+    },
+    {
+     "name": "xsig_check",
+     "line": 319,
+     "params": "int ii, int ig, int n, local_ref info, int today, int ri, int rg, int rlen, local_ref res",
+     "returns": "int"
+    },
+    {
+     "name": "xsig_check_for",
+     "line": 325,
+     "params": "int purpose, int ii, int ig, int n, local_ref info, int today, int ri, int rg, int rlen, local_ref res",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/store/record_file.em",
+   "lines": 793,
+   "functions": [
+    {
+     "name": "rf_u8",
+     "line": 119,
+     "params": "int bi, int bg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "rf_crc32c",
+     "line": 123,
+     "params": "int bi, int bg, int off, int n",
+     "returns": "int"
+    },
+    {
+     "name": "rf_put16",
+     "line": 128,
+     "params": "int oi, int og, int off, int v",
+     "returns": "int"
+    },
+    {
+     "name": "rf_put32",
+     "line": 134,
+     "params": "int oi, int og, int off, int v",
+     "returns": "int"
+    },
+    {
+     "name": "rf_get16",
+     "line": 142,
+     "params": "int bi, int bg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "rf_get32",
+     "line": 146,
+     "params": "int bi, int bg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "rf_lengths_ok",
+     "line": 163,
+     "params": "int kn, int vn",
+     "returns": "int"
+    },
+    {
+     "name": "rf_seal",
+     "line": 170,
+     "params": "int oi, int og, int ooff, int kn, int vn",
+     "returns": "int"
+    },
+    {
+     "name": "rf_encode",
+     "line": 180,
+     "params": "local_ref key, int kn, local_ref val, int vn, int oi, int og, int ooff",
+     "returns": "int"
+    },
+    {
+     "name": "rf_encode_ghs",
+     "line": 195,
+     "params": "int ki, int kg, int koff, int kn, int vi, int vg, int voff, int vn, int oi, int og, int ooff",
+     "returns": "int"
+    },
+    {
+     "name": "rf_rec_size",
+     "line": 222,
+     "params": "int bi, int bg, int len, int off",
+     "returns": "int"
+    },
+    {
+     "name": "rf_scan",
+     "line": 235,
+     "params": "int bi, int bg, int len",
+     "returns": "int"
+    },
+    {
+     "name": "rf_count",
+     "line": 245,
+     "params": "int bi, int bg, int len",
+     "returns": "int"
+    },
+    {
+     "name": "rf_key_len",
+     "line": 267,
+     "params": "int bi, int bg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "rf_key_off",
+     "line": 271,
+     "params": "int bi, int bg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "rf_val_len",
+     "line": 275,
+     "params": "int bi, int bg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "rf_val_off",
+     "line": 279,
+     "params": "int bi, int bg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "rf_key_eq",
+     "line": 283,
+     "params": "int bi, int bg, int off, local_ref key, int kn",
+     "returns": "int"
+    },
+    {
+     "name": "rf_same_key",
+     "line": 294,
+     "params": "int bi, int bg, int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "rf_find_latest",
+     "line": 305,
+     "params": "int bi, int bg, int len, local_ref key, int kn",
+     "returns": "int"
+    },
+    {
+     "name": "rf_compact",
+     "line": 328,
+     "params": "int bi, int bg, int len, int oi, int og, int ocap",
+     "returns": "int"
+    },
+    {
+     "name": "rf_w",
+     "line": 426,
+     "params": "int si, int sg, int off",
+     "returns": "int"
+    },
+    {
+     "name": "rf_sw",
+     "line": 430,
+     "params": "int si, int sg, int off, int v",
+     "returns": "int"
+    },
+    {
+     "name": "rf_put_str",
+     "line": 435,
+     "params": "int si, int sg, int off, local_ref s, int n",
+     "returns": "int"
+    },
+    {
+     "name": "rf_get_str",
+     "line": 444,
+     "params": "int si, int sg, int off, int n, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "rf_fail",
+     "line": 454,
+     "params": "int si, int sg, int code, int detail",
+     "returns": "int"
+    },
+    {
+     "name": "rf_fail_cleanup",
+     "line": 462,
+     "params": "int si, int sg, int code, int detail",
+     "returns": "int"
+    },
+    {
+     "name": "rf_init",
+     "line": 482,
+     "params": "int si, int sg, int mode, local_ref base, int bn, int gen",
+     "returns": "int"
+    },
+    {
+     "name": "rf_ap_begin",
+     "line": 506,
+     "params": "int si, int sg, local_ref base, int bn, int hint_gen, local_ref key, int kn, local_ref val, int vn, int threshold",
+     "returns": "int"
+    },
+    {
+     "name": "rf_rd_begin",
+     "line": 518,
+     "params": "int si, int sg, local_ref base, int bn, int hint_gen",
+     "returns": "int"
+    },
+    {
+     "name": "rf_cp_begin",
+     "line": 525,
+     "params": "int si, int sg, local_ref base, int bn, int gen, local_ref tmp, int tn, int bi, int bg, int len, int oi, int og, int ocap",
+     "returns": "int"
+    },
+    {
+     "name": "rf_emit",
+     "line": 555,
+     "params": "int si, int sg, int fx, int which, int len",
+     "returns": "int"
+    },
+    {
+     "name": "rf_step",
+     "line": 561,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "rf_resume",
+     "line": 613,
+     "params": "int si, int sg, int status",
+     "returns": "int"
+    },
+    {
+     "name": "rf_resume_read",
+     "line": 684,
+     "params": "int si, int sg, int status, int bi, int bg, int len",
+     "returns": "int"
+    },
+    {
+     "name": "rf_fx_code",
+     "line": 723,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "rf_fx_detail",
+     "line": 727,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "rf_fx_len",
+     "line": 731,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "rf_fx_data_idx",
+     "line": 735,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "rf_fx_data_gen",
+     "line": 739,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "rf_fx_data_off",
+     "line": 743,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "rf_fx_offset",
+     "line": 748,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "rf_gen_path",
+     "line": 753,
+     "params": "int si, int sg, int g, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "rf_path_of",
+     "line": 760,
+     "params": "int si, int sg, int which, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "rf_fx_path",
+     "line": 766,
+     "params": "int si, int sg, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "rf_fx_path2",
+     "line": 771,
+     "params": "int si, int sg, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "rf_gen",
+     "line": 775,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "rf_ap_compact_due",
+     "line": 779,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "rf_rd_valid_len",
+     "line": 783,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "rf_rd_file_len",
+     "line": 788,
+     "params": "int si, int sg",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/store/store_path.em",
+   "lines": 316,
+   "functions": [
+    {
+     "name": "sp_hex",
+     "line": 74,
+     "params": "int v",
+     "returns": "int"
+    },
+    {
+     "name": "sp_put",
+     "line": 80,
+     "params": "local_ref out, int cap, int pos, local_ref s, int n",
+     "returns": "int"
+    },
+    {
+     "name": "sp_put_byte",
+     "line": 91,
+     "params": "local_ref out, int cap, int pos, int c",
+     "returns": "int"
+    },
+    {
+     "name": "sp_put_hex_byte",
+     "line": 98,
+     "params": "local_ref out, int cap, int pos, int b",
+     "returns": "int"
+    },
+    {
+     "name": "sp_put_dec",
+     "line": 104,
+     "params": "local_ref out, int cap, int pos, int v",
+     "returns": "int"
+    },
+    {
+     "name": "sp_kind_ok",
+     "line": 116,
+     "params": "local_ref kind, int kn",
+     "returns": "int"
+    },
+    {
+     "name": "sp_put_root",
+     "line": 130,
+     "params": "local_ref out, int cap, local_ref root, int rn",
+     "returns": "int"
+    },
+    {
+     "name": "sp_put_gen",
+     "line": 140,
+     "params": "local_ref out, int cap, int pos, int name_start, int gen",
+     "returns": "int"
+    },
+    {
+     "name": "sp_path",
+     "line": 166,
+     "params": "local_ref root, int rn, local_ref kind, int kn, local_ref h, int name_off, int suffix, int gen, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "sp_path_digest",
+     "line": 190,
+     "params": "local_ref root, int rn, local_ref kind, int kn, local_ref digest, int suffix, int gen, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "sp_u64_be",
+     "line": 209,
+     "params": "int lo, int hi, local_ref out8",
+     "returns": "int"
+    },
+    {
+     "name": "sp_path_u64",
+     "line": 221,
+     "params": "local_ref root, int rn, local_ref kind, int kn, int lo, int hi, int suffix, int gen, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "sp_fnv64",
+     "line": 228,
+     "params": "local_ref id, int idn, local_ref uid8",
+     "returns": "int"
+    },
+    {
+     "name": "sp_path_id",
+     "line": 232,
+     "params": "local_ref root, int rn, local_ref kind, int kn, local_ref id, int idn, int suffix, int gen, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "sp_uid_bytes",
+     "line": 243,
+     "params": "int w0, int w1, int w2, int w3, local_ref out16",
+     "returns": "int"
+    },
+    {
+     "name": "sp_uid_hash",
+     "line": 260,
+     "params": "int w0, int w1, int w2, int w3, local_ref uid8",
+     "returns": "int"
+    },
+    {
+     "name": "sp_path_uid",
+     "line": 266,
+     "params": "local_ref root, int rn, local_ref kind, int kn, int w0, int w1, int w2, int w3, int suffix, int gen, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "sp_tmp_path",
+     "line": 288,
+     "params": "local_ref root, int rn, int n, local_ref out, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "sp_dir_len",
+     "line": 295,
+     "params": "local_ref path, int n",
+     "returns": "int"
+    },
+    {
+     "name": "sp_name_len",
+     "line": 304,
+     "params": "local_ref path, int n",
+     "returns": "int"
+    },
+    {
+     "name": "sp_gen_path",
+     "line": 309,
+     "params": "local_ref base, int bn, int gen, local_ref out, int cap",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/store/trust_anchors.em",
+   "lines": 30,
+   "functions": [
+    {
+     "name": "bsig_real_system_root_name_is",
+     "line": 13,
+     "params": "local_ref text, int pos, int len",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_real_system_root_public",
+     "line": 17,
+     "params": "local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_real_developer_root_name_is",
+     "line": 21,
+     "params": "local_ref text, int pos, int len",
+     "returns": "int"
+    },
+    {
+     "name": "bsig_real_developer_root_public",
+     "line": 25,
+     "params": "local_ref out",
+     "returns": "int"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,229 @@
+{
+ "library": "lib/net",
+ "entry": "elara-os/epa/lib/net",
+ "functionCount": 34,
+ "files": [
+  {
+   "file": "elara-os/epa/lib/net/net_record_owner.em",
+   "lines": 46,
+   "functions": [
+    {
+     "name": "net_record_owner_is",
+     "line": 32,
+     "params": "int state, int pid, int uid_low, int uid_high, local_ref name_bytes, int name_len",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/net/net_socket.em",
+   "lines": 573,
+   "functions": [
+    {
+     "name": "ns_get",
+     "line": 72,
+     "params": "int si, int sg, int f",
+     "returns": "int"
+    },
+    {
+     "name": "ns_set",
+     "line": 73,
+     "params": "int si, int sg, int f, int v",
+     "returns": "int"
+    },
+    {
+     "name": "ns_rq_base",
+     "line": 74,
+     "params": "int slot",
+     "returns": "int"
+    },
+    {
+     "name": "ns_state",
+     "line": 75,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "ns_error",
+     "line": 76,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "ns_conn",
+     "line": 77,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "ns_queued",
+     "line": 78,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "ns_alloc",
+     "line": 82,
+     "params": "int queue_cap, int reply_worker, int base, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ns_free",
+     "line": 100,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "ns_tunnel_ok",
+     "line": 133,
+     "params": "int t",
+     "returns": "int"
+    },
+    {
+     "name": "ns_tunnel_size",
+     "line": 153,
+     "params": "int t",
+     "returns": "int"
+    },
+    {
+     "name": "ns_tunnel_owner_ok",
+     "line": 176,
+     "params": "int t",
+     "returns": "int"
+    },
+    {
+     "name": "ns_tunnel_read",
+     "line": 198,
+     "params": "int t, local_ref out, int n",
+     "returns": "int"
+    },
+    {
+     "name": "ns_tunnel_name_is",
+     "line": 232,
+     "params": "local_ref rec, local_ref name, int name_len",
+     "returns": "int"
+    },
+    {
+     "name": "ns_tunnel_find",
+     "line": 246,
+     "params": "local_ref name, int name_len, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ns_tunnel_count",
+     "line": 275,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "ns_tunnel_info",
+     "line": 288,
+     "params": "int index, local_ref name_out, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "ns_connect",
+     "line": 321,
+     "params": "int si, int sg, int ip, int port",
+     "returns": "int"
+    },
+    {
+     "name": "ns_connect_route",
+     "line": 350,
+     "params": "int si, int sg, local_ref route_name, int route_len, int ip, int port",
+     "returns": "int"
+    },
+    {
+     "name": "ns_flow_report",
+     "line": 366,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "ns_on_connect_result",
+     "line": 376,
+     "params": "int si, int sg, int request_id, int status, int conn",
+     "returns": "int"
+    },
+    {
+     "name": "ns_q_emit",
+     "line": 403,
+     "params": "int si, int sg, int take",
+     "returns": "int"
+    },
+    {
+     "name": "ns_q_drop",
+     "line": 421,
+     "params": "int si, int sg, int n",
+     "returns": "int"
+    },
+    {
+     "name": "ns_finish_close",
+     "line": 438,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "ns_q_pump",
+     "line": 450,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "ns_send",
+     "line": 478,
+     "params": "int si, int sg, local_ref data, int n",
+     "returns": "int"
+    },
+    {
+     "name": "ns_on_send_result",
+     "line": 490,
+     "params": "int si, int sg, int request_id, int status, int space",
+     "returns": "int"
+    },
+    {
+     "name": "ns_consumed",
+     "line": 527,
+     "params": "int si, int sg, int n",
+     "returns": "int"
+    },
+    {
+     "name": "ns_close",
+     "line": 535,
+     "params": "int si, int sg",
+     "returns": "int"
+    },
+    {
+     "name": "ns_on_closed",
+     "line": 548,
+     "params": "int si, int sg, int conn",
+     "returns": "int"
+    },
+    {
+     "name": "ns_recv_copy",
+     "line": 557,
+     "params": "local_ref dst, int n",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/net/tor_status.em",
+   "lines": 59,
+   "functions": [
+    {
+     "name": "tor_status_owner_ok",
+     "line": 31,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "tor_status_read",
+     "line": 35,
+     "params": "local_ref out",
+     "returns": "int"
+    }
+   ]
+  }
+ ]
+}

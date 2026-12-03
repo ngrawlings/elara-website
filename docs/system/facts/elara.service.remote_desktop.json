@@ -1,0 +1,1144 @@
+{
+ "kernel": "elara.service.remote_desktop",
+ "entry": "elara-os/epa/app/service/remote_desktop/entry.e",
+ "kernelAt": "elara-os/epa/app/service/remote_desktop/entry.e:257",
+ "installed": [
+  "/usr/services/remote_desktop"
+ ],
+ "images": [],
+ "files": 3,
+ "lines": 3344,
+ "builtFrom": [
+  "std/common"
+ ],
+ "workers": [
+  {
+   "name": "remote_desktop_service_ingress",
+   "id": 1,
+   "accepts": [
+    "ServiceStartRequest",
+    "ServiceStopRequest",
+    "TcpAcceptedEvent",
+    "TcpRecvEvent",
+    "TcpClosedEvent",
+    "ShellRemoteDesktopSessionReady",
+    "WindowManagerView"
+   ],
+   "at": "elara-os/epa/app/service/remote_desktop/entry.e:566",
+   "mailbox": 8192
+  },
+  {
+   "name": "remote_desktop_window_manager_spawn_ingress",
+   "id": 2,
+   "accepts": [
+    "ProcessPathLaunchResult",
+    "ShellLocalSessionEnd",
+    "IoChipsetTimerEvent"
+   ],
+   "at": "elara-os/epa/app/service/remote_desktop/entry.e:962"
+  },
+  {
+   "name": "remote_desktop_ir_relay_ingress",
+   "id": 3,
+   "accepts": [
+    "RemoteDesktopIrChunk",
+    "RemoteDesktopClientFrame",
+    "TcpSendResult",
+    "RemoteDesktopWireMessage",
+    "RemoteDesktopAssetData"
+   ],
+   "at": "elara-os/epa/app/service/remote_desktop/entry.e:1127",
+   "mailbox": 8192
+  },
+  {
+   "name": "default_fault_handler",
+   "id": 4,
+   "accepts": [
+    "EpaFaultEvent"
+   ],
+   "at": "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:246",
+   "mailbox": 512
+  },
+  {
+   "name": "remote_desktop_listener_ingress",
+   "id": 5,
+   "accepts": [
+    "ServiceStartRequest",
+    "TcpListenResult",
+    "TcpAcceptedEvent",
+    "TcpClosedEvent",
+    "ProcessPathLaunchResult"
+   ],
+   "at": "elara-os/epa/app/service/remote_desktop/entry.e:1616",
+   "mailbox": 256
+  }
+ ],
+ "types": {
+  "EpaFaultEvent": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 1162235973,
+     "max": 1162235973
+    },
+    {
+     "name": "version",
+     "type": "int",
+     "min": 2,
+     "max": 2
+    },
+    {
+     "name": "code",
+     "type": "int"
+    },
+    {
+     "name": "policy",
+     "type": "int",
+     "min": 1,
+     "max": 3
+    },
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "source_owner_uid",
+     "type": "int",
+     "min": -2,
+     "max": 2147483647
+    },
+    {
+     "name": "source_kernel_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "source_kernel_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "source_worker_id",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "block_type",
+     "type": "int"
+    },
+    {
+     "name": "block_id",
+     "type": "int"
+    },
+    {
+     "name": "rel_pc",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "descriptor_off",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "descriptor_len",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "message_len",
+     "type": "int",
+     "min": 0,
+     "max": 64
+    },
+    {
+     "name": "soft_recovered",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "fault_seq",
+     "type": "int"
+    },
+    {
+     "name": "message",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "elara-os/epa/common/fault_protocol.em:291"
+  },
+  "IoChipsetTimerEvent": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 7357702,
+     "max": 7357702
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 4
+    },
+    {
+     "name": "target_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "target_kernel_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "target_kernel_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "target_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "fired_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "monotonic_ms_lo",
+     "type": "int"
+    },
+    {
+     "name": "monotonic_ms_hi",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "unix_seconds_lo",
+     "type": "int"
+    },
+    {
+     "name": "unix_seconds_hi",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "nanoseconds",
+     "type": "int",
+     "min": 0,
+     "max": 999999999
+    },
+    {
+     "name": "year",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "month",
+     "type": "int",
+     "min": 1,
+     "max": 12
+    },
+    {
+     "name": "day",
+     "type": "int",
+     "min": 1,
+     "max": 31
+    },
+    {
+     "name": "hour",
+     "type": "int",
+     "min": 0,
+     "max": 23
+    },
+    {
+     "name": "minute",
+     "type": "int",
+     "min": 0,
+     "max": 59
+    },
+    {
+     "name": "second",
+     "type": "int",
+     "min": 0,
+     "max": 60
+    },
+    {
+     "name": "weekday",
+     "type": "int",
+     "min": 0,
+     "max": 6
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 3
+    }
+   ],
+   "at": "elara-os/epa/io/chipset/io_chipset_protocol.em:544"
+  },
+  "ProcessPathLaunchResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "requested_pid",
+     "type": "int",
+     "min": -2147483648,
+     "max": 30000000
+    },
+    {
+     "name": "spawned_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -31,
+     "max": 0
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "image_size",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/registry/process/process_protocol.em:340"
+  },
+  "RemoteDesktopAssetData": {
+   "fields": [
+    {
+     "name": "hash_lo",
+     "type": "int"
+    },
+    {
+     "name": "hash_hi",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "kind",
+     "type": "int"
+    },
+    {
+     "name": "total_len",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "offset",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "data_len",
+     "type": "int",
+     "min": 0,
+     "max": 1400
+    },
+    {
+     "name": "data",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/app/service/remote_desktop/remote_desktop_protocol.em:489"
+  },
+  "RemoteDesktopClientFrame": {
+   "fields": [
+    {
+     "name": "tag",
+     "type": "int"
+    },
+    {
+     "name": "frame_len",
+     "type": "int",
+     "min": 4,
+     "max": 2147483647
+    },
+    {
+     "name": "w0",
+     "type": "int"
+    },
+    {
+     "name": "w1",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/service/remote_desktop/remote_desktop_protocol.em:381"
+  },
+  "RemoteDesktopIrChunk": {
+   "fields": [
+    {
+     "name": "frame_seq",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "chunk_offset",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "chunk_len",
+     "type": "int",
+     "min": 1,
+     "max": 1400
+    },
+    {
+     "name": "chunk_data",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/app/service/remote_desktop/remote_desktop_protocol.em:409"
+  },
+  "RemoteDesktopWireMessage": {
+   "fields": [
+    {
+     "name": "connection_id",
+     "type": "int"
+    },
+    {
+     "name": "message_len",
+     "type": "int",
+     "min": 8,
+     "max": 1460
+    },
+    {
+     "name": "message_data",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/app/service/remote_desktop/remote_desktop_protocol.em:356"
+  },
+  "ServiceStartRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "reply_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/service/service_protocol.em:30"
+  },
+  "ServiceStartResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 3
+    },
+    {
+     "name": "service_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "state",
+     "type": "int",
+     "min": 0,
+     "max": 18
+    },
+    {
+     "name": "detail",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/service/service_protocol.em:73"
+  },
+  "ServiceStopRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "reply_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/service/service_protocol.em:127"
+  },
+  "ServiceStopResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 3
+    },
+    {
+     "name": "service_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "state",
+     "type": "int",
+     "min": 0,
+     "max": 18
+    },
+    {
+     "name": "detail",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/service/service_protocol.em:170"
+  },
+  "ShellLocalSessionEnd": {
+   "fields": [
+    {
+     "name": "window_manager_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "connection_id",
+     "type": "int",
+     "min": -1,
+     "max": 2147483647
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 3
+    }
+   ],
+   "at": "elara-os/epa/app/service/remote_desktop/remote_desktop_tcp_types.em:208"
+  },
+  "ShellRemoteDesktopSessionReady": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "connection_id",
+     "type": "int",
+     "min": -1,
+     "max": 1990000000
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -3,
+     "max": 0
+    },
+    {
+     "name": "shell_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "login_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "desktop_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/service/remote_desktop/remote_desktop_tcp_types.em:259"
+  },
+  "TcpAcceptedEvent": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "listen_id",
+     "type": "int",
+     "min": -1,
+     "max": 2147483647
+    },
+    {
+     "name": "connection_id",
+     "type": "int",
+     "min": -1,
+     "max": 1990000000
+    },
+    {
+     "name": "remote_ip0",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "remote_ip1",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "remote_ip2",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "remote_ip3",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "remote_port",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "local_port",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    }
+   ],
+   "at": "elara-os/epa/app/service/remote_desktop/remote_desktop_tcp_types.em:564"
+  },
+  "TcpClosedEvent": {
+   "fields": [
+    {
+     "name": "connection_id",
+     "type": "int",
+     "min": -1,
+     "max": 1990000000
+    },
+    {
+     "name": "reason",
+     "type": "int",
+     "min": 0,
+     "max": 5
+    }
+   ],
+   "at": "elara-os/epa/app/service/remote_desktop/remote_desktop_tcp_types.em:819"
+  },
+  "TcpListenResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 5
+    },
+    {
+     "name": "listen_id",
+     "type": "int",
+     "min": -1,
+     "max": 2147483647
+    },
+    {
+     "name": "local_port",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "bind_ip0",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "bind_ip1",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "bind_ip2",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "bind_ip3",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "bind_device_id",
+     "type": "int",
+     "min": 0,
+     "max": 2
+    }
+   ],
+   "at": "elara-os/epa/app/service/remote_desktop/remote_desktop_tcp_types.em:452"
+  },
+  "TcpRecvEvent": {
+   "fields": [
+    {
+     "name": "connection_id",
+     "type": "int",
+     "min": -1,
+     "max": 1990000000
+    },
+    {
+     "name": "payload_size",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "payload_data",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/app/service/remote_desktop/remote_desktop_tcp_types.em:785"
+  },
+  "TcpSendResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 7
+    },
+    {
+     "name": "diag_seq_expected",
+     "type": "int"
+    },
+    {
+     "name": "diag_seq_actual",
+     "type": "int"
+    },
+    {
+     "name": "diag_ack_expected",
+     "type": "int"
+    },
+    {
+     "name": "diag_ack_actual",
+     "type": "int"
+    },
+    {
+     "name": "send_space",
+     "type": "int",
+     "min": 0,
+     "max": 65536
+    }
+   ],
+   "at": "elara-os/epa/app/service/remote_desktop/remote_desktop_tcp_types.em:727"
+  },
+  "WindowManagerView": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "generation",
+     "type": "int"
+    },
+    {
+     "name": "logical_width",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "logical_height",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "density_percent",
+     "type": "int"
+    },
+    {
+     "name": "target_port",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "active_window",
+     "type": "int"
+    },
+    {
+     "name": "active_sequence",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:3342"
+  }
+ },
+ "acl": [
+  {
+   "from": "elara.os.entry",
+   "worker": "default_fault_handler"
+  },
+  {
+   "from": "*",
+   "worker": "remote_desktop_service_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "remote_desktop_window_manager_spawn_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "remote_desktop_ir_relay_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "remote_desktop_listener_ingress"
+  }
+ ],
+ "gsm": [
+  {
+   "key": "elara.service.remote_desktop.active_connection_id",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  },
+  {
+   "key": "elara.service.remote_desktop.window_manager_pid",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  },
+  {
+   "key": "elara.service.remote_desktop.accepted_connection_id",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  },
+  {
+   "key": "elara.service.remote_desktop.desktop_pid",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  },
+  {
+   "key": "elara.os.session.window_manager_view",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  }
+ ],
+ "gsmReads": [
+  "elara.os.exlog.config",
+  "elara.os.io_chipset.timer.wall_clock",
+  "elara.os.session.window_manager_view",
+  "elara.os.window_manager.screen_mode",
+  "elara.service.remote_desktop.accepted_connection_id",
+  "elara.service.remote_desktop.active_connection_id",
+  "elara.service.remote_desktop.desktop_pid",
+  "elara.service.remote_desktop.window_manager_pid"
+ ],
+ "sends": {
+  "elara.os.entry": [
+   {
+    "worker": "fault_handler_decision_ingress",
+    "type": "FaultHandlerDecision",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:140",
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:155"
+    ]
+   },
+   {
+    "worker": "fault_handler_registration_ingress",
+    "type": "FaultHandlerRegistration",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:50"
+    ]
+   }
+  ],
+  "elara.os.io_chipset.timer": [
+   {
+    "worker": "io_chipset_timer_request_ingress",
+    "workerId": 2,
+    "type": "IoChipsetTimerRequest",
+    "at": [
+     "elara-os/epa/app/service/remote_desktop/entry.e:253",
+     "elara-os/epa/app/service/remote_desktop/entry.e:461"
+    ]
+   }
+  ],
+  "elara.os.process": [
+   {
+    "worker": "process_authority_ingress",
+    "workerId": 2,
+    "type": "ProcessPathLaunchInternalRequest",
+    "at": [
+     "elara-os/epa/app/service/remote_desktop/entry.e:764",
+     "elara-os/epa/app/service/remote_desktop/entry.e:1761"
+    ]
+   },
+   {
+    "worker": "process_authority_ingress",
+    "workerId": 2,
+    "type": "ProcessTerminateRequest",
+    "at": [
+     "elara-os/epa/app/service/remote_desktop/entry.e:470",
+     "elara-os/epa/app/service/remote_desktop/entry.e:549",
+     "elara-os/epa/app/service/remote_desktop/entry.e:1581"
+    ]
+   }
+  ],
+  "elara.os.shell": [
+   {
+    "worker": "shell_os_message_dispatch_ingress",
+    "workerId": 11,
+    "type": "ShellLocalSessionEnd",
+    "at": [
+     "elara-os/epa/app/service/remote_desktop/entry.e:448"
+    ]
+   },
+   {
+    "worker": "shell_os_message_dispatch_ingress",
+    "workerId": 11,
+    "type": "ShellLocalSessionStartRequest",
+    "at": [
+     "elara-os/epa/app/service/remote_desktop/entry.e:1004"
+    ]
+   }
+  ],
+  "elara.os.system_logger": [
+   {
+    "worker": "system_log_append_ingress",
+    "workerId": 1,
+    "type": "SystemLogAppendRequest",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/exlog.em:411"
+    ]
+   }
+  ],
+  "elara.os.tcp": [
+   {
+    "worker": "tcp_ingress",
+    "workerId": 1,
+    "type": "TcpCloseRequest",
+    "at": [
+     "elara-os/epa/app/service/remote_desktop/entry.e:374",
+     "elara-os/epa/app/service/remote_desktop/entry.e:499",
+     "elara-os/epa/app/service/remote_desktop/entry.e:1734",
+     "elara-os/epa/app/service/remote_desktop/entry.e:1793"
+    ]
+   },
+   {
+    "worker": "tcp_ingress",
+    "workerId": 1,
+    "type": "TcpHandoffRequest",
+    "at": [
+     "elara-os/epa/app/service/remote_desktop/entry.e:1787"
+    ]
+   },
+   {
+    "worker": "tcp_ingress",
+    "workerId": 1,
+    "type": "TcpListenRequest",
+    "at": [
+     "elara-os/epa/app/service/remote_desktop/entry.e:1686"
+    ]
+   },
+   {
+    "worker": "tcp_ingress",
+    "workerId": 1,
+    "type": "TcpRecvFlowRequest",
+    "at": [
+     "elara-os/epa/app/service/remote_desktop/entry.e:1702"
+    ]
+   },
+   {
+    "worker": "tcp_ingress",
+    "workerId": 1,
+    "type": "TcpSendRequest",
+    "at": [
+     "elara-os/epa/app/service/remote_desktop/entry.e:1074"
+    ]
+   }
+  ],
+  "elara.os.window_manager": [
+   {
+    "worker": "window_manager_asset_fetch_ingress",
+    "type": "RemoteDesktopAssetFetch",
+    "at": [
+     "elara-os/epa/app/service/remote_desktop/entry.e:1443"
+    ]
+   },
+   {
+    "worker": "window_manager_hid_input_pipeline_ingress",
+    "type": "HidInputEvent",
+    "at": [
+     "elara-os/epa/app/service/remote_desktop/entry.e:802"
+    ]
+   },
+   {
+    "worker": "window_manager_remote_transport_ingress",
+    "type": "WindowManagerRemoteAttach",
+    "at": [
+     "elara-os/epa/app/service/remote_desktop/entry.e:865"
+    ]
+   },
+   {
+    "worker": "window_manager_remote_transport_ingress",
+    "type": "WindowManagerRemoteDetach",
+    "at": [
+     "elara-os/epa/app/service/remote_desktop/entry.e:922"
+    ]
+   },
+   {
+    "worker": "window_manager_view_ingress",
+    "type": "WindowManagerViewSubscribe",
+    "at": [
+     "elara-os/epa/app/service/remote_desktop/entry.e:902"
+    ]
+   }
+  ],
+  "elara.service.remote_desktop": [
+   {
+    "worker": "remote_desktop_ir_relay_ingress",
+    "workerId": 3,
+    "type": "RemoteDesktopClientFrame",
+    "at": [
+     "elara-os/epa/app/service/remote_desktop/entry.e:813"
+    ]
+   },
+   {
+    "worker": "remote_desktop_ir_relay_ingress",
+    "workerId": 3,
+    "type": "RemoteDesktopWireMessage",
+    "at": [
+     "elara-os/epa/app/service/remote_desktop/entry.e:219"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 5,
+ "replies": [
+  {
+   "type": "ServiceStartRequest",
+   "at": [
+    "elara-os/epa/app/service/remote_desktop/entry.e:398"
+   ]
+  },
+  {
+   "type": "ServiceStartResult",
+   "at": [
+    "elara-os/epa/app/service/remote_desktop/entry.e:1667",
+    "elara-os/epa/app/service/remote_desktop/entry.e:1713"
+   ]
+  },
+  {
+   "type": "ServiceStopResult",
+   "at": [
+    "elara-os/epa/app/service/remote_desktop/entry.e:415"
+   ]
+  },
+  {
+   "type": "ShellRemoteDesktopSessionReady",
+   "at": [
+    "elara-os/epa/app/service/remote_desktop/entry.e:1013"
+   ]
+  }
+ ]
+}

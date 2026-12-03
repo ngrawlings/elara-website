@@ -1,0 +1,2105 @@
+{
+ "kernel": "elara.app.control_panel",
+ "entry": "elara-os/epa/app/control_panel/entry.e",
+ "kernelAt": "elara-os/epa/app/control_panel/entry.e:894",
+ "installed": [
+  "/elara/apps/org.elara.control.panel/control_panel.epa.bin"
+ ],
+ "images": [],
+ "files": 14,
+ "lines": 12394,
+ "builtFrom": [
+  "lib/browser",
+  "lib/claude",
+  "lib/crypto",
+  "lib/css",
+  "lib/curl",
+  "lib/edit",
+  "lib/fs",
+  "lib/http",
+  "lib/i18n",
+  "lib/json",
+  "lib/text",
+  "lib/ui",
+  "lib/x509",
+  "std/common",
+  "std/dev",
+  "std/num"
+ ],
+ "workers": [
+  {
+   "name": "control_panel_dispatch_ingress",
+   "id": 1,
+   "accepts": [
+    "AppWidgetActivated",
+    "ShellAppPaintRequest",
+    "ShellInputEvent",
+    "ProcessPathLaunchResult",
+    "ControlPanelToolFrame",
+    "ElaraDisplayModeReplyV1",
+    "NetworkManagerConfigSetResult",
+    "ShellLocaleUserResult",
+    "FileIoResponse",
+    "FileIoDataResponse",
+    "FileIoLargeDataResponse",
+    "EntropyResponse",
+    "DnsResolveAResult",
+    "TcpConnectResult",
+    "TcpSendResult",
+    "TcpRecvEvent",
+    "TcpClosedEvent",
+    "SecureDeviceEvent",
+    "ControlPanelPluginRow",
+    "ControlPanelPluginCommit",
+    "ControlPanelPluginBind",
+    "AppWindowAction"
+   ],
+   "at": "elara-os/epa/app/control_panel/entry.e:1021",
+   "mailbox": 2048
+  },
+  {
+   "name": "control_panel_state_ingress",
+   "id": 2,
+   "accepts": [
+    "AppWidgetActivated",
+    "ShellAppPaintRequest",
+    "ShellInputEvent",
+    "ProcessPathLaunchResult",
+    "ControlPanelToolFrame",
+    "ElaraDisplayModeReplyV1",
+    "NetworkManagerConfigSetResult",
+    "ShellLocaleUserResult",
+    "FileIoResponse",
+    "FileIoDataResponse",
+    "FileIoLargeDataResponse",
+    "EntropyResponse",
+    "DnsResolveAResult",
+    "TcpConnectResult",
+    "TcpSendResult",
+    "TcpRecvEvent",
+    "TcpClosedEvent",
+    "SecureDeviceEvent",
+    "ControlPanelPluginRow",
+    "ControlPanelPluginCommit",
+    "I18nReady",
+    "AppWindowAction"
+   ],
+   "at": "elara-os/epa/app/control_panel/entry.e:1106",
+   "mailbox": 2048
+  },
+  {
+   "name": "default_fault_handler",
+   "id": 3,
+   "accepts": [
+    "EpaFaultEvent"
+   ],
+   "at": "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:246",
+   "mailbox": 512
+  },
+  {
+   "name": "control_panel_window_action_ingress",
+   "id": 4,
+   "accepts": [
+    "AppWindowAction"
+   ],
+   "at": "elara-os/epa/app/control_panel/entry.e:2010"
+  },
+  {
+   "name": "i18n_loader_ingress",
+   "id": 5,
+   "accepts": [
+    "I18nLoadRequest",
+    "ProcessQueryResult",
+    "FileIoResponse",
+    "FileIoDataResponse",
+    "FileIoLargeDataResponse"
+   ],
+   "at": "elara-os/epa/lib/i18n/i18n_loader.em:286",
+   "mailbox": 64
+  },
+  {
+   "name": "session_settings_client_ingress",
+   "id": 6,
+   "accepts": [
+    "SessionSettingsTokenRequest",
+    "SessionSettingsTokenReply",
+    "SessionSettingsGetReply",
+    "SessionSettingsChanged",
+    "SessionClipboardSet",
+    "SessionClipboardPasteRequest",
+    "SessionSettingsSet"
+   ],
+   "at": "elara-os/epa/app/shell/session_settings_client.em:412"
+  }
+ ],
+ "types": {
+  "AppWidgetActivated": {
+   "fields": [
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "app_id",
+     "type": "int"
+    },
+    {
+     "name": "window_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "widget_id",
+     "type": "int"
+    },
+    {
+     "name": "kind",
+     "type": "int"
+    },
+    {
+     "name": "value0",
+     "type": "int"
+    },
+    {
+     "name": "value1",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/frame/widget/widget_protocol.em:174"
+  },
+  "AppWindowAction": {
+   "fields": [
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "app_id",
+     "type": "int"
+    },
+    {
+     "name": "window_id",
+     "type": "int"
+    },
+    {
+     "name": "action",
+     "type": "int",
+     "min": 1,
+     "max": 3
+    },
+    {
+     "name": "is_main",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    }
+   ],
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1058"
+  },
+  "ControlPanelPluginAction": {
+   "fields": [
+    {
+     "name": "protocol_magic",
+     "type": "int"
+    },
+    {
+     "name": "plugin_slot",
+     "type": "int"
+    },
+    {
+     "name": "action_id",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/control_panel/control_panel_plugin_protocol.em:101"
+  },
+  "ControlPanelPluginAttach": {
+   "fields": [
+    {
+     "name": "protocol_magic",
+     "type": "int"
+    },
+    {
+     "name": "parent_pid",
+     "type": "int"
+    },
+    {
+     "name": "parent_worker",
+     "type": "int"
+    },
+    {
+     "name": "plugin_slot",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/control_panel/control_panel_plugin_protocol.em:59"
+  },
+  "ControlPanelPluginBind": {
+   "fields": [
+    {
+     "name": "protocol_magic",
+     "type": "int"
+    },
+    {
+     "name": "plugin_slot",
+     "type": "int"
+    },
+    {
+     "name": "plugin_pid",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/control_panel/control_panel_plugins.em:103"
+  },
+  "ControlPanelPluginCommit": {
+   "fields": [
+    {
+     "name": "protocol_magic",
+     "type": "int"
+    },
+    {
+     "name": "plugin_slot",
+     "type": "int"
+    },
+    {
+     "name": "revision",
+     "type": "int"
+    },
+    {
+     "name": "row_count",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/control_panel/control_panel_plugin_protocol.em:342"
+  },
+  "ControlPanelPluginRow": {
+   "fields": [
+    {
+     "name": "protocol_magic",
+     "type": "int"
+    },
+    {
+     "name": "plugin_slot",
+     "type": "int"
+    },
+    {
+     "name": "revision",
+     "type": "int"
+    },
+    {
+     "name": "row_index",
+     "type": "int"
+    },
+    {
+     "name": "kind",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "label_len",
+     "type": "int"
+    },
+    {
+     "name": "label_w0",
+     "type": "int"
+    },
+    {
+     "name": "label_w1",
+     "type": "int"
+    },
+    {
+     "name": "label_w2",
+     "type": "int"
+    },
+    {
+     "name": "label_w3",
+     "type": "int"
+    },
+    {
+     "name": "label_w4",
+     "type": "int"
+    },
+    {
+     "name": "label_w5",
+     "type": "int"
+    },
+    {
+     "name": "label_w6",
+     "type": "int"
+    },
+    {
+     "name": "label_w7",
+     "type": "int"
+    },
+    {
+     "name": "value_len",
+     "type": "int"
+    },
+    {
+     "name": "value_w0",
+     "type": "int"
+    },
+    {
+     "name": "value_w1",
+     "type": "int"
+    },
+    {
+     "name": "value_w2",
+     "type": "int"
+    },
+    {
+     "name": "value_w3",
+     "type": "int"
+    },
+    {
+     "name": "value_w4",
+     "type": "int"
+    },
+    {
+     "name": "value_w5",
+     "type": "int"
+    },
+    {
+     "name": "value_w6",
+     "type": "int"
+    },
+    {
+     "name": "value_w7",
+     "type": "int"
+    },
+    {
+     "name": "button1_len",
+     "type": "int"
+    },
+    {
+     "name": "button1_w0",
+     "type": "int"
+    },
+    {
+     "name": "button1_w1",
+     "type": "int"
+    },
+    {
+     "name": "button1_w2",
+     "type": "int"
+    },
+    {
+     "name": "button1_w3",
+     "type": "int"
+    },
+    {
+     "name": "button1_action",
+     "type": "int"
+    },
+    {
+     "name": "button2_len",
+     "type": "int"
+    },
+    {
+     "name": "button2_w0",
+     "type": "int"
+    },
+    {
+     "name": "button2_w1",
+     "type": "int"
+    },
+    {
+     "name": "button2_w2",
+     "type": "int"
+    },
+    {
+     "name": "button2_w3",
+     "type": "int"
+    },
+    {
+     "name": "button2_action",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/control_panel/control_panel_plugin_protocol.em:146"
+  },
+  "ControlPanelToolCommand": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "tool_id",
+     "type": "int"
+    },
+    {
+     "name": "command",
+     "type": "int"
+    },
+    {
+     "name": "selected_uid",
+     "type": "int"
+    },
+    {
+     "name": "selected_name_len",
+     "type": "int"
+    },
+    {
+     "name": "selected_name_ic0",
+     "type": "int"
+    },
+    {
+     "name": "selected_name_ic1",
+     "type": "int"
+    },
+    {
+     "name": "selected_name_ic2",
+     "type": "int"
+    },
+    {
+     "name": "selected_name_ic3",
+     "type": "int"
+    },
+    {
+     "name": "password_len",
+     "type": "int"
+    },
+    {
+     "name": "password_ic0",
+     "type": "int"
+    },
+    {
+     "name": "password_ic1",
+     "type": "int"
+    },
+    {
+     "name": "password_ic2",
+     "type": "int"
+    },
+    {
+     "name": "password_ic3",
+     "type": "int"
+    },
+    {
+     "name": "reply_pid",
+     "type": "int"
+    },
+    {
+     "name": "reply_worker",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "password_tail",
+     "type": "byte[112]"
+    }
+   ],
+   "at": "elara-os/epa/app/control_panel/control_panel_protocol.em:530"
+  },
+  "ControlPanelToolFrame": {
+   "fields": [
+    {
+     "name": "protocol_magic",
+     "type": "int"
+    },
+    {
+     "name": "tool_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int"
+    },
+    {
+     "name": "selected_uid",
+     "type": "int"
+    },
+    {
+     "name": "role",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/control_panel/control_panel_protocol.em:633"
+  },
+  "ControlPanelToolHostAttach": {
+   "fields": [
+    {
+     "name": "protocol_magic",
+     "type": "int"
+    },
+    {
+     "name": "parent_pid",
+     "type": "int"
+    },
+    {
+     "name": "parent_worker",
+     "type": "int"
+    },
+    {
+     "name": "tool_id",
+     "type": "int"
+    },
+    {
+     "name": "selected_uid",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/control_panel/control_panel_protocol.em:483"
+  },
+  "DnsResolveAResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 4
+    },
+    {
+     "name": "ip0",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "ip1",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "ip2",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "ip3",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "ttl",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/dns_protocol.em:118"
+  },
+  "ElaraDisplayModeReplyV1": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "version",
+     "type": "int"
+    },
+    {
+     "name": "record_size",
+     "type": "int"
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "target_port",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int"
+    },
+    {
+     "name": "capability_generation",
+     "type": "int"
+    },
+    {
+     "name": "mode_generation",
+     "type": "int"
+    },
+    {
+     "name": "active_mode_id",
+     "type": "int"
+    },
+    {
+     "name": "width",
+     "type": "int"
+    },
+    {
+     "name": "height",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/control_panel/control_panel_protocol.em:390"
+  },
+  "EntropyResponse": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int"
+    },
+    {
+     "name": "length",
+     "type": "int"
+    },
+    {
+     "name": "seed_state",
+     "type": "int"
+    },
+    {
+     "name": "served",
+     "type": "int"
+    },
+    {
+     "name": "data",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "elara-os/epa/registry/entropy/entropy_protocol.em:106"
+  },
+  "EpaFaultEvent": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 1162235973,
+     "max": 1162235973
+    },
+    {
+     "name": "version",
+     "type": "int",
+     "min": 2,
+     "max": 2
+    },
+    {
+     "name": "code",
+     "type": "int"
+    },
+    {
+     "name": "policy",
+     "type": "int",
+     "min": 1,
+     "max": 3
+    },
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "source_owner_uid",
+     "type": "int",
+     "min": -2,
+     "max": 2147483647
+    },
+    {
+     "name": "source_kernel_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "source_kernel_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "source_worker_id",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "block_type",
+     "type": "int"
+    },
+    {
+     "name": "block_id",
+     "type": "int"
+    },
+    {
+     "name": "rel_pc",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "descriptor_off",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "descriptor_len",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "message_len",
+     "type": "int",
+     "min": 0,
+     "max": 64
+    },
+    {
+     "name": "soft_recovered",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "fault_seq",
+     "type": "int"
+    },
+    {
+     "name": "message",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "elara-os/epa/common/fault_protocol.em:291"
+  },
+  "FileIoDataResponse": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 512
+    },
+    {
+     "name": "data",
+     "type": "int[128]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:1153"
+  },
+  "FileIoLargeDataResponse": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 65536
+    },
+    {
+     "name": "data",
+     "type": "int[16384]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:1280"
+  },
+  "FileIoResponse": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "arg2",
+     "type": "int"
+    },
+    {
+     "name": "inode_number",
+     "type": "int"
+    },
+    {
+     "name": "file_type",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "uid",
+     "type": "int"
+    },
+    {
+     "name": "gid",
+     "type": "int"
+    },
+    {
+     "name": "mode",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "link_count",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "mtime",
+     "type": "int"
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "block_count_512",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:364"
+  },
+  "I18nLoadRequest": {
+   "fields": [
+    {
+     "name": "notify_worker",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "known_generation",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "forced_tag",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/lib/i18n/i18n_app_protocol.em:22"
+  },
+  "I18nReady": {
+   "fields": [
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 5
+    },
+    {
+     "name": "cache_idx",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "cache_gen",
+     "type": "int"
+    },
+    {
+     "name": "generation",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "ui_tag",
+     "type": "int"
+    },
+    {
+     "name": "entry_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/lib/i18n/i18n_app_protocol.em:51"
+  },
+  "NetworkManagerConfigSetRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "reply_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "mode",
+     "type": "int",
+     "min": 1,
+     "max": 2
+    },
+    {
+     "name": "ip0",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "ip1",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "ip2",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "ip3",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "prefix",
+     "type": "int",
+     "min": 1,
+     "max": 32
+    },
+    {
+     "name": "gw0",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "gw1",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "gw2",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "gw3",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "mtu",
+     "type": "int",
+     "min": 576,
+     "max": 9000
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/service/service_protocol.em:733"
+  },
+  "NetworkManagerConfigSetResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 4
+    }
+   ],
+   "at": "elara-os/epa/app/service/service_protocol.em:897"
+  },
+  "ProcessPathLaunchResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "requested_pid",
+     "type": "int",
+     "min": -2147483648,
+     "max": 30000000
+    },
+    {
+     "name": "spawned_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -31,
+     "max": 0
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "image_size",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/registry/process/process_protocol.em:340"
+  },
+  "ProcessQueryResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 4
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -1,
+     "max": 0
+    },
+    {
+     "name": "count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "owner_uid",
+     "type": "int",
+     "min": -2,
+     "max": 2147483647
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "path_len",
+     "type": "int",
+     "min": 0,
+     "max": 120
+    },
+    {
+     "name": "path",
+     "type": "byte[120]"
+    }
+   ],
+   "at": "elara-os/epa/registry/process/process_protocol.em:887"
+  },
+  "SecureDeviceEvent": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "kind",
+     "type": "int"
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "entry_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int"
+    },
+    {
+     "name": "payload_size",
+     "type": "int"
+    },
+    {
+     "name": "payload",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/io/usb/secure/secure_device_protocol.em:226"
+  },
+  "SessionClipboardPasteRequest": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "token",
+     "type": "int[8]"
+    }
+   ],
+   "at": "elara-os/epa/app/shell/session_settings_protocol.em:477"
+  },
+  "SessionClipboardSet": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "len",
+     "type": "int",
+     "min": 0,
+     "max": 512
+    },
+    {
+     "name": "token",
+     "type": "int[8]"
+    },
+    {
+     "name": "data",
+     "type": "int[128]"
+    }
+   ],
+   "at": "elara-os/epa/app/shell/session_settings_protocol.em:448"
+  },
+  "SessionSettingsChanged": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "kind",
+     "type": "int",
+     "min": 0,
+     "max": 12
+    },
+    {
+     "name": "generation",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/app/shell/session_settings_protocol.em:289"
+  },
+  "SessionSettingsGetReply": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -200,
+     "max": 0
+    },
+    {
+     "name": "kind",
+     "type": "int",
+     "min": 0,
+     "max": 12
+    },
+    {
+     "name": "generation",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "total_bytes",
+     "type": "int",
+     "min": 0,
+     "max": 1048576
+    },
+    {
+     "name": "offset",
+     "type": "int",
+     "min": 0,
+     "max": 1048576
+    },
+    {
+     "name": "count",
+     "type": "int",
+     "min": 0,
+     "max": 512
+    },
+    {
+     "name": "data",
+     "type": "byte[512]"
+    }
+   ],
+   "at": "elara-os/epa/app/shell/session_settings_protocol.em:204"
+  },
+  "SessionSettingsSet": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "kind",
+     "type": "int",
+     "min": 9,
+     "max": 12
+    },
+    {
+     "name": "len",
+     "type": "int",
+     "min": 0,
+     "max": 128
+    },
+    {
+     "name": "token",
+     "type": "int[8]"
+    },
+    {
+     "name": "data",
+     "type": "int[32]"
+    }
+   ],
+   "at": "elara-os/epa/app/shell/session_settings_protocol.em:555"
+  },
+  "SessionSettingsTokenReply": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -200,
+     "max": 0
+    },
+    {
+     "name": "generation",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "token",
+     "type": "int[8]"
+    }
+   ],
+   "at": "elara-os/epa/app/shell/session_settings_protocol.em:113"
+  },
+  "SessionSettingsTokenRequest": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "kinds",
+     "type": "int",
+     "min": 0,
+     "max": 8191
+    }
+   ],
+   "at": "elara-os/epa/app/shell/session_settings_protocol.em:75"
+  },
+  "ShellAppPaintRequest": {
+   "fields": [
+    {
+     "name": "pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "app_id",
+     "type": "int"
+    },
+    {
+     "name": "surface_id",
+     "type": "int"
+    },
+    {
+     "name": "frame_id",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1663"
+  },
+  "ShellInputEvent": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 10
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "arg2",
+     "type": "int"
+    },
+    {
+     "name": "target_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "target_app_id",
+     "type": "int"
+    },
+    {
+     "name": "target_child_id",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:82"
+  },
+  "ShellLocaleUserResult": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 1279611218,
+     "max": 1279611218
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 1,
+     "max": 3
+    },
+    {
+     "name": "generation",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/app/shell/shell_locale_protocol.em:165"
+  },
+  "TcpClosedEvent": {
+   "fields": [
+    {
+     "name": "connection_id",
+     "type": "int",
+     "min": 0,
+     "max": 1990000000
+    },
+    {
+     "name": "reason",
+     "type": "int",
+     "min": 0,
+     "max": 5
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1805"
+  },
+  "TcpConnectResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 5
+    },
+    {
+     "name": "connection_id",
+     "type": "int",
+     "min": 0,
+     "max": 1990000000
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1393"
+  },
+  "TcpRecvEvent": {
+   "fields": [
+    {
+     "name": "connection_id",
+     "type": "int",
+     "min": 0,
+     "max": 1990000000
+    },
+    {
+     "name": "payload_size",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "payload_data",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1769"
+  },
+  "TcpSendResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 7
+    },
+    {
+     "name": "diag_seq_expected",
+     "type": "int"
+    },
+    {
+     "name": "diag_seq_actual",
+     "type": "int"
+    },
+    {
+     "name": "diag_ack_expected",
+     "type": "int"
+    },
+    {
+     "name": "diag_ack_actual",
+     "type": "int"
+    },
+    {
+     "name": "send_space",
+     "type": "int",
+     "min": 0,
+     "max": 65536
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1533"
+  }
+ },
+ "acl": [
+  {
+   "from": "elara.os.entry",
+   "worker": "default_fault_handler"
+  },
+  {
+   "from": "*",
+   "worker": "control_panel_dispatch_ingress"
+  },
+  {
+   "from": "elara.os.process",
+   "worker": "control_panel_state_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "i18n_loader_ingress"
+  },
+  {
+   "from": "elara.app.control_panel",
+   "worker": "control_panel_state_ingress"
+  },
+  {
+   "from": "elara.os.shell",
+   "worker": "session_settings_client_ingress"
+  },
+  {
+   "from": "elara.app.control_panel",
+   "worker": "session_settings_client_ingress"
+  }
+ ],
+ "gsm": [
+  {
+   "key": "elara.os.session.environment",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  },
+  {
+   "key": "elara.os.session.desktop_prefs",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  },
+  {
+   "key": "elara.os.session.theme.active",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  },
+  {
+   "key": "elara.os.session.theme.icon_palette",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  },
+  {
+   "key": "elara.os.session.clipboard",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  }
+ ],
+ "gsmReads": [
+  "elara.os.exlog.config",
+  "elara.os.io_chipset.timer.wall_clock",
+  "elara.os.io_chipset.usb.devices",
+  "elara.os.secure_devices.status",
+  "elara.os.session.clipboard",
+  "elara.os.session.desktop_prefs",
+  "elara.os.session.environment",
+  "elara.os.session.theme.active",
+  "elara.os.session.theme.icon_palette",
+  "elara.os.shell.locale",
+  "elara.os.shell.user_locales",
+  "elara.os.video.mode.inventory.0",
+  "elara.os.video.mode.preference.0",
+  "elara.os.video.port.directory",
+  "elara.service.network_manager.status"
+ ],
+ "sends": {
+  "elara.os.dns": [
+   {
+    "worker": "dns_ingress",
+    "workerId": 1,
+    "type": "DnsResolveARequest",
+    "at": [
+     "elara-os/epa/lib/claude/claude_link.em:160"
+    ]
+   }
+  ],
+  "elara.os.entropy": [
+   {
+    "worker": "entropy_request_ingress",
+    "workerId": 1,
+    "type": "EntropyRequest",
+    "at": [
+     "elara-os/epa/app/control_panel/control_panel_assistant.em:381"
+    ]
+   }
+  ],
+  "elara.os.entry": [
+   {
+    "worker": "fault_handler_decision_ingress",
+    "type": "FaultHandlerDecision",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:140",
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:155"
+    ]
+   },
+   {
+    "worker": "fault_handler_registration_ingress",
+    "type": "FaultHandlerRegistration",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:50"
+    ]
+   }
+  ],
+  "elara.os.filesystem": [
+   {
+    "worker": "file_io_close_ingress",
+    "workerId": 8,
+    "type": "FileIoRequest",
+    "at": [
+     "elara-os/epa/app/control_panel/control_panel_locale.em:1540",
+     "elara-os/epa/app/control_panel/control_panel_theme_export.em:138",
+     "elara-os/epa/lib/fs/app_file.em:311",
+     "elara-os/epa/lib/i18n/i18n_loader.em:112"
+    ]
+   },
+   {
+    "worker": "file_io_create_ingress",
+    "type": "FileIoCreateRequest",
+    "at": [
+     "elara-os/epa/app/control_panel/control_panel_locale.em:1566",
+     "elara-os/epa/app/control_panel/control_panel_theme_export.em:162",
+     "elara-os/epa/lib/fs/app_file.em:433"
+    ]
+   },
+   {
+    "worker": "file_io_mkdir_ingress",
+    "type": "FileIoMkdirRequest",
+    "at": [
+     "elara-os/epa/app/control_panel/control_panel_theme_export.em:245"
+    ]
+   },
+   {
+    "worker": "file_io_open_ingress",
+    "workerId": 6,
+    "type": "FileIoOpenRequest",
+    "at": [
+     "elara-os/epa/app/control_panel/control_panel_locale.em:1525",
+     "elara-os/epa/app/control_panel/control_panel_theme_export.em:123",
+     "elara-os/epa/lib/fs/app_file.em:293",
+     "elara-os/epa/lib/i18n/i18n_loader.em:423"
+    ]
+   },
+   {
+    "worker": "file_io_read_ingress",
+    "workerId": 7,
+    "type": "FileIoRequest",
+    "at": [
+     "elara-os/epa/app/control_panel/control_panel_theme_export.em:220",
+     "elara-os/epa/lib/fs/app_file.em:309",
+     "elara-os/epa/lib/i18n/i18n_loader.em:97"
+    ]
+   },
+   {
+    "worker": "file_io_rename_ingress",
+    "type": "FileIoRenameRequest",
+    "at": [
+     "elara-os/epa/app/control_panel/control_panel_theme_export.em:265"
+    ]
+   },
+   {
+    "worker": "file_io_truncate_ingress",
+    "workerId": 10,
+    "type": "FileIoTruncateRequest",
+    "at": [
+     "elara-os/epa/app/control_panel/control_panel_locale.em:1602",
+     "elara-os/epa/app/control_panel/control_panel_theme_export.em:201",
+     "elara-os/epa/lib/fs/app_file.em:375"
+    ]
+   },
+   {
+    "worker": "file_io_unlink_ingress",
+    "type": "FileIoUnlinkRequest",
+    "at": [
+     "elara-os/epa/app/control_panel/control_panel_theme_export.em:280",
+     "elara-os/epa/lib/fs/app_file.em:559"
+    ]
+   },
+   {
+    "worker": "file_io_write_ingress",
+    "workerId": 9,
+    "type": "AppFileWriteRequest",
+    "at": [
+     "elara-os/epa/lib/fs/app_file.em:361"
+    ]
+   },
+   {
+    "worker": "file_io_write_ingress",
+    "workerId": 9,
+    "type": "ControlPanelLocaleFileWrite",
+    "at": [
+     "elara-os/epa/app/control_panel/control_panel_locale.em:1588",
+     "elara-os/epa/app/control_panel/control_panel_theme_export.em:187"
+    ]
+   }
+  ],
+  "elara.os.frame_io": [
+   {
+    "worker": "video_controller_authority",
+    "type": "ElaraDisplayModeRequestV1",
+    "at": [
+     "elara-os/epa/app/control_panel/entry.e:349"
+    ]
+   }
+  ],
+  "elara.os.process": [
+   {
+    "worker": "process_authority_ingress",
+    "workerId": 2,
+    "type": "ProcessQueryRequest",
+    "at": [
+     "elara-os/epa/lib/i18n/i18n_loader.em:362",
+     "elara-os/epa/lib/i18n/i18n_loader.em:748"
+    ]
+   },
+   {
+    "worker": "process_path_launch_ingress",
+    "workerId": 1,
+    "type": "ProcessPathLaunchRequest",
+    "at": [
+     "elara-os/epa/app/control_panel/control_panel_plugins.em:400",
+     "elara-os/epa/app/control_panel/entry.e:792"
+    ]
+   }
+  ],
+  "elara.os.secure_devices": [
+   {
+    "worker": "secure_device_config_ingress",
+    "workerId": 3,
+    "type": "SecureDeviceConfig",
+    "at": [
+     "elara-os/epa/app/control_panel/control_panel_secure.em:193",
+     "elara-os/epa/app/control_panel/control_panel_secure.em:294"
+    ]
+   }
+  ],
+  "elara.os.shell": [
+   {
+    "worker": "shell_desktop_prefs_ingress",
+    "type": "ShellDesktopPrefsRequest",
+    "at": [
+     "elara-os/epa/app/control_panel/entry.e:491"
+    ]
+   },
+   {
+    "worker": "shell_os_message_dispatch_ingress",
+    "workerId": 11,
+    "type": "ShellAppRouteRegistration",
+    "at": [
+     "elara-os/epa/app/control_panel/entry.e:919"
+    ]
+   },
+   {
+    "worker": "shell_os_message_dispatch_ingress",
+    "workerId": 11,
+    "type": "ShellAppWindowClosed",
+    "at": [
+     "elara-os/epa/app/shell/shell_input_protocol.em:1774"
+    ]
+   },
+   {
+    "worker": "shell_os_message_dispatch_ingress",
+    "workerId": 11,
+    "type": "WidgetCompactMenuBegin",
+    "at": [
+     "elara-os/epa/app/control_panel/entry.e:122"
+    ]
+   },
+   {
+    "worker": "shell_os_message_dispatch_ingress",
+    "workerId": 11,
+    "type": "WidgetFrameBegin",
+    "at": [
+     "elara-os/epa/app/control_panel/entry.e:687",
+     "elara-os/epa/lib/i18n/i18n_picker.em:108"
+    ]
+   },
+   {
+    "worker": "shell_os_message_dispatch_ingress",
+    "workerId": 11,
+    "type": "WidgetFrameCommit",
+    "at": [
+     "elara-os/epa/app/control_panel/entry.e:164",
+     "elara-os/epa/lib/i18n/i18n_picker.em:149"
+    ]
+   },
+   {
+    "worker": "shell_os_message_dispatch_ingress",
+    "workerId": 11,
+    "type": "WidgetNode",
+    "at": [
+     "elara-os/epa/app/control_panel/control_panel_locale.em:251",
+     "elara-os/epa/app/control_panel/entry.e:70",
+     "elara-os/epa/app/control_panel/entry.e:100",
+     "elara-os/epa/app/control_panel/entry.e:152",
+     "elara-os/epa/lib/i18n/i18n_picker.em:64",
+     "elara-os/epa/lib/ui/ui_runtime.em:404"
+    ]
+   },
+   {
+    "worker": "shell_session_settings_ingress",
+    "type": "SessionClipboardPasteRequest",
+    "at": [
+     "elara-os/epa/app/shell/session_settings_client.em:608"
+    ]
+   },
+   {
+    "worker": "shell_session_settings_ingress",
+    "type": "SessionClipboardSet",
+    "at": [
+     "elara-os/epa/app/shell/session_settings_client.em:596"
+    ]
+   },
+   {
+    "worker": "shell_session_settings_ingress",
+    "type": "SessionSettingsGetRequest",
+    "at": [
+     "elara-os/epa/app/shell/session_settings_client.em:126"
+    ]
+   },
+   {
+    "worker": "shell_session_settings_ingress",
+    "type": "SessionSettingsSet",
+    "at": [
+     "elara-os/epa/app/shell/session_settings_client.em:571"
+    ]
+   },
+   {
+    "worker": "shell_session_settings_ingress",
+    "type": "SessionSettingsTokenRequest",
+    "at": [
+     "elara-os/epa/app/shell/session_settings_client.em:106"
+    ]
+   },
+   {
+    "worker": "shell_user_locale_request_ingress",
+    "type": "ShellLocaleUserRequest",
+    "at": [
+     "elara-os/epa/app/control_panel/control_panel_locale.em:1647"
+    ]
+   }
+  ],
+  "elara.os.system_logger": [
+   {
+    "worker": "system_log_append_ingress",
+    "workerId": 1,
+    "type": "SystemLogAppendRequest",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/exlog.em:411"
+    ]
+   }
+  ],
+  "elara.os.tcp": [
+   {
+    "worker": "tcp_ingress",
+    "workerId": 1,
+    "type": "TcpCloseRequest",
+    "at": [
+     "elara-os/epa/lib/claude/claude_link.em:203",
+     "elara-os/epa/lib/claude/claude_link.em:269"
+    ]
+   },
+   {
+    "worker": "tcp_ingress",
+    "workerId": 1,
+    "type": "TcpConnectRequest",
+    "at": [
+     "elara-os/epa/lib/claude/claude_link.em:255"
+    ]
+   },
+   {
+    "worker": "tcp_ingress",
+    "workerId": 1,
+    "type": "TcpSendRequest",
+    "at": [
+     "elara-os/epa/lib/claude/claude_link.em:190",
+     "elara-os/epa/lib/claude/claude_link.em:298"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 13,
+ "replies": [
+  {
+   "type": "ControlPanelPluginAction",
+   "at": [
+    "elara-os/epa/app/control_panel/control_panel_plugins.em:740"
+   ]
+  },
+  {
+   "type": "ControlPanelPluginAttach",
+   "at": [
+    "elara-os/epa/app/control_panel/control_panel_plugins.em:413"
+   ]
+  },
+  {
+   "type": "ControlPanelPluginBind",
+   "at": [
+    "elara-os/epa/app/control_panel/control_panel_plugins.em:372",
+    "elara-os/epa/app/control_panel/entry.e:828"
+   ]
+  },
+  {
+   "type": "ControlPanelToolCommand",
+   "at": [
+    "elara-os/epa/app/control_panel/entry.e:870"
+   ]
+  },
+  {
+   "type": "ControlPanelToolHostAttach",
+   "at": [
+    "elara-os/epa/app/control_panel/entry.e:814"
+   ]
+  },
+  {
+   "type": "I18nLoadRequest",
+   "at": [
+    "elara-os/epa/lib/i18n/i18n_loader.em:57"
+   ]
+  },
+  {
+   "type": "I18nReady",
+   "at": [
+    "elara-os/epa/lib/i18n/i18n_loader.em:267"
+   ]
+  },
+  {
+   "type": "NetworkManagerConfigSetRequest",
+   "at": [
+    "elara-os/epa/app/control_panel/control_panel_network.em:263"
+   ]
+  },
+  {
+   "type": "SessionClipboardPasteRequest",
+   "at": [
+    "elara-os/epa/lib/edit/clipboard.em:145"
+   ]
+  },
+  {
+   "type": "SessionClipboardSet",
+   "at": [
+    "elara-os/epa/lib/edit/clipboard.em:113"
+   ]
+  },
+  {
+   "type": "SessionSettingsTokenRequest",
+   "at": [
+    "elara-os/epa/app/shell/session_settings_client.em:79"
+   ]
+  },
+  {
+   "type": "ShellInputEvent",
+   "at": [
+    "elara-os/epa/app/shell/session_settings_client.em:360"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,367 @@
+{
+ "library": "std/pjson",
+ "entry": "libElaraParallelAssembly/e/stdlib/pjson",
+ "functionCount": 58,
+ "files": [
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/pjson/pjson.em",
+   "lines": 854,
+   "functions": [
+    {
+     "name": "pjson_st32",
+     "line": 55,
+     "params": "local_ref a, int off, int v",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_ld32",
+     "line": 60,
+     "params": "local_ref a, int off",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_byte",
+     "line": 64,
+     "params": "local_ref a, int off",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_alloc",
+     "line": 68,
+     "params": "local_ref a, int n",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_node_new",
+     "line": 72,
+     "params": "local_ref a, int kind, int p1, int p2, int p3",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_kind",
+     "line": 85,
+     "params": "local_ref a, int n",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_p1",
+     "line": 86,
+     "params": "local_ref a, int n",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_p2",
+     "line": 87,
+     "params": "local_ref a, int n",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_p3",
+     "line": 88,
+     "params": "local_ref a, int n",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_next",
+     "line": 89,
+     "params": "local_ref a, int n",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_container_append",
+     "line": 92,
+     "params": "local_ref a, int c, int child",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_arena_init",
+     "line": 107,
+     "params": "local_ref a, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_copy",
+     "line": 114,
+     "params": "local_ref out, local_ref a, int off, int len",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_append_dec",
+     "line": 118,
+     "params": "local_ref out, int v",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_hex_digit",
+     "line": 122,
+     "params": "int v",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_append_hex2",
+     "line": 128,
+     "params": "local_ref out, int v",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_append_cp",
+     "line": 134,
+     "params": "local_ref out, int cp",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_decode_cp",
+     "line": 153,
+     "params": "local_ref a, int off, local_ref res",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_seq_len",
+     "line": 179,
+     "params": "int b0",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_utf8_fail",
+     "line": 188,
+     "params": "local_ref err, int first, int start, int end, local_ref why, int why_len",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_decode_text",
+     "line": 209,
+     "params": "local_ref src, local_ref err",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_decode_mode",
+     "line": 214,
+     "params": "local_ref src, local_ref err, int translate",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_fail",
+     "line": 281,
+     "params": "local_ref src, local_ref err, int pos, local_ref msg, int msg_len",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_skip_ws",
+     "line": 309,
+     "params": "local_ref src, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_hex_value",
+     "line": 322,
+     "params": "int c",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_hex4",
+     "line": 330,
+     "params": "local_ref src, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_scan_string",
+     "line": 347,
+     "params": "local_ref src, int pos, local_ref a, local_ref err, local_ref res",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_float_truth",
+     "line": 438,
+     "params": "local_ref src, int s, int e",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_scan_number",
+     "line": 483,
+     "params": "local_ref src, int pos, local_ref a, local_ref err, local_ref res",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_src_word",
+     "line": 556,
+     "params": "local_ref src, int pos, local_ref word, int word_len",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_scan_named",
+     "line": 562,
+     "params": "local_ref src, int pos, local_ref a, local_ref res",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_parse",
+     "line": 602,
+     "params": "local_ref src, local_ref a, local_ref stk, local_ref err, local_ref res",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_load",
+     "line": 746,
+     "params": "local_ref cfg, local_ref src, local_ref a, local_ref stk, local_ref err, local_ref res",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_loads_flat",
+     "line": 759,
+     "params": "local_ref raw, int off, int len, local_ref src, local_ref a, local_ref stk, local_ref err, local_ref res",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_str_is",
+     "line": 775,
+     "params": "local_ref a, int k, local_ref lit, int lit_len",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_bytes_eq",
+     "line": 780,
+     "params": "local_ref a, int o1, int l1, int o2, int l2",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_obj_get",
+     "line": 787,
+     "params": "local_ref a, int d, local_ref key, int key_len",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_obj_get_bytes",
+     "line": 809,
+     "params": "local_ref a, int d, int koff, int klen",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_member_is_first",
+     "line": 826,
+     "params": "local_ref a, int d, int m",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_member_next_unique",
+     "line": 845,
+     "params": "local_ref a, int d, int m",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/pjson/pjson_flat.em",
+   "lines": 315,
+   "functions": [
+    {
+     "name": "pjson_fa_init",
+     "line": 23,
+     "params": "local_ref f, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_fa_free",
+     "line": 48,
+     "params": "local_ref f",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_fa_reset",
+     "line": 59,
+     "params": "local_ref f",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_fa_truncate",
+     "line": 66,
+     "params": "local_ref f, int n",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_fa_reserve",
+     "line": 72,
+     "params": "local_ref f, int n",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_fa_put8",
+     "line": 82,
+     "params": "local_ref f, int b",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_fa_put32",
+     "line": 93,
+     "params": "local_ref f, int v",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_fa_zeros",
+     "line": 105,
+     "params": "local_ref f, int n",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_fa_lit",
+     "line": 118,
+     "params": "local_ref f, local_ref lit, int lit_len",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_fa_copy",
+     "line": 137,
+     "params": "local_ref dst, local_ref src, int off, int len",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_fa_dec",
+     "line": 161,
+     "params": "local_ref f, int v",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_fa_eq",
+     "line": 179,
+     "params": "local_ref x, int xo, local_ref y, int yo, int len",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_fa_eq_lit",
+     "line": 197,
+     "params": "local_ref f, int off, int len, local_ref lit, int lit_len",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_fa_hash",
+     "line": 210,
+     "params": "local_ref f, int off, int len",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_fa_at_lit",
+     "line": 223,
+     "params": "local_ref f, int off, local_ref lit, int lit_len",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_st8",
+     "line": 229,
+     "params": "local_ref f, int off, int v",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_fa_from_buffer",
+     "line": 235,
+     "params": "local_ref f, local_ref buf",
+     "returns": "int"
+    },
+    {
+     "name": "pjson_fa_to_buffer",
+     "line": 271,
+     "params": "local_ref buf, local_ref f, int off, int len",
+     "returns": "int"
+    }
+   ]
+  }
+ ]
+}

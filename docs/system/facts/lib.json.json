@@ -1,0 +1,127 @@
+{
+ "library": "lib/json",
+ "entry": "elara-os/epa/lib/json",
+ "functionCount": 19,
+ "files": [
+  {
+   "file": "elara-os/epa/lib/json/json_parser.em",
+   "lines": 1026,
+   "functions": [
+    {
+     "name": "json_node_kind",
+     "line": 210,
+     "params": "int nodes_idx, int nodes_gen, int node",
+     "returns": "int"
+    },
+    {
+     "name": "json_node_value_int",
+     "line": 215,
+     "params": "int nodes_idx, int nodes_gen, int node",
+     "returns": "int"
+    },
+    {
+     "name": "json_node_str_offset",
+     "line": 220,
+     "params": "int nodes_idx, int nodes_gen, int node",
+     "returns": "int"
+    },
+    {
+     "name": "json_node_str_len",
+     "line": 224,
+     "params": "int nodes_idx, int nodes_gen, int node",
+     "returns": "int"
+    },
+    {
+     "name": "json_node_first_child",
+     "line": 229,
+     "params": "int nodes_idx, int nodes_gen, int node",
+     "returns": "int"
+    },
+    {
+     "name": "json_node_next_sibling",
+     "line": 234,
+     "params": "int nodes_idx, int nodes_gen, int node",
+     "returns": "int"
+    },
+    {
+     "name": "json_node_key_offset",
+     "line": 239,
+     "params": "int nodes_idx, int nodes_gen, int node",
+     "returns": "int"
+    },
+    {
+     "name": "json_node_key_len",
+     "line": 243,
+     "params": "int nodes_idx, int nodes_gen, int node",
+     "returns": "int"
+    },
+    {
+     "name": "json_string_byte",
+     "line": 248,
+     "params": "int strings_idx, int strings_gen, int nodes_idx, int nodes_gen, int node, int byte_index",
+     "returns": "int"
+    },
+    {
+     "name": "json_hex4",
+     "line": 272,
+     "params": "int input_idx, int input_gen, int input_len, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "json_scan_string",
+     "line": 293,
+     "params": "int input_idx, int input_gen, int input_len, int start_pos, int strings_idx, int strings_gen, int pool_used, int pool_max, local_ref out_result",
+     "returns": "int"
+    },
+    {
+     "name": "json_scan_number",
+     "line": 421,
+     "params": "int input_idx, int input_gen, int input_len, int start_pos, local_ref out_result",
+     "returns": "int"
+    },
+    {
+     "name": "json_parse_bounded",
+     "line": 530,
+     "params": "int input_idx, int input_gen, int input_len, int max_nodes, int max_string_bytes, local_ref out_result",
+     "returns": "int"
+    },
+    {
+     "name": "json_parse",
+     "line": 873,
+     "params": "int input_idx, int input_gen, int input_len, local_ref out_result",
+     "returns": "int"
+    },
+    {
+     "name": "json_object_get",
+     "line": 891,
+     "params": "int nodes_idx, int nodes_gen, int strings_idx, int strings_gen, int object_node, int key_src_idx, int key_src_gen, int key_offset, int key_len",
+     "returns": "int"
+    },
+    {
+     "name": "json_object_get_literal8",
+     "line": 937,
+     "params": "int nodes_idx, int nodes_gen, int strings_idx, int strings_gen, int object_node, int b0, int b1, int b2, int b3, int b4, int b5, int b6, int b7, int key_len",
+     "returns": "int"
+    },
+    {
+     "name": "json_object_get_literal16",
+     "line": 954,
+     "params": "int nodes_idx, int nodes_gen, int strings_idx, int strings_gen, int object_node, int b0, int b1, int b2, int b3, int b4, int b5, int b6, int b7, int b8, int b9, int b10, int b11, int b12, int b13, int b14, int b15, int key_len",
+     "returns": "int"
+    },
+    {
+     "name": "json_object_get_literal24",
+     "line": 979,
+     "params": "int nodes_idx, int nodes_gen, int strings_idx, int strings_gen, int object_node, int b0, int b1, int b2, int b3, int b4, int b5, int b6, int b7, int b8, int b9, int b10, int b11, int b12, int b13, int b14, int b15, int b16, int b17, int b18, int b19, int b20, int b21, int b22, int b23, int key_len",
+     "returns": "int"
+    },
+    {
+     "name": "json_array_get",
+     "line": 1012,
+     "params": "int nodes_idx, int nodes_gen, int array_node, int element_index",
+     "returns": "int"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,268 @@
+{
+ "kernel": "elara.os.io_chipset.usb",
+ "entry": "elara-os/epa/io/usb/usb_io_authority.e",
+ "kernelAt": "elara-os/epa/io/usb/usb_io_authority.e:22",
+ "images": [
+  "firmware",
+  "kernel"
+ ],
+ "files": 2,
+ "lines": 1259,
+ "builtFrom": [
+  "std/common"
+ ],
+ "workers": [
+  {
+   "name": "usb_io_ingress",
+   "id": 1,
+   "accepts": [
+    "UsbIoEvent",
+    "UsbIoStampedRequest"
+   ],
+   "at": "elara-os/epa/io/usb/usb_io_authority.e:448",
+   "mailbox": 16384
+  },
+  {
+   "name": "usb_io_request_ingress",
+   "id": 2,
+   "accepts": [
+    "UsbIoRequest"
+   ],
+   "at": "elara-os/epa/io/usb/usb_io_authority.e:754",
+   "mailbox": 16384
+  },
+  {
+   "name": "usb_io_bootstrap_ingress",
+   "id": 3,
+   "accepts": [
+    "UsbIoBootstrap"
+   ],
+   "at": "elara-os/epa/io/usb/usb_io_authority.e:820"
+  }
+ ],
+ "types": {
+  "UsbIoBootstrap": {
+   "fields": [
+    {
+     "name": "value",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/usb/usb_io_protocol.em:403"
+  },
+  "UsbIoEvent": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "channel",
+     "type": "int"
+    },
+    {
+     "name": "session_id",
+     "type": "int"
+    },
+    {
+     "name": "opcode",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int"
+    },
+    {
+     "name": "transfer_id",
+     "type": "int"
+    },
+    {
+     "name": "endpoint",
+     "type": "int"
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "payload_size",
+     "type": "int"
+    },
+    {
+     "name": "payload",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/io/usb/usb_io_protocol.em:217"
+  },
+  "UsbIoRequest": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "channel",
+     "type": "int"
+    },
+    {
+     "name": "session_id",
+     "type": "int"
+    },
+    {
+     "name": "opcode",
+     "type": "int"
+    },
+    {
+     "name": "transfer_id",
+     "type": "int"
+    },
+    {
+     "name": "endpoint",
+     "type": "int"
+    },
+    {
+     "name": "transfer_type",
+     "type": "int"
+    },
+    {
+     "name": "length",
+     "type": "int"
+    },
+    {
+     "name": "timeout_ms",
+     "type": "int"
+    },
+    {
+     "name": "reply_worker",
+     "type": "int"
+    },
+    {
+     "name": "payload_size",
+     "type": "int"
+    },
+    {
+     "name": "payload",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/io/usb/usb_io_protocol.em:262"
+  },
+  "UsbIoStampedRequest": {
+   "fields": [
+    {
+     "name": "sender_pid",
+     "type": "int"
+    },
+    {
+     "name": "sender_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "sender_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "channel",
+     "type": "int"
+    },
+    {
+     "name": "session_id",
+     "type": "int"
+    },
+    {
+     "name": "opcode",
+     "type": "int"
+    },
+    {
+     "name": "transfer_id",
+     "type": "int"
+    },
+    {
+     "name": "endpoint",
+     "type": "int"
+    },
+    {
+     "name": "transfer_type",
+     "type": "int"
+    },
+    {
+     "name": "length",
+     "type": "int"
+    },
+    {
+     "name": "timeout_ms",
+     "type": "int"
+    },
+    {
+     "name": "reply_worker",
+     "type": "int"
+    },
+    {
+     "name": "payload_size",
+     "type": "int"
+    },
+    {
+     "name": "payload",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/io/usb/usb_io_protocol.em:356"
+  }
+ },
+ "acl": [
+  {
+   "from": "elara.os.host",
+   "worker": "usb_io_ingress"
+  },
+  {
+   "from": "elara.os.io_chipset.usb",
+   "worker": "usb_io_ingress"
+  },
+  {
+   "from": "elara.os.io_chipset.usb",
+   "worker": "usb_io_bootstrap_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "usb_io_request_ingress"
+  }
+ ],
+ "gsm": [
+  {
+   "key": "elara.os.io_chipset.usb.devices",
+   "who": "*.*",
+   "mode": "r"
+  }
+ ],
+ "gsmReads": [],
+ "sends": {
+  "elara.os.io_chipset.usb": [
+   {
+    "worker": "usb_io_bootstrap_ingress",
+    "type": "UsbIoBootstrap",
+    "at": [
+     "elara-os/epa/io/usb/usb_io_authority.e:32"
+    ]
+   },
+   {
+    "worker": "usb_io_ingress",
+    "type": "UsbIoStampedRequest",
+    "at": [
+     "elara-os/epa/io/usb/usb_io_authority.e:806",
+     "elara-os/epa/io/usb/usb_io_authority.e:842"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 0,
+ "replies": []
+}

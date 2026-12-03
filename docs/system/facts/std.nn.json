@@ -1,0 +1,282 @@
+{
+ "library": "std/nn",
+ "entry": "libElaraParallelAssembly/e/stdlib/nn",
+ "functionCount": 866,
+ "files": [
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/at_descriptor.em",
+   "lines": 362,
+   "count": 11
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/attention_semantics.em",
+   "lines": 219,
+   "count": 7
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/checkpoint_parts.em",
+   "lines": 769,
+   "count": 20
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/checkpoint_stream.em",
+   "lines": 477,
+   "count": 13
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/conversion_acceptance.em",
+   "lines": 350,
+   "count": 6
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/coprocessor_protocol.em",
+   "lines": 138,
+   "count": 5
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/dtype.em",
+   "lines": 127,
+   "count": 8
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/elara_at_executor.em",
+   "lines": 1366,
+   "count": 9
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/elara_attention_executor.em",
+   "lines": 1182,
+   "count": 8
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/elara_attention_output_executor.em",
+   "lines": 1166,
+   "count": 12
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/elara_execution_session.em",
+   "lines": 662,
+   "count": 11
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/elara_final_norm_executor.em",
+   "lines": 960,
+   "count": 11
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/elara_greedy_sampler_executor.em",
+   "lines": 1270,
+   "count": 13
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/elara_lm_head_executor.em",
+   "lines": 1183,
+   "count": 12
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/elara_mlp_executor.em",
+   "lines": 1632,
+   "count": 15
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/elara_qkv_executor.em",
+   "lines": 1313,
+   "count": 10
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/elara_residual_executor.em",
+   "lines": 976,
+   "count": 12
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/elara_rope_cache_executor.em",
+   "lines": 1533,
+   "count": 17
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/elara_runtime.em",
+   "lines": 1087,
+   "count": 17
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/elara_token_executor.em",
+   "lines": 1120,
+   "count": 8
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/f32_ops.em",
+   "lines": 208,
+   "count": 23
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/f32_trig.em",
+   "lines": 165,
+   "count": 7
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/golden_logits.em",
+   "lines": 256,
+   "count": 6
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/graph.em",
+   "lines": 2428,
+   "count": 70
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/hf_config.em",
+   "lines": 1429,
+   "count": 26
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/hf_dtype_policy.em",
+   "lines": 217,
+   "count": 8
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/hf_elara.em",
+   "lines": 505,
+   "count": 18
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/hf_import_policy.em",
+   "lines": 386,
+   "count": 12
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/hf_name_map.em",
+   "lines": 372,
+   "count": 12
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/hf_shard_index.em",
+   "lines": 349,
+   "count": 8
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/hf_shard_policy.em",
+   "lines": 433,
+   "count": 9
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/hf_translate.em",
+   "lines": 722,
+   "count": 13
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/hf_weights.em",
+   "lines": 216,
+   "count": 7
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/json.em",
+   "lines": 805,
+   "count": 25
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/kv_cache.em",
+   "lines": 244,
+   "count": 10
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/model_format.em",
+   "lines": 1587,
+   "count": 44
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/model_loader.em",
+   "lines": 1118,
+   "count": 21
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/parameter_table.em",
+   "lines": 781,
+   "count": 9
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/reference_kernels.em",
+   "lines": 454,
+   "count": 16
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/runtime.em",
+   "lines": 1222,
+   "count": 33
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/runtime_kv_cache_table.em",
+   "lines": 1010,
+   "count": 15
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/runtime_rope_table.em",
+   "lines": 492,
+   "count": 7
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/runtime_tensor_table.em",
+   "lines": 746,
+   "count": 12
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/safetensors.em",
+   "lines": 668,
+   "count": 8
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/span_kernels.em",
+   "lines": 268,
+   "count": 11
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/status.em",
+   "lines": 56,
+   "count": 4
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/storage.em",
+   "lines": 488,
+   "count": 10
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/tensor.em",
+   "lines": 1032,
+   "count": 23
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/tensor_metadata.em",
+   "lines": 247,
+   "count": 6
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/tokenizer.em",
+   "lines": 3458,
+   "count": 82
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/tokenizer_merge_table.em",
+   "lines": 632,
+   "count": 12
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/tokenizer_vocab_table.em",
+   "lines": 804,
+   "count": 17
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/transformer.em",
+   "lines": 694,
+   "count": 24
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/types.em",
+   "lines": 604,
+   "count": 28
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/nn/weight_load.em",
+   "lines": 64,
+   "count": 5
+  }
+ ]
+}

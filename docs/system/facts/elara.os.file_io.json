@@ -1,0 +1,98 @@
+{
+ "kernel": "elara.os.file_io",
+ "entry": "elara-os/epa/io/filesystem/file_io_authority.e",
+ "kernelAt": "elara-os/epa/io/filesystem/file_io_authority.e:134",
+ "images": [
+  "firmware",
+  "kernel"
+ ],
+ "files": 2,
+ "lines": 2757,
+ "builtFrom": [
+  "std/common"
+ ],
+ "workers": [
+  {
+   "name": "file_io_ingress",
+   "id": 1,
+   "accepts": [
+    "FileIoRequest"
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_authority.e:148"
+  }
+ ],
+ "types": {
+  "FileIoRequest": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "session_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "mount_id",
+     "type": "int",
+     "min": 0,
+     "max": 16777215
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "offset",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "inode_number",
+     "type": "int"
+    },
+    {
+     "name": "path_check",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:24"
+  }
+ },
+ "acl": [
+  {
+   "from": "elara.os.shell",
+   "worker": "file_io_ingress"
+  }
+ ],
+ "gsm": [],
+ "gsmReads": [],
+ "sends": {},
+ "dynamicSends": 0,
+ "replies": []
+}

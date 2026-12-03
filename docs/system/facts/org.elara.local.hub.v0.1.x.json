@@ -1,0 +1,1017 @@
+{
+ "kernel": "org.elara.local.hub.v0.1.x",
+ "entry": "standalone-apps/local/hub/entry.e",
+ "kernelAt": "standalone-apps/local/hub/entry.e:80",
+ "images": [],
+ "files": 7,
+ "lines": 4076,
+ "builtFrom": [
+  "lib/fs",
+  "lib/store",
+  "std/common"
+ ],
+ "workers": [
+  {
+   "name": "local_hub_main",
+   "id": 1,
+   "accepts": [
+    "ServiceStartRequest",
+    "ServiceStopRequest",
+    "LocalHello",
+    "LocalHistoryRequest",
+    "LocalPostRequest",
+    "LocalCreateGroup",
+    "LocalOpenDirect",
+    "LocalMemberRequest",
+    "LocalReadMark",
+    "LocalBye",
+    "LocalUploadBegin",
+    "LocalUploadChunk",
+    "LocalUploadEnd",
+    "LocalFetchRequest",
+    "LocalEditRequest",
+    "LocalDeleteRequest",
+    "LocalBoardRequest",
+    "LocalCardRequest",
+    "LocalColumnRequest",
+    "FileIoResponse",
+    "FileIoDataResponse",
+    "FileIoLargeDataResponse"
+   ],
+   "at": "standalone-apps/local/hub/entry.e:214",
+   "mailbox": 2048
+  },
+  {
+   "name": "local_hub_fault_handler",
+   "id": 2,
+   "accepts": [
+    "EpaFaultEvent"
+   ],
+   "at": "standalone-apps/local/hub/entry.e:1053",
+   "mailbox": 512
+  }
+ ],
+ "types": {
+  "EpaFaultEvent": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 1162235973,
+     "max": 1162235973
+    },
+    {
+     "name": "version",
+     "type": "int",
+     "min": 2,
+     "max": 2
+    },
+    {
+     "name": "code",
+     "type": "int"
+    },
+    {
+     "name": "policy",
+     "type": "int",
+     "min": 1,
+     "max": 3
+    },
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "source_owner_uid",
+     "type": "int",
+     "min": -2,
+     "max": 2147483647
+    },
+    {
+     "name": "source_kernel_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "source_kernel_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "source_worker_id",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "block_type",
+     "type": "int"
+    },
+    {
+     "name": "block_id",
+     "type": "int"
+    },
+    {
+     "name": "rel_pc",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "descriptor_off",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "descriptor_len",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "message_len",
+     "type": "int",
+     "min": 0,
+     "max": 64
+    },
+    {
+     "name": "soft_recovered",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "fault_seq",
+     "type": "int"
+    },
+    {
+     "name": "message",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "elara-os/epa/common/fault_protocol.em:291"
+  },
+  "FileIoDataResponse": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 512
+    },
+    {
+     "name": "data",
+     "type": "int[128]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:1153"
+  },
+  "FileIoLargeDataResponse": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 65536
+    },
+    {
+     "name": "data",
+     "type": "int[16384]"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:1280"
+  },
+  "FileIoResponse": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int",
+     "min": 1,
+     "max": 18
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": -255,
+     "max": 255
+    },
+    {
+     "name": "handle_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "arg2",
+     "type": "int"
+    },
+    {
+     "name": "inode_number",
+     "type": "int"
+    },
+    {
+     "name": "file_type",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "uid",
+     "type": "int"
+    },
+    {
+     "name": "gid",
+     "type": "int"
+    },
+    {
+     "name": "mode",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "link_count",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "mtime",
+     "type": "int"
+    },
+    {
+     "name": "path_hash",
+     "type": "int"
+    },
+    {
+     "name": "block_count_512",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/filesystem/file_io_protocol.em:364"
+  },
+  "LocalBoardRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "channel",
+     "type": "int"
+    },
+    {
+     "name": "after_card",
+     "type": "int"
+    }
+   ],
+   "at": "standalone-apps/local/protocol/local_protocol.em:677"
+  },
+  "LocalBye": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    }
+   ],
+   "at": "standalone-apps/local/protocol/local_protocol.em:227"
+  },
+  "LocalCardRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "op",
+     "type": "int"
+    },
+    {
+     "name": "card",
+     "type": "int"
+    },
+    {
+     "name": "channel",
+     "type": "int"
+    },
+    {
+     "name": "column",
+     "type": "int"
+    },
+    {
+     "name": "position",
+     "type": "int"
+    },
+    {
+     "name": "value",
+     "type": "int"
+    },
+    {
+     "name": "title_len",
+     "type": "int"
+    },
+    {
+     "name": "desc_len",
+     "type": "int"
+    },
+    {
+     "name": "text",
+     "type": "byte[380]"
+    }
+   ],
+   "at": "standalone-apps/local/protocol/local_protocol.em:690"
+  },
+  "LocalColumnRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "op",
+     "type": "int"
+    },
+    {
+     "name": "channel",
+     "type": "int"
+    },
+    {
+     "name": "column",
+     "type": "int"
+    },
+    {
+     "name": "name_len",
+     "type": "int"
+    },
+    {
+     "name": "name",
+     "type": "byte[24]"
+    }
+   ],
+   "at": "standalone-apps/local/protocol/local_protocol.em:710"
+  },
+  "LocalCreateGroup": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "name_len",
+     "type": "int"
+    },
+    {
+     "name": "name",
+     "type": "byte[48]"
+    }
+   ],
+   "at": "standalone-apps/local/protocol/local_protocol.em:176"
+  },
+  "LocalDeleteRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "channel",
+     "type": "int"
+    },
+    {
+     "name": "seq",
+     "type": "int"
+    }
+   ],
+   "at": "standalone-apps/local/protocol/local_protocol.em:637"
+  },
+  "LocalEditRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "channel",
+     "type": "int"
+    },
+    {
+     "name": "seq",
+     "type": "int"
+    },
+    {
+     "name": "text_len",
+     "type": "int"
+    },
+    {
+     "name": "text",
+     "type": "byte[400]"
+    }
+   ],
+   "at": "standalone-apps/local/protocol/local_protocol.em:623"
+  },
+  "LocalFetchRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "file_id",
+     "type": "int"
+    },
+    {
+     "name": "part",
+     "type": "int"
+    },
+    {
+     "name": "offset",
+     "type": "int"
+    }
+   ],
+   "at": "standalone-apps/local/protocol/local_protocol.em:492"
+  },
+  "LocalHello": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "reply_worker",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "standalone-apps/local/protocol/local_protocol.em:136"
+  },
+  "LocalHistoryRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "channel",
+     "type": "int"
+    },
+    {
+     "name": "before_seq",
+     "type": "int"
+    },
+    {
+     "name": "max_count",
+     "type": "int"
+    }
+   ],
+   "at": "standalone-apps/local/protocol/local_protocol.em:149"
+  },
+  "LocalMemberRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "channel",
+     "type": "int"
+    },
+    {
+     "name": "uid",
+     "type": "int"
+    },
+    {
+     "name": "op",
+     "type": "int"
+    }
+   ],
+   "at": "standalone-apps/local/protocol/local_protocol.em:200"
+  },
+  "LocalOpenDirect": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "other_uid",
+     "type": "int"
+    }
+   ],
+   "at": "standalone-apps/local/protocol/local_protocol.em:188"
+  },
+  "LocalPostRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "channel",
+     "type": "int"
+    },
+    {
+     "name": "text_len",
+     "type": "int"
+    },
+    {
+     "name": "text",
+     "type": "byte[400]"
+    }
+   ],
+   "at": "standalone-apps/local/protocol/local_protocol.em:163"
+  },
+  "LocalReadMark": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "channel",
+     "type": "int"
+    },
+    {
+     "name": "seq",
+     "type": "int"
+    }
+   ],
+   "at": "standalone-apps/local/protocol/local_protocol.em:214"
+  },
+  "LocalUploadBegin": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "channel",
+     "type": "int"
+    },
+    {
+     "name": "size",
+     "type": "int"
+    },
+    {
+     "name": "kind",
+     "type": "int"
+    },
+    {
+     "name": "thumb_w",
+     "type": "int"
+    },
+    {
+     "name": "thumb_h",
+     "type": "int"
+    },
+    {
+     "name": "name_len",
+     "type": "int"
+    },
+    {
+     "name": "name",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "standalone-apps/local/protocol/local_protocol.em:447"
+  },
+  "LocalUploadChunk": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "upload",
+     "type": "int"
+    },
+    {
+     "name": "part",
+     "type": "int"
+    },
+    {
+     "name": "offset",
+     "type": "int"
+    },
+    {
+     "name": "len",
+     "type": "int"
+    },
+    {
+     "name": "data",
+     "type": "byte[2048]"
+    }
+   ],
+   "at": "standalone-apps/local/protocol/local_protocol.em:465"
+  },
+  "LocalUploadEnd": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "upload",
+     "type": "int"
+    }
+   ],
+   "at": "standalone-apps/local/protocol/local_protocol.em:480"
+  },
+  "ServiceStartRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "reply_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/service/service_protocol.em:30"
+  },
+  "ServiceStartResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 3
+    },
+    {
+     "name": "service_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "state",
+     "type": "int",
+     "min": 0,
+     "max": 18
+    },
+    {
+     "name": "detail",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/service/service_protocol.em:73"
+  },
+  "ServiceStopRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "reply_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/service/service_protocol.em:127"
+  },
+  "ServiceStopResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 3
+    },
+    {
+     "name": "service_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "state",
+     "type": "int",
+     "min": 0,
+     "max": 18
+    },
+    {
+     "name": "detail",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/service/service_protocol.em:170"
+  }
+ },
+ "acl": [
+  {
+   "from": "elara.os.entry",
+   "worker": "local_hub_fault_handler"
+  },
+  {
+   "from": "org.elara.local.hub.v0.1.x",
+   "worker": "local_hub_main"
+  },
+  {
+   "from": "org.elara.local.client.v0.1.x",
+   "worker": "local_hub_main"
+  },
+  {
+   "from": "elara.service.service_manager",
+   "worker": "local_hub_main"
+  },
+  {
+   "from": "elara.os.filesystem",
+   "worker": "local_hub_main"
+  }
+ ],
+ "gsm": [
+  {
+   "key": "org.elara.local.hub",
+   "who": "*.*",
+   "mode": "r"
+  }
+ ],
+ "gsmReads": [
+  "elara.os.exlog.config",
+  "elara.os.io_chipset.timer.wall_clock"
+ ],
+ "sends": {
+  "elara.os.entry": [
+   {
+    "worker": "fault_handler_decision_ingress",
+    "type": "FaultHandlerDecision",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:140",
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:155"
+    ]
+   },
+   {
+    "worker": "fault_handler_registration_ingress",
+    "type": "FaultHandlerRegistration",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:50"
+    ]
+   }
+  ],
+  "elara.os.filesystem": [
+   {
+    "worker": "file_io_close_ingress",
+    "type": "FileIoRequest",
+    "at": [
+     "elara-os/epa/lib/fs/app_file.em:311"
+    ]
+   },
+   {
+    "worker": "file_io_create_ingress",
+    "type": "FileIoCreateRequest",
+    "at": [
+     "elara-os/epa/lib/fs/app_file.em:433"
+    ]
+   },
+   {
+    "worker": "file_io_open_ingress",
+    "type": "FileIoOpenRequest",
+    "at": [
+     "elara-os/epa/lib/fs/app_file.em:293"
+    ]
+   },
+   {
+    "worker": "file_io_read_ingress",
+    "type": "FileIoRequest",
+    "at": [
+     "elara-os/epa/lib/fs/app_file.em:309"
+    ]
+   },
+   {
+    "worker": "file_io_truncate_ingress",
+    "workerId": 10,
+    "type": "FileIoTruncateRequest",
+    "at": [
+     "elara-os/epa/lib/fs/app_file.em:375"
+    ]
+   },
+   {
+    "worker": "file_io_unlink_ingress",
+    "type": "FileIoUnlinkRequest",
+    "at": [
+     "elara-os/epa/lib/fs/app_file.em:559"
+    ]
+   },
+   {
+    "worker": "file_io_write_ingress",
+    "workerId": 9,
+    "type": "AppFileWriteRequest",
+    "at": [
+     "elara-os/epa/lib/fs/app_file.em:361"
+    ]
+   }
+  ],
+  "elara.os.process": [
+   {
+    "worker": "process_authority_ingress",
+    "workerId": 2,
+    "type": "ProcessTerminateRequest",
+    "at": [
+     "standalone-apps/local/hub/entry.e:355",
+     "standalone-apps/local/hub/entry.e:666"
+    ]
+   }
+  ],
+  "elara.os.system_logger": [
+   {
+    "worker": "system_log_append_ingress",
+    "workerId": 1,
+    "type": "SystemLogAppendRequest",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/exlog.em:411"
+    ]
+   }
+  ],
+  "org.elara.local.client.v0.1.x": [
+   {
+    "worker": "to_wk",
+    "type": "LocalBoardDone",
+    "at": [
+     "standalone-apps/local/hub/hub_board_service.em:143"
+    ]
+   },
+   {
+    "worker": "to_wk",
+    "type": "LocalCardEvent",
+    "at": [
+     "standalone-apps/local/hub/hub_board_service.em:87"
+    ]
+   },
+   {
+    "worker": "to_wk",
+    "type": "LocalChannelEvent",
+    "at": [
+     "standalone-apps/local/hub/hub_service.em:138"
+    ]
+   },
+   {
+    "worker": "to_wk",
+    "type": "LocalColumnEvent",
+    "at": [
+     "standalone-apps/local/hub/hub_board_service.em:46"
+    ]
+   },
+   {
+    "worker": "to_wk",
+    "type": "LocalFileChunk",
+    "at": [
+     "standalone-apps/local/hub/hub_files.em:416"
+    ]
+   },
+   {
+    "worker": "to_wk",
+    "type": "LocalFileEvent",
+    "at": [
+     "standalone-apps/local/hub/hub_files.em:383"
+    ]
+   },
+   {
+    "worker": "to_wk",
+    "type": "LocalMessageEvent",
+    "at": [
+     "standalone-apps/local/hub/hub_service.em:170"
+    ]
+   },
+   {
+    "worker": "to_wk",
+    "type": "LocalResult",
+    "at": [
+     "standalone-apps/local/hub/hub_service.em:103"
+    ]
+   },
+   {
+    "worker": "wk",
+    "type": "LocalHistoryDone",
+    "at": [
+     "standalone-apps/local/hub/entry.e:756"
+    ]
+   },
+   {
+    "worker": "wk",
+    "type": "LocalSyncDone",
+    "at": [
+     "standalone-apps/local/hub/entry.e:732"
+    ]
+   },
+   {
+    "worker": "wk",
+    "type": "LocalWelcome",
+    "at": [
+     "standalone-apps/local/hub/entry.e:721"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 2,
+ "replies": [
+  {
+   "type": "ServiceStartResult",
+   "at": [
+    "standalone-apps/local/hub/entry.e:198"
+   ]
+  },
+  {
+   "type": "ServiceStopResult",
+   "at": [
+    "standalone-apps/local/hub/entry.e:350"
+   ]
+  }
+ ]
+}

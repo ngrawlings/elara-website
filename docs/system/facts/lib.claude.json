@@ -1,0 +1,343 @@
+{
+ "library": "lib/claude",
+ "entry": "elara-os/epa/lib/claude",
+ "functionCount": 53,
+ "files": [
+  {
+   "file": "elara-os/epa/lib/claude/claude_api.em",
+   "lines": 632,
+   "functions": [
+    {
+     "name": "claude_json_put_escaped",
+     "line": 47,
+     "params": "int di, int dg, int off, int si, int sg, int soff, int n",
+     "returns": "int"
+    },
+    {
+     "name": "claude_escaped_cap",
+     "line": 82,
+     "params": "int n",
+     "returns": "int"
+    },
+    {
+     "name": "claude_token_is_oauth",
+     "line": 103,
+     "params": "int ti, int tg, int tlen",
+     "returns": "int"
+    },
+    {
+     "name": "claude_build_request",
+     "line": 122,
+     "params": "int ri, int rg, int hi, int hg, int host_len, int ti, int tg, int tlen, int mi, int mg, int mlen, int pi, int pg, int plen, int si, int sg, int slen, int max_tokens",
+     "returns": "int"
+    },
+    {
+     "name": "claude_request_cap",
+     "line": 170,
+     "params": "int tlen, int mlen, int plen, int slen",
+     "returns": "int"
+    },
+    {
+     "name": "claude_chat_append_user",
+     "line": 188,
+     "params": "int ci, int cg, int clen, int cap, int pi, int pg, int plen",
+     "returns": "int"
+    },
+    {
+     "name": "claude_chat_append_assistant",
+     "line": 199,
+     "params": "int ci, int cg, int clen, int cap, int bi, int bg, int start, int end",
+     "returns": "int"
+    },
+    {
+     "name": "claude_put_betas",
+     "line": 226,
+     "params": "int ri, int rg, int off, int oauth, int fallback",
+     "returns": "int"
+    },
+    {
+     "name": "claude_build_chat_request",
+     "line": 235,
+     "params": "int ri, int rg, int hi, int hg, int host_len, int ti, int tg, int tlen, int wi, int wg, int wlen, int mi, int mg, int mlen, int si, int sg, int slen, int ci, int cg, int clen, int max_tokens, int effort, int fallback",
+     "returns": "int"
+    },
+    {
+     "name": "claude_chat_request_cap",
+     "line": 292,
+     "params": "int tlen, int wlen, int mlen, int slen, int clen",
+     "returns": "int"
+    },
+    {
+     "name": "claude_json_find_key",
+     "line": 312,
+     "params": "int bi, int bg, int len, int from, local_ref key, int klen",
+     "returns": "int"
+    },
+    {
+     "name": "claude_json_string_end",
+     "line": 364,
+     "params": "int bi, int bg, int len, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "claude_hex_val",
+     "line": 387,
+     "params": "int c",
+     "returns": "int"
+    },
+    {
+     "name": "claude_put_utf8",
+     "line": 394,
+     "params": "int oi, int og, int off, int cap, int cp",
+     "returns": "int"
+    },
+    {
+     "name": "claude_json_decode",
+     "line": 423,
+     "params": "int bi, int bg, int start, int end, int oi, int og, int ooff, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "claude_response_text",
+     "line": 493,
+     "params": "int bi, int bg, int len, int oi, int og, int ocap",
+     "returns": "int"
+    },
+    {
+     "name": "claude_json_value_end",
+     "line": 539,
+     "params": "int bi, int bg, int len, int pos",
+     "returns": "int"
+    },
+    {
+     "name": "claude_response_content_start",
+     "line": 560,
+     "params": "int bi, int bg, int len",
+     "returns": "int"
+    },
+    {
+     "name": "claude_response_content_end",
+     "line": 568,
+     "params": "int bi, int bg, int len",
+     "returns": "int"
+    },
+    {
+     "name": "claude_response_stop_reason",
+     "line": 574,
+     "params": "int bi, int bg, int len",
+     "returns": "int"
+    },
+    {
+     "name": "claude_response_error",
+     "line": 598,
+     "params": "int bi, int bg, int len, int oi, int og, int ocap",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/claude/claude_link.em",
+   "lines": 362,
+   "functions": [
+    {
+     "name": "cl_get",
+     "line": 79,
+     "params": "int li, int lg, int f",
+     "returns": "int"
+    },
+    {
+     "name": "cl_set",
+     "line": 80,
+     "params": "int li, int lg, int f, int v",
+     "returns": "int"
+    },
+    {
+     "name": "cl_busy",
+     "line": 81,
+     "params": "int li, int lg",
+     "returns": "int"
+    },
+    {
+     "name": "cl_status",
+     "line": 86,
+     "params": "int li, int lg",
+     "returns": "int"
+    },
+    {
+     "name": "cl_error",
+     "line": 87,
+     "params": "int li, int lg",
+     "returns": "int"
+    },
+    {
+     "name": "cl_resp_i",
+     "line": 88,
+     "params": "int li, int lg",
+     "returns": "int"
+    },
+    {
+     "name": "cl_resp_g",
+     "line": 89,
+     "params": "int li, int lg",
+     "returns": "int"
+    },
+    {
+     "name": "cl_resp_len",
+     "line": 90,
+     "params": "int li, int lg",
+     "returns": "int"
+    },
+    {
+     "name": "cl_init",
+     "line": 104,
+     "params": "int li, int lg, int reply_worker, int request_id",
+     "returns": "int"
+    },
+    {
+     "name": "cl_begin",
+     "line": 129,
+     "params": "int li, int lg, int req_i, int req_g, int req_len, int store_i, int store_g",
+     "returns": "int"
+    },
+    {
+     "name": "cl_send_ghs",
+     "line": 175,
+     "params": "int connection_id, int request_id, int gi, int gg, int n",
+     "returns": "int"
+    },
+    {
+     "name": "cl_finish",
+     "line": 196,
+     "params": "int li, int lg, int result, int error, int close_connection",
+     "returns": "int"
+    },
+    {
+     "name": "cl_on_event",
+     "line": 225,
+     "params": "int li, int lg, int event_type",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "elara-os/epa/lib/claude/claude_oauth.em",
+   "lines": 423,
+   "functions": [
+    {
+     "name": "co_b64url_char",
+     "line": 60,
+     "params": "int v",
+     "returns": "int"
+    },
+    {
+     "name": "co_b64url_put",
+     "line": 69,
+     "params": "int di, int dg, int off, int si, int sg, int soff, int n",
+     "returns": "int"
+    },
+    {
+     "name": "co_challenge_s256",
+     "line": 113,
+     "params": "int vi, int vg, int voff, int vlen, int di, int dg, int doff",
+     "returns": "int"
+    },
+    {
+     "name": "co_start",
+     "line": 137,
+     "params": "int oi, int og, int ri, int rg",
+     "returns": "int"
+    },
+    {
+     "name": "co_started",
+     "line": 147,
+     "params": "int oi, int og",
+     "returns": "int"
+    },
+    {
+     "name": "co_url_unreserved",
+     "line": 162,
+     "params": "int c",
+     "returns": "int"
+    },
+    {
+     "name": "co_hex_digit",
+     "line": 170,
+     "params": "int v",
+     "returns": "int"
+    },
+    {
+     "name": "co_url_put_encoded",
+     "line": 176,
+     "params": "int di, int dg, int off, int si, int sg, int soff, int n",
+     "returns": "int"
+    },
+    {
+     "name": "co_url_put_encoded_text",
+     "line": 196,
+     "params": "int di, int dg, int off, local_ref text, int n",
+     "returns": "int"
+    },
+    {
+     "name": "co_build_authorize_url",
+     "line": 207,
+     "params": "int di, int dg, int ci, int cg, int clen, int oi, int og",
+     "returns": "int"
+    },
+    {
+     "name": "co_pasted_code_len",
+     "line": 235,
+     "params": "int pi, int pg, int plen, int oi, int og, local_ref out",
+     "returns": "int"
+    },
+    {
+     "name": "co_put_token_head",
+     "line": 278,
+     "params": "int ri, int rg, int hi, int hg, int host_len, local_ref content_type, int ct_len, int beta",
+     "returns": "int"
+    },
+    {
+     "name": "co_token_request_cap",
+     "line": 288,
+     "params": "int clen, int vlen",
+     "returns": "int"
+    },
+    {
+     "name": "co_build_code_request",
+     "line": 293,
+     "params": "int ri, int rg, int hi, int hg, int host_len, int ci, int cg, int clen, int pi, int pg, int poff, int plen, int oi, int og",
+     "returns": "int"
+    },
+    {
+     "name": "co_build_refresh_request",
+     "line": 319,
+     "params": "int ri, int rg, int hi, int hg, int host_len, int ci, int cg, int clen, int fi, int fg, int flen",
+     "returns": "int"
+    },
+    {
+     "name": "co_json_string",
+     "line": 355,
+     "params": "int bi, int bg, int len, local_ref key, int key_len, int oi, int og, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "co_json_string_in",
+     "line": 366,
+     "params": "int bi, int bg, int len, local_ref parent, int parent_len, local_ref key, int key_len, int oi, int og, int cap",
+     "returns": "int"
+    },
+    {
+     "name": "co_json_int",
+     "line": 380,
+     "params": "int bi, int bg, int len, local_ref key, int key_len",
+     "returns": "int"
+    },
+    {
+     "name": "co_oauth_error",
+     "line": 399,
+     "params": "int bi, int bg, int len, int oi, int og, int cap",
+     "returns": "int"
+    }
+   ]
+  }
+ ]
+}

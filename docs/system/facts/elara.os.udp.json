@@ -1,0 +1,438 @@
+{
+ "kernel": "elara.os.udp",
+ "entry": "elara-os/epa/io/stream/network/udp_authority.e",
+ "kernelAt": "elara-os/epa/io/stream/network/udp_authority.e:185",
+ "images": [
+  "firmware",
+  "kernel"
+ ],
+ "files": 6,
+ "lines": 4119,
+ "builtFrom": [
+  "std/common"
+ ],
+ "workers": [
+  {
+   "name": "udp_ingress",
+   "id": 1,
+   "accepts": [
+    "UdpBindRequest",
+    "UdpSendToRequest",
+    "UdpCloseRequest",
+    "UdpDatagramReceived"
+   ],
+   "at": "elara-os/epa/io/stream/network/udp_authority.e:206"
+  }
+ ],
+ "types": {
+  "UdpBindRequest": {
+   "fields": [
+    {
+     "name": "local_port",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "reply_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/udp_protocol.em:131"
+  },
+  "UdpBindResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 4
+    },
+    {
+     "name": "socket_id",
+     "type": "int",
+     "min": -1,
+     "max": 95
+    },
+    {
+     "name": "local_port",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/udp_protocol.em:180"
+  },
+  "UdpCloseRequest": {
+   "fields": [
+    {
+     "name": "close_socket_id",
+     "type": "int",
+     "min": -1,
+     "max": 95
+    },
+    {
+     "name": "close_reply_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "close_reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "close_request_id",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/udp_protocol.em:397"
+  },
+  "UdpCloseResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 4
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/udp_protocol.em:446"
+  },
+  "UdpDatagramReceived": {
+   "fields": [
+    {
+     "name": "src_ip0",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "src_ip1",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "src_ip2",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "src_ip3",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "dst_ip0",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "dst_ip1",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "dst_ip2",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "dst_ip3",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "src_port",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "dst_port",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "udp_length",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "udp_checksum",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "datagram_payload_size",
+     "type": "int"
+    },
+    {
+     "name": "datagram_payload_data",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/udp_protocol.em:595"
+  },
+  "UdpRecvEvent": {
+   "fields": [
+    {
+     "name": "socket_id",
+     "type": "int",
+     "min": 0,
+     "max": 95
+    },
+    {
+     "name": "src_ip0",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "src_ip1",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "src_ip2",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "src_ip3",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "src_port",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "dst_port",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "payload_size",
+     "type": "int",
+     "min": 0,
+     "max": 1472
+    },
+    {
+     "name": "payload_data",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/udp_protocol.em:484"
+  },
+  "UdpSendToRequest": {
+   "fields": [
+    {
+     "name": "send_socket_id",
+     "type": "int",
+     "min": -1,
+     "max": 95
+    },
+    {
+     "name": "remote_ip0",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "remote_ip1",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "remote_ip2",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "remote_ip3",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "remote_port",
+     "type": "int",
+     "min": 0,
+     "max": 65535
+    },
+    {
+     "name": "payload_size",
+     "type": "int"
+    },
+    {
+     "name": "send_reply_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "send_reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "send_request_id",
+     "type": "int"
+    },
+    {
+     "name": "payload_data",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/udp_protocol.em:240"
+  },
+  "UdpSendToResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 4
+    },
+    {
+     "name": "bytes_sent",
+     "type": "int",
+     "min": 0,
+     "max": 1472
+    }
+   ],
+   "at": "elara-os/epa/io/stream/network/udp_protocol.em:349"
+  }
+ },
+ "acl": [
+  {
+   "from": "*",
+   "worker": "udp_ingress"
+  },
+  {
+   "from": "elara.os.network",
+   "worker": "udp_ingress"
+  },
+  {
+   "from": "elara.os.udp",
+   "worker": "udp_ingress"
+  }
+ ],
+ "gsm": [],
+ "gsmReads": [],
+ "sends": {
+  "elara.os.dns": [
+   {
+    "worker": "reply_worker",
+    "type": "UdpBindResult",
+    "at": [
+     "elara-os/epa/io/stream/network/udp_authority.e:448"
+    ]
+   },
+   {
+    "worker": "reply_worker",
+    "type": "UdpCloseResult",
+    "at": [
+     "elara-os/epa/io/stream/network/udp_authority.e:604"
+    ]
+   },
+   {
+    "worker": "reply_worker",
+    "type": "UdpSendToResult",
+    "at": [
+     "elara-os/epa/io/stream/network/udp_authority.e:572"
+    ]
+   },
+   {
+    "worker": "socket_copy.owner_worker",
+    "type": "UdpRecvEvent",
+    "at": [
+     "elara-os/epa/io/stream/network/udp_authority.e:663"
+    ]
+   }
+  ],
+  "elara.os.network": [
+   {
+    "worker": "network_ip_send_ingress",
+    "workerId": 5,
+    "type": "NetworkSendIpRequest",
+    "at": [
+     "elara-os/epa/io/stream/network/udp_authority.e:502"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 4,
+ "replies": [
+  {
+   "type": "UdpBindResult",
+   "at": [
+    "elara-os/epa/io/stream/network/udp_authority.e:444"
+   ]
+  },
+  {
+   "type": "UdpCloseResult",
+   "at": [
+    "elara-os/epa/io/stream/network/udp_authority.e:600"
+   ]
+  },
+  {
+   "type": "UdpRecvEvent",
+   "at": [
+    "elara-os/epa/io/stream/network/udp_authority.e:659"
+   ]
+  },
+  {
+   "type": "UdpSendToResult",
+   "at": [
+    "elara-os/epa/io/stream/network/udp_authority.e:568"
+   ]
+  }
+ ]
+}

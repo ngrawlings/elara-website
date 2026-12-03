@@ -1,0 +1,619 @@
+{
+ "library": "std/gfx3d",
+ "entry": "libElaraParallelAssembly/e/stdlib/gfx3d",
+ "functionCount": 97,
+ "files": [
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/gfx3d/g3_camera.em",
+   "lines": 456,
+   "functions": [
+    {
+     "name": "g3_cam_default",
+     "line": 278,
+     "params": "local_ref cam, int width, int height",
+     "returns": "int"
+    },
+    {
+     "name": "g3_cam_wrap_yaw",
+     "line": 296,
+     "params": "int yaw",
+     "returns": "int"
+    },
+    {
+     "name": "g3_cam_orbit",
+     "line": 303,
+     "params": "local_ref cam, int dyaw, int dpitch",
+     "returns": "int"
+    },
+    {
+     "name": "g3_cam_zoom",
+     "line": 310,
+     "params": "local_ref cam, int factor",
+     "returns": "int"
+    },
+    {
+     "name": "g3_cam_focus",
+     "line": 316,
+     "params": "local_ref cam, int tx, int ty, int tz, int dist",
+     "returns": "int"
+    },
+    {
+     "name": "g3_cam_auto_clip",
+     "line": 326,
+     "params": "local_ref cam, int reach",
+     "returns": "int"
+    },
+    {
+     "name": "g3_cam_frame",
+     "line": 334,
+     "params": "local_ref cam, local_ref view",
+     "returns": "int"
+    },
+    {
+     "name": "g3_cam_zoom_at",
+     "line": 375,
+     "params": "local_ref cam, local_ref view, int px, int py, int factor",
+     "returns": "int"
+    },
+    {
+     "name": "g3_cam_pan",
+     "line": 404,
+     "params": "local_ref cam, local_ref view, int dx_px, int dy_px",
+     "returns": "int"
+    },
+    {
+     "name": "g3_view_depth",
+     "line": 415,
+     "params": "local_ref view, int x, int y, int z",
+     "returns": "int"
+    },
+    {
+     "name": "g3_project",
+     "line": 423,
+     "params": "local_ref view, int x, int y, int z, local_ref out, int oo",
+     "returns": "int"
+    },
+    {
+     "name": "g3_unproject_dir",
+     "line": 445,
+     "params": "local_ref view, int px, int py, local_ref out, int oo",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/gfx3d/g3_drawlist.em",
+   "lines": 262,
+   "functions": [
+    {
+     "name": "g3_i_clamp",
+     "line": 160,
+     "params": "int v, int lo, int hi",
+     "returns": "int"
+    },
+    {
+     "name": "g3_dl_pack_xy",
+     "line": 167,
+     "params": "int x_bits, int y_bits",
+     "returns": "int"
+    },
+    {
+     "name": "g3_dl_unpack_x8",
+     "line": 174,
+     "params": "int w0",
+     "returns": "int"
+    },
+    {
+     "name": "g3_dl_unpack_y8",
+     "line": 181,
+     "params": "int w0",
+     "returns": "int"
+    },
+    {
+     "name": "g3_dl_pack_w2",
+     "line": 186,
+     "params": "int size8, int kind, int alpha, int flags",
+     "returns": "int"
+    },
+    {
+     "name": "g3_dl_w2_size8",
+     "line": 190,
+     "params": "int w2",
+     "returns": "int"
+    },
+    {
+     "name": "g3_dl_w2_kind",
+     "line": 191,
+     "params": "int w2",
+     "returns": "int"
+    },
+    {
+     "name": "g3_dl_w2_alpha",
+     "line": 192,
+     "params": "int w2",
+     "returns": "int"
+    },
+    {
+     "name": "g3_dl_w2_flags",
+     "line": 193,
+     "params": "int w2",
+     "returns": "int"
+    },
+    {
+     "name": "g3_dl_item_off",
+     "line": 195,
+     "params": "int i",
+     "returns": "int"
+    },
+    {
+     "name": "g3_dl_item",
+     "line": 200,
+     "params": "local_ref dl, int i, int w",
+     "returns": "int"
+    },
+    {
+     "name": "g3_dl_begin",
+     "line": 205,
+     "params": "local_ref dl, int width, int height, int serial",
+     "returns": "int"
+    },
+    {
+     "name": "g3_dl_append",
+     "line": 218,
+     "params": "local_ref dl, int w0, int w1, int w2, int w3",
+     "returns": "int"
+    },
+    {
+     "name": "g3_dl_pick",
+     "line": 234,
+     "params": "local_ref dl, int px8, int py8, int min_radius8",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/gfx3d/g3_math.em",
+   "lines": 275,
+   "functions": [
+    {
+     "name": "g3_add",
+     "line": 52,
+     "params": "int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "g3_sub",
+     "line": 53,
+     "params": "int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "g3_mul",
+     "line": 54,
+     "params": "int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "g3_div",
+     "line": 55,
+     "params": "int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "g3_neg",
+     "line": 56,
+     "params": "int a",
+     "returns": "int"
+    },
+    {
+     "name": "g3_sqrt",
+     "line": 57,
+     "params": "int a",
+     "returns": "int"
+    },
+    {
+     "name": "g3_lt",
+     "line": 58,
+     "params": "int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "g3_le",
+     "line": 59,
+     "params": "int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "g3_gt",
+     "line": 60,
+     "params": "int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "g3_ge",
+     "line": 61,
+     "params": "int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "g3_i2f",
+     "line": 62,
+     "params": "int v",
+     "returns": "int"
+    },
+    {
+     "name": "g3_f2i",
+     "line": 64,
+     "params": "int a",
+     "returns": "int"
+    },
+    {
+     "name": "g3_abs",
+     "line": 65,
+     "params": "int a",
+     "returns": "int"
+    },
+    {
+     "name": "g3_sin",
+     "line": 66,
+     "params": "int a",
+     "returns": "int"
+    },
+    {
+     "name": "g3_cos",
+     "line": 67,
+     "params": "int a",
+     "returns": "int"
+    },
+    {
+     "name": "g3_min",
+     "line": 69,
+     "params": "int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "g3_max",
+     "line": 74,
+     "params": "int a, int b",
+     "returns": "int"
+    },
+    {
+     "name": "g3_clamp",
+     "line": 79,
+     "params": "int x, int lo, int hi",
+     "returns": "int"
+    },
+    {
+     "name": "g3_lerp",
+     "line": 86,
+     "params": "int a, int b, int t",
+     "returns": "int"
+    },
+    {
+     "name": "g3_floor_i",
+     "line": 91,
+     "params": "int x",
+     "returns": "int"
+    },
+    {
+     "name": "g3_deg",
+     "line": 98,
+     "params": "int degrees_bits",
+     "returns": "int"
+    },
+    {
+     "name": "g3_set3",
+     "line": 109,
+     "params": "local_ref v, int off, int x, int y, int z",
+     "returns": "int"
+    },
+    {
+     "name": "g3_copy3",
+     "line": 116,
+     "params": "local_ref dst, int dst_off, local_ref src, int src_off",
+     "returns": "int"
+    },
+    {
+     "name": "g3_dot3",
+     "line": 124,
+     "params": "local_ref a, int ao, local_ref b, int bo",
+     "returns": "int"
+    },
+    {
+     "name": "g3_cross3",
+     "line": 131,
+     "params": "local_ref out, int oo, local_ref a, int ao, local_ref b, int bo",
+     "returns": "int"
+    },
+    {
+     "name": "g3_len3",
+     "line": 144,
+     "params": "local_ref a, int ao",
+     "returns": "int"
+    },
+    {
+     "name": "g3_norm3",
+     "line": 149,
+     "params": "local_ref a, int ao",
+     "returns": "int"
+    },
+    {
+     "name": "g3_sub3",
+     "line": 161,
+     "params": "local_ref out, int oo, local_ref a, int ao, local_ref b, int bo",
+     "returns": "int"
+    },
+    {
+     "name": "g3_madd3",
+     "line": 169,
+     "params": "local_ref out, int oo, local_ref a, int ao, local_ref b, int bo, int s",
+     "returns": "int"
+    },
+    {
+     "name": "g3_m4_identity",
+     "line": 178,
+     "params": "local_ref m, int mo",
+     "returns": "int"
+    },
+    {
+     "name": "g3_m4_cell",
+     "line": 192,
+     "params": "local_ref a, int ao, local_ref b, int bo, int r, int c",
+     "returns": "int"
+    },
+    {
+     "name": "g3_m4_mul",
+     "line": 200,
+     "params": "local_ref out, int oo, local_ref a, int ao, local_ref b, int bo",
+     "returns": "int"
+    },
+    {
+     "name": "g3_m4_xform",
+     "line": 215,
+     "params": "local_ref out, int oo, local_ref m, int mo, local_ref v, int vo",
+     "returns": "int"
+    },
+    {
+     "name": "g3_m4_look_at",
+     "line": 234,
+     "params": "local_ref m, int mo, local_ref eye, int eo, local_ref target, int to, local_ref up, int uo, local_ref scratch",
+     "returns": "int"
+    },
+    {
+     "name": "g3_m4_perspective",
+     "line": 257,
+     "params": "local_ref m, int mo, int fov_y, int aspect, int near, int far",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/gfx3d/g3_pipeline.em",
+   "lines": 742,
+   "functions": [
+    {
+     "name": "g3_params_default",
+     "line": 205,
+     "params": "local_ref pm",
+     "returns": "int"
+    },
+    {
+     "name": "g3_params_slab",
+     "line": 226,
+     "params": "local_ref pm, int mode, int axis, int lo, int hi",
+     "returns": "int"
+    },
+    {
+     "name": "g3_scratch_begin",
+     "line": 240,
+     "params": "local_ref xs, int zmin, int zmax, int serial, int cap, int writeback",
+     "returns": "int"
+    },
+    {
+     "name": "g3_bucket",
+     "line": 262,
+     "params": "local_ref xs, int z",
+     "returns": "int"
+    },
+    {
+     "name": "g3_sx_push",
+     "line": 270,
+     "params": "local_ref xs, int z, int w0, int w1, int w2, int w3",
+     "returns": "int"
+    },
+    {
+     "name": "g3_sx_flush",
+     "line": 291,
+     "params": "local_ref xs, local_ref dl",
+     "returns": "int"
+    },
+    {
+     "name": "g3_alpha_scale",
+     "line": 318,
+     "params": "int a8, int factor",
+     "returns": "int"
+    },
+    {
+     "name": "g3_fog_factor",
+     "line": 326,
+     "params": "local_ref xs, int z, int fog",
+     "returns": "int"
+    },
+    {
+     "name": "g3_outside_slab",
+     "line": 334,
+     "params": "local_ref pm, int coord, int r",
+     "returns": "int"
+    },
+    {
+     "name": "g3_on_screen",
+     "line": 341,
+     "params": "local_ref view, int sx, int sy, int r",
+     "returns": "int"
+    },
+    {
+     "name": "g3_emit_disc",
+     "line": 350,
+     "params": "local_ref xs, int sx, int sy, int zv, int rpx, int rgb, int alpha, int flags, int id",
+     "returns": "int"
+    },
+    {
+     "name": "g3_frame_points",
+     "line": 360,
+     "params": "int si, int sg, local_ref xs, local_ref view, local_ref pm, int first, int count, int alpha_mult",
+     "returns": "int"
+    },
+    {
+     "name": "g3_group_fade",
+     "line": 526,
+     "params": "int pxr, int lod, int inside, int crossfade",
+     "returns": "int"
+    },
+    {
+     "name": "g3_emit_proxy",
+     "line": 535,
+     "params": "int si, int sg, local_ref xs, local_ref pm, int go, int sx, int sy, int zc, int pxr, int alpha_f, int dimmed",
+     "returns": "int"
+    },
+    {
+     "name": "g3_frame_group",
+     "line": 552,
+     "params": "int si, int sg, local_ref xs, local_ref view, local_ref pm, int g, int alpha_in",
+     "returns": "int"
+    },
+    {
+     "name": "g3_frame_walk",
+     "line": 600,
+     "params": "int si, int sg, local_ref xs, local_ref view, local_ref pm",
+     "returns": "int"
+    },
+    {
+     "name": "g3_frame_edges",
+     "line": 637,
+     "params": "int si, int sg, local_ref xs, local_ref pm",
+     "returns": "int"
+    },
+    {
+     "name": "g3_frame_select",
+     "line": 671,
+     "params": "int si, int sg, local_ref xs, local_ref view, local_ref pm",
+     "returns": "int"
+    },
+    {
+     "name": "g3_build_frame",
+     "line": 707,
+     "params": "int si, int sg, local_ref xs, local_ref view, local_ref pm, local_ref dl",
+     "returns": "int"
+    }
+   ]
+  },
+  {
+   "file": "libElaraParallelAssembly/e/stdlib/gfx3d/g3_scene.em",
+   "lines": 351,
+   "functions": [
+    {
+     "name": "g3_rgb",
+     "line": 98,
+     "params": "int r, int g, int b",
+     "returns": "int"
+    },
+    {
+     "name": "g3_sc_get",
+     "line": 102,
+     "params": "int idx, int gen, int off",
+     "returns": "int"
+    },
+    {
+     "name": "g3_sc_set",
+     "line": 104,
+     "params": "int idx, int gen, int off, int value",
+     "returns": "int"
+    },
+    {
+     "name": "g3_scene_bytes",
+     "line": 110,
+     "params": "int point_cap, int group_cap, int edge_cap",
+     "returns": "int"
+    },
+    {
+     "name": "g3_scene_init",
+     "line": 116,
+     "params": "int idx, int gen, int point_cap, int group_cap, int edge_cap",
+     "returns": "int"
+    },
+    {
+     "name": "g3_sc_point_off",
+     "line": 136,
+     "params": "int idx, int gen, int p",
+     "returns": "int"
+    },
+    {
+     "name": "g3_sc_group_off",
+     "line": 140,
+     "params": "int idx, int gen, int g",
+     "returns": "int"
+    },
+    {
+     "name": "g3_sc_edge_off",
+     "line": 144,
+     "params": "int idx, int gen, int e",
+     "returns": "int"
+    },
+    {
+     "name": "g3_scene_add_group",
+     "line": 152,
+     "params": "int idx, int gen, int parent, int cx, int cy, int cz, int radius, int color, int lod_px",
+     "returns": "int"
+    },
+    {
+     "name": "g3_scene_set_sphere",
+     "line": 195,
+     "params": "int idx, int gen, int g, int cx, int cy, int cz, int radius",
+     "returns": "int"
+    },
+    {
+     "name": "g3_scene_add_point",
+     "line": 206,
+     "params": "int idx, int gen, int group, int x, int y, int z, int radius, int color",
+     "returns": "int"
+    },
+    {
+     "name": "g3_scene_add_edge",
+     "line": 238,
+     "params": "int idx, int gen, int a, int b, int color, int alpha",
+     "returns": "int"
+    },
+    {
+     "name": "g3_scene_set_alpha",
+     "line": 252,
+     "params": "int idx, int gen, int off, int alpha",
+     "returns": "int"
+    },
+    {
+     "name": "g3_scene_set_hidden",
+     "line": 259,
+     "params": "int idx, int gen, int off, int hidden",
+     "returns": "int"
+    },
+    {
+     "name": "g3_sc_dist",
+     "line": 272,
+     "params": "int idx, int gen, int ax, int ay, int az, int bx, int by, int bz",
+     "returns": "int"
+    },
+    {
+     "name": "g3_scene_fit_group",
+     "line": 282,
+     "params": "int idx, int gen, int g",
+     "returns": "int"
+    },
+    {
+     "name": "g3_scene_fit_all",
+     "line": 341,
+     "params": "int idx, int gen",
+     "returns": "int"
+    }
+   ]
+  }
+ ]
+}
