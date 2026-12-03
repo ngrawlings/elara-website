@@ -40,7 +40,7 @@ function helloservice_publish_status(int running, int state) => int {
 }
 
 kernel() {
-  kernalId("org.example.helloservice.v0.1.x");
+  kernelId("org.example.helloservice.v0.1.x");
   start_worker(helloservice_service_ingress);
   start_worker(default_fault_handler);
   fault_handler_register(worker_id(default_fault_handler));

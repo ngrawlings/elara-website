@@ -36,9 +36,9 @@ inline function guide_min(int a, int b) => int {
 #include "guide_math.em"          // project module, found next to this file
 #include "common/bytes.em"        // standard library module
 
-type Start(int v) {}
+type Start(int v) { validation { return v; } }
 
-kernel() { kernalId("guide.include"); start_worker(w); }
+kernel() { kernelId("guide.include"); start_worker(w); }
 
 worker w(Start s) {
   int m = guide_min(s.v, GUIDE_LIMIT);
@@ -106,12 +106,12 @@ worker builder(Child msg) {
   int size = sizeof(Child);
   int kind = typeid(Child); // a stable type id
 }`,
-      caption: "Enum-Mitglieder enden mit einem Semikolon und werden als Name.MEMBER gelesen. Der Rumpf eines Typs ist entweder leer {} oder besteht aus benannten Blöcken; ein bloßer Rumpf mit Anweisungen wird abgewiesen.",
+      caption: "Enum-Mitglieder enden mit einem Semikolon und werden als Name.MEMBER gelesen. Sie zählen ab 0; ein Mitglied kann seinen Wert selbst festlegen, etwa RED = 10;, und die folgenden zählen von dort weiter. Der Rumpf eines Typs ist entweder leer {} oder besteht aus benannten Blöcken; ein bloßer Rumpf mit Anweisungen wird abgewiesen.",
     },
     {
       kind: "callout",
       title: "Empfangene Nachrichten sind schreibgeschützt",
-      body: "Schreibzugriffe auf die Felder einer empfangenen Nachricht werden verworfen. Um einen Wert zu ändern und weiterzusenden, kopiere ihn in eine lokale Variable desselben Typs, ändere die Kopie und sende diese.",
+      body: "Einem Feld einer empfangenen Nachricht etwas zuzuweisen ist ein Compilerfehler. Um einen Wert zu ändern und weiterzusenden, kopiere ihn in eine lokale Variable desselben Typs, ändere die Kopie und sende diese.",
     },
     {
       kind: "code",
@@ -193,15 +193,13 @@ worker w(Start s) {
     {
       kind: "code",
       heading: "Kontrollfluss",
-      intro: "if / else if / else, while, switch mit Durchfallen und default, break und continue funktionieren wie in C.",
+      intro: "if / else if / else, while, for, switch mit Durchfallen und default, break und continue funktionieren wie in C.",
       lang: "e",
       title: "control.e (innerhalb eines Workers)",
       code: `int t = 0;
-int i = 0;
-while (i < 10) {
-  i = i + 1;
+for (int i = 1; i <= 10; i++) {
   if (i == 3) { continue; }
-  t = t + i;
+  t += i;
 }
 
 switch (t) {
@@ -215,8 +213,8 @@ if (t > 0) { t = 0; } else if (t < -100) { t = -100; } else { t = t + 1; }`,
     },
     {
       kind: "callout",
-      title: "Verwende while, nicht for",
-      body: "Der Parser akzeptiert for (...), aber der aktuelle Compiler kann es nicht übersetzen, daher schlägt der Build jeder for-Schleife fehl. Nichts in Elara OS oder der Standardbibliothek verwendet for. Schreibe while-Schleifen.",
+      title: "Einen Worker vorzeitig verlassen",
+      body: "Ein return; ohne Wert beendet in einem Worker die Arbeit an der aktuellen Nachricht, und der Worker wartet auf die nächste. Ein Worker gibt keinen Wert zurück, daher ist return x; dort ein Fehler, und im kernel-Block ist return gar nicht erlaubt.",
     },
     {
       kind: "code",
@@ -248,14 +246,14 @@ function colour_code(string text) => int {
     {
       kind: "table",
       heading: "Operatoren",
-      intro: "E hält die Menge der Operatoren klein. Logische Operatoren werten wie in C verkürzt aus und liefern 1 oder 0.",
+      intro: "Die Operatoren haben denselben Vorrang wie in C. Logische Operatoren werten verkürzt aus und liefern 1 oder 0.",
       columns: ["Du willst", "Schreibe in E"],
       rows: [
         ["a && b, a || b, !a", "Genauso. Die rechte Seite wird übersprungen, wenn das Ergebnis schon feststeht."],
-        ["a & b, a | b, a ^ b", "bit_and_i32(a, b), bit_or_i32(a, b), bit_xor_i32(a, b) aus common/bytes.em"],
-        ["~a", "~a funktioniert (bitweises NOT), ebenso bit_not_i32(a)"],
-        ["a << n, a >> n", "shl32(a, n), shr32(a, n), rol32 und ror32 aus common/bytes.em"],
-        ["x += 1, x++", "x = x + 1"],
+        ["a & b, a | b, a ^ b, ~a", "Genauso. & bindet wie in C schwächer als ==, schreibe also (x & 1) == 1."],
+        ["a << n, a >> n", "Genauso, aber >> füllt auch bei negativem a mit Nullen auf, und die Anzahl gilt modulo 32. rol32 und ror32 aus common/bytes.em rotieren."],
+        ["x += 1, x++", "Genauso, für alle arithmetischen und bitweisen Operatoren. ++ und -- sind Anweisungen, keine Ausdrücke: int j = i++; lässt sich nicht parsen."],
+        ["'A'", "Genauso: ein int, hier 65. Ein ASCII-Byte oder eine Escape-Sequenz wie '\\n' oder '\\x1b'."],
         ["a / b", "Schneidet in Richtung null ab, wie in C."],
         ["a % b", "Abgerundet, wie in Python: Das Ergebnis hat das Vorzeichen des Divisors. x % 0 ist 0 und löst keinen Fehler aus."],
       ],

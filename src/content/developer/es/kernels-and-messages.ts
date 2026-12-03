@@ -8,7 +8,7 @@ export const kernelsAndMessages: DevPage = {
   headline: "Programas que solo hablan con mensajes tipados.",
   lede:
     "Un programa en E es un kernel con nombre, un conjunto de workers que aceptan cada uno un tipo de mensaje y una lista de acceso que dice quién puede enviarles. Los workers nunca comparten variables. Envían copias tipadas, pasan un mensaje sin copiarlo o preguntan y esperan una respuesta.",
-  teaser: "kernel(), kernalId, acl, workers, far_signal, next, respuestas y routers.",
+  teaser: "kernel(), kernelId, acl, workers, far_signal, next, respuestas y routers.",
   blocks: [
     {
       kind: "code",
@@ -16,11 +16,11 @@ export const kernelsAndMessages: DevPage = {
       intro: "Todo programa tiene exactamente un bloque kernel. Da nombre al kernel, inicia sus workers y después espera peticiones del sistema. La lista de acceso va a continuación.",
       lang: "e",
       title: "orders.e",
-      code: `type Order(int item, int qty) {}
-type Cancel(int item) {}
+      code: `type Order(int item, int qty) { validation { return item; } }
+type Cancel(int item) { validation { return item; } }
 
 kernel() {
-  kernalId("shop.orders");        // the kernel's name (note the spelling)
+  kernelId("shop.orders");        // the kernel's name
   start_worker(take_order);       // runs for ever
   start_worker(take_cancel, 5);   // retires after 5 messages
   int wid;
@@ -40,7 +40,7 @@ worker take_order(Order o) {
 worker take_cancel(Cancel c) {
   host_signal();
 }`,
-      caption: "kernel() no recibe parámetros. kernalId es obligatorio, puede aparecer una sola vez y se convierte mediante hash en la identidad de 64 bits del kernel; dos kernels con la misma identidad no pueden cargarse a la vez. Los bloques acl y gsm_acl deben ir después del bloque kernel.",
+      caption: "kernel() no recibe parámetros. kernelId es obligatorio, puede aparecer una sola vez y se convierte mediante hash en la identidad de 64 bits del kernel; dos kernels con la misma identidad no pueden cargarse a la vez. Los bloques acl y gsm_acl deben ir después del bloque kernel.",
     },
     {
       kind: "callout",
@@ -61,8 +61,8 @@ worker take_cancel(Cancel c) {
       intro: "Un worker maneja un tipo de mensaje, o una unión de varios escrita A|B. El compilador genera el bucle que espera cada mensaje. typeof y typeid distinguen las formas.",
       lang: "e",
       title: "union.e (extracto)",
-      code: `type Ping(int seq) {}
-type Pong(int seq, int echo) {}
+      code: `type Ping(int seq) { validation { return seq; } }
+type Pong(int seq, int echo) { validation { return seq; } }
 
 @attributes in_words:1024
 worker handler(Ping|Pong msg) {
@@ -78,7 +78,7 @@ worker handler(Ping|Pong msg) {
       intro: "far_signal envía una copia tipada de un valor local a un worker con nombre de un kernel con nombre. El nombre del worker se resuelve cuando se carga el programa, y un nombre que no se resuelve falla de forma cerrada.",
       lang: "e",
       title: "far_signal.e (extracto)",
-      code: `type Reading(int sensor, int value) {}
+      code: `type Reading(int sensor, int value) { validation { return sensor; } }
 
 worker sample(Reading r) {
   local Reading out;                              // the payload must be a local value
@@ -98,7 +98,7 @@ worker sample(Reading r) {
       intro: "next entrega el mensaje que tienes a otro worker del mismo kernel sin copiarlo. La propiedad se mueve con él. far_next hace lo mismo entre kernels.",
       lang: "e",
       title: "next.e (extracto)",
-      code: `type Job(int v) {}
+      code: `type Job(int v) { validation { return v; } }
 
 worker first(Job j) {
   if (j.v > 0) {
@@ -116,8 +116,8 @@ worker second(Job j) {
       intro: "La mayoría de las peticiones de Elara OS son asíncronas: envías, sigues trabajando y emparejas la respuesta cuando llega. Cuando un worker de verdad necesita una respuesta antes de poder continuar, blocking_signal lo aparca hasta que el receptor responde.",
       lang: "e",
       title: "blocking.e (extracto)",
-      code: `type Lookup(int key) {}
-type Answer(int key, int value) {}
+      code: `type Lookup(int key) { validation { return key; } }
+type Answer(int key, int value) { validation { return key; } }
 
 worker caller(Lookup q) {
   local Lookup req;
@@ -149,8 +149,8 @@ worker lookup_full(Answer a) {
       intro: "Un router es una tabla en tiempo de compilación que va de un tipo de mensaje al worker o la función que lo maneja. dispatch hace una llamada a un destino de función y un traspaso sin copia a un destino de worker. No crea nada en tiempo de ejecución.",
       lang: "e",
       title: "router.e (extracto)",
-      code: `type LoginInput(int user) {}
-type LogoutInput(int user) {}
+      code: `type LoginInput(int user) { validation { return user; } }
+type LogoutInput(int user) { validation { return user; } }
 
 router input_router {
   LoginInput => handle_login,       // function: called with the message
@@ -186,7 +186,7 @@ function handle_login(LoginInput event) => int {
       lang: "e",
       title: "worker_pool.e (extracto)",
       code: `kernel() {
-  kernalId("guide.pool");
+  kernelId("guide.pool");
   start_worker(worker_a);          // runs until stopped
   start_worker(drain_me);
   stop_worker(worker_a);           // stays loaded, not scheduled

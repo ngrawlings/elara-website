@@ -63,7 +63,7 @@ export const introducingE: DevPage = {
 }
 
 kernel() {
-  kernalId("guide.hello");     // this kernel's name, hashed to a 64-bit identity
+  kernelId("guide.hello");     // this kernel's name, hashed to a 64-bit identity
   start_worker(greeter);
 }
 
@@ -75,7 +75,7 @@ worker greeter(Hello msg) {
   int doubled = msg.value * 2;
   host_signal();                // tell the host (the VM or a test) we ran
 }`,
-      caption: "kernalId wird mit a geschrieben. Der kernel-Block nimmt keine Parameter, und der acl-Block folgt nach ihm.",
+      caption: "Der kernel-Block nimmt keine Parameter, und der acl-Block folgt nach ihm.",
     },
     {
       kind: "layers",
@@ -98,8 +98,8 @@ worker greeter(Hello msg) {
         ["struct", "type, mit optionalen validation-, id- und audit-Blöcken"],
         ["malloc, Zeiger, globale Variablen", "Keine. Statischer Worker-Zustand, Pools im Besitz eines einzigen Workers, geprüfte Handles und geteilte Datensätze"],
         ["Threads und Sperren", "Worker und Nachrichten. Jeder Worker besitzt seinen Zustand, also gibt es nichts zu sperren"],
-        ["for-Schleifen", "while-Schleifen. for wird geparst, kann aber noch nicht kompiliert werden"],
-        ["&, |, ^, <<, +=, ++", "bit_and_i32 und Verwandte aus common/bytes.em, ~ für NOT und x = x + 1"],
+        ["for, while, switch", "Genauso. ++ und -- sind Anweisungen, keine Ausdrücke"],
+        ["&, |, ^, ~, <<, >>, +=", "Genauso, nur dass >> immer mit Nullen auffüllt"],
         ["Gleitkomma-Literale", "Keine. Gleitkomma läuft über Builtins und num/"],
         ["errno und Rückgabecodes", "fault() mit einer Richtlinie und typisierte Statusantworten"],
       ],

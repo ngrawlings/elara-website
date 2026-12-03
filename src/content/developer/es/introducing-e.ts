@@ -63,7 +63,7 @@ export const introducingE: DevPage = {
 }
 
 kernel() {
-  kernalId("guide.hello");     // this kernel's name, hashed to a 64-bit identity
+  kernelId("guide.hello");     // this kernel's name, hashed to a 64-bit identity
   start_worker(greeter);
 }
 
@@ -75,7 +75,7 @@ worker greeter(Hello msg) {
   int doubled = msg.value * 2;
   host_signal();                // tell the host (the VM or a test) we ran
 }`,
-      caption: "kernalId se escribe con a. El bloque kernel no recibe parámetros, y el bloque acl va después de él.",
+      caption: "El bloque kernel no recibe parámetros, y el bloque acl va después de él.",
     },
     {
       kind: "layers",
@@ -98,8 +98,8 @@ worker greeter(Hello msg) {
         ["struct", "type, con bloques opcionales validation, id y audit"],
         ["malloc, punteros, globales", "Nada de eso. Estado estático del worker, pools que pertenecen a un solo worker, identificadores (handles) comprobados y registros compartidos"],
         ["Hilos y bloqueos", "Workers y mensajes. Cada worker es dueño de su estado, así que no hay nada que bloquear"],
-        ["Bucles for", "Bucles while. for se analiza, pero todavía no se puede compilar"],
-        ["&, |, ^, <<, +=, ++", "bit_and_i32 y compañía de common/bytes.em, ~ para NOT, y x = x + 1"],
+        ["for, while, switch", "Lo mismo. ++ y -- son instrucciones, no expresiones"],
+        ["&, |, ^, ~, <<, >>, +=", "Lo mismo, salvo que >> siempre rellena con ceros"],
         ["Literales float", "Ninguno. La coma flotante pasa por builtins y num/"],
         ["errno y códigos de retorno", "fault() con una política, y respuestas de estado tipadas"],
       ],

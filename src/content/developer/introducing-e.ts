@@ -63,7 +63,7 @@ export const introducingE: DevPage = {
 }
 
 kernel() {
-  kernalId("guide.hello");     // this kernel's name, hashed to a 64-bit identity
+  kernelId("guide.hello");     // this kernel's name, hashed to a 64-bit identity
   start_worker(greeter);
 }
 
@@ -75,7 +75,7 @@ worker greeter(Hello msg) {
   int doubled = msg.value * 2;
   host_signal();                // tell the host (the VM or a test) we ran
 }`,
-      caption: "kernalId is spelled with an a. The kernel block takes no parameters, and the acl block comes after it.",
+      caption: "The kernel block takes no parameters, and the acl block comes after it.",
     },
     {
       kind: "layers",
@@ -98,8 +98,8 @@ worker greeter(Hello msg) {
         ["struct", "type, with optional validation, id and audit blocks"],
         ["malloc, pointers, globals", "None. Static worker state, pools owned by one worker, checked handles and shared records"],
         ["Threads and locks", "Workers and messages. Each worker owns its state, so there is nothing to lock"],
-        ["for loops", "while loops. for is parsed but cannot yet be compiled"],
-        ["&, |, ^, <<, +=, ++", "bit_and_i32 and friends from common/bytes.em, ~ for NOT, and x = x + 1"],
+        ["for, while, switch", "The same. ++ and -- are statements, not expressions"],
+        ["&, |, ^, ~, <<, >>, +=", "The same, except that >> always fills with zeros"],
         ["float literals", "None. Floating point goes through builtins and num/"],
         ["errno and return codes", "fault() with a policy, and typed status replies"],
       ],

@@ -29,7 +29,7 @@ export const stateAndMemory: DevPage = {
       intro: "static es la forma en que un worker recuerda. Un bloque static { } se ejecuta una vez, antes del primer mensaje, y es el sitio para los valores iniciales.",
       lang: "e",
       title: "counter.e (extracto)",
-      code: `type Tick(int amount) {}
+      code: `type Tick(int amount) { validation { return amount; } }
 type Counter(int total, int ticks) {}
 
 worker counter(Tick t) {
@@ -126,7 +126,7 @@ worker w(Start s) {
       lang: "e",
       title: "publicar un registro",
       code: `kernel() {
-  kernalId("guide.assets");
+  kernelId("guide.assets");
   start_worker(init_assets);
 }
 
@@ -135,7 +135,7 @@ gsm_acl {
 }
 
 type AssetBlock(int version, int count) {}
-type Seed(int v) {}
+type Seed(int v) { validation { return v; } }
 
 worker init_assets(Seed s) {
   static AssetBlock block;

@@ -4,7 +4,7 @@
  */
 const KEYWORDS = new Set([
   "return", "struct", "type", "enum", "kernel", "worker", "function", "at_entry", "if", "else", "while", "for",
-  "switch", "case", "default", "break", "continue", "declare", "dynamic", "acl", "gsm_acl", "kernalId", "next",
+  "switch", "case", "default", "break", "continue", "declare", "dynamic", "acl", "gsm_acl", "kernelId", "next",
   "reg", "local", "shared", "static", "inline", "router", "import", "union", "const",
 ]);
 const TYPES = new Set(["int", "byte", "string", "void", "bool", "char", "short", "long", "uint", "f32", "f64"]);

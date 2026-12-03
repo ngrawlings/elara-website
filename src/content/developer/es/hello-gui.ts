@@ -60,7 +60,7 @@ export const helloGui: DevPage = {
 #include "common/system.em"
 
 kernel() {
-  kernalId("org.example.helloform.v0.1.x");
+  kernelId("org.example.helloform.v0.1.x");
   int pid = current_process_id();
 
   start_worker(helloform_dispatch_ingress);

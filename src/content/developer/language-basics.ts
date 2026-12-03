@@ -36,9 +36,9 @@ inline function guide_min(int a, int b) => int {
 #include "guide_math.em"          // project module, found next to this file
 #include "common/bytes.em"        // standard library module
 
-type Start(int v) {}
+type Start(int v) { validation { return v; } }
 
-kernel() { kernalId("guide.include"); start_worker(w); }
+kernel() { kernelId("guide.include"); start_worker(w); }
 
 worker w(Start s) {
   int m = guide_min(s.v, GUIDE_LIMIT);
@@ -106,12 +106,12 @@ worker builder(Child msg) {
   int size = sizeof(Child);
   int kind = typeid(Child); // a stable type id
 }`,
-      caption: "Enum members end in a semicolon and are read as Name.MEMBER. A type body is either empty {} or named blocks; a bare body with statements is rejected.",
+      caption: "Enum members end in a semicolon and are read as Name.MEMBER. They count from 0; a member can set its own value, as in RED = 10;, and the ones after it count on. A type body is either empty {} or named blocks; a bare body with statements is rejected.",
     },
     {
       kind: "callout",
       title: "Messages you receive are read-only",
-      body: "Writes to the fields of a received message are dropped. To change a value and send it on, copy it into a local of the same type, change the copy and send that.",
+      body: "Assigning to a field of a received message is a compile error. To change a value and send it on, copy it into a local of the same type, change the copy and send that.",
     },
     {
       kind: "code",
@@ -193,15 +193,13 @@ worker w(Start s) {
     {
       kind: "code",
       heading: "Control flow",
-      intro: "if / else if / else, while, switch with fall-through and default, break and continue work as in C.",
+      intro: "if / else if / else, while, for, switch with fall-through and default, break and continue work as in C.",
       lang: "e",
       title: "control.e (inside a worker)",
       code: `int t = 0;
-int i = 0;
-while (i < 10) {
-  i = i + 1;
+for (int i = 1; i <= 10; i++) {
   if (i == 3) { continue; }
-  t = t + i;
+  t += i;
 }
 
 switch (t) {
@@ -215,8 +213,8 @@ if (t > 0) { t = 0; } else if (t < -100) { t = -100; } else { t = t + 1; }`,
     },
     {
       kind: "callout",
-      title: "Use while, not for",
-      body: "The parser accepts for (...) but the current compiler cannot lower it, so every for loop fails to build. Nothing in Elara OS or the standard library uses for. Write while loops.",
+      title: "Leaving a worker early",
+      body: "A bare return; in a worker ends the work on the current message, and the worker waits for the next one. A worker returns no value, so return x; is an error there, and the kernel block cannot return at all.",
     },
     {
       kind: "code",
@@ -248,14 +246,14 @@ function colour_code(string text) => int {
     {
       kind: "table",
       heading: "Operators",
-      intro: "E keeps the operator set small. Logical operators short-circuit as in C and give 1 or 0.",
+      intro: "Operators have C's precedence. Logical operators short-circuit and give 1 or 0.",
       columns: ["You want", "Write in E"],
       rows: [
         ["a && b, a || b, !a", "The same. The right-hand side is skipped when the result is already known."],
-        ["a & b, a | b, a ^ b", "bit_and_i32(a, b), bit_or_i32(a, b), bit_xor_i32(a, b) from common/bytes.em"],
-        ["~a", "~a works (bitwise NOT), as does bit_not_i32(a)"],
-        ["a << n, a >> n", "shl32(a, n), shr32(a, n), rol32 and ror32 from common/bytes.em"],
-        ["x += 1, x++", "x = x + 1"],
+        ["a & b, a | b, a ^ b, ~a", "The same. & binds looser than ==, as in C, so write (x & 1) == 1."],
+        ["a << n, a >> n", "The same, but >> fills with zeros even when a is negative, and the count is taken modulo 32. rol32 and ror32 in common/bytes.em rotate."],
+        ["x += 1, x++", "The same, for every arithmetic and bitwise operator. ++ and -- are statements, not expressions: int j = i++; does not parse."],
+        ["'A'", "The same: an int, here 65. One ASCII byte or an escape such as '\\n' or '\\x1b'."],
         ["a / b", "Truncates toward zero, as in C."],
         ["a % b", "Floored, as in Python: the result takes the sign of the divisor. x % 0 is 0 and does not fault."],
       ],

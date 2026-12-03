@@ -25,7 +25,7 @@ export const programTypes: DevPage = {
       kind: "list",
       heading: "Was jedes Programm gemeinsam hat",
       items: [
-        "kernel() benennt das Programm mit kernalId, startet seine Worker und läuft in einer Schleife über kernel_wait_signal(), wobei es system_dispatch() aufruft.",
+        "kernel() benennt das Programm mit kernelId, startet seine Worker und läuft in einer Schleife über kernel_wait_signal(), wobei es system_dispatch() aufruft.",
         "acl listet auf, welche Kernels an welchen Worker senden dürfen. Auch Antworten sind Zustellungen: Der Worker, der eine Anfrage gesendet hat, braucht einen Eintrag für die Befugnis, die antworten wird, es sei denn, er ist für \"*\" offen.",
         "Zustand, der länger als eine Nachricht halten muss, ist static und liegt in dem Worker, der ihn besitzt.",
         "Worker werden in der Reihenfolge nummeriert, in der sie deklariert werden. Sobald die Nummer eines Workers beim Betriebssystem registriert ist, verschiebe ihn nicht mehr: Deklariere Worker, die du später hinzufügst, am Ende der Datei.",
@@ -42,7 +42,7 @@ export const programTypes: DevPage = {
       code: `#include "common/system.em"
 
 kernel() {
-  kernalId("org.example.hello.v0.1.x");
+  kernelId("org.example.hello.v0.1.x");
   start_worker(hello_ingress);
   start_worker(default_fault_handler);
   fault_handler_register(worker_id(default_fault_handler));

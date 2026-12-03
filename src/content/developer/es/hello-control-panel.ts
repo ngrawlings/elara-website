@@ -96,7 +96,7 @@ function hello_page(int parent_pid, int slot, int revision, int clicks) => int {
 }
 
 kernel() {
-  kernalId("org.example.hellopanel.v0.1.x");
+  kernelId("org.example.hellopanel.v0.1.x");
   start_worker(hello_panel_ingress);   // must be worker 1 (control_panel_plugin_ingress_worker_id)
   start_worker(default_fault_handler);
   fault_handler_register(worker_id(default_fault_handler));

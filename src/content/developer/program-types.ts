@@ -25,7 +25,7 @@ export const programTypes: DevPage = {
       kind: "list",
       heading: "What every program shares",
       items: [
-        "kernel() names the program with kernalId, starts its workers and loops on kernel_wait_signal(), calling system_dispatch().",
+        "kernel() names the program with kernelId, starts its workers and loops on kernel_wait_signal(), calling system_dispatch().",
         "acl lists which kernels may send to which worker. Replies are deliveries too: the worker that sent a request needs an entry for the authority that will answer, unless it is open to \"*\".",
         "State that must outlast one message is static, inside the worker that owns it.",
         "Workers are numbered in the order they are declared. Once a worker's number has been registered with the OS, do not move it: declare workers you add later at the end of the file.",
@@ -42,7 +42,7 @@ export const programTypes: DevPage = {
       code: `#include "common/system.em"
 
 kernel() {
-  kernalId("org.example.hello.v0.1.x");
+  kernelId("org.example.hello.v0.1.x");
   start_worker(hello_ingress);
   start_worker(default_fault_handler);
   fault_handler_register(worker_id(default_fault_handler));

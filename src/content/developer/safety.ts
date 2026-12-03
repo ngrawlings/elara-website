@@ -32,12 +32,12 @@ export const safety: DevPage = {
 }
 
 worker rx(Packet p) {
-  int checked = validate(p);       // validation runs only when you call it
-  if (p.len == 0) {
-    fault(2001, "empty packet", fault_recoverable());
-  }
+  if (p.len == 0) { return; }      // p has already passed its validation block
+  local Packet reply;
+  reply.len = p.len * 2;
+  validate(reply);                 // locals are checked only when you ask
 }`,
-      caption: "Receiving a typed message does not validate it: call validate(). Assign its result; a bare validate(p); statement currently fails to build. The block names are validation, id and audit.",
+      caption: "Every message is validated before the worker sees it, and one that fails faults the worker instead of reaching its body. So every type a worker receives needs a validation block. Locals and function parameters are checked only where you call validate(). The block names are validation, id and audit.",
     },
     {
       kind: "table",
@@ -62,7 +62,7 @@ worker rx(Packet p) {
 #include "common/system.em"                // system_dispatch()
 
 kernel() {
-  kernalId("guide.app");
+  kernelId("guide.app");
   start_worker(main_worker);
   start_worker(default_fault_handler);
   fault_handler_register(worker_id(default_fault_handler));

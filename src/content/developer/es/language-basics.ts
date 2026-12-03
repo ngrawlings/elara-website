@@ -36,9 +36,9 @@ inline function guide_min(int a, int b) => int {
 #include "guide_math.em"          // project module, found next to this file
 #include "common/bytes.em"        // standard library module
 
-type Start(int v) {}
+type Start(int v) { validation { return v; } }
 
-kernel() { kernalId("guide.include"); start_worker(w); }
+kernel() { kernelId("guide.include"); start_worker(w); }
 
 worker w(Start s) {
   int m = guide_min(s.v, GUIDE_LIMIT);
@@ -106,12 +106,12 @@ worker builder(Child msg) {
   int size = sizeof(Child);
   int kind = typeid(Child); // a stable type id
 }`,
-      caption: "Los miembros de un enum terminan en punto y coma y se leen como Name.MEMBER. El cuerpo de un tipo es {} vacío o bloques con nombre; un cuerpo suelto con instrucciones se rechaza.",
+      caption: "Los miembros de un enum terminan en punto y coma y se leen como Name.MEMBER. Se numeran desde 0; un miembro puede fijar su propio valor, como en RED = 10;, y los siguientes continúan desde ahí. El cuerpo de un tipo es {} vacío o bloques con nombre; un cuerpo suelto con instrucciones se rechaza.",
     },
     {
       kind: "callout",
       title: "Los mensajes que recibes son de solo lectura",
-      body: "Las escrituras en los campos de un mensaje recibido se descartan. Para cambiar un valor y reenviarlo, cópialo en una variable local del mismo tipo, cambia la copia y envía esa.",
+      body: "Asignar un valor a un campo de un mensaje recibido es un error de compilación. Para cambiar un valor y reenviarlo, cópialo en una variable local del mismo tipo, cambia la copia y envía esa.",
     },
     {
       kind: "code",
@@ -193,15 +193,13 @@ worker w(Start s) {
     {
       kind: "code",
       heading: "Flujo de control",
-      intro: "if / else if / else, while, switch con caída entre casos y default, break y continue funcionan como en C.",
+      intro: "if / else if / else, while, for, switch con caída entre casos y default, break y continue funcionan como en C.",
       lang: "e",
       title: "control.e (dentro de un worker)",
       code: `int t = 0;
-int i = 0;
-while (i < 10) {
-  i = i + 1;
+for (int i = 1; i <= 10; i++) {
   if (i == 3) { continue; }
-  t = t + i;
+  t += i;
 }
 
 switch (t) {
@@ -215,8 +213,8 @@ if (t > 0) { t = 0; } else if (t < -100) { t = -100; } else { t = t + 1; }`,
     },
     {
       kind: "callout",
-      title: "Usa while, no for",
-      body: "El analizador acepta for (...), pero el compilador actual no puede reducirlo, así que todo bucle for falla al compilar. Nada en Elara OS ni en la biblioteca estándar usa for. Escribe bucles while.",
+      title: "Salir antes de un worker",
+      body: "Un return; sin valor en un worker termina el trabajo con el mensaje actual, y el worker espera el siguiente. Un worker no devuelve ningún valor, así que return x; es allí un error, y el bloque kernel no puede usar return.",
     },
     {
       kind: "code",
@@ -248,14 +246,14 @@ function colour_code(string text) => int {
     {
       kind: "table",
       heading: "Operadores",
-      intro: "E mantiene pequeño el conjunto de operadores. Los operadores lógicos se evalúan en cortocircuito como en C y dan 1 o 0.",
+      intro: "Los operadores tienen la precedencia de C. Los lógicos se evalúan en cortocircuito y dan 1 o 0.",
       columns: ["Quieres", "En E escribes"],
       rows: [
         ["a && b, a || b, !a", "Lo mismo. El lado derecho se omite cuando el resultado ya se conoce."],
-        ["a & b, a | b, a ^ b", "bit_and_i32(a, b), bit_or_i32(a, b), bit_xor_i32(a, b) de common/bytes.em"],
-        ["~a", "~a funciona (NOT bit a bit), igual que bit_not_i32(a)"],
-        ["a << n, a >> n", "shl32(a, n), shr32(a, n), rol32 y ror32 de common/bytes.em"],
-        ["x += 1, x++", "x = x + 1"],
+        ["a & b, a | b, a ^ b, ~a", "Lo mismo. & tiene menor precedencia que ==, como en C, así que escribe (x & 1) == 1."],
+        ["a << n, a >> n", "Lo mismo, pero >> rellena con ceros incluso si a es negativo, y la cantidad se toma módulo 32. rol32 y ror32 de common/bytes.em rotan."],
+        ["x += 1, x++", "Lo mismo, con todos los operadores aritméticos y de bits. ++ y -- son instrucciones, no expresiones: int j = i++; no se analiza."],
+        ["'A'", "Lo mismo: un int, aquí 65. Un byte ASCII o un escape como '\\n' o '\\x1b'."],
         ["a / b", "Trunca hacia cero, como en C."],
         ["a % b", "Redondeado hacia abajo, como en Python: el resultado toma el signo del divisor. x % 0 es 0 y no provoca un fallo."],
       ],

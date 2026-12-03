@@ -8,7 +8,7 @@ export const kernelsAndMessages: DevPage = {
   headline: "Programs that talk only in typed messages.",
   lede:
     "An E program is a kernel with a name, a set of workers that each accept one kind of message, and an access list that says who may send to them. Workers never share variables. They send typed copies, hand a message on without copying it, or ask and wait for a reply.",
-  teaser: "kernel(), kernalId, acl, workers, far_signal, next, replies and routers.",
+  teaser: "kernel(), kernelId, acl, workers, far_signal, next, replies and routers.",
   blocks: [
     {
       kind: "code",
@@ -16,11 +16,11 @@ export const kernelsAndMessages: DevPage = {
       intro: "Every program has exactly one kernel block. It names the kernel, starts its workers and then waits for system requests. The access list follows it.",
       lang: "e",
       title: "orders.e",
-      code: `type Order(int item, int qty) {}
-type Cancel(int item) {}
+      code: `type Order(int item, int qty) { validation { return item; } }
+type Cancel(int item) { validation { return item; } }
 
 kernel() {
-  kernalId("shop.orders");        // the kernel's name (note the spelling)
+  kernelId("shop.orders");        // the kernel's name
   start_worker(take_order);       // runs for ever
   start_worker(take_cancel, 5);   // retires after 5 messages
   int wid;
@@ -40,7 +40,7 @@ worker take_order(Order o) {
 worker take_cancel(Cancel c) {
   host_signal();
 }`,
-      caption: "kernel() takes no parameters. kernalId is required, may appear once, and is hashed to the kernel's 64-bit identity; two kernels with the same identity cannot both load. acl and gsm_acl blocks must come after the kernel block.",
+      caption: "kernel() takes no parameters. kernelId is required, may appear once, and is hashed to the kernel's 64-bit identity; two kernels with the same identity cannot both load. acl and gsm_acl blocks must come after the kernel block.",
     },
     {
       kind: "callout",
@@ -61,8 +61,8 @@ worker take_cancel(Cancel c) {
       intro: "A worker handles one message type, or a union of several written A|B. The compiler generates the loop that waits for each message. typeof and typeid tell the shapes apart.",
       lang: "e",
       title: "union.e (excerpt)",
-      code: `type Ping(int seq) {}
-type Pong(int seq, int echo) {}
+      code: `type Ping(int seq) { validation { return seq; } }
+type Pong(int seq, int echo) { validation { return seq; } }
 
 @attributes in_words:1024
 worker handler(Ping|Pong msg) {
@@ -78,7 +78,7 @@ worker handler(Ping|Pong msg) {
       intro: "far_signal sends a typed copy of a local value to a named worker of a named kernel. The worker name is resolved when the program loads, and a name that does not resolve fails closed.",
       lang: "e",
       title: "far_signal.e (excerpt)",
-      code: `type Reading(int sensor, int value) {}
+      code: `type Reading(int sensor, int value) { validation { return sensor; } }
 
 worker sample(Reading r) {
   local Reading out;                              // the payload must be a local value
@@ -98,7 +98,7 @@ worker sample(Reading r) {
       intro: "next gives the message you are holding to another worker of the same kernel without copying it. Ownership moves with it. far_next does the same across kernels.",
       lang: "e",
       title: "next.e (excerpt)",
-      code: `type Job(int v) {}
+      code: `type Job(int v) { validation { return v; } }
 
 worker first(Job j) {
   if (j.v > 0) {
@@ -116,8 +116,8 @@ worker second(Job j) {
       intro: "Most Elara OS requests are asynchronous: send, keep working, and match the reply when it arrives. When a worker genuinely needs an answer before it can continue, blocking_signal parks it until the receiver replies.",
       lang: "e",
       title: "blocking.e (excerpt)",
-      code: `type Lookup(int key) {}
-type Answer(int key, int value) {}
+      code: `type Lookup(int key) { validation { return key; } }
+type Answer(int key, int value) { validation { return key; } }
 
 worker caller(Lookup q) {
   local Lookup req;
@@ -149,8 +149,8 @@ worker lookup_full(Answer a) {
       intro: "A router is a compile-time table from message type to the worker or function that handles it. dispatch sends a function target a call and a worker target a zero-copy hand-over. It creates nothing at run time.",
       lang: "e",
       title: "router.e (excerpt)",
-      code: `type LoginInput(int user) {}
-type LogoutInput(int user) {}
+      code: `type LoginInput(int user) { validation { return user; } }
+type LogoutInput(int user) { validation { return user; } }
 
 router input_router {
   LoginInput => handle_login,       // function: called with the message
@@ -186,7 +186,7 @@ function handle_login(LoginInput event) => int {
       lang: "e",
       title: "worker_pool.e (excerpt)",
       code: `kernel() {
-  kernalId("guide.pool");
+  kernelId("guide.pool");
   start_worker(worker_a);          // runs until stopped
   start_worker(drain_me);
   stop_worker(worker_a);           // stays loaded, not scheduled

@@ -32,7 +32,7 @@ function hellocommand_put_text(local_ref out, local_ref text, int n) => int {
 }
 
 kernel() {
-  kernalId("org.example.hellocommand.v0.1.x");
+  kernelId("org.example.hellocommand.v0.1.x");
   start_worker(hellocommand_command_ingress);
 
   start_worker(default_fault_handler);
