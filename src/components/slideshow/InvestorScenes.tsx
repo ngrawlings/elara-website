@@ -56,7 +56,7 @@ function Ent({ k, x, y, w = 440, h = 112, hi = false, sub = true, size = 22 }: {
 }
 
 /** The Elara mark: a ring with a bright centre. */
-function Mark({ x, y, r = 46 }: { x: number; y: number; r?: number }) {
+export function Mark({ x, y, r = 46 }: { x: number; y: number; r?: number }) {
   return (
     <g>
       <circle cx={x} cy={y} r={r * 1.7} fill="rgba(157,184,255,.10)" className="sc-breathe" />
@@ -95,7 +95,7 @@ function useShown() {
 }
 
 /** A rounded label; centred on x. */
-function Tag({ x, y, children, size = 20, color = INK, stroke = LINE, fill = FILL }: { x: number; y: number; children: string; size?: number; color?: string; stroke?: string; fill?: string }) {
+export function Tag({ x, y, children, size = 20, color = INK, stroke = LINE, fill = FILL }: { x: number; y: number; children: string; size?: number; color?: string; stroke?: string; fill?: string }) {
   const shown = useShown();
   const w = textWidth(shown(children), size) + 44;
   const h = size + 26;
@@ -108,7 +108,7 @@ function Tag({ x, y, children, size = 20, color = INK, stroke = LINE, fill = FIL
 }
 
 /** A row of tags, centred on the stage, each appearing at its own cue. */
-function TagRow({ y, items, ds, size = 19, color = INK, stroke = LINE, gap = 18 }: { y: number; items: string[]; ds: number[]; size?: number; color?: string; stroke?: string; gap?: number }) {
+export function TagRow({ y, items, ds, size = 19, color = INK, stroke = LINE, gap = 18 }: { y: number; items: string[]; ds: number[]; size?: number; color?: string; stroke?: string; gap?: number }) {
   const shown = useShown();
   const ws = items.map((t) => textWidth(shown(t), size) + 44);
   const total = ws.reduce((a, b) => a + b, 0) + gap * (items.length - 1);
@@ -139,7 +139,7 @@ function Items({ x, y, items, ds, size = 24, gap = 52, color = INK }: { x: numbe
 }
 
 /** Investment status: open (accent) or closed (dim, with a bar). */
-function Status({ x, y, open, children }: { x: number; y: number; open: boolean; children: string }) {
+export function Status({ x, y, open, children }: { x: number; y: number; open: boolean; children: string }) {
   const shown = useShown();
   const w = shown(children).length * 14.2 + 110; // uppercase, letter-spaced, semi-bold
   return (
@@ -183,7 +183,7 @@ function Chip({ x, y, s = 150, stroke = LINE, accent = false }: { x: number; y: 
 }
 
 /** A desktop computer: tower and screen. */
-function Computer({ x, y, s = 1, stroke = LINE }: { x: number; y: number; s?: number; stroke?: string }) {
+export function Computer({ x, y, s = 1, stroke = LINE }: { x: number; y: number; s?: number; stroke?: string }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
       <rect x={-120} y={-80} width={170} height={120} rx={10} fill={FILL} stroke={stroke} strokeWidth={2.5} />
@@ -196,7 +196,7 @@ function Computer({ x, y, s = 1, stroke = LINE }: { x: number; y: number; s?: nu
 }
 
 /** A thin client: a small screen. */
-function Thin({ x, y }: { x: number; y: number }) {
+export function Thin({ x, y }: { x: number; y: number }) {
   return (
     <g>
       <rect x={x - 46} y={y - 32} width={92} height={62} rx={7} fill={FILL} stroke={LINE} strokeWidth={2} />
@@ -206,7 +206,7 @@ function Thin({ x, y }: { x: number; y: number }) {
 }
 
 /** An enterprise mainframe: a cabinet with drive bays. */
-function Mainframe({ x, y }: { x: number; y: number }) {
+export function Mainframe({ x, y }: { x: number; y: number }) {
   return (
     <g>
       <rect x={x - 70} y={y - 120} width={140} height={240} rx={12} fill={FILL} stroke={ACCENT} strokeWidth={3} />
@@ -218,7 +218,7 @@ function Mainframe({ x, y }: { x: number; y: number }) {
   );
 }
 
-function Arrow({ x1, y1, x2, y2, d = 0, color = LINE, w = 2.5 }: { x1: number; y1: number; x2: number; y2: number; d?: number; color?: string; w?: number }) {
+export function Arrow({ x1, y1, x2, y2, d = 0, color = LINE, w = 2.5 }: { x1: number; y1: number; x2: number; y2: number; d?: number; color?: string; w?: number }) {
   const a = Math.atan2(y2 - y1, x2 - x1);
   const h = 13;
   const p = `M${x2 - h * Math.cos(a - 0.45)} ${y2 - h * Math.sin(a - 0.45)} L${x2} ${y2} L${x2 - h * Math.cos(a + 0.45)} ${y2 - h * Math.sin(a + 0.45)}`;
@@ -231,7 +231,7 @@ function Arrow({ x1, y1, x2, y2, d = 0, color = LINE, w = 2.5 }: { x1: number; y
 }
 
 /** Boxes in a row joined by arrows (a pathway or a process). */
-function Steps({ y, items, ds, w = 250, gap = 60, hiLast = false, size = 20 }: { y: number; items: string[]; ds: number[]; w?: number; gap?: number; hiLast?: boolean; size?: number }) {
+export function Steps({ y, items, ds, w = 250, gap = 60, hiLast = false, size = 20 }: { y: number; items: string[]; ds: number[]; w?: number; gap?: number; hiLast?: boolean; size?: number }) {
   const total = items.length * w + (items.length - 1) * gap;
   const x0 = 800 - total / 2;
   return (

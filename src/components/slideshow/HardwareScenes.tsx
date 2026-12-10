@@ -31,7 +31,7 @@ function Headline({ n }: { n: number }) {
 }
 
 /** A looping travelling dash on a path: packets (`kind="packets"`) or a single pulse. */
-function Flow({ d, kind = "dot", dur = 2.6, delay = 0, color = ACCENT, w = 3 }: { d: string; kind?: "dot" | "packets" | "blocks"; dur?: number; delay?: number; color?: string; w?: number }) {
+export function Flow({ d, kind = "dot", dur = 2.6, delay = 0, color = ACCENT, w = 3 }: { d: string; kind?: "dot" | "packets" | "blocks"; dur?: number; delay?: number; color?: string; w?: number }) {
   return (
     <path
       d={d}
@@ -57,7 +57,7 @@ function Move({ d, dx, dy = 0, dur = 1.8, children }: { d: number; dx: number; d
   return <g className="hw-move" style={{ animationDelay: at(d), animationDuration: `${dur}s`, ["--dx" as string]: `${dx}px`, ["--dy" as string]: `${dy}px` } as CSSProperties}>{children}</g>;
 }
 
-function Chip({ x, y, s = 200, stroke = LINE, pins = 7, fill = FILL }: { x: number; y: number; s?: number; stroke?: string; pins?: number; fill?: string }) {
+export function Chip({ x, y, s = 200, stroke = LINE, pins = 7, fill = FILL }: { x: number; y: number; s?: number; stroke?: string; pins?: number; fill?: string }) {
   const h = s / 2;
   const p = [];
   for (let i = 0; i < pins; i++) {
@@ -74,7 +74,7 @@ function Chip({ x, y, s = 200, stroke = LINE, pins = 7, fill = FILL }: { x: numb
 }
 
 /** The Elara core: an event-horizon ring that keeps glowing. */
-function Core({ x, y, r = 44, label = "ELARA CORE" }: { x: number; y: number; r?: number; label?: string | null }) {
+export function Core({ x, y, r = 44, label = "ELARA CORE" }: { x: number; y: number; r?: number; label?: string | null }) {
   return (
     <g>
       <circle cx={x} cy={y} r={r * 1.7} fill={GLOW} className="sc-breathe" />
@@ -87,7 +87,7 @@ function Core({ x, y, r = 44, label = "ELARA CORE" }: { x: number; y: number; r?
 }
 
 /** The trusted hardware adapter: a small, plain device with one port and a lock. */
-function Adapter({ x, y, w = 150, h = 86, label = "TRUSTED ADAPTER" }: { x: number; y: number; w?: number; h?: number; label?: string | null }) {
+export function Adapter({ x, y, w = 150, h = 86, label = "TRUSTED ADAPTER" }: { x: number; y: number; w?: number; h?: number; label?: string | null }) {
   const { lang, dict } = useContext(SceneCtx);
   const shown = label && lang !== "en" ? (dict?.[label] ?? label) : label;
   const bw = Math.min(400, (shown?.length ?? 0) * 14 + 24); // backing sized to the label as drawn, in any language
@@ -107,7 +107,7 @@ function Adapter({ x, y, w = 150, h = 86, label = "TRUSTED ADAPTER" }: { x: numb
   );
 }
 
-function Lock({ x, y, s = 1, color = INK }: { x: number; y: number; s?: number; color?: string }) {
+export function Lock({ x, y, s = 1, color = INK }: { x: number; y: number; s?: number; color?: string }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
       <path d="M-11 -6 V-14 a11 11 0 0 1 22 0 V-6" fill="none" stroke={color} strokeWidth={3} />
@@ -117,7 +117,7 @@ function Lock({ x, y, s = 1, color = INK }: { x: number; y: number; s?: number; 
   );
 }
 
-function Cross({ x, y, r = 16, color = HOT }: { x: number; y: number; r?: number; color?: string }) {
+export function Cross({ x, y, r = 16, color = HOT }: { x: number; y: number; r?: number; color?: string }) {
   return (
     <g>
       <circle cx={x} cy={y} r={r + 6} fill="#000" stroke={color} strokeWidth={2} />
@@ -126,7 +126,7 @@ function Cross({ x, y, r = 16, color = HOT }: { x: number; y: number; r?: number
   );
 }
 
-function Tick({ x, y, r = 16 }: { x: number; y: number; r?: number }) {
+export function Tick({ x, y, r = 16 }: { x: number; y: number; r?: number }) {
   return (
     <g>
       <circle cx={x} cy={y} r={r + 6} fill="#000" stroke={ACCENT} strokeWidth={2} />
@@ -135,7 +135,7 @@ function Tick({ x, y, r = 16 }: { x: number; y: number; r?: number }) {
   );
 }
 
-function Globe({ x, y, r = 60, color = LINE }: { x: number; y: number; r?: number; color?: string }) {
+export function Globe({ x, y, r = 60, color = LINE }: { x: number; y: number; r?: number; color?: string }) {
   return (
     <g fill="none" stroke={color} strokeWidth={2}>
       <circle cx={x} cy={y} r={r} />
