@@ -5,16 +5,13 @@ import type { Lang } from "@/i18n/config";
 import { PitchScene } from "./PitchScenes";
 import { Slideshow, type ShowConfig } from "./Slideshow";
 
-/* English in every language until the translations are made (es: "Elara en cuatro minutos", de: "Elara in vier Minuten"). */
 const title: Record<Lang, string> = {
   en: "Elara in Four Minutes",
-  es: "Elara in Four Minutes",
-  de: "Elara in Four Minutes",
+  es: "Elara en cuatro minutos",
+  de: "Elara in vier Minuten",
 };
 
-/* Each slide plays its clip in the page language if it exists, else the English clip, else captions on a timer.
- * There are no Spanish or German slides yet (pitchSlidesEs / pitchSlidesDe are the English ones), so /es and /de
- * play the English narration with English captions. */
+/* Each slide plays its clip in the page language if it exists, else the English clip, else captions on a timer. */
 export function PitchShow({ lang }: { lang: Lang }) {
   const show: ShowConfig = {
     title: title[lang],

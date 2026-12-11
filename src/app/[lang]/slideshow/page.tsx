@@ -7,6 +7,7 @@ import { PageHeader } from "@/components/os/PageHeader";
 import { narratedSeconds } from "@/content/slideshow";
 import { HW_SECONDS, HW_SECONDS_DE, HW_SECONDS_ES } from "@/content/slideshow/hardware-1";
 import { INV_SECONDS, INV_SECONDS_DE, INV_SECONDS_ES } from "@/content/slideshow/investors-1";
+import { PITCH_SECONDS, PITCH_SECONDS_DE, PITCH_SECONDS_ES } from "@/content/slideshow/pitch-1";
 import { mythFor } from "@/content/slideshow/myth";
 import { alternates, getLang, lp, type Lang } from "@/i18n/config";
 
@@ -20,6 +21,7 @@ const copy = {
     meta: (m: number) => `Slide show · about ${m} min`,
     watch: "Watch →",
     shows: [
+      ["/slideshow/pitch", "Elara in Four Minutes", "A short introduction to the Elara platform: the computer and its security, Elara Computers, and the plans for a future chip."],
       ["/slideshow/security", "Why Elara is secure", "How programs are isolated by design: private worlds, tickets instead of addresses, one owner per object and messages the machine signs."],
       ["/slideshow/hardware", "Beyond Hardware Trust", "What if the hardware itself cannot be trusted? How Elara separates computation from communication and limits what a compromised component can do."],
       ["/slideshow/investors", "Investor & Partnership Information", "The Elara ecosystem of four cooperating enterprises, the risk and reward of each, and the current opportunity to partner with Elara Computers."],
@@ -33,6 +35,7 @@ const copy = {
     meta: (m: number) => `Presentación · unos ${m} min`,
     watch: "Ver →",
     shows: [
+      ["/slideshow/pitch", "Elara en cuatro minutos", "Una breve introducción a la plataforma Elara: el ordenador y su seguridad, Elara Computers y los planes para un futuro chip."],
       ["/slideshow/security", "Por qué Elara es segura", "Cómo se aíslan los programas por diseño: mundos privados, tickets en lugar de direcciones, un solo dueño por objeto y mensajes que firma la máquina."],
       ["/slideshow/hardware", "Más allá de la confianza en el hardware", "¿Y si no se puede confiar en el propio hardware? Cómo Elara separa el cálculo de la comunicación y limita lo que puede hacer un componente comprometido."],
       ["/slideshow/investors", "Información para inversores y socios", "El ecosistema Elara de cuatro empresas que cooperan, el riesgo y la recompensa de cada una y la oportunidad actual de colaborar con Elara Computers."],
@@ -46,6 +49,7 @@ const copy = {
     meta: (m: number) => `Diashow · etwa ${m} Min.`,
     watch: "Ansehen →",
     shows: [
+      ["/slideshow/pitch", "Elara in vier Minuten", "Eine kurze Einführung in die Elara-Plattform: der Computer und seine Sicherheit, Elara Computers und die Pläne für einen künftigen Chip."],
       ["/slideshow/security", "Warum Elara sicher ist", "Wie Programme von Grund auf isoliert werden: private Welten, Tickets statt Adressen, ein Besitzer pro Objekt und Nachrichten, die die Maschine stempelt."],
       ["/slideshow/hardware", "Jenseits des Hardware-Vertrauens", "Was, wenn man der Hardware selbst nicht vertrauen kann? Wie Elara Berechnung und Kommunikation trennt und begrenzt, was eine kompromittierte Komponente tun kann."],
       ["/slideshow/investors", "Informationen für Investoren und Partner", "Das Elara-Ökosystem aus vier kooperierenden Unternehmen, Risiko und Chancen jedes einzelnen und die aktuelle Möglichkeit, Partner von Elara Computers zu werden."],
@@ -56,6 +60,7 @@ const copy = {
 
 /** Runtime of each show's narration in a language, in seconds. */
 const SECONDS: Record<string, (lang: Lang) => number> = {
+  "/slideshow/pitch": (lang) => ({ en: PITCH_SECONDS, es: PITCH_SECONDS_ES, de: PITCH_SECONDS_DE })[lang],
   "/slideshow/security": (lang) => narratedSeconds(lang),
   "/slideshow/hardware": (lang) => ({ en: HW_SECONDS, es: HW_SECONDS_ES, de: HW_SECONDS_DE })[lang],
   "/slideshow/investors": (lang) => ({ en: INV_SECONDS, es: INV_SECONDS_ES, de: INV_SECONDS_DE })[lang],

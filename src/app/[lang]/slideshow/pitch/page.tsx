@@ -1,25 +1,34 @@
 import type { Metadata } from "next";
 import { PitchShow } from "@/components/slideshow/PitchShow";
-import { getLang } from "@/i18n/config";
+import { alternates, getLang, lp, type Lang } from "@/i18n/config";
 
-const title = "Elara in Four Minutes";
-const description =
-  "The Elara computer and its security in four minutes, future plans for a chip for native Elara Parallel Assembly execution, and Elara Computers, the business.";
+const copy: Record<Lang, { title: string; description: string }> = {
+  en: {
+    title: "Elara in Four Minutes",
+    description: "A short introduction to the Elara platform: the computer and its security, Elara Computers, and the future plans for a chip for native Elara Parallel Assembly execution.",
+  },
+  es: {
+    title: "Elara en cuatro minutos",
+    description: "Una breve introducción a la plataforma Elara: el ordenador y su seguridad, Elara Computers y los planes de futuro para un chip de ejecución nativa de Elara Parallel Assembly.",
+  },
+  de: {
+    title: "Elara in vier Minuten",
+    description: "Eine kurze Einführung in die Elara-Plattform: der Computer und seine Sicherheit, Elara Computers und die Zukunftspläne für einen Chip zur nativen Ausführung von Elara Parallel Assembly.",
+  },
+};
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const lang = await getLang(params);
+  const t = copy[lang];
   return {
-    title,
-    description,
-    /* Every language serves the English show for now, so the English page is canonical for all three. */
-    alternates: { canonical: "/slideshow/pitch" },
-    /* Unlisted while under review: not linked, not in the sitemap. */
-    robots: { index: false, follow: false },
+    title: t.title,
+    description: t.description,
+    alternates: alternates(lang, "/slideshow/pitch"),
+    openGraph: { title: t.title, description: t.description, siteName: "Elara", type: "website", url: lp(lang, "/slideshow/pitch") },
   };
 }
 
 export default async function PitchSlideshow({ params }: { params: Promise<{ lang: string }> }) {
   const lang = await getLang(params);
-  // English for now: /es and /de play the English show (narration, captions and scene text) with the
-  // player's own controls in the page language, until the user asks for the translations.
   return <PitchShow lang={lang} />;
 }

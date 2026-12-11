@@ -2,12 +2,14 @@ import { useContext, type ReactNode } from "react";
 import type { Lang } from "@/i18n/config";
 import { pitchSlides, pitchSlidesDe, pitchSlidesEs } from "@/content/slideshow/pitch-1";
 import { Adapter, Chip as HwChip, Core, Cross, Flow, Globe, Lock, Tick } from "./HardwareScenes";
-import { Computer, Mainframe, TagRow, Thin } from "./InvestorScenes";
+import { Computer, Mainframe, Mark, TagRow, Thin } from "./InvestorScenes";
+import { PITCH_DE } from "./pitch-de";
+import { PITCH_ES } from "./pitch-es";
 import { ACCENT, DIM, FAINT, FILL, INK, LINE, In, Line, Rect, SceneCtx, T, useCue, type Warp } from "./Scenes";
 
 /*
- * Scenes for "The Four-Minute Pitch": the Elara computer and its security first, the future chip
- * briefly, then the open opportunity (Elara Computers). Same stage and palette as the other shows
+ * Scenes for "Elara in Four Minutes": the Elara computer and its security first, Elara Computers,
+ * the future chip in one line, then a thank-you. Same stage and palette as the other shows
  * (1600 x 900, black, silver-white, one blue accent); the drawing vocabulary is borrowed from the
  * security, hardware and investor shows. Cues come from the sentence starts of the narration:
  * s[i] is when sentence i of the slide begins, so a new recording only needs new timings.
@@ -51,12 +53,14 @@ function World({ x, y, r = 70, hi = false, label }: { x: number; y: number; r?: 
   );
 }
 
-/** A ticket: a small card with a notch and a generation number. */
+/** A ticket: a small card with a notch and a generation number. Longer translated labels get a smaller size. */
 function Ticket({ x, y, label, color = INK }: { x: number; y: number; label: string; color?: string }) {
+  const { lang, dict } = useContext(SceneCtx);
+  const shown = lang === "en" ? label : (dict?.[label] ?? label);
   return (
     <g>
       <path d={`M${x - 80} ${y - 30} h160 v20 a10 10 0 0 0 0 20 v20 h-160 v-20 a10 10 0 0 0 0 -20 z`} fill={FILL} stroke={color} strokeWidth={2.5} />
-      <T x={x} y={y + 8} size={19} color={color}>{label}</T>
+      <T x={x} y={y + 7} size={shown.length > 13 ? 15 : 19} color={color}>{label}</T>
     </g>
   );
 }
@@ -277,7 +281,7 @@ function Scene6() {
         <path d="M410 430 H750" stroke={ACCENT} strokeWidth={6} fill="none" opacity={0.25} />
         <Flow d="M410 430 H750" kind="packets" dur={2.2} />
         <Lock x={580} y={392} s={0.8} color={ACCENT} />
-        <T x={580} y={490} size={17} color={DIM}>encrypted tunnel</T>
+        <T x={580} y={530} size={17} color={DIM}>encrypted tunnel</T>
         <path d="M920 430 H1210" stroke={LINE} strokeWidth={2.5} fill="none" />
       </In>
       <In d={beat(6, 2, 1, 3)}><T x={830} y={610} size={19} color={INK}>paired by the user</T></In>
@@ -287,7 +291,7 @@ function Scene6() {
         <path d="M1020 418 v24 M1110 418 v24" stroke={ACCENT} strokeWidth={4} strokeLinecap="round" />
         <path d="M1030 424 h12 M1030 436 h12" stroke={ACCENT} strokeWidth={3} strokeLinecap="round" />
       </In>
-      <In d={s[3] + 0.6}><T x={1065} y={500} size={20} color={ACCENT}>unplugged</T></In>
+      <In d={s[3] + 0.6}><T x={1065} y={392} size={20} color={ACCENT}>unplugged</T></In>
       <In d={s[3] + 1.2}><T x={800} y={720} size={26} color={ACCENT}>the user can disconnect it, physically</T></In>
     </>
   );
@@ -323,8 +327,8 @@ function Scene8() {
     <>
       <Headline n={8} />
       <In d={s[0]}>
-        <Computer x={300} y={290} s={0.9} stroke={ACCENT} />
-        <T x={300} y={400} size={20} spacing={4} weight={600} color={ACCENT}>ELARA COMPUTERS</T>
+        <Computer x={240} y={290} s={0.9} stroke={ACCENT} />
+        <T x={240} y={400} size={20} spacing={4} weight={600} color={ACCENT}>ELARA COMPUTERS</T>
       </In>
       <TagRow y={210} items={["secure desktops", "workstations", "enterprise mainframes"]} ds={[beat(8, 1, 0, 3), beat(8, 1, 1, 3), beat(8, 1, 2, 3)]} />
       <In d={s[2]}><Mainframe x={1010} y={400} /></In>
@@ -367,14 +371,27 @@ function Scene9() {
   );
 }
 
+/* 10 thank you */
+function Scene10() {
+  const s = starts(10);
+  return (
+    <>
+      <Headline n={10} />
+      <In d={s[0]} dur={1.4}><Mark x={800} y={420} r={60} /></In>
+      <In d={s[0] + 0.8}><T x={800} y={580} size={30} spacing={10} weight={600} color={INK}>ELARA</T></In>
+      <In d={s[0] + 1.6}><T x={800} y={640} size={22} color={DIM}>an introduction to the Elara platform</T></In>
+    </>
+  );
+}
+
 const SCENES: Record<number, () => ReactNode> = {
-  1: Scene1, 2: Scene2, 3: Scene3, 4: Scene4, 5: Scene5, 6: Scene6, 7: Scene7, 8: Scene8, 9: Scene9,
+  1: Scene1, 2: Scene2, 3: Scene3, 4: Scene4, 5: Scene5, 6: Scene6, 7: Scene7, 8: Scene8, 9: Scene9, 10: Scene10,
 };
 
 export function PitchScene({ n, lang = "en", warp }: { n: number; lang?: Lang; warp: Warp }) {
   const S = SCENES[n];
   return (
-    <SceneCtx.Provider value={{ lang, warp, dict: {} }}>
+    <SceneCtx.Provider value={{ lang, warp, dict: lang === "de" ? PITCH_DE : lang === "es" ? PITCH_ES : {} }}>
       <svg viewBox="0 0 1600 900" className="show-svg" role="img" aria-hidden="true" fontFamily="Inter, ui-sans-serif, system-ui, sans-serif">
         {S ? <S /> : null}
       </svg>
