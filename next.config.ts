@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   async redirects() {
     return [
+      { source: "/slideshow/pitch", destination: "/slideshow/elara-introduction", permanent: true },
+      { source: "/:lang(es|de)/slideshow/pitch", destination: "/:lang/slideshow/elara-introduction", permanent: true },
       { source: "/en", destination: "/", permanent: true },
       { source: "/en/:path*", destination: "/:path*", permanent: true },
     ];

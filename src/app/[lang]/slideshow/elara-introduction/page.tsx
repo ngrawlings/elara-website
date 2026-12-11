@@ -23,8 +23,8 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   return {
     title: t.title,
     description: t.description,
-    alternates: alternates(lang, "/slideshow/pitch"),
-    openGraph: { title: t.title, description: t.description, siteName: "Elara", type: "website", url: lp(lang, "/slideshow/pitch") },
+    alternates: alternates(lang, "/slideshow/elara-introduction"),
+    openGraph: { title: t.title, description: t.description, siteName: "Elara", type: "website", url: lp(lang, "/slideshow/elara-introduction") },
   };
 }
 
