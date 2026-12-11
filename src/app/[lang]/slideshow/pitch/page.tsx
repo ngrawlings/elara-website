@@ -4,7 +4,7 @@ import { getLang } from "@/i18n/config";
 
 const title = "Elara in Four Minutes";
 const description =
-  "The Elara computer and its security in four minutes, future plans for a chip for native Elara Parallel Assembly execution, and the current opportunity with Elara Computers.";
+  "The Elara computer and its security in four minutes, future plans for a chip for native Elara Parallel Assembly execution, and Elara Computers, the business.";
 
 export async function generateMetadata(): Promise<Metadata> {
   return {

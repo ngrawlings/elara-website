@@ -4,7 +4,7 @@ import type { HwSlide } from "./hardware-1";
 
 export const PITCH_AUDIO_DIR = "/audio/vo4";
 
-export const PITCH_SECONDS = 195.7;
+export const PITCH_SECONDS = 180.9;
 export const PITCH_SECONDS_ES = PITCH_SECONDS;
 export const PITCH_SECONDS_DE = PITCH_SECONDS;
 
@@ -182,26 +182,6 @@ export const pitchSlides: HwSlide[] = [
     "words": 17,
     "seconds": 7.08,
     "file": "vo4-slide-09.mp3"
-  },
-  {
-    "n": 10,
-    "title": "Join Elara Computers",
-    "headline": "Elara Computers is open to investors and partners.",
-    "sentences": [
-      "Elara does not simply add security to computing.",
-      "It is designed to make security part of computing's foundation.",
-      "Elara Computers is now open to investors and strategic partners.",
-      "Express your interest."
-    ],
-    "at": [
-      0.0,
-      4.12,
-      8.64,
-      13.3
-    ],
-    "words": 31,
-    "seconds": 14.84,
-    "file": "vo4-slide-10.mp3"
   }
 ];
 

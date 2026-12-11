@@ -2,7 +2,7 @@ import { useContext, type ReactNode } from "react";
 import type { Lang } from "@/i18n/config";
 import { pitchSlides, pitchSlidesDe, pitchSlidesEs } from "@/content/slideshow/pitch-1";
 import { Adapter, Chip as HwChip, Core, Cross, Flow, Globe, Lock, Tick } from "./HardwareScenes";
-import { Computer, Mainframe, Mark, Status, TagRow, Thin } from "./InvestorScenes";
+import { Computer, Mainframe, TagRow, Thin } from "./InvestorScenes";
 import { ACCENT, DIM, FAINT, FILL, INK, LINE, In, Line, Rect, SceneCtx, T, useCue, type Warp } from "./Scenes";
 
 /*
@@ -367,29 +367,8 @@ function Scene9() {
   );
 }
 
-/* 10 join Elara Computers */
-function Scene10() {
-  const s = starts(10);
-  return (
-    <>
-      <In d={s[0]}><T x={800} y={190} size={30} color={INK}>Elara does not simply add security to computing.</T></In>
-      <In d={s[1]}><T x={800} y={242} size={30} color={ACCENT}>It is designed to make it the foundation.</T></In>
-      <In d={s[2]}><Mark x={800} y={370} r={44} /></In>
-      <In d={s[2] + 1}><T x={800} y={475} size={22} spacing={6} color={INK}>ELARA COMPUTERS</T></In>
-      <In d={s[3]}>
-        <Status x={800} y={550} open>EXPRESS YOUR INTEREST</Status>
-        <T x={800} y={622} size={26} spacing={1} weight={600} color={ACCENT}>info@elaracore.eu</T>
-      </In>
-      <In d={s[3] + 0.5}>
-        <T x={800} y={690} size={14} color={DIM}>This information is provided for preliminary commercial discussion and does not constitute a formal offer of securities.</T>
-        <T x={800} y={712} size={14} color={DIM}>Any investment or partnership is subject to due diligence, definitive agreements and applicable regulatory requirements.</T>
-      </In>
-    </>
-  );
-}
-
 const SCENES: Record<number, () => ReactNode> = {
-  1: Scene1, 2: Scene2, 3: Scene3, 4: Scene4, 5: Scene5, 6: Scene6, 7: Scene7, 8: Scene8, 9: Scene9, 10: Scene10,
+  1: Scene1, 2: Scene2, 3: Scene3, 4: Scene4, 5: Scene5, 6: Scene6, 7: Scene7, 8: Scene8, 9: Scene9,
 };
 
 export function PitchScene({ n, lang = "en", warp }: { n: number; lang?: Lang; warp: Warp }) {

@@ -6,8 +6,8 @@ investor show (07-investor-narration.md). Focus: the Elara computer and its secu
 only briefly. About 540 words, about four minutes. One slide = one clip. Parsed by
 `scripts/gen-pitch-slides.py` (same format as the investor show).
 Claims stay hedged as in the source shows ("designed to", "tested, not proven"). The chip is only a stated future
-plan (slide 9, the user's wording of 2026-12-10), with no investment status. Disclaimer on screen on the last slide,
-as in the investor show.
+plan (slide 9, the user's wording of 2026-12-10), with no investment status. No closing call to invest:
+the show ends on slide 9, and the sales team makes the ask in person (the user, 2026-12-11).
 
 ## Slide 01 — One Flaw Away
 
@@ -144,19 +144,3 @@ And it uses established processors, so it does not wait for new silicon.
 ### Narration
 
 Looking further ahead, there are plans to propose developing a chip for native Elara Parallel Assembly execution.
-
-## Slide 10 — Join Elara Computers
-
-### On-screen text
-
-**Elara Computers is open to investors and partners.**
-
-### Narration
-
-Elara does not simply add security to computing.
-
-It is designed to make security part of computing's foundation.
-
-Elara Computers is now open to investors and strategic partners.
-
-Express your interest.
