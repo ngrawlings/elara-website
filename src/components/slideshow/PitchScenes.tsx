@@ -8,7 +8,7 @@ import { PITCH_ES } from "./pitch-es";
 import { ACCENT, DIM, FAINT, FILL, INK, LINE, In, Line, Rect, SceneCtx, T, useCue, type Warp } from "./Scenes";
 
 /*
- * Scenes for "Elara in Four Minutes": the Elara computer and its security first, Elara Computers,
+ * Scenes for "Elara in Three Minutes": the Elara computer and its security first, Elara Computers,
  * the future chip in one line, then a thank-you. Same stage and palette as the other shows
  * (1600 x 900, black, silver-white, one blue accent); the drawing vocabulary is borrowed from the
  * security, hardware and investor shows. Cues come from the sentence starts of the narration:
@@ -340,13 +340,6 @@ function Scene8() {
       ))}
       <In d={s[2] + 2}><T x={1350} y={600} size={17} color={DIM}>existing PCs as thin clients</T></In>
       <In d={s[3]}>
-        <T x={300} y={540} size={17} color={DIM} spacing={3}>BUILT TO ORDER</T>
-        <rect x={130} y={565} width={204} height={44} rx={8} fill="rgba(157,184,255,.18)" stroke={ACCENT} strokeWidth={2} />
-        <rect x={334} y={565} width={136} height={44} rx={8} fill={FILL} stroke={LINE} strokeWidth={2} />
-        <T x={232} y={594} size={18} color={INK}>60% order</T>
-        <T x={402} y={594} size={18} color={INK}>40% dispatch</T>
-      </In>
-      <In d={s[4]}>
         <HwChip x={1010} y={700} s={80} pins={5} />
         <T x={1090} y={706} anchor="start" size={22} color={INK}>established processors, available today</T>
       </In>

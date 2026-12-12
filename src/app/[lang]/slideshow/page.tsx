@@ -21,7 +21,7 @@ const copy = {
     meta: (m: number) => `Slide show · about ${m} min`,
     watch: "Watch →",
     shows: [
-      ["/slideshow/elara-introduction", "Elara in Four Minutes", "A short introduction to the Elara platform: the computer and its security, Elara Computers, and the plans for a future chip."],
+      ["/slideshow/elara-introduction", "Elara in Three Minutes", "A short introduction to the Elara platform: the computer and its security, Elara Computers, and the plans for a future chip."],
       ["/slideshow/security", "Why Elara is secure", "How programs are isolated by design: private worlds, tickets instead of addresses, one owner per object and messages the machine signs."],
       ["/slideshow/hardware", "Beyond Hardware Trust", "What if the hardware itself cannot be trusted? How Elara separates computation from communication and limits what a compromised component can do."],
       ["/slideshow/investors", "Investor & Partnership Information", "The Elara ecosystem of four cooperating enterprises, the risk and reward of each, and the current opportunity to partner with Elara Computers."],
@@ -35,7 +35,7 @@ const copy = {
     meta: (m: number) => `Presentación · unos ${m} min`,
     watch: "Ver →",
     shows: [
-      ["/slideshow/elara-introduction", "Elara en cuatro minutos", "Una breve introducción a la plataforma Elara: el ordenador y su seguridad, Elara Computers y los planes para un futuro chip."],
+      ["/slideshow/elara-introduction", "Elara en tres minutos", "Una breve introducción a la plataforma Elara: el ordenador y su seguridad, Elara Computers y los planes para un futuro chip."],
       ["/slideshow/security", "Por qué Elara es segura", "Cómo se aíslan los programas por diseño: mundos privados, tickets en lugar de direcciones, un solo dueño por objeto y mensajes que firma la máquina."],
       ["/slideshow/hardware", "Más allá de la confianza en el hardware", "¿Y si no se puede confiar en el propio hardware? Cómo Elara separa el cálculo de la comunicación y limita lo que puede hacer un componente comprometido."],
       ["/slideshow/investors", "Información para inversores y socios", "El ecosistema Elara de cuatro empresas que cooperan, el riesgo y la recompensa de cada una y la oportunidad actual de colaborar con Elara Computers."],
@@ -49,7 +49,7 @@ const copy = {
     meta: (m: number) => `Diashow · etwa ${m} Min.`,
     watch: "Ansehen →",
     shows: [
-      ["/slideshow/elara-introduction", "Elara in vier Minuten", "Eine kurze Einführung in die Elara-Plattform: der Computer und seine Sicherheit, Elara Computers und die Pläne für einen künftigen Chip."],
+      ["/slideshow/elara-introduction", "Elara in drei Minuten", "Eine kurze Einführung in die Elara-Plattform: der Computer und seine Sicherheit, Elara Computers und die Pläne für einen künftigen Chip."],
       ["/slideshow/security", "Warum Elara sicher ist", "Wie Programme von Grund auf isoliert werden: private Welten, Tickets statt Adressen, ein Besitzer pro Objekt und Nachrichten, die die Maschine stempelt."],
       ["/slideshow/hardware", "Jenseits des Hardware-Vertrauens", "Was, wenn man der Hardware selbst nicht vertrauen kann? Wie Elara Berechnung und Kommunikation trennt und begrenzt, was eine kompromittierte Komponente tun kann."],
       ["/slideshow/investors", "Informationen für Investoren und Partner", "Das Elara-Ökosystem aus vier kooperierenden Unternehmen, Risiko und Chancen jedes einzelnen und die aktuelle Möglichkeit, Partner von Elara Computers zu werden."],

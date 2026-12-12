@@ -6,9 +6,9 @@ import { PitchScene } from "./PitchScenes";
 import { Slideshow, type ShowConfig } from "./Slideshow";
 
 const title: Record<Lang, string> = {
-  en: "Elara in Four Minutes",
-  es: "Elara en cuatro minutos",
-  de: "Elara in vier Minuten",
+  en: "Elara in Three Minutes",
+  es: "Elara en tres minutos",
+  de: "Elara in drei Minuten",
 };
 
 /* Each slide plays its clip in the page language if it exists, else the English clip, else captions on a timer. */
@@ -19,6 +19,7 @@ export function PitchShow({ lang }: { lang: Lang }) {
     enSlides: pitchSlides,
     audioDir: PITCH_AUDIO_DIR,
     seconds: { en: PITCH_SECONDS, es: PITCH_SECONDS_ES, de: PITCH_SECONDS_DE }[lang],
+    hideMeta: true,
     Scene: PitchScene,
   };
   return <Slideshow lang={lang} show={show} />;

@@ -4,9 +4,9 @@ import type { HwSlide } from "./hardware-1";
 
 export const PITCH_AUDIO_DIR = "/audio/vo4";
 
-export const PITCH_SECONDS = 185.2;
-export const PITCH_SECONDS_ES = 194.1;
-export const PITCH_SECONDS_DE = 200.8;
+export const PITCH_SECONDS = 175.4;
+export const PITCH_SECONDS_ES = 182.4;
+export const PITCH_SECONDS_DE = 189.0;
 
 export const pitchSlides: HwSlide[] = [
   {
@@ -155,18 +155,16 @@ export const pitchSlides: HwSlide[] = [
       "Elara Computers builds and sells the machines.",
       "It starts with professional and enterprise customers: secure desktops, workstations and enterprise mainframes.",
       "A business can add an Elara mainframe and keep its existing computers as thin clients.",
-      "Machines are built to order, sixty percent at confirmation and forty percent before dispatch, so capital is not tied up in speculative stock.",
       "And it uses established processors, so it does not wait for new silicon."
     ],
     "at": [
       0.0,
       3.99,
       12.03,
-      18.1,
-      27.88
+      18.1
     ],
-    "words": 71,
-    "seconds": 32.6,
+    "words": 48,
+    "seconds": 22.83,
     "file": "vo4-slide-08.mp3"
   },
   {
@@ -346,18 +344,16 @@ export const pitchSlidesEs: HwSlide[] = [
       "Elara Computers fabrica y vende las máquinas.",
       "Empieza por clientes profesionales y empresariales: ordenadores de sobremesa seguros, estaciones de trabajo y mainframes empresariales.",
       "Una empresa puede añadir un mainframe Elara y conservar sus ordenadores actuales como clientes ligeros.",
-      "Las máquinas se fabrican por encargo, un sesenta por ciento al confirmar el pedido y un cuarenta por ciento antes del envío, así que el capital no queda inmovilizado en existencias especulativas.",
       "Y utiliza procesadores consolidados, así que no tiene que esperar a un silicio nuevo."
     ],
     "at": [
       0.0,
       3.94,
       13.21,
-      19.87,
-      31.59
+      19.87
     ],
-    "words": 84,
-    "seconds": 36.44,
+    "words": 52,
+    "seconds": 24.71,
     "file": "vo4-es-slide-08.mp3"
   },
   {
@@ -537,18 +533,16 @@ export const pitchSlidesDe: HwSlide[] = [
       "Elara Computers baut und verkauft die Maschinen.",
       "Es beginnt mit professionellen Kunden und Unternehmenskunden: sichere Desktops, Workstations und Unternehmens-Mainframes.",
       "Ein Unternehmen kann einen Elara-Mainframe hinzufügen und seine vorhandenen Computer als Thin Clients behalten.",
-      "Die Maschinen werden auf Bestellung gebaut, sechzig Prozent bei der Auftragsbestätigung und vierzig Prozent vor dem Versand, sodass kein Kapital in spekulativem Lagerbestand gebunden ist.",
       "Und es nutzt etablierte Prozessoren, sodass es nicht auf neues Silizium warten muss."
     ],
     "at": [
       0.0,
       3.86,
       12.4,
-      19.78,
-      31.56
+      19.79
     ],
-    "words": 71,
-    "seconds": 36.6,
+    "words": 46,
+    "seconds": 24.82,
     "file": "vo4-de-slide-08.mp3"
   },
   {

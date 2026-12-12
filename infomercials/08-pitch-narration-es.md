@@ -1,4 +1,4 @@
-# ELARA — Elara en cuatro minutos (narración, español)
+# ELARA — Elara en tres minutos (narración, español)
 
 Traducción de `08-pitch-narration.md`, en español de España. Misma cantidad de frases por párrafo y por
 diapositiva que el inglés, para que las escenas caigan en la misma frase; las cifras se escriben con letras
@@ -126,8 +126,6 @@ Elara Computers fabrica y vende las máquinas.
 Empieza por clientes profesionales y empresariales: ordenadores de sobremesa seguros, estaciones de trabajo y mainframes empresariales.
 
 Una empresa puede añadir un mainframe Elara y conservar sus ordenadores actuales como clientes ligeros.
-
-Las máquinas se fabrican por encargo, un sesenta por ciento al confirmar el pedido y un cuarenta por ciento antes del envío, así que el capital no queda inmovilizado en existencias especulativas.
 
 Y utiliza procesadores consolidados, así que no tiene que esperar a un silicio nuevo.
 

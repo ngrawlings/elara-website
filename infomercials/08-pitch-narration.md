@@ -1,13 +1,14 @@
-# ELARA — The Four-Minute Pitch (narration, English)
+# ELARA — The Three-Minute Pitch (narration, English)
 
 A short investor pitch for a short attention span, seeded from the other shows: the security show
 (04-elevenlabs-voiceover-1-prompt.md), the hardware show (05-hardware-security-narration.md) and the
 investor show (07-investor-narration.md). Focus: the Elara computer and its security; the future chip
-only briefly. About 540 words, about four minutes. One slide = one clip. Parsed by
+only briefly. About 400 words, about three minutes (measured: 2.9 min English, 3.0 Spanish, 3.1 German). One slide = one clip. Parsed by
 `scripts/gen-pitch-slides.py` (same format as the investor show).
 Claims stay hedged as in the source shows ("designed to", "tested, not proven"). The chip is only a stated future
 plan (slide 9, the user's wording of 2026-12-10), with no investment status. No closing call to invest
 (the sales team makes the ask in person, the user, 2026-12-11); slide 10 is only a thank-you, in the user's words.
+No payment terms either: the 60/40 build-to-order sentence was cut from slide 8 (audio trimmed, not re-recorded; the user, 2026-12-12).
 Spanish and German: 08-pitch-narration-es.md / -de.md, same sentence counts per slide.
 
 ## Slide 01 — One Flaw Away
@@ -131,8 +132,6 @@ Elara Computers builds and sells the machines.
 It starts with professional and enterprise customers: secure desktops, workstations and enterprise mainframes.
 
 A business can add an Elara mainframe and keep its existing computers as thin clients.
-
-Machines are built to order, sixty percent at confirmation and forty percent before dispatch, so capital is not tied up in speculative stock.
 
 And it uses established processors, so it does not wait for new silicon.
 

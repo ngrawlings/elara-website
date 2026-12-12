@@ -101,6 +101,8 @@ export type ShowConfig = {
   enSlides: Slide[];
   audioDir: string;
   seconds: number;
+  /** Hide the "N slides · about M minutes" line on the start card. */
+  hideMeta?: boolean;
   Scene: ComponentType<SceneProps>;
 };
 
@@ -364,9 +366,11 @@ export function Slideshow({ lang, show: given }: { lang: Lang; show?: ShowConfig
           <div className="show-start">
             <p className="eyebrow">ELARA</p>
             <h1>{show.title ?? t.title}</h1>
-            <p className="show-start-sub">
-              {slides.length} {t.slides} · {t.about} {Math.round(show.seconds / 60)} {t.minutes}
-            </p>
+            {show.hideMeta ? null : (
+              <p className="show-start-sub">
+                {slides.length} {t.slides} · {t.about} {Math.round(show.seconds / 60)} {t.minutes}
+              </p>
+            )}
             <button type="button" className="show-play" onClick={start} aria-label={t.play}>
               <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
               {t.play}

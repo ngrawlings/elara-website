@@ -1,4 +1,4 @@
-/* Spanish text for the "Elara in Four Minutes" scenes, matched by exact English string.
+/* Spanish text for the "Elara in Three Minutes" scenes, matched by exact English string.
  * Builds on the hardware and investor dictionaries, whose drawings (core, adapter, computers) it reuses. */
 import { HW_ES } from "./hardware-es";
 import { INV_ES } from "./investors-es";
@@ -53,9 +53,6 @@ export const PITCH_ES: Record<string, string> = {
   // 8
   workstations: "estaciones de trabajo",
   "existing PCs as thin clients": "los PC actuales como clientes ligeros",
-  "BUILT TO ORDER": "FABRICADO POR ENCARGO",
-  "60% order": "60 % pedido",
-  "40% dispatch": "40 % envío",
   "established processors, available today": "procesadores consolidados, disponibles hoy",
   // 9
   "native execution": "ejecución nativa",

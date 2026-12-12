@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the "Four-Minute Pitch" slide data and its ElevenLabs prompts (English, Spanish, German).
+"""Generate the "Three-Minute Pitch" slide data and its ElevenLabs prompts (English, Spanish, German).
 
 Reads infomercials/08-pitch-narration{,-es,-de}.md (same format as the investor show) and writes
 src/content/slideshow/pitch-1.ts and infomercials/Pitch/prompts-v4[-es|-de].json. A language's

@@ -1,4 +1,4 @@
-# ELARA — Elara in vier Minuten (Erzähltext, Deutsch)
+# ELARA — Elara in drei Minuten (Erzähltext, Deutsch)
 
 Übersetzung von `08-pitch-narration.md` in Standarddeutsch (Stilleitfaden research/i18n/german-style.md, Anrede „du“).
 Gleiche Zahl an Sätzen pro Absatz und pro Folie wie im Englischen, damit die Szenen auf denselben Satz fallen;
@@ -126,8 +126,6 @@ Elara Computers baut und verkauft die Maschinen.
 Es beginnt mit professionellen Kunden und Unternehmenskunden: sichere Desktops, Workstations und Unternehmens-Mainframes.
 
 Ein Unternehmen kann einen Elara-Mainframe hinzufügen und seine vorhandenen Computer als Thin Clients behalten.
-
-Die Maschinen werden auf Bestellung gebaut, sechzig Prozent bei der Auftragsbestätigung und vierzig Prozent vor dem Versand, sodass kein Kapital in spekulativem Lagerbestand gebunden ist.
 
 Und es nutzt etablierte Prozessoren, sodass es nicht auf neues Silizium warten muss.
 
