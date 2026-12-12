@@ -36,6 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...system.nodes.map((n) => `${SYSTEM_PATH}/${n.id}`),
     "/elara-os/community",
     "/privacy",
+    "/terms",
   ];
   // Every page in every language, each entry pointing at its translation.
   const both = paths.flatMap((p) =>
