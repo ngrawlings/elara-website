@@ -1,6 +1,6 @@
 import type { App } from "./types";
 
-/** Everyday and demo apps. Source: elara-os epa/app, snapshot Nov 2026. */
+/** Everyday and demo apps. Source: elara-os epa/app, checked against master 36742b3a8 (12 Dec 2026). */
 export const everydayApps: App[] = [
   {
     slug: "file-manager",
@@ -63,7 +63,7 @@ export const everydayApps: App[] = [
     ],
     limits: [
       "Clicking a file only selects it; there is no open-with yet.",
-      "Only 15 entries per folder are listed, and names are cut to 16 bytes.",
+      "Only 15 entries per folder are listed, and names are shown cut to 16 bytes. A file whose name is longer cannot be renamed, deleted, copied or moved from here.",
       "Copy duplicates only the first 4096 bytes of a file.",
       "No search, drag and drop, trash or keyboard shortcuts for the menus.",
       "Folders cannot be selected for rename, delete, cut or copy.",
@@ -172,21 +172,25 @@ export const everydayApps: App[] = [
     category: "Internet",
     tagline: "A web browser written in E, with its own HTML, CSS and JavaScript engines.",
     summary:
-      "Loads http and https pages over Elara’s own TCP, DNS and TLS stack, runs page scripts and draws the page in the window. It has tabs and can route all traffic through Tor.",
+      "Loads http and https pages over Elara’s own TCP, DNS and TLS stack, runs page scripts and draws the page in the window. It has tabs, can route all traffic through Tor, and in a remote session it can play video and audio.",
     launch: "Start › Internet › Browser",
     distribution: "bundled",
     features: [
       "Up to eight tabs, an address bar, a Go button and a direct/Tor route toggle",
-      "HTML parsing, the CSS cascade, @media, calc(), modern colour functions, gradients, :has(), tables and sticky positioning",
-      "Web fonts (TrueType, WOFF, WOFF2) and PNG, JPEG and BMP images",
-      "Page JavaScript through the EJS engine: classic and module scripts, fetch, XMLHttpRequest, timers, events and form submission",
-      "HTTPS through a built-in TLS 1.2 client",
+      "HTML parsing and the CSS cascade: @media, calc(), container query units, modern colour functions, :has(), tables, multi-column layout and sticky positioning",
+      "Visual effects: gradients, shadows, 2D and 3D transforms, CSS transitions and animations, filters (blur, drop-shadow, colour filters), clip-path shapes, gradient masks, blend modes and border images",
+      "Text: right-to-left and Arabic text, vertical writing modes, emoji, hyphenation, balanced line wrapping and text decorations drawn as Chromium draws them",
+      "Light and dark colour schemes, native-looking form controls, progress bars and meters",
+      "Web fonts (TrueType, WOFF, WOFF2); PNG, JPEG, GIF, BMP and SVG images; inline SVG and <canvas> 2D drawing",
+      "Page JavaScript through the EJS engine: classic and module scripts, fetch and XMLHttpRequest (text or binary), timers, events and form submission",
+      "<video> and <audio> in a remote session: the browser fetches the media and streams it to the remote desktop client, which decodes and plays it; pages can drive it with play(), pause(), media events and MediaSource",
+      "HTTPS through Elara’s own TLS client, which offers TLS 1.3 and falls back to TLS 1.2",
       ".onion addresses through Tor, with names resolved by Tor",
       "Loading stages shown as ordinary pages: Resolving, Loading, Securing, Receiving",
     ],
     status: "partial",
     statusNote:
-      "In active development and measured against Chromium. Not yet: cookies, CORS, text selection, <select> pop-ups, form validation, file uploads and window.open.",
+      "In active development and measured against Chromium. Video playback in a remote session was first seen working end to end on 12 December 2026. Not yet: cookies, CORS, text selection, <select> pop-ups, form validation, file uploads and window.open.",
     tasks: [
       {
         title: "Open a web page",
@@ -220,10 +224,21 @@ export const everydayApps: App[] = [
         title: "Scroll a page",
         steps: ["Use the mouse wheel, Page Up/Page Down or the Up/Down arrows, or drag the scrollbar."],
       },
+      {
+        title: "Play a video",
+        steps: [
+          "Connect to Elara with the remote desktop client.",
+          "Open a page with a <video> or <audio> element.",
+          "Click the video to play or stop it. A muted autoplay video starts by itself when the page is ready.",
+        ],
+        note: "On the machine’s own screen the video area stays grey and says video is not supported there. An administrator can also turn video streams off for an installation.",
+      },
     ],
     limits: [
       "No back/forward buttons, bookmarks, history list, downloads or find-in-page yet.",
       "The HTTP response buffer is capped at 2 MiB, so a longer page is truncated.",
+      "Video and audio play only in a remote session, with at most two video streams at a time.",
+      "A tab in the background is not kept running: its page loads again when you select it.",
       "How certificate trust is shown to the user has not been confirmed.",
       "Pixel identity with Chromium is not expected: fonts, OS and CPU differ.",
     ],
@@ -337,13 +352,14 @@ export const everydayApps: App[] = [
     category: "Development",
     tagline: "A developer demo of the extended Elara widget set.",
     summary:
-      "Checkboxes, radio buttons, toggles, sliders, steppers, a colour picker, progress bars and more, built from a JSON form. It proves the form system; its switches are demo controls and change no real settings.",
+      "Checkboxes, radio buttons, toggles, sliders, steppers, a colour picker, progress bars, a video box and more, built from a JSON form. It proves the form system; its switches are demo controls and change no real settings.",
     launch: "Start › Development › Gallery",
     distribution: "bundled",
     features: [
       "Choices group with checkboxes, radio buttons and a toggle",
       "Values group with a slider, range slider, stepper, number input and colour picker",
       "Progress bar, spinner, card and link",
+      "A Video box that plays a sample clip in a remote session",
       "An event line that echoes every interaction",
     ],
     status: "working",
@@ -352,6 +368,14 @@ export const everydayApps: App[] = [
       {
         title: "Try the widgets",
         steps: ["Start › Development › Gallery.", "Click or drag the controls; the bottom status label reports what changed."],
+      },
+      {
+        title: "Play the sample video",
+        steps: [
+          "Open the Gallery in a session from the remote desktop client.",
+          "In the Video box click “Play”. The label under it shows Loading, Playing and then Finished.",
+        ],
+        note: "Without a remote client the label says “No remote client”; if video is turned off for the installation it says “Denied by policy”.",
       },
     ],
   },

@@ -8,7 +8,7 @@ summary_es: La ventana del calendario. No guarda nada: el shell de la sesión co
 summary_de: Das Kalenderfenster. Es speichert selbst nichts: Die Session-Shell hält die Einträge, diese App zeigt und bearbeitet sie per Nachricht.
 related: app-model, os-shell, app-taskbar, lib-ui, lib-i18n
 app: calendar
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

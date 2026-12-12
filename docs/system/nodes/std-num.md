@@ -7,7 +7,7 @@ summary: Numbers beyond 32 bits: 64- and 128-bit integers and 64- and 128-bit fl
 summary_es: Números de más de 32 bits: enteros de 64 y 128 bits y coma flotante de 64 y 128 bits.
 summary_de: Zahlen jenseits von 32 Bit: 64- und 128-Bit-Ganzzahlen sowie 64- und 128-Bit-Gleitkommazahlen.
 related: office-sheets, lib-js, lib-crypto, vm
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 
@@ -22,3 +22,5 @@ An E variable has 32 bits. Larger numbers live in a small local buffer, and thes
 ## Good to know
 
 A number is named by its buffer and its offset, and results are written to a place you choose, so there is no nesting as in `a + b * c`. Float arithmetic follows IEEE 754 with one rounding per step. The 128-bit kind is calculated in software, gives identical bits on every host and cannot be used inside parallel tasks.
+
+`f128_parse_local` reads a decimal text exactly, correctly rounded, but only up to 5040 characters, the longest text the formatter can write. A longer text is refused like one that is not a number, so that one parse cannot keep a processor busy for long.

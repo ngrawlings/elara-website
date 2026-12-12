@@ -7,7 +7,7 @@ summary: Command-line client of the window manager’s agent UI, which lets an a
 summary_es: Cliente de línea de comandos de la interfaz de agentes del administrador de ventanas, que permite a un agente de IA aprobado ver y controlar las ventanas de las apps.
 summary_de: Kommandozeilen-Client der Agenten-Oberfläche des Fenstermanagers, über die ein genehmigter KI-Agent App-Fenster sehen und bedienen kann.
 related: command-model
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

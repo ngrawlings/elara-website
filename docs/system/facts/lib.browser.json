@@ -1,17 +1,17 @@
 {
  "library": "lib/browser",
  "entry": "elara-os/epa/lib/browser",
- "functionCount": 978,
+ "functionCount": 1079,
  "files": [
   {
    "file": "elara-os/epa/lib/browser/css_layout.em",
-   "lines": 10386,
-   "count": 286
+   "lines": 11065,
+   "count": 315
   },
   {
    "file": "elara-os/epa/lib/browser/dom_css.em",
-   "lines": 5439,
-   "count": 169
+   "lines": 5693,
+   "count": 173
   },
   {
    "file": "elara-os/epa/lib/browser/html_basic.em",
@@ -35,13 +35,13 @@
   },
   {
    "file": "elara-os/epa/lib/browser/js_dom_source.em",
-   "lines": 1342,
-   "count": 37
+   "lines": 1586,
+   "count": 44
   },
   {
    "file": "elara-os/epa/lib/browser/js_host.em",
-   "lines": 1510,
-   "count": 68
+   "lines": 1619,
+   "count": 72
   },
   {
    "file": "elara-os/epa/lib/browser/js_layout.em",
@@ -50,7 +50,7 @@
   },
   {
    "file": "elara-os/epa/lib/browser/subresources.em",
-   "lines": 988,
+   "lines": 995,
    "count": 42
   },
   {
@@ -65,8 +65,8 @@
   },
   {
    "file": "elara-os/epa/lib/browser/svg_paint.em",
-   "lines": 862,
-   "count": 24
+   "lines": 887,
+   "count": 25
   },
   {
    "file": "elara-os/epa/lib/browser/svg_sprite.em",
@@ -75,17 +75,17 @@
   },
   {
    "file": "elara-os/epa/lib/browser/ua_stylesheet.em",
-   "lines": 109,
+   "lines": 114,
    "count": 3
   },
   {
    "file": "elara-os/epa/lib/browser/web_font_face.em",
-   "lines": 918,
+   "lines": 920,
    "count": 28
   },
   {
    "file": "elara-os/epa/lib/browser/web_font_metrics.em",
-   "lines": 1742,
+   "lines": 1778,
    "count": 3
   },
   {
@@ -100,13 +100,13 @@
   },
   {
    "file": "elara-os/epa/lib/browser/web_images.em",
-   "lines": 245,
+   "lines": 253,
    "count": 9
   },
   {
    "file": "elara-os/epa/lib/browser/web_paint.em",
-   "lines": 3976,
-   "count": 126
+   "lines": 6054,
+   "count": 182
   },
   {
    "file": "elara-os/epa/lib/browser/web_woff.em",

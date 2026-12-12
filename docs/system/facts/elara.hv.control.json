@@ -664,7 +664,7 @@
      "max": 65535
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1232"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1239"
   },
   "TcpClosedEvent": {
    "fields": [
@@ -681,7 +681,7 @@
      "max": 5
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1805"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1903"
   },
   "TcpListenResult": {
    "fields": [
@@ -738,7 +738,7 @@
      "max": 2
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1069"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1076"
   },
   "TcpRecvEvent": {
    "fields": [
@@ -759,7 +759,7 @@
      "type": "fixed byte[]"
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1769"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1867"
   }
  },
  "acl": [

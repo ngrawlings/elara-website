@@ -1,13 +1,13 @@
 {
  "kernel": "elara.bin.shutdown",
  "entry": "elara-os/epa/app/cli/shutdown/entry.e",
- "kernelAt": "elara-os/epa/app/cli/shutdown/entry.e:114",
+ "kernelAt": "elara-os/epa/app/cli/shutdown/entry.e:115",
  "installed": [
   "/usr/bin/shutdown"
  ],
  "images": [],
  "files": 1,
- "lines": 202,
+ "lines": 268,
  "builtFrom": [
   "lib/i18n",
   "lib/text",
@@ -18,9 +18,10 @@
    "name": "shutdown_command_ingress",
    "id": 1,
    "accepts": [
-    "CommandStartRequest"
+    "CommandStartRequest",
+    "PrivilegedOpResult"
    ],
-   "at": "elara-os/epa/app/cli/shutdown/entry.e:149"
+   "at": "elara-os/epa/app/cli/shutdown/entry.e:178"
   },
   {
    "name": "default_fault_handler",
@@ -258,6 +259,29 @@
     }
    ],
    "at": "elara-os/epa/common/fault_protocol.em:291"
+  },
+  "PrivilegedOpResult": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "op",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 6
+    },
+    {
+     "name": "exit_code",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/service/privileged/privileged_protocol.em:115"
   }
  },
  "acl": [
@@ -275,7 +299,8 @@
   "elara.os.exlog.config",
   "elara.os.shell.locale",
   "elara.os.shell.system_shutdown_policy",
-  "elara.os.shell.user_locales"
+  "elara.os.shell.user_locales",
+  "elara.service.privileged.status"
  ],
  "sends": {
   "elara.os.entry": [
@@ -301,16 +326,17 @@
     "workerId": 2,
     "type": "ProcessTerminateRequest",
     "at": [
-     "elara-os/epa/app/cli/shutdown/entry.e:100"
+     "elara-os/epa/app/cli/shutdown/entry.e:101"
     ]
    }
   ],
   "elara.os.shell": [
    {
     "worker": "shell_os_message_dispatch_ingress",
+    "workerId": 11,
     "type": "ShellPowerRequest",
     "at": [
-     "elara-os/epa/app/cli/shutdown/entry.e:188"
+     "elara-os/epa/app/cli/shutdown/entry.e:166"
     ]
    }
   ],
@@ -323,6 +349,16 @@
      "libElaraParallelAssembly/e/stdlib/common/exlog.em:411"
     ]
    }
+  ],
+  "elara.service.privileged": [
+   {
+    "worker": "privileged_ingress",
+    "workerId": 1,
+    "type": "PrivilegedOpRequest",
+    "at": [
+     "elara-os/epa/app/cli/shutdown/entry.e:231"
+    ]
+   }
   ]
  },
  "dynamicSends": 2,
@@ -330,13 +366,13 @@
   {
    "type": "CommandExitEvent",
    "at": [
-    "elara-os/epa/app/cli/shutdown/entry.e:94"
+    "elara-os/epa/app/cli/shutdown/entry.e:95"
    ]
   },
   {
    "type": "CommandStdoutEvent",
    "at": [
-    "elara-os/epa/app/cli/shutdown/entry.e:48"
+    "elara-os/epa/app/cli/shutdown/entry.e:49"
    ]
   }
  ]

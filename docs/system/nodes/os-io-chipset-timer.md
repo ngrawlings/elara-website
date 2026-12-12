@@ -9,7 +9,7 @@ summary: Wakes a worker after a delay or at an interval, and publishes the curre
 summary_es: Despierta a un worker tras un retardo o cada cierto intervalo y publica la hora actual una vez por segundo.
 summary_de: Weckt einen Worker nach einer Wartezeit oder regelmäßig und veröffentlicht jede Sekunde die aktuelle Zeit.
 related: host, app-taskbar, app-persona, os-tcp
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

@@ -8,7 +8,7 @@ summary_es: Una demostración que gira, corta y selecciona una escena de puntos 
 summary_de: Eine Demo zum Drehen, Schneiden und Auswählen einer erzeugten Punktszene. Die App rechnet alles in 3D und sendet 2D-Zeichenschritte.
 related: app-model, studio3d, std-gfx3d, os-window-manager, lib-game3d
 app: viewport-3d
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

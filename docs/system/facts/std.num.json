@@ -5,95 +5,95 @@
  "files": [
   {
    "file": "libElaraParallelAssembly/e/stdlib/num/f128.em",
-   "lines": 293,
+   "lines": 294,
    "functions": [
     {
      "name": "f128_set_i32",
-     "line": 117,
+     "line": 118,
      "params": "local_ref m, int dst, int v",
      "returns": "int"
     },
     {
      "name": "f128_add",
-     "line": 122,
+     "line": 123,
      "params": "local_ref m, int dst, int a, int b",
      "returns": "int"
     },
     {
      "name": "f128_sub",
-     "line": 126,
+     "line": 127,
      "params": "local_ref m, int dst, int a, int b",
      "returns": "int"
     },
     {
      "name": "f128_mul",
-     "line": 130,
+     "line": 131,
      "params": "local_ref m, int dst, int a, int b",
      "returns": "int"
     },
     {
      "name": "f128_div",
-     "line": 134,
+     "line": 135,
      "params": "local_ref m, int dst, int a, int b",
      "returns": "int"
     },
     {
      "name": "f128_is_nan",
-     "line": 152,
+     "line": 153,
      "params": "local_ref m, int a",
      "returns": "int"
     },
     {
      "name": "f128_eq",
-     "line": 158,
+     "line": 159,
      "params": "local_ref m, int a, int b",
      "returns": "int"
     },
     {
      "name": "f128_lt",
-     "line": 164,
+     "line": 165,
      "params": "local_ref m, int a, int b",
      "returns": "int"
     },
     {
      "name": "f128_copy",
-     "line": 184,
+     "line": 185,
      "params": "local_ref m, int dst, int src",
      "returns": "int"
     },
     {
      "name": "f128_load_ghs",
-     "line": 197,
+     "line": 198,
      "params": "local_ref m, int dst, int idx, int gen, int off",
      "returns": "int"
     },
     {
      "name": "f128_store_ghs",
-     "line": 206,
+     "line": 207,
      "params": "local_ref m, int src, int idx, int gen, int off",
      "returns": "int"
     },
     {
      "name": "f128_sum_f64_local",
-     "line": 216,
+     "line": 217,
      "params": "local_ref m, int dst, int src, int count",
      "returns": "int"
     },
     {
      "name": "f128_dot_f64_local",
-     "line": 237,
+     "line": 238,
      "params": "local_ref m, int dst, int a, int b, int count",
      "returns": "int"
     },
     {
      "name": "f128_sum_f64_to_f64",
-     "line": 280,
+     "line": 281,
      "params": "local_ref m, int f64_dst, int src, int count, int tmp",
      "returns": "int"
     },
     {
      "name": "f128_dot_f64_to_f64",
-     "line": 287,
+     "line": 288,
      "params": "local_ref m, int f64_dst, int a, int b, int count, int tmp",
      "returns": "int"
     }

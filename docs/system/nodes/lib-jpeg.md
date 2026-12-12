@@ -7,7 +7,7 @@ summary: Decodes baseline and progressive JPEG photos into RGBA pixels.
 summary_es: Decodifica fotos JPEG de línea base y progresivas a píxeles RGBA.
 summary_de: Dekodiert Baseline- und progressive JPEG-Fotos zu RGBA-Pixeln.
 related: lib-png, modules-jpeg, app-browser
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

@@ -7,7 +7,7 @@ summary: Owns every TCP connection and listener, and gives programs sockets as m
 summary_es: Es dueña de todas las conexiones y puertos de escucha TCP y ofrece sockets a los programas mediante mensajes.
 summary_de: Verwaltet alle TCP-Verbindungen und lauschenden Ports und bietet Programmen Sockets in Form von Nachrichten.
 related: os-network, os-dns, lib-net, tunnels-service, bin-curl, bin-tcpc
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 
@@ -38,7 +38,7 @@ All requests go to `elara.os.tcp`, worker 1. Put your own process id and a worke
 
 Data arrives as `TcpRecvEvent`, the end of a connection as `TcpClosedEvent`. Host names must be resolved first with [[os-dns]]; TLS is the program's own work, with [[lib-curl]] or [[lib-http]].
 
-Two optional requests help servers. `TcpRecvFlowRequest` limits how far delivery runs ahead of what you report as consumed, or holds new connections without delivering anything. `TcpHandoffRequest` then gives a connection to another process; [[service-remote-desktop]] and [[service-http-server]] work this way.
+Three optional requests help servers. `TcpRecvFlowRequest` limits how far delivery runs ahead of what you report as consumed, or holds new connections without delivering anything. `TcpHandoffRequest` then gives a connection to another process; [[service-remote-desktop]] and [[service-http-server]] work this way. `TcpPeerRequest` asks which local process, with its owner, is at the other end of a loopback connection. Every loopback client has the address 127.0.0.1, so this is how a loopback-only server can tell its clients apart and limit them per user. Only the connection's owner is answered, and for a connection that is not loopback the answer says so.
 
 For a client, [[lib-net]] wraps all this in a socket with a send queue and can route it through a tunnel.
 
@@ -46,7 +46,7 @@ For a client, [[lib-net]] wraps all this in a socket with a send queue and can r
 
 - An `ok` send result means "buffered", not "received by the peer". A `busy` result means **nothing** was queued: send the same bytes again. If you gave a reply route, a later result with status `space` says when.
 - Programs may listen on loopback only. A listen on any other address is refused, for root too, unless the sender is on the list compiled into the system image. Today that is only [[tunnels-service]].
-- Ports up to 1023 and port 5959 belong to root and the system.
+- Ports up to 1023 and port 5959 belong to root and the system. The one exception is compiled into the system image: the provisioning server ([[service-provisioning]]), when it is the system's own attested copy, may listen on its own privileged loopback port, so no other program can take that port first.
 - Limits: 96 connections in all and 48 per process, 32 listeners in all and 8 per process, with further shares per user.
 - There is no half-close: when the peer closes, so does this side.
 - IPv4 only, no window scaling, no timestamps and no Nagle delay. Every send request goes out at once, so batch small writes yourself.

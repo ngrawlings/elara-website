@@ -7,7 +7,7 @@ summary: The border between Elara OS and the host’s network device: raw Ethern
 summary_es: La frontera entre Elara OS y el dispositivo de red del anfitrión: tramas Ethernet que entran y salen.
 summary_de: Die Grenze zwischen Elara OS und dem Netzwerkgerät des Hosts: rohe Ethernet-Frames rein und raus.
 related: host, os-network, app-taskbar
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

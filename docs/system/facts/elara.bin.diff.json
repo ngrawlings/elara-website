@@ -743,7 +743,7 @@
     "workerId": 2,
     "type": "IoChipsetTimerRequest",
     "at": [
-     "elara-os/epa/app/cli/util/util_engine.em:1035"
+     "elara-os/epa/app/cli/util/util_engine.em:1067"
     ]
    }
   ],
@@ -753,7 +753,7 @@
     "workerId": 2,
     "type": "ProcessTerminateRequest",
     "at": [
-     "elara-os/epa/app/cli/util/util_engine.em:1067"
+     "elara-os/epa/app/cli/util/util_engine.em:1099"
     ]
    },
    {
@@ -761,7 +761,7 @@
     "workerId": 1,
     "type": "ProcessPathLaunchRequest",
     "at": [
-     "elara-os/epa/app/cli/util/util_engine.em:1019"
+     "elara-os/epa/app/cli/util/util_engine.em:1051"
     ]
    }
   ],
@@ -787,13 +787,13 @@
   {
    "type": "CommandStartRequest",
    "at": [
-    "elara-os/epa/app/cli/util/util_engine.em:751"
+    "elara-os/epa/app/cli/util/util_engine.em:783"
    ]
   },
   {
    "type": "CommandStdinEvent",
    "at": [
-    "elara-os/epa/app/cli/util/util_engine.em:768"
+    "elara-os/epa/app/cli/util/util_engine.em:800"
    ]
   },
   {

@@ -1,6 +1,6 @@
 import type { App } from "../types";
 
-/** System-, Entwickler- und Sicherheits-Apps. Quelle: elara-os epa/app, Stand November 2026. */
+/** System-, Entwickler- und Sicherheits-Apps. Quelle: elara-os epa/app, master 36742b3a8 (12. Dezember 2026). */
 export const systemApps: App[] = [
   {
     slug: "software-centre",
@@ -64,7 +64,7 @@ export const systemApps: App[] = [
     limits: [
       "Der Text ist vorerst nur auf Englisch.",
       "Hashen und Schreiben innerhalb der VM sind langsam: Ein kleines Paket installiert sich in etwa 10 Sekunden, eine App von mehreren Megabyte kann viele Minuten brauchen.",
-      "Die Liste wird aus einem lokalen Zwischenspeicher gelesen, den der Update-Dienst alle 15 Minuten mit dem Paketserver abgleicht.",
+      "Die Liste wird aus einem lokalen Zwischenspeicher gelesen, den der Update-Dienst alle 15 Minuten mit dem Paketserver abgleicht. Den Server legst du in Settings › Updates fest.",
       "Der Repository-Index ist auf 96 Pakete begrenzt.",
     ],
   },
@@ -80,7 +80,7 @@ export const systemApps: App[] = [
     features: [
       "Aktivitätsleiste mit den Ansichten Explorer, Source Control, Auto Project und Certificates",
       "Editor mit Reitern, Zeilennummern, Syntaxhervorhebung, Auswahl, Zwischenablage, Rückgängig/Wiederholen und automatischem Einrücken",
-      "Assistent New Project für Projekte der Arten GUI-Anwendung, LLM-Assistent, Kommandozeile, Systemdienst, 2D-Spiel und 3D-Spiel",
+      "Assistent New Project für Projekte der Arten GUI-Anwendung, LLM-Assistent, Kommandozeile, Systemdienst, 2D-Spiel und 3D-Spiel; ein Systemdienst-Projekt meldet sich bei der Installation beim Dienstverwalter an",
       "Build-Aktion, die den Projekt-Builder ausführt und die Ausgabe im Bereich Build Output zeigt",
       "Ansicht Source Control, die die echte git-Kommandozeile steuert: Staging-Status, Commit, Pull, Push und Fetch",
       "Project Manager: ein Aufgaben-Tracker mit Status, Priorität, Kategorien und Filtern",
@@ -147,6 +147,7 @@ export const systemApps: App[] = [
       "Ctrl+B funktioniert nur, solange ein Datei-Reiter geöffnet ist.",
       "Bildlaufleisten unterstützen nur Springen per Klick; Scrollen mit dem Mausrad oder Ziehen des Schiebers gibt es noch nicht.",
       "Der Explorer-Baum aktualisiert sich nicht automatisch.",
+      "Die IDE braucht einen Bildschirm von mindestens 800 × 440. Auf einem Handy zeigt sie „IDE has no layout for this display.“ und schließt sich.",
       "Entwicklerzertifikate stammen von einer Attrappen-Zertifizierungsstelle und sind nicht wirklich vertrauenswürdig.",
     ],
   },
@@ -268,8 +269,10 @@ export const systemApps: App[] = [
     features: [
       "Fenster „Run as root“ mit den Feldern Target, Password und Status und einer Schaltfläche Launch",
       "Prüft die sudoers-Datei und authentifiziert gegen das Benutzerregister",
+      "Der vollständige Pfad des auszuführenden Programms wird angezeigt, über mehrere Zeilen umbrochen und nie gekürzt",
       "Start-Token sind nur einmal verwendbar",
       "Klare Statusmeldungen: „Not sudoer“, „Bad password“, „Launched as root“",
+      "Mehrere falsche Passwörter hintereinander sperren das Konto für eine Weile; das setzt die Benutzerautorität durch, nicht das Fenster",
       "Derselbe Ablauf wird von sudo im Terminal und von der Zeile Admin password im Software Centre genutzt",
     ],
     status: "working",
@@ -292,8 +295,7 @@ export const systemApps: App[] = [
       },
     ],
     limits: [
-      "Benutzernamen und Passwörter sind auf 16 Bytes begrenzt.",
-      "Eine Begrenzung der Passwortversuche gibt es noch nicht.",
+      "Benutzernamen sind auf 16 Bytes begrenzt, Passwörter auf 128 Bytes.",
       "Einen Benutzer zu /etc/sudoers hinzuzufügen geschieht durch Bearbeiten der Datei; eine Oberfläche dafür wurde nicht gefunden.",
     ],
   },
@@ -351,6 +353,7 @@ export const systemApps: App[] = [
       "Eine Liste (Alpha, Beta, Gamma) und eine Anzeige „Last event“",
       "Schrift-Schnelltests: Pangramm, Unterschneidungspaare, gemischte Breiten",
       "Ein mehrzeiliger Bereich Notes mit Zeilenumbruch und Bytezähler",
+      "Ein zweites, einspaltiges Layout für Handy-Sitzungen (handheld): dasselbe Programm wählt sein Layout nach dem Bildschirm, auf dem es sich öffnet",
     ],
     status: "working",
     statusNote: "Eine Entwickler-Test-App; sie speichert keine dauerhaften Daten.",
@@ -361,6 +364,13 @@ export const systemApps: App[] = [
           "Start › Development › UI Test.",
           "Gib einen Namen in „Name“ ein und klicke auf „Greet“.",
           "Klicke auf einen Listeneintrag (Alpha, Beta oder Gamma) und beobachte „Last event“.",
+        ],
+      },
+      {
+        title: "Das Handy-Layout ansehen",
+        steps: [
+          "Verbinde dich von einem Handy aus (zum Beispiel mit der App Elara Remote für Android), damit die Sitzung den Handy-Startbildschirm nutzt.",
+          "Tippe auf dem Startbildschirm auf UI Test. Die Überschrift lautet „Forms test: handheld, touch“ und die Widgets stehen in einer Spalte.",
         ],
       },
     ],

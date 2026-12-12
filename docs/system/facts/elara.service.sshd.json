@@ -1,13 +1,13 @@
 {
  "kernel": "elara.service.sshd",
  "entry": "elara-os/epa/app/service/sshd/entry.e",
- "kernelAt": "elara-os/epa/app/service/sshd/entry.e:717",
+ "kernelAt": "elara-os/epa/app/service/sshd/entry.e:764",
  "installed": [
   "/usr/services/sshd"
  ],
  "images": [],
  "files": 1,
- "lines": 3212,
+ "lines": 3347,
  "builtFrom": [
   "lib/crypto",
   "lib/json",
@@ -39,7 +39,7 @@
     "ShellSessionExit",
     "IoChipsetTimerEvent"
    ],
-   "at": "elara-os/epa/app/service/sshd/entry.e:754",
+   "at": "elara-os/epa/app/service/sshd/entry.e:801",
    "mailbox": 8192
   },
   {
@@ -898,7 +898,7 @@
      "max": 65535
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1232"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1239"
   },
   "TcpClosedEvent": {
    "fields": [
@@ -915,7 +915,7 @@
      "max": 5
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1805"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1903"
   },
   "TcpListenResult": {
    "fields": [
@@ -972,7 +972,7 @@
      "max": 2
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1069"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1076"
   },
   "TcpRecvEvent": {
    "fields": [
@@ -993,7 +993,7 @@
      "type": "fixed byte[]"
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1769"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1867"
   },
   "TcpUnlistenResult": {
    "fields": [
@@ -1008,7 +1008,7 @@
      "max": 5
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1205"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1212"
   },
   "UserAuthResult": {
    "fields": [
@@ -1077,9 +1077,29 @@
     {
      "name": "arg3",
      "type": "int"
+    },
+    {
+     "name": "vname_len",
+     "type": "int"
+    },
+    {
+     "name": "vname_ic0",
+     "type": "int"
+    },
+    {
+     "name": "vname_ic1",
+     "type": "int"
+    },
+    {
+     "name": "vname_ic2",
+     "type": "int"
+    },
+    {
+     "name": "vname_ic3",
+     "type": "int"
     }
    ],
-   "at": "elara-os/epa/registry/user/user_protocol.em:577"
+   "at": "elara-os/epa/registry/user/user_protocol.em:580"
   },
   "UserLookupResult": {
    "fields": [
@@ -1209,21 +1229,21 @@
     "worker": "file_io_close_ingress",
     "type": "FileIoRequest",
     "at": [
-     "elara-os/epa/app/service/sshd/entry.e:587"
+     "elara-os/epa/app/service/sshd/entry.e:634"
     ]
    },
    {
     "worker": "file_io_open_ingress",
     "type": "FileIoOpenRequest",
     "at": [
-     "elara-os/epa/app/service/sshd/entry.e:554"
+     "elara-os/epa/app/service/sshd/entry.e:601"
     ]
    },
    {
     "worker": "file_io_read_ingress",
     "type": "FileIoRequest",
     "at": [
-     "elara-os/epa/app/service/sshd/entry.e:571"
+     "elara-os/epa/app/service/sshd/entry.e:618"
     ]
    }
   ],
@@ -1233,7 +1253,7 @@
     "workerId": 2,
     "type": "IoChipsetTimerRequest",
     "at": [
-     "elara-os/epa/app/service/sshd/entry.e:500"
+     "elara-os/epa/app/service/sshd/entry.e:542"
     ]
    }
   ],
@@ -1243,7 +1263,7 @@
     "workerId": 2,
     "type": "ProcessPathLaunchInternalRequest",
     "at": [
-     "elara-os/epa/app/service/sshd/entry.e:677"
+     "elara-os/epa/app/service/sshd/entry.e:724"
     ]
    },
    {
@@ -1251,9 +1271,9 @@
     "workerId": 4,
     "type": "ProcessKillRequest",
     "at": [
-     "elara-os/epa/app/service/sshd/entry.e:1407",
-     "elara-os/epa/app/service/sshd/entry.e:2467",
-     "elara-os/epa/app/service/sshd/entry.e:3101"
+     "elara-os/epa/app/service/sshd/entry.e:1497",
+     "elara-os/epa/app/service/sshd/entry.e:2566",
+     "elara-os/epa/app/service/sshd/entry.e:3205"
     ]
    }
   ],
@@ -1262,27 +1282,27 @@
     "worker": "shell_session_router_ingress",
     "type": "ShellSessionClose",
     "at": [
-     "elara-os/epa/app/service/sshd/entry.e:1421",
-     "elara-os/epa/app/service/sshd/entry.e:2481",
-     "elara-os/epa/app/service/sshd/entry.e:2661",
-     "elara-os/epa/app/service/sshd/entry.e:3115"
+     "elara-os/epa/app/service/sshd/entry.e:1511",
+     "elara-os/epa/app/service/sshd/entry.e:2580",
+     "elara-os/epa/app/service/sshd/entry.e:2760",
+     "elara-os/epa/app/service/sshd/entry.e:3219"
     ]
    },
    {
     "worker": "shell_session_router_ingress",
     "type": "ShellSessionCreateRequest",
     "at": [
-     "elara-os/epa/app/service/sshd/entry.e:649"
+     "elara-os/epa/app/service/sshd/entry.e:696"
     ]
    },
    {
     "worker": "shell_session_router_ingress",
     "type": "ShellSessionInput",
     "at": [
-     "elara-os/epa/app/service/sshd/entry.e:2382",
-     "elara-os/epa/app/service/sshd/entry.e:2449",
-     "elara-os/epa/app/service/sshd/entry.e:2709",
-     "elara-os/epa/app/service/sshd/entry.e:2730"
+     "elara-os/epa/app/service/sshd/entry.e:2481",
+     "elara-os/epa/app/service/sshd/entry.e:2548",
+     "elara-os/epa/app/service/sshd/entry.e:2808",
+     "elara-os/epa/app/service/sshd/entry.e:2829"
     ]
    }
   ],
@@ -1302,7 +1322,15 @@
     "workerId": 1,
     "type": "TcpCloseRequest",
     "at": [
-     "elara-os/epa/app/service/sshd/entry.e:480"
+     "elara-os/epa/app/service/sshd/entry.e:491"
+    ]
+   },
+   {
+    "worker": "tcp_ingress",
+    "workerId": 1,
+    "type": "TcpHandoffRequest",
+    "at": [
+     "elara-os/epa/app/service/sshd/entry.e:512"
     ]
    },
    {
@@ -1310,7 +1338,15 @@
     "workerId": 1,
     "type": "TcpListenRequest",
     "at": [
-     "elara-os/epa/app/service/sshd/entry.e:517"
+     "elara-os/epa/app/service/sshd/entry.e:564"
+    ]
+   },
+   {
+    "worker": "tcp_ingress",
+    "workerId": 1,
+    "type": "TcpRecvFlowRequest",
+    "at": [
+     "elara-os/epa/app/service/sshd/entry.e:501"
     ]
    },
    {
@@ -1318,8 +1354,8 @@
     "workerId": 1,
     "type": "TcpSendRequest",
     "at": [
-     "elara-os/epa/app/service/sshd/entry.e:399",
-     "elara-os/epa/app/service/sshd/entry.e:455"
+     "elara-os/epa/app/service/sshd/entry.e:410",
+     "elara-os/epa/app/service/sshd/entry.e:466"
     ]
    },
    {
@@ -1327,7 +1363,7 @@
     "workerId": 1,
     "type": "TcpUnlistenRequest",
     "at": [
-     "elara-os/epa/app/service/sshd/entry.e:3161"
+     "elara-os/epa/app/service/sshd/entry.e:3275"
     ]
    }
   ],
@@ -1337,7 +1373,7 @@
     "workerId": 7,
     "type": "UserAuthRequest",
     "at": [
-     "elara-os/epa/app/service/sshd/entry.e:1868"
+     "elara-os/epa/app/service/sshd/entry.e:1967"
     ]
    },
    {
@@ -1345,8 +1381,8 @@
     "workerId": 6,
     "type": "UserLookupRequest",
     "at": [
-     "elara-os/epa/app/service/sshd/entry.e:1996",
-     "elara-os/epa/app/service/sshd/entry.e:2055"
+     "elara-os/epa/app/service/sshd/entry.e:2095",
+     "elara-os/epa/app/service/sshd/entry.e:2154"
     ]
    }
   ]
@@ -1356,31 +1392,31 @@
   {
    "type": "CommandStartRequest",
    "at": [
-    "elara-os/epa/app/service/sshd/entry.e:2805"
+    "elara-os/epa/app/service/sshd/entry.e:2904"
    ]
   },
   {
    "type": "CommandStdinEvent",
    "at": [
-    "elara-os/epa/app/service/sshd/entry.e:2324",
-    "elara-os/epa/app/service/sshd/entry.e:2434",
-    "elara-os/epa/app/service/sshd/entry.e:2827",
-    "elara-os/epa/app/service/sshd/entry.e:2835"
+    "elara-os/epa/app/service/sshd/entry.e:2423",
+    "elara-os/epa/app/service/sshd/entry.e:2533",
+    "elara-os/epa/app/service/sshd/entry.e:2926",
+    "elara-os/epa/app/service/sshd/entry.e:2934"
    ]
   },
   {
    "type": "ServiceStartResult",
    "at": [
-    "elara-os/epa/app/service/sshd/entry.e:370",
-    "elara-os/epa/app/service/sshd/entry.e:1002",
-    "elara-os/epa/app/service/sshd/entry.e:1368"
+    "elara-os/epa/app/service/sshd/entry.e:381",
+    "elara-os/epa/app/service/sshd/entry.e:1059",
+    "elara-os/epa/app/service/sshd/entry.e:1430"
    ]
   },
   {
    "type": "ServiceStopResult",
    "at": [
-    "elara-os/epa/app/service/sshd/entry.e:3172",
-    "elara-os/epa/app/service/sshd/entry.e:3188"
+    "elara-os/epa/app/service/sshd/entry.e:3286",
+    "elara-os/epa/app/service/sshd/entry.e:3302"
    ]
   }
  ]

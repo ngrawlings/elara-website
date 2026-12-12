@@ -8,7 +8,7 @@ summary: The window of Local: chat, attachments and project boards for users of 
 summary_es: La ventana de Local: chat, adjuntos y tableros de proyecto para usuarios del mismo ordenador.
 summary_de: Das Fenster von Local: Chat, Anhänge und Projekttafeln für Benutzer desselben Rechners.
 related: local-hub, lib-ui, os-window-manager, os-user
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

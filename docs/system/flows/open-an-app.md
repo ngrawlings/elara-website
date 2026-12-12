@@ -15,7 +15,7 @@ Choosing an entry in the Start menu always starts a new instance. Clicking the t
 1. os-window-manager -> os-shell | ShellInputEvent | You click the Start button. The window manager finds the window under the pointer, the taskbar's, and gives the click to the session shell.
 2. os-shell ~> app-taskbar | ShellInputEvent | The shell passes it to the worker the taskbar registered. The taskbar works out which button was hit.
 3. app-taskbar -> os-shell | ShellInputEvent | The Start menu belongs to the desktop, so the taskbar sends a "toggle the Start menu" event instead of opening anything itself.
-4. os-shell -> app-desktop-standard | ShellInputEvent | The desktop marks the menu as open and picks the first category.
+4. os-shell ~> app-desktop-standard | ShellInputEvent | The shell passes the toggle to the worker its desktop registered. The desktop marks the menu as open and picks the first category.
 5. app-desktop-standard -> os-shell | ShellDesktopFrame | The desktop reports its new state, including which menu levels are open.
 6. os-shell -> os-window-manager | WindowManagerDesktopRenderRequest | The window manager paints the menu from the session's menu table. Clicks on it travel back to the desktop the way they did in steps 1 to 4.
 7. app-desktop-standard -> os-shell | ShellAppKeyLaunchRequest | You click Calendar. The desktop sends the entry's launch key, `calendar`, and closes the menu. The shell accepts this request only from its own desktop, taskbar and desktop icons (any app may open the assistant).

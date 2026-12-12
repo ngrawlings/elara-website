@@ -1,13 +1,13 @@
 {
  "kernel": "elara.app.uitest",
  "entry": "elara-os/epa/app/uitest/entry.e",
- "kernelAt": "elara-os/epa/app/uitest/entry.e:80",
+ "kernelAt": "elara-os/epa/app/uitest/entry.e:190",
  "installed": [
   "/elara/apps/org.elara.uitest/uitest.epa.bin"
  ],
  "images": [],
  "files": 2,
- "lines": 482,
+ "lines": 621,
  "builtFrom": [
   "lib/text",
   "lib/ui",
@@ -24,7 +24,7 @@
     "ShellInputEvent",
     "AppWindowAction"
    ],
-   "at": "elara-os/epa/app/uitest/entry.e:132",
+   "at": "elara-os/epa/app/uitest/entry.e:254",
    "mailbox": 2048
   },
   {
@@ -33,9 +33,10 @@
    "accepts": [
     "ShellAppPaintRequest",
     "AppWidgetActivated",
-    "ShellInputEvent"
+    "ShellInputEvent",
+    "UitestViewChanged"
    ],
-   "at": "elara-os/epa/app/uitest/entry.e:148",
+   "at": "elara-os/epa/app/uitest/entry.e:270",
    "mailbox": 4096
   },
   {
@@ -53,7 +54,7 @@
    "accepts": [
     "AppWindowAction"
    ],
-   "at": "elara-os/epa/app/uitest/entry.e:256"
+   "at": "elara-os/epa/app/uitest/entry.e:392"
   },
   {
    "name": "uitest_crash_ingress",
@@ -61,8 +62,17 @@
    "accepts": [
     "UitestCrashStep"
    ],
-   "at": "elara-os/epa/app/uitest/entry.e:273",
+   "at": "elara-os/epa/app/uitest/entry.e:409",
    "mailbox": 512
+  },
+  {
+   "name": "window_manager_view_client_ingress",
+   "id": 6,
+   "accepts": [
+    "WindowManagerView"
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_view_client.em:102",
+   "mailbox": 256
   }
  ],
  "types": {
@@ -123,7 +133,7 @@
      "name": "action",
      "type": "int",
      "min": 1,
-     "max": 3
+     "max": 5
     },
     {
      "name": "is_main",
@@ -132,7 +142,7 @@
      "max": 1
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1058"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1129"
   },
   "EpaFaultEvent": {
    "fields": [
@@ -258,7 +268,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1663"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1773"
   },
   "ShellInputEvent": {
    "fields": [
@@ -306,7 +316,89 @@
      "max": 10
     }
    ],
-   "at": "elara-os/epa/app/uitest/entry.e:57"
+   "at": "elara-os/epa/app/uitest/entry.e:167"
+  },
+  "UitestViewChanged": {
+   "fields": [
+    {
+     "name": "generation",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/app/uitest/entry.e:27"
+  },
+  "WindowManagerView": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "generation",
+     "type": "int"
+    },
+    {
+     "name": "logical_width",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "logical_height",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "density_percent",
+     "type": "int"
+    },
+    {
+     "name": "target_port",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "active_window",
+     "type": "int"
+    },
+    {
+     "name": "active_sequence",
+     "type": "int"
+    },
+    {
+     "name": "input_kind",
+     "type": "int"
+    },
+    {
+     "name": "form",
+     "type": "int"
+    },
+    {
+     "name": "area_x",
+     "type": "int"
+    },
+    {
+     "name": "area_y",
+     "type": "int"
+    },
+    {
+     "name": "area_width",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "area_height",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:3412"
   }
  },
  "acl": [
@@ -321,11 +413,28 @@
   {
    "from": "elara.app.uitest",
    "worker": "uitest_crash_ingress"
+  },
+  {
+   "from": "elara.os.window_manager",
+   "worker": "window_manager_view_client_ingress"
+  },
+  {
+   "from": "elara.app.uitest",
+   "worker": "uitest_state_ingress"
   }
  ],
- "gsm": [],
+ "gsm": [
+  {
+   "key": "elara.os.session.window_manager_view",
+   "who": "*.*",
+   "mode": "rw",
+   "local": true
+  }
+ ],
  "gsmReads": [
-  "elara.os.exlog.config"
+  "elara.os.exlog.config",
+  "elara.os.session.window_manager_view",
+  "elara.os.window_manager.screen_mode"
  ],
  "sends": {
   "elara.app.uitest": [
@@ -333,7 +442,14 @@
     "worker": "uitest_crash_ingress",
     "type": "UitestCrashStep",
     "at": [
-     "elara-os/epa/app/uitest/entry.e:229"
+     "elara-os/epa/app/uitest/entry.e:365"
+    ]
+   },
+   {
+    "worker": "uitest_state_ingress",
+    "type": "UitestViewChanged",
+    "at": [
+     "elara-os/epa/app/uitest/entry.e:47"
     ]
    }
   ],
@@ -360,7 +476,7 @@
     "workerId": 11,
     "type": "ShellAppRouteRegistration",
     "at": [
-     "elara-os/epa/lib/ui/ui_runtime.em:761"
+     "elara-os/epa/lib/ui/ui_runtime.em:766"
     ]
    },
    {
@@ -368,8 +484,8 @@
     "workerId": 11,
     "type": "ShellAppWindowClosed",
     "at": [
-     "elara-os/epa/app/shell/shell_input_protocol.em:1774",
-     "elara-os/epa/lib/ui/ui_runtime.em:729"
+     "elara-os/epa/app/shell/shell_input_protocol.em:1884",
+     "elara-os/epa/lib/ui/ui_runtime.em:734"
     ]
    },
    {
@@ -377,7 +493,7 @@
     "workerId": 11,
     "type": "WidgetCompactMenuBegin",
     "at": [
-     "elara-os/epa/lib/ui/ui_runtime.em:627"
+     "elara-os/epa/lib/ui/ui_runtime.em:632"
     ]
    },
    {
@@ -385,7 +501,7 @@
     "workerId": 11,
     "type": "WidgetCompactMenuItem",
     "at": [
-     "elara-os/epa/lib/ui/ui_runtime.em:523"
+     "elara-os/epa/lib/ui/ui_runtime.em:528"
     ]
    },
    {
@@ -393,7 +509,7 @@
     "workerId": 11,
     "type": "WidgetFrameBegin",
     "at": [
-     "elara-os/epa/lib/ui/ui_runtime.em:670"
+     "elara-os/epa/lib/ui/ui_runtime.em:675"
     ]
    },
    {
@@ -401,7 +517,7 @@
     "workerId": 11,
     "type": "WidgetFrameCommit",
     "at": [
-     "elara-os/epa/lib/ui/ui_runtime.em:695"
+     "elara-os/epa/lib/ui/ui_runtime.em:700"
     ]
    },
    {
@@ -409,8 +525,15 @@
     "workerId": 11,
     "type": "WidgetNode",
     "at": [
-     "elara-os/epa/lib/ui/ui_runtime.em:404",
+     "elara-os/epa/lib/ui/ui_runtime.em:409",
      "elara-os/epa/lib/ui/ui_textarea.em:654"
+    ]
+   },
+   {
+    "worker": "shell_session_settings_ingress",
+    "type": "WindowManagerViewSubscribe",
+    "at": [
+     "elara-os/epa/io/frame/window/window_manager_view_client.em:38"
     ]
    }
   ],

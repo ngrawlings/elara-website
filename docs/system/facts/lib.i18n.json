@@ -175,7 +175,7 @@
   },
   {
    "file": "elara-os/epa/lib/i18n/catalogue/cli_system.em",
-   "lines": 10034,
+   "lines": 11736,
    "count": 9
   },
   {
@@ -205,7 +205,7 @@
   },
   {
    "file": "elara-os/epa/lib/i18n/catalogue/console.em",
-   "lines": 16455,
+   "lines": 16506,
    "count": 9
   },
   {
@@ -225,7 +225,7 @@
   },
   {
    "file": "elara-os/epa/lib/i18n/catalogue/window_manager.em",
-   "lines": 32232,
+   "lines": 33678,
    "count": 9
   }
  ]

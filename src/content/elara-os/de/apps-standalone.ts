@@ -2,7 +2,7 @@ import type { App } from "../types";
 
 /**
  * Eigenständige Apps: außerhalb des Betriebssystem-Baums gebaut, als signierte .eos-Pakete ausgeliefert und nie vorinstalliert.
- * Quelle: standalone-apps/*, Stand November 2026.
+ * Quelle: standalone-apps/*, abgeglichen mit master 36742b3a8 (12. Dezember 2026).
  */
 export const standaloneApps: App[] = [
   {
@@ -108,9 +108,9 @@ export const standaloneApps: App[] = [
     slug: "elara-studio-3d",
     name: "Elara Studio 3D",
     category: "Creative",
-    tagline: "Ein 3D-Designstudio, in dem ein Mensch und Claude gemeinsam Szenen bauen – in Stufe 1.",
+    tagline: "Ein 3D-Designstudio, in dem ein Mensch und Claude gemeinsam Szenen bauen – in seinen ersten Stufen.",
     summary:
-      "Jede Szene soll als Testfall für die Elara 3D IR gespeichert werden, den Operationsstrom, den sowohl der Software-Renderer des Fenstermanagers als auch die Vulkan-Pipeline des Remote-Desktop-Clients ausführen. Heute ist es Stufe 1: ein Ansichtsfenster und eine kleine Auswahl an Objekten.",
+      "Jede Szene soll als Testfall für die Elara 3D IR gespeichert werden, den Operationsstrom, den sowohl der Software-Renderer des Fenstermanagers als auch die Vulkan-Pipeline des Remote-Desktop-Clients ausführen. Heute hat es die Ansichtsfenster-Stufen des Plans: ein Ansichtsfenster, eine kleine Auswahl an Objekten und Auswählen per Klick.",
     launch: "Startschlüssel studio3d (ein Eintrag im Start-Menü ist noch nicht registriert)",
     distribution: "standalone",
     features: [
@@ -118,18 +118,21 @@ export const standaloneApps: App[] = [
       "Ausgangsszene mit Bodenebene, Quader, Kugel und gerichtetem Licht; Lambert-Schattierung mit Rückseitenentfernung",
       "Orbit-Kamera: Ziehen mit linker oder mittlerer Taste umkreist, Ziehen mit rechter Taste verschiebt, Mausrad und +/− zoomen, R setzt zurück",
       "Füge einen Quader (B), eine Kugel (S) oder eine Ebenenkachel (P) hinzu; Delete entfernt die Auswahl",
+      "Klicke auf ein Objekt, um es auszuwählen; ausgewählt wird, was gezeichnet ist, auf dem Bildschirm des Rechners wie in einer Remote-Sitzung",
+      "Ein Bodenraster unter der Szene",
       "Mehrere Studio-Fenster können nebeneinander laufen",
     ],
     status: "partial",
     statusNote:
-      "Stufe 1 eines gestuften Plans, bisher ohne Nachweis eines Live-Laufs. Speichern von Szenen, eine Gliederungsansicht, Auswählen per Klick und die Zusammenarbeit mit Claude sind spätere Stufen und nicht ausgeliefert.",
+      "Die Ansichtsfenster-Stufen eines gestuften Plans, im November 2026 live laufend gesehen. Speichern und Laden von Szenen, Gliederungs- und Eigenschaftenbereich, ein Transformations-Gizmo und die Zusammenarbeit mit Claude sind spätere Stufen und nicht ausgeliefert.",
     tasks: [
       {
         title: "Dich umsehen und Objekte hinzufügen",
         steps: [
           "Installiere das Paket org.elara.studio3d aus dem Software Centre oder mit sudo eos install.",
           "Ziehe zum Umkreisen, ziehe mit der rechten Maustaste zum Verschieben, scrolle zum Zoomen oder klicke auf „Reset view“.",
-          "Drücke B, S oder P (oder nutze die Schaltflächen), um einen Quader, eine Kugel oder eine Ebenenkachel hinzuzufügen; drücke Delete, um die Auswahl zu entfernen.",
+          "Drücke B, S oder P (oder nutze die Schaltflächen), um einen Quader, eine Kugel oder eine Ebenenkachel hinzuzufügen. Das neue Objekt ist ausgewählt.",
+          "Klicke auf ein Objekt, um es auszuwählen, oder auf den Hintergrund, um die Auswahl aufzuheben. Drücke Delete (oder klicke auf „Delete“), um die Auswahl zu entfernen.",
         ],
       },
     ],
@@ -186,14 +189,15 @@ export const standaloneApps: App[] = [
     slug: "elara-tunnels",
     name: "Elara Tunnels",
     category: "Internet",
-    tagline: "Dauerhafte verschlüsselte TCP-Tunnel mit geschichtetem Verschlüsselungsstapel und einer Control-Panel-Seite.",
+    tagline: "Dauerhafte verschlüsselte TCP-Tunnel mit geschichtetem Verschlüsselungsstapel, TLS-1.3-Server-Tunneln und einer Control-Panel-Seite.",
     summary:
-      "Ein Paket installiert den Dienst tunneld und eine Settings-Seite namens Tunnels. Ein Tunnel ist entweder ein Server (nimmt Verbindungen an, authentifiziert sie und leitet sie an ein lokales Ziel weiter) oder ein Client (lauscht lokal und verpackt jede Verbindung in einen verschlüsselten Tunnel).",
+      "Ein Paket installiert den Dienst tunneld und eine Settings-Seite namens Tunnels. Ein Tunnel ist entweder ein Server (nimmt Verbindungen an, authentifiziert sie und leitet sie an ein lokales Ziel weiter) oder ein Client (lauscht lokal und verpackt jede Verbindung in einen verschlüsselten Tunnel). Ein Server-Tunnel kann auch Standard-TLS 1.3 sprechen; so kommen Elara-Dienste ins Netz.",
     launch: "Settings › Tunnels",
     distribution: "standalone",
     features: [
       "Authentifizierung pro Tunnel: vorab geteilter Schlüssel, asymmetrisch (ephemeres P-256-ECDH mit Ed25519-Identitäten) oder hybrid",
       "Eine bis vier geordnete Verschlüsselungsschichten aus aes128-ctr, aes128-gcm, sha256-ctr und hmac-sha256, mit mindestens einer authentifizierenden Schicht",
+      "TLS-1.3-Server-Tunnel: Gewöhnliche Clients wie curl oder ein Webbrowser erreichen einen Dienst, der selbst nur auf dem Rechner lauscht",
       "Wiederholte, verworfene oder umsortierte Frames beenden die Sitzung",
       "Eine Ed25519-Identität pro Dienst, angezeigt als Identity key",
       "Optionales Leiten eines Client-Tunnels über Elara Tor und Veröffentlichen eines Server-Tunnels als Onion-Dienst",
@@ -201,12 +205,12 @@ export const standaloneApps: App[] = [
     ],
     status: "working",
     statusNote:
-      "Ein getesteter Prototyp: live auf einem gebooteten Gast verifiziert, mit Daten bis 1 MB durch verkettete Tunnel und live bedienter Control-Panel-Seite. Der Durchsatz ist niedrig, weil die Kryptografie in der VM läuft.",
+      "Ein getesteter Prototyp: live auf einem gebooteten Gast verifiziert, mit Daten bis 1 MB durch verkettete Tunnel und live bedienter Control-Panel-Seite. Über TLS-Server-Tunnel wird der Provisioning-Server per HTTPS erreicht. Der Durchsatz ist niedrig, weil die Kryptografie in der VM läuft.",
     tasks: [
       {
         title: "Installieren und die Seite öffnen",
         steps: [
-          "Installiere mit sudo eos install org.elara.tunnels-0.1.0.eos (oder aus dem Software Centre). Der Dienst startet sofort und bei jedem Booten.",
+          "Installiere mit sudo eos install org.elara.tunnels-0.1.3.eos (oder aus dem Software Centre). Der Dienst startet sofort und bei jedem Booten.",
           "Öffne Start › Settings und wähle in der linken Liste „Tunnels“.",
         ],
       },
@@ -249,7 +253,7 @@ export const standaloneApps: App[] = [
       {
         title: "Local installieren und öffnen",
         steps: [
-          "Führe als Administrator sudo eos install org.elara.local-0.1.0.eos aus.",
+          "Führe als Administrator sudo eos install org.elara.local-0.1.2.eos aus.",
           "Jeder Benutzer öffnet Local über seinen Startschlüssel; einen Eintrag im Start-Menü kannst du bei Bedarf von Hand in ~/.config/start_menu.json hinzufügen.",
         ],
       },
@@ -261,7 +265,11 @@ export const standaloneApps: App[] = [
         ],
       },
     ],
-    limits: ["Nichts verlässt den Rechner: Es ist kein Netzwerk-Chat.", "Seitenweiser Verlauf, Checklisten auf Karten und Kommentar-Threads stehen noch aus."],
+    limits: [
+      "Nichts verlässt den Rechner: Es ist kein Netzwerk-Chat.",
+      "Der Hub liefert die letzten 4096 Nachrichten über alle Kanäle; jeder Benutzer kann davon bis zu 1024 und 256 Anhänge halten („You hold your share; wait a bit“).",
+      "Seitenweiser Verlauf, Checklisten auf Karten und Kommentar-Threads stehen noch aus.",
+    ],
   },
   {
     slug: "provisioning-server",
@@ -278,24 +286,25 @@ export const standaloneApps: App[] = [
       "Update-Protokoll, das eine ganze Transaktion mit Abhängigkeiten, Artefakt-URLs, Hashes und Installationsreihenfolge plant",
       "Kanäle für Systemversionen, Befunde zu Validierungslücken, Rückrufe und signierte Rückrufhinweise",
       "Nur anhängender, CRC-geschützter Speicher mit inhaltsadressierten Blobs",
+      "HTTPS über einen Elara-Tunnels-TLS-Tunnel davor; standardmäßig lauscht der Server selbst nur auf dem Rechner",
+      "Lange Prüfungen von Uploads können später antworten: Ein Client, der darum bittet, erhält eine Upload-Nummer und fragt das Ergebnis ab",
       "Ein /healthz-Endpunkt",
     ],
     status: "partial",
     statusNote:
-      "Die Engine ist gegen einen Referenzplaner verifiziert, und der Worker ist live auf einer eigenen virtuellen Festplatte gelaufen. Er liefert nur unverschlüsseltes HTTP aus und bearbeitet immer nur eine Anfrage gleichzeitig.",
+      "Die Engine ist gegen einen Referenzplaner verifiziert, und der Server ist live auf einer eigenen virtuellen Festplatte gelaufen; ein Live-Test eines Systemupdates betreibt ihn hinter einem Elara-Tunnels-TLS-Tunnel. Er bearbeitet immer nur eine Anfrage gleichzeitig.",
     tasks: [
       {
         title: "Einen Paketserver einrichten",
         steps: [
           "Baue das Paket mit dem Provisioning-Build-Werkzeug.",
           "Installiere es von Hand mit eos install <bundle> --require-signed auf einem Rechner mit konfiguriertem Netzwerk.",
-          "Prüfe es mit einem HTTP-GET auf /healthz.",
+          "Stelle einen Elara-Tunnels-TLS-Tunnel davor und prüfe es mit einem HTTPS-GET auf /healthz durch den Tunnel.",
         ],
       },
     ],
     limits: [
-      "Kein TLS: nur unverschlüsseltes HTTP.",
-      "Wer eine ID zurückzieht oder reserviert, ist eine Behauptung, kein Beweis.",
+      "Kein eigenes TLS: HTTPS kommt vom Elara-Tunnels-TLS-Tunnel davor.",
       "Paketauflösung und Entwickler-Endpunkte sind zurückgestellt.",
     ],
   },

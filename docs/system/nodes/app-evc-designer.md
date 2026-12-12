@@ -8,7 +8,7 @@ summary_es: Un pequeño editor del formato de gráficos vectoriales de Elara; en
 summary_de: Ein kleiner Editor für Elaras Vektorgrafikformat; in der Praxis bearbeitet man damit die Mauszeiger des Themes.
 related: app-model, os-filesystem, app-viewport3d, app-ide
 app: evc-designer
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

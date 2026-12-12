@@ -1,13 +1,13 @@
 {
  "kernel": "elara.service.desktop_manager_registry",
  "entry": "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e",
- "kernelAt": "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:303",
+ "kernelAt": "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:149",
  "images": [
   "firmware",
   "kernel"
  ],
- "files": 2,
- "lines": 1322,
+ "files": 3,
+ "lines": 1776,
  "builtFrom": [
   "std/common"
  ],
@@ -21,7 +21,7 @@
     "FileIoDataResponse",
     "FileIoLargeDataResponse"
    ],
-   "at": "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:391",
+   "at": "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:237",
    "mailbox": 1024
   }
  ],
@@ -32,10 +32,10 @@
      "name": "value",
      "type": "int",
      "min": 1,
-     "max": 1
+     "max": 2
     }
    ],
-   "at": "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:49"
+   "at": "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry_protocol.em:529"
   },
   "FileIoDataResponse": {
    "fields": [
@@ -205,6 +205,10 @@
    "worker": "desktop_manager_registry_ingress"
   },
   {
+   "from": "elara.os.entry",
+   "worker": "desktop_manager_registry_ingress"
+  },
+  {
    "from": "elara.os.filesystem",
    "worker": "desktop_manager_registry_ingress"
   }
@@ -216,7 +220,12 @@
    "mode": "r"
   },
   {
-   "key": "elara.os.desktop_manager_registry.routes",
+   "key": "elara.os.desktop_manager_registry.pairs",
+   "who": "*.*",
+   "mode": "r"
+  },
+  {
+   "key": "elara.os.desktop_manager_registry.pair_displays",
    "who": "*.*",
    "mode": "r"
   }
@@ -228,27 +237,27 @@
     "worker": "file_io_close_ingress",
     "type": "FileIoRequest",
     "at": [
-     "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:542",
-     "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:801",
-     "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:1037"
+     "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:401",
+     "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:624",
+     "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:761"
     ]
    },
    {
     "worker": "file_io_open_ingress",
     "type": "FileIoOpenRequest",
     "at": [
-     "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:501",
-     "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:613"
+     "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:359",
+     "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:449"
     ]
    },
    {
     "worker": "file_io_read_ingress",
     "type": "FileIoRequest",
     "at": [
-     "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:558",
-     "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:654",
-     "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:721",
-     "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:860"
+     "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:417",
+     "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:479",
+     "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:544",
+     "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:681"
     ]
    }
   ],
@@ -257,7 +266,7 @@
     "worker": "desktop_manager_registry_ingress",
     "type": "DesktopManagerRegistryBoot",
     "at": [
-     "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:309"
+     "elara-os/epa/app/service/desktop_manager_registry/desktop_manager_registry.e:155"
     ]
    }
   ]

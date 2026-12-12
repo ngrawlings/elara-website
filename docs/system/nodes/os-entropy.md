@@ -7,7 +7,7 @@ summary: Gives any process random bytes for keys and nonces, and gives none unti
 summary_es: Da a cualquier proceso bytes aleatorios para claves y nonces, y no entrega ninguno hasta tener una semilla adecuada.
 summary_de: Gibt jedem Prozess Zufallsbytes für Schlüssel und Nonces, aber erst, wenn es ordentlich initialisiert ist.
 related: lib-crypto, os-user, os-io-chipset-timer, os-filesystem
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

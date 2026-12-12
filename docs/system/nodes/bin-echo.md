@@ -7,7 +7,7 @@ summary: Prints its arguments on one line.
 summary_es: Muestra sus argumentos en una línea.
 summary_de: Gibt seine Argumente in einer Zeile aus.
 related: command-model, bin-bash
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

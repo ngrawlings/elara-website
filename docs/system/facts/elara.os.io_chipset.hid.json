@@ -1,13 +1,13 @@
 {
  "kernel": "elara.os.io_chipset.hid",
  "entry": "elara-os/epa/io/hid/hid_io_authority.e",
- "kernelAt": "elara-os/epa/io/hid/hid_io_authority.e:23",
+ "kernelAt": "elara-os/epa/io/hid/hid_io_authority.e:24",
  "images": [
   "firmware",
   "kernel"
  ],
  "files": 2,
- "lines": 540,
+ "lines": 546,
  "builtFrom": [
   "std/common"
  ],
@@ -18,7 +18,7 @@
    "accepts": [
     "HidInputEvent"
    ],
-   "at": "elara-os/epa/io/hid/hid_io_authority.e:81",
+   "at": "elara-os/epa/io/hid/hid_io_authority.e:82",
    "mailbox": 4096
   }
  ],
@@ -65,7 +65,9 @@
  ],
  "gsm": [],
  "gsmReads": [
+  "elara.os.desktop_manager_registry.pairs",
   "elara.os.session.window_manager_view",
+  "elara.os.shell.console_pair",
   "elara.os.window_manager.screen_mode"
  ],
  "sends": {
@@ -74,8 +76,8 @@
     "worker": "window_manager_hid_input_pipeline_ingress",
     "type": "HidInputEvent",
     "at": [
-     "elara-os/epa/io/hid/hid_io_authority.e:224",
-     "elara-os/epa/io/hid/hid_io_authority.e:227"
+     "elara-os/epa/io/hid/hid_io_authority.e:230",
+     "elara-os/epa/io/hid/hid_io_authority.e:233"
     ]
    }
   ],
@@ -85,7 +87,7 @@
     "workerId": 11,
     "type": "ShellInputEvent",
     "at": [
-     "elara-os/epa/io/hid/hid_io_authority.e:154"
+     "elara-os/epa/io/hid/hid_io_authority.e:160"
     ]
    }
   ]

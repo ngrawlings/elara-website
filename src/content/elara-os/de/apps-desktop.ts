@@ -1,6 +1,6 @@
 import type { App } from "../types";
 
-/** Die Desktop-Umgebung selbst: Anmeldung, Taskleiste, Start-Menü, Fenster, Control Panel. */
+/** Die Desktop-Umgebung selbst: Anmeldung, Taskleiste, Start-Menü, Handy-Startbildschirm, Fenster, Control Panel. Quelle: master 36742b3a8 (12. Dezember 2026). */
 export const desktopApps: App[] = [
   {
     slug: "login-screen",
@@ -18,11 +18,13 @@ export const desktopApps: App[] = [
       "Vollständige Textbearbeitung: Backspace, Delete, Left/Right, Home/End und Platzieren des Cursors per Klick",
       "Hintergrundbild hinter der Anmeldekarte, getrennt vom Desktop-Hintergrund einstellbar",
       "Bereich zum Herunterfahren in der unteren linken Ecke",
+      "Eine Schaltfläche in der oberen rechten Ecke nennt den Desktop, den die Sitzung starten wird, und lässt dich einen anderen installierten wählen",
+      "Auf einem Handy wird die Karte schmaler, damit sie auf den Bildschirm passt",
       "In alle 24 Sprachen des Betriebssystems übersetzt",
     ],
     status: "working",
     statusNote:
-      "Die Anmeldung mit Benutzername und Passwort funktioniert. Eine sichtbare Auswahl des Sitzungstyps (vollständiger Desktop oder einfacher Konsolen-Desktop) wird noch nicht angezeigt, und eine Sprach- und Tastaturauswahl beim ersten Start ist noch nicht gebaut.",
+      "Die Anmeldung mit Benutzername und Passwort funktioniert, am Bildschirm des Rechners selbst und über eine Fernverbindung. Eine Sprach- und Tastaturauswahl beim ersten Start ist noch nicht gebaut.",
     tasks: [
       {
         title: "Anmelden",
@@ -34,6 +36,15 @@ export const desktopApps: App[] = [
         ],
       },
       {
+        title: "Wählen, welcher Desktop startet",
+        steps: [
+          "Klicke vor der Anmeldung auf die Schaltfläche in der oberen rechten Ecke. Sie zeigt den Namen des aktuellen Desktops, zum Beispiel „standard“.",
+          "Klicke auf eine Zeile der Liste, um diesen Desktop zu wählen. Elara OS bringt „standard“ und „handheld“ (den Handy-Startbildschirm) mit.",
+          "Melde dich wie gewohnt an. Die Wahl gilt, bis du einen anderen wählst oder der Rechner neu startet.",
+        ],
+        note: "Die Schaltfläche erscheint nur am Bildschirm des Rechners selbst und nur, wenn mehr als ein Desktop wählbar ist. Ein entfernter Client nennt seinen Desktop beim Verbinden.",
+      },
+      {
         title: "Vom Anmeldebildschirm aus herunterfahren",
         steps: ["Klicke auf den Bereich zum Herunterfahren in der unteren linken Ecke des Anmeldebildschirms."],
       },
@@ -43,7 +54,7 @@ export const desktopApps: App[] = [
       },
     ],
     limits: [
-      "Von Benutzername und Passwort werden nur die ersten 16 Bytes übermittelt.",
+      "Benutzernamen sind bis zu 16 Bytes lang, Passwörter bis zu 128 Bytes. Das Feld zeigt 16 Zeichen auf einmal und scrollt.",
       "Der Anmeldebildschirm folgt der Standardsprache des Systems, da sich noch kein Benutzer angemeldet hat.",
     ],
   },
@@ -151,6 +162,57 @@ export const desktopApps: App[] = [
     ],
   },
   {
+    slug: "phone-home-screen",
+    name: "Phone home screen (Handy-Desktop)",
+    category: "Desktop",
+    tagline: "Ein Handy-Desktop: App-Kacheln, eine Statusleiste sowie Schaltflächen für Back, Home und laufende Apps.",
+    summary:
+      "Der Desktop, den Elara OS startet, wenn du dich von einem Handy aus verbindest. Statt Taskleiste und frei verschiebbarer Fenster gibt es einen Startbildschirm mit App-Kacheln, und jede App öffnet sich darüber und füllt den Bildschirm zwischen einer Statusleiste und einer Navigationsleiste. Du meldest dich beim selben Konto an wie am Computer, also sind Apps und Dateien dieselben; nur der Desktop ist ein anderer.",
+    launch: "Wird automatisch gewählt, wenn sich ein Handy verbindet; am Bildschirm des Rechners selbst wählst du „handheld“ mit der Desktop-Schaltfläche des Anmeldebildschirms",
+    distribution: "bundled",
+    features: [
+      "Statusleiste mit einem Titel und der Uhr, in deiner Heimatzeitzone wie in der Taskleiste",
+      "Startbildschirm mit einer Kachel pro Eintrag im Start-Menü (bis zu 20); tippe auf eine Kachel, um die App zu starten",
+      "Navigationsleiste mit drei Schaltflächen: Back (links) legt die vorderste App weg, Home (Mitte) legt alle Apps weg, die weiterlaufen, und die Listen-Schaltfläche (rechts) zeigt die laufenden Apps",
+      "„Running apps“ listet bis zu 8 Apps: Tippe auf eine, um sie nach vorn zu holen, oder auf ihr X, um sie zu beenden; hier findest du auch Sign out",
+      "Jedes App-Fenster füllt den Platz zwischen den beiden Leisten und lässt sich nicht verschieben",
+      "Dieselben Programme wie auf dem Desktop: Eine App kann ein Handy-Layout mitbringen (Control Panel und UI Test haben eins), und eine App, die auf einem kleinen Bildschirm nicht funktioniert, wie die IDE, sagt das und schließt sich",
+      "Einem entfernten Client wird dieser Desktop angeboten, wenn der Standard-Desktop nicht auf seinen Bildschirm passt",
+    ],
+    status: "partial",
+    statusNote:
+      "Neu im Dezember 2026 und live von einem Android-Handy aus geprüft: Anmeldung, die Kacheln, das Öffnen von Files und Terminal, Home, Back und die Liste der laufenden Apps. Die meisten Apps haben noch nur ihr Desktop-Layout und werden so angezeigt, wie sie sind.",
+    tasks: [
+      {
+        title: "Eine App öffnen",
+        steps: ["Tippe auf ihre Kachel auf dem Startbildschirm."],
+      },
+      {
+        title: "Zum Startbildschirm zurückkehren",
+        steps: ["Tippe auf Home, die mittlere Schaltfläche. Die Apps laufen weiter.", "Oder tippe auf Back, die linke Schaltfläche, um nur die vorderste App wegzulegen."],
+      },
+      {
+        title: "Zu einer laufenden App wechseln oder sie beenden",
+        steps: [
+          "Tippe auf die Listen-Schaltfläche rechts in der Navigationsleiste. Die Liste „Running apps“ öffnet sich.",
+          "Tippe auf eine App, um sie nach vorn zu holen, oder auf ihr X, um sie zu beenden.",
+        ],
+      },
+      {
+        title: "Abmelden",
+        steps: ["Tippe auf die Listen-Schaltfläche rechts in der Navigationsleiste und dann auf „Sign out“."],
+      },
+    ],
+    limits: [
+      "Es werden höchstens 20 Kacheln und 8 laufende Apps angezeigt.",
+      "App-Fenster behalten ihre Desktop-Titelleiste.",
+      "Eine App, die sich nicht an den zugewiesenen Platz anpasst, wie das Terminal, füllt nur einen Teil davon.",
+      "Wenn du das Handy drehst, musst du dich neu verbinden.",
+      "Home und Back reagieren meist innerhalb einer Sekunde, manchmal dauert es aber ein paar Sekunden.",
+      "Die Beschriftungen sind vorerst nur auf Englisch.",
+    ],
+  },
+  {
     slug: "windows-and-clock",
     name: "Windows and clock",
     category: "Desktop",
@@ -167,10 +229,12 @@ export const desktopApps: App[] = [
       "Uhr-Popup mit den Reitern Calendar und World Clock",
       "World Clock: 241 Hauptstädte mit Ortszeit, Datum und der Angabe, ob heute ein Arbeitstag ist, in Karten- oder Listenansicht",
       "Lege eine Heimat- oder eine Besuchshauptstadt fest; die Uhr im Infobereich folgt ihr",
+      "Ein Handy-Modus: In einer handheld-Sitzung füllt jedes App-Fenster den Platz zwischen Statusleiste und Navigationsleiste und lässt sich nicht verschieben",
+      "Apps erfahren, auf welchem Bildschirm sie sich öffnen (Maus oder Touch, Desktop oder Handy, Größe), und können ein passendes Layout wählen; eine App ohne passendes Layout zeigt „<name> has no layout for this display.“",
     ],
     status: "working",
     statusNote:
-      "Die Weltuhr verwendet nur Standardzeitverschiebungen (ohne Sommerzeit), daher können die Zeiten im Sommer um eine Stunde abweichen. Alt+Tab, Andocken von Fenstern, virtuelle Desktops und Toucheingabe sind im Quellcode nicht vorhanden.",
+      "Die Weltuhr verwendet nur Standardzeitverschiebungen (ohne Sommerzeit), daher können die Zeiten im Sommer um eine Stunde abweichen. Alt+Tab, Andocken von Fenstern und virtuelle Desktops sind im Quellcode nicht vorhanden.",
     tasks: [
       {
         title: "Ein Fenster minimieren, maximieren oder schließen",
@@ -203,13 +267,13 @@ export const desktopApps: App[] = [
     slug: "control-panel",
     name: "Settings (Control Panel)",
     category: "Desktop",
-    tagline: "Benutzer, Anzeige, Leistung, Netzwerk, Sprache, Themes, Elara und sichere Geräte.",
+    tagline: "Benutzer, Anzeige, Leistung, Netzwerk, Sprache, Themes, Elara, sichere Geräte, Updates, Ton und Richtlinie.",
     summary:
-      "Ein Fenster mit einer Navigationsliste links und einer Einstellungsseite rechts. Installierte Pakete können eigene Seiten hinzufügen, etwa die Seite Tunnels.",
+      "Ein Fenster mit einer Navigationsliste links und einer Einstellungsseite rechts. Installierte Pakete können eigene Seiten hinzufügen, etwa die Seite Tunnels. Auf einem Handy öffnet es sich mit der Liste der Bereiche, und jede Seite füllt den Bildschirm in einer Spalte.",
     launch: "Start › Settings",
     distribution: "bundled",
     features: [
-      "Users: einen Benutzer nachschlagen, ein Passwort ändern, Administrator oder Standard festlegen",
+      "Users: einen Benutzer nachschlagen, ein Passwort ändern, Administrator oder Standard festlegen; root kann außerdem festlegen, welche Datensätze virtuelle Anmeldungen enthalten („Virtual login mapping“)",
       "Display: einen Bildschirmmodus aus der vom Host veröffentlichten Liste wählen",
       "Performance: Alpha renderer, Live previews, Mascot und Reduce motion",
       "Network: DHCP oder statische IPv4-Adresse, Präfix und Gateway",
@@ -217,30 +281,64 @@ export const desktopApps: App[] = [
       "Themes: neun fertige Themes, eine Anpassung Teil für Teil sowie Import/Export",
       "Elara: anmelden und das Modell der Assistentin wählen",
       "Secure devices: USB-Geräte mit einem 128-Bit-Schlüssel für einen verschlüsselten Kanal speichern",
-      "Plugin-Seiten, die von installierten Paketen hinzugefügt werden (bis zu vier)",
+      "Updates: sehen, welchen Paketserver der Rechner nutzt, einen neuen eintragen oder zum Systemstandard zurückkehren (nur Administratoren)",
+      "Sound: Lautstärke, Stummschaltung, ein Lautsprechertest und ein Mikrofontest für das Gerät einer entfernten Sitzung",
+      "Policy: welche Medienfunktionen (Tonausgabe, Mikrofon, Kamera, Video, Audiokompression) Sitzungen nutzen dürfen; root ändert sie, alle anderen sehen, was gilt",
+      "Bis zu zwei weitere Seiten, die von installierten Paketen hinzugefügt werden",
+      "Handy-Layout: die Liste der Bereiche über die ganze Bildschirmbreite und eine Schaltfläche „‹ Control Panel“, um von einer Seite zurückzugehen",
     ],
     status: "working",
     statusNote:
-      "Themes werden als Entwürfe gespeichert und erst nach der nächsten Anmeldung angewendet; sofortiges Anwenden steht auf der offenen Checkliste. Die eingebauten Seiten sind fest verdrahtet.",
+      "Themes werden als Entwürfe gespeichert und erst nach der nächsten Anmeldung angewendet; sofortiges Anwenden steht auf der offenen Checkliste. Das Handy-Layout wurde Bereich für Bereich auf einem Android-Handy geprüft. Die eingebauten Seiten sind fest verdrahtet.",
     tasks: [
       { title: "Das Control Panel öffnen", steps: ["Start › „Settings“ oder die Schaltfläche C im linken Streifen des Start-Menüs."] },
+      {
+        title: "Den Paketserver ändern",
+        steps: [
+          "Öffne das Control Panel und wähle „Updates“. „Server in use“ zeigt den aktuellen Server.",
+          "Gib die Adresse in „New address“ ein (http:// oder https://, Host und Port, höchstens 32 Zeichen) und klicke auf „Apply“.",
+          "Der Status lautet „Server saved“ oder „Saved, but it does not answer“, wenn der Server nicht erreichbar ist. „Use default“ kehrt zum Server des Systems zurück.",
+        ],
+        note: "Nur Administratoren können ihn ändern; alle anderen sehen „Administrators only“.",
+      },
+      {
+        title: "Lautsprecher und Mikrofon testen",
+        steps: [
+          "Öffne in einer entfernten Sitzung das Control Panel und wähle „Sound“.",
+          "Stelle die Lautstärke ein oder schalte stumm und spiele dann mit dem Lautsprechertest einen Ton links, rechts oder nacheinander auf jedem Lautsprecher ab.",
+          "Nutze den Mikrofontest. Die Statuszeile zeigt den lautesten gehörten Pegel, zum Beispiel „Microphone peak 36%“.",
+        ],
+        note: "Der Ton spielt auf dem Gerät, von dem aus du verbunden bist. Am Bildschirm des Rechners selbst meldet die Seite, dass kein entfernter Client verbunden ist.",
+      },
+      {
+        title: "Das Control Panel auf dem Handy nutzen",
+        steps: [
+          "Tippe auf dem Startbildschirm auf Settings. Die Liste der Bereiche füllt den Bildschirm.",
+          "Tippe auf einen Bereich, um seine Seite zu öffnen.",
+          "Tippe auf „‹ Control Panel“, um zur Liste zurückzukehren.",
+        ],
+      },
     ],
-    limits: ["Das Fenster ist 780 × 460 groß, und die Seitenliste ist im Build festgelegt."],
+    limits: [
+      "Das Fenster ist auf dem Desktop 780 × 540 groß, und die eingebauten Seiten sind im Build festgelegt.",
+      "Die Seite Sound hat kein Zeitlimit: Ein Test, auf den der Client nie antwortet, wartet, bis du auf Stop drückst.",
+    ],
   },
   {
     slug: "desktop-mascot",
     name: "Desktop Mascot",
     category: "Desktop",
-    tagline: "Elara, eine Punktmatrix-Figur, die über deinen Fenstern schwebt und den Chat öffnet.",
+    tagline: "Elara, eine Figur aus leuchtenden Punkten, die über deinen Fenstern schwebt und den Chat öffnet.",
     summary:
-      "Ein geformtes, durchklickbares Fenster, das über den App-Fenstern und unter der Taskleiste liegt. Sie schwebt und blinzelt, hüpft, wenn sie spricht, und ihre Sprechblase zeigt, was die Assistentin gerade tut. Klicke sie an, um den Elara-Chat zu öffnen.",
+      "Ein geformtes, durchklickbares Fenster, das über den App-Fenstern und unter der Taskleiste liegt. Sie ist nach ihrem Porträt als Profil aus leuchtenden Punkten gezeichnet, schwebt und blinzelt und reagiert auf das, was die Assistentin gerade tut, mit einer Sprechblase, die es sagt. Klicke sie an, um den Elara-Chat zu öffnen.",
     launch: "Start › Accessories › Desktop Mascot oder Settings › Performance › Mascot",
     distribution: "bundled",
     features: [
-      "Sanfte Schwebe- und Blinzelanimation; ziehe sie, um sie zu verschieben",
+      "Acht Animationen: Beim Erscheinen setzt sie sich aus Punkten zusammen, in Ruhe funkelt und blinzelt sie, beim Anklicken spricht sie, sie schimmert, während die Assistentin nachdenkt, leuchtet bei einer Antwort auf, wird dunkler, wenn etwas fehlschlägt, knistert, während du sie ziehst, und zerstiebt beim Abschied",
+      "Ziehe sie, um sie zu verschieben",
       "Sprechblase, die dem Zustand der Assistentin folgt: denkt nach, hat geantwortet, braucht eine Anmeldung, fehlgeschlagen",
       "Übernimmt nie den Tastaturfokus; Klicks gehen hindurch, außer auf ihrer Figur und ihrer Sprechblase",
-      "Berücksichtigt „Reduce motion“",
+      "Berücksichtigt „Reduce motion“: Dann bleibt sie still, blinzelt und spricht aber weiter",
       "Standardmäßig aus",
     ],
     status: "working",

@@ -7,7 +7,7 @@ summary: The form framework behind app windows, and the E toolchain written in E
 summary_es: El sistema de formularios de las ventanas y las herramientas de E escritas en E.
 summary_de: Das Formular-Framework hinter den App-Fenstern und die in E geschriebene E-Toolchain.
 related: lib-ui, native-compiler, app-ide, app-model
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 
@@ -21,7 +21,7 @@ An app works with the widgets of its form: `ui_set_text`, `ui_copy_text`, `ui_va
 
 ## Good to know
 
-All widgets live in one block, in the order in which Tab visits them. A one-line field holds at most 64 bytes. The framework has no callbacks: your worker compares the event number. The UI half is in daily use by the apps; the toolchain half is a developer preview, which is why the status here is partial. Programs that list this library nearly always mean only `ui/`.
+All widgets live in one block, in the order in which Tab visits them. The Video widget only reserves its rectangle: a remote desktop decodes the stream into it, and on the machine's own screen it stays grey. A one-line field holds at most 64 bytes. The framework has no callbacks: your worker compares the event number. The UI half is in daily use by the apps; the toolchain half is a developer preview, which is why the status here is partial. Programs that list this library nearly always mean only `ui/`.
 
 ## Where to start
 

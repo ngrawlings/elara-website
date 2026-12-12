@@ -9,7 +9,7 @@ summary: Reads TrueType tables and turns one glyph at a time into a small grey-s
 summary_es: Lee tablas TrueType y convierte los glifos, de uno en uno, en pequeñas imágenes en escala de grises.
 summary_de: Liest TrueType-Tabellen und wandelt Glyphen einzeln in kleine Graustufenbilder um.
 related: os-window-manager, lib-font, os-graphics-probe
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

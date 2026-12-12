@@ -1,13 +1,13 @@
 {
  "kernel": "elara.os.entropy",
  "entry": "elara-os/epa/registry/entropy/entropy_authority.e",
- "kernelAt": "elara-os/epa/registry/entropy/entropy_authority.e:79",
+ "kernelAt": "elara-os/epa/registry/entropy/entropy_authority.e:82",
  "images": [
   "firmware",
   "kernel"
  ],
  "files": 2,
- "lines": 766,
+ "lines": 769,
  "builtFrom": [
   "lib/crypto",
   "lib/fs",
@@ -20,7 +20,7 @@
    "accepts": [
     "EntropyRequest"
    ],
-   "at": "elara-os/epa/registry/entropy/entropy_authority.e:185"
+   "at": "elara-os/epa/registry/entropy/entropy_authority.e:188"
   },
   {
    "name": "entropy_authority_ingress",
@@ -33,7 +33,7 @@
     "FileIoDataResponse",
     "FileIoLargeDataResponse"
    ],
-   "at": "elara-os/epa/registry/entropy/entropy_authority.e:423",
+   "at": "elara-os/epa/registry/entropy/entropy_authority.e:426",
    "mailbox": 2048
   }
  ],
@@ -437,7 +437,7 @@
     "worker": "entropy_authority_ingress",
     "type": "EntropyRequest",
     "at": [
-     "elara-os/epa/registry/entropy/entropy_authority.e:244"
+     "elara-os/epa/registry/entropy/entropy_authority.e:247"
     ]
    }
   ],
@@ -460,7 +460,7 @@
     "worker": "file_io_metadata_change_ingress",
     "type": "FileIoMetadataChangeRequest",
     "at": [
-     "elara-os/epa/registry/entropy/entropy_authority.e:357"
+     "elara-os/epa/registry/entropy/entropy_authority.e:360"
     ]
    },
    {
@@ -507,7 +507,7 @@
     "workerId": 2,
     "type": "IoChipsetTimerRequest",
     "at": [
-     "elara-os/epa/registry/entropy/entropy_authority.e:324"
+     "elara-os/epa/registry/entropy/entropy_authority.e:327"
     ]
    }
   ],
@@ -527,7 +527,7 @@
   {
    "type": "EntropyResponse",
    "at": [
-    "elara-os/epa/registry/entropy/entropy_authority.e:392"
+    "elara-os/epa/registry/entropy/entropy_authority.e:395"
    ]
   }
  ]

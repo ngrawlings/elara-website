@@ -6,8 +6,8 @@ status: working
 summary: Starts, lists and ends every process, and decides which user each one runs as.
 summary_es: Inicia, enumera y termina todos los procesos, y decide con qué usuario se ejecuta cada uno.
 summary_de: Startet, listet und beendet alle Prozesse und entscheidet, unter welchem Benutzer jeder läuft.
-related: os-filesystem, os-user, os-shell, command-model, bin-ps, bin-kill, lib-install
-commit: 40117c5d4
+related: os-filesystem, os-user, os-shell, service-desktop-manager-registry, command-model, bin-ps, bin-kill, lib-install
+commit: 36742b3a8
 ---
 ## What it does
 
@@ -24,13 +24,27 @@ One launch goes like this:
 2. **Installation check.** A program in `/elara/system`, `/elara/apps`, `/usr/bin`, `/usr/services` or
    `/usr/control-panel/tools` must have a valid installation manifest. The authority finds the app through the launch
    index, reads the manifest, and loads the libraries it depends on: shared ones once into PID 1, private ones into the
-   new process. See [[lib-install]].
+   new process. A library enters PID 1 only if it is signed by the Elara system-update authority; any other must be
+   declared private. See [[lib-install]].
 3. It opens the image through [[os-filesystem]] with the rights of the requester, and reads it in pieces.
 4. **Signature check.** An image that carries developer signatures must verify completely. System policy decides
    whether an image without any may start.
 5. The VM creates the process. The authority sets owner, parent and session and only then activates it, so the program
-   has its identity from its first instruction.
+   has its identity from its first instruction. At activation the VM checks once more that the program's shared
+   records do not clash with those of another kernel. If they do, the process is killed before it ever runs.
 6. The requester gets `ProcessPathLaunchResult`.
+
+### A session's login and desktop
+
+The session router asks for "this session's login" or "this session's desktop" by role, not by path. The launch flags
+carry the slot of the session's login/desktop pair in the table of [[service-desktop-manager-registry]]. Slot 0 is the
+built-in pair; for any other the image path comes from that slot, and a pair that is not installed is refused. The
+authority records the role on the new process, so [[os-shell]] can recognise its login and desktop whatever image the
+pair names.
+
+The authority also forwards the session's logins to [[os-user]]. Its answer, `ProcessAuthResult`, now carries the
+session's pair and, for a login through a virtual account, the name the person typed. The user number and name are
+always those of the real account.
 
 ## Talk to it
 
@@ -59,4 +73,5 @@ One launch goes like this:
 - `elara-os/epa/registry/process/process_protocol.em@ProcessPathLaunchRequest`: requests, statuses, fixed PIDs.
 - `elara-os/epa/registry/process/process_authority.e@process_authority_ingress`: `process_authority_ingress` is the whole life of a launch.
 - `elara-os/epa/registry/process/process_dependencies.em@pdep_begin`: manifest check and library loading.
+- `elara-os/epa/registry/process/process_dependencies.em@pdep_import_pid1`: the signature rule for shared libraries.
 - `elara-os/PROCESS_MANAGEMENT.md`: the same from the user's side.

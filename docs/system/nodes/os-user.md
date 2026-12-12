@@ -6,8 +6,8 @@ status: working
 summary: Owns the accounts. Looks up names, checks passwords, answers group questions and creates users.
 summary_es: Gestiona las cuentas: busca nombres, comprueba contraseñas, responde sobre grupos y crea usuarios.
 summary_de: Verwaltet die Konten: schlägt Namen nach, prüft Passwörter, beantwortet Gruppenfragen und legt Benutzer an.
-related: os-process, os-filesystem, os-entropy, lib-user, bin-passwd, bin-adduser, bin-whoami
-commit: 40117c5d4
+related: os-process, os-filesystem, os-entropy, service-indexed-records, bin-vaccount, lib-user, bin-passwd, bin-adduser, bin-whoami
+commit: 36742b3a8
 ---
 ## What it does
 
@@ -29,6 +29,24 @@ an appended line: the newest line for a user wins at the next start.
 
 Passwords are stored as salted PBKDF2-HMAC-SHA256 hashes. The salts come from [[os-entropy]].
 
+### The account gate
+
+Before a password check for any name but root, a gate worker looks the name up in the account rows of
+[[service-indexed-records]]. Which table holds those rows and what their fields are called is itself a configuration row,
+set by root with [[bin-vaccount]] or in the Control Panel; without one the defaults apply. The row decides:
+
+- **No row:** an ordinary account, checked against the files as before.
+- **A lock row** names a login/desktop pair: the account can then log in only to a session running that pair. Remote
+  logins, sudo and running as the account are refused.
+- **A virtual account** has its own password and points to a real account. Only a session login can use it. When its
+  password matches, the person is logged in as the real account, and the answer also carries the virtual name they
+  typed. A virtual account never maps onto root.
+- **Disabled:** every login is refused.
+
+A refusal looks exactly like a wrong password. The gate fails closed: if the records service is missing, does not answer
+in time or every waiting place is taken, the login is refused. Root never goes through the gate, so the console can
+always repair a broken configuration.
+
 ## Talk to it
 
 - **Look up a user** by number or name: `UserLookupRequest` to worker 6, open to everyone. Put your own worker in
@@ -38,7 +56,8 @@ Passwords are stored as salted PBKDF2-HMAC-SHA256 hashes. The salts come from [[
   unknown user and a wrong password get the same answer.
 - **Create an account or set a password:** only [[bin-adduser]], [[bin-useradd]], [[bin-passwd]] and the Control
   Panel's user tool reach these workers, and root must be behind them.
-- **Group membership:** [[os-filesystem]] asks this while it decides about a file. Root is a member of every group.
+- **Group membership:** [[os-filesystem]] asks this while it decides about a file, and [[service-privileged]] to see
+  whether the sender of an operation is an administrator. Root is a member of every group.
 
 ## Good to know
 
@@ -48,9 +67,14 @@ Passwords are stored as salted PBKDF2-HMAC-SHA256 hashes. The salts come from [[
   console and remote logins.
 - Lookups from applications share a budget of 256 per second; more are dropped without an answer.
 - An authentication that arrives before the password file is read waits. Only one can wait: a newer one makes the older fail.
+- The gate holds at most 8 logins at a time while it waits for account rows. Wrong passwords for virtual names get the
+  same growing lock time, but names can share a counter.
+- [[service-sshd]]'s look-up for a key login also passes the gate: a locked, virtual or disabled name has no key login.
 
 ## Where to start
 
 - `elara-os/epa/registry/user/user_protocol.em@UserLookupRequest`: messages, statuses, worker numbers.
 - `elara-os/epa/registry/user/user_authority.e@user_file_data_response_ingress`: `user_file_data_response_ingress` is the worker with the data.
 - `elara-os/epa/registry/user/user_db_file.em@user_db_copy_chunk`: reading an account file in pieces.
+- `elara-os/epa/registry/user/user_authority.e@user_account_gate_ingress`: the account gate.
+- `elara-os/VIRTUAL_ACCOUNTS.md`: virtual accounts, pair locks and the row format.

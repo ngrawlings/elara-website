@@ -7,7 +7,7 @@ summary: Translations, plurals, and number, date and sorting rules for every lan
 summary_es: Traducciones, plurales y reglas de números, fechas y ordenación para todos los idiomas del sistema.
 summary_de: Übersetzungen, Pluralformen sowie Zahlen-, Datums- und Sortierregeln für alle Systemsprachen.
 related: os-shell, os-process, command-model, lib-text
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

@@ -6,8 +6,8 @@ status: working
 summary: HTTP in both directions: requests, responses, an HTTPS client and a server engine.
 summary_es: HTTP en ambos sentidos: peticiones, respuestas, un cliente HTTPS y un motor de servidor.
 summary_de: HTTP in beide Richtungen: Anfragen, Antworten, ein HTTPS-Client und eine Server-Engine.
-related: lib-curl, os-tcp, bin-curl, service-provisioning
-commit: 40117c5d4
+related: lib-curl, os-tcp, bin-curl, service-provisioning, app-browser
+commit: 36742b3a8
 ---
 ## What it does
 
@@ -23,4 +23,4 @@ Handles HTTP/1.1 without doing any networking. You feed it the bytes that arrive
 
 ## Good to know
 
-One HTTPS handle carries one request and one response. Call `https_use_store` so that the server's certificate is checked. Redirects, cookies and compressed bodies are left to the caller. Response headers are limited to 16 KiB, and the server engine to 16 connections and 32 routes. Many small commands list this library only for the argument splitter in `elara-os/epa/lib/http/url.em@cmd_next_token`.
+An HTTPS handle starts with one request; once its response is complete, `https_next` sends another on the same kept-alive connection, which is how [[app-browser]] streams media in byte ranges. Over TLS, a body that runs until the connection closes counts as complete only when the server ends the TLS session properly; a bare close marks the response as cut short. Call `https_use_store` so that the server's certificate is checked. Redirects, cookies and compressed bodies are left to the caller. Response headers are limited to 16 KiB, and the server engine to 16 connections and 32 routes. Many small commands list this library only for the argument splitter in `elara-os/epa/lib/http/url.em@cmd_next_token`.

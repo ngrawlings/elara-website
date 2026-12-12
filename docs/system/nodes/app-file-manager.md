@@ -8,7 +8,7 @@ summary_es: El gestor de archivos: lee directorios reales mediante la autoridad 
 summary_de: Der Dateimanager: Er liest echte Verzeichnisse über die Dateisystem-Befugnis und macht aus Klicks Anlegen, Umbenennen, Verschieben, Kopieren und Löschen.
 related: app-model, os-filesystem, os-ext4-driver, app-text-editor, bin-ls
 app: file-manager
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

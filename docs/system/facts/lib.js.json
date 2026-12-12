@@ -1,7 +1,7 @@
 {
  "library": "lib/js",
  "entry": "elara-os/epa/lib/js",
- "functionCount": 1662,
+ "functionCount": 1664,
  "files": [
   {
    "file": "elara-os/epa/lib/js/ejs_ast_dump.em",
@@ -20,7 +20,7 @@
   },
   {
    "file": "elara-os/epa/lib/js/ejs_builtins.em",
-   "lines": 3120,
+   "lines": 3130,
    "count": 78
   },
   {
@@ -70,12 +70,12 @@
   },
   {
    "file": "elara-os/epa/lib/js/ejs_inspect.em",
-   "lines": 1490,
-   "count": 44
+   "lines": 1524,
+   "count": 46
   },
   {
    "file": "elara-os/epa/lib/js/ejs_interp.em",
-   "lines": 6894,
+   "lines": 6909,
    "count": 85
   },
   {
@@ -100,7 +100,7 @@
   },
   {
    "file": "elara-os/epa/lib/js/ejs_natives.em",
-   "lines": 1490,
+   "lines": 1512,
    "count": 49
   },
   {
@@ -120,12 +120,12 @@
   },
   {
    "file": "elara-os/epa/lib/js/ejs_regexp.em",
-   "lines": 2635,
+   "lines": 2639,
    "count": 77
   },
   {
    "file": "elara-os/epa/lib/js/ejs_runtime.em",
-   "lines": 784,
+   "lines": 792,
    "count": 27
   },
   {

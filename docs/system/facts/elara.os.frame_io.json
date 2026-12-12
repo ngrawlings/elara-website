@@ -7,7 +7,7 @@
   "kernel"
  ],
  "files": 6,
- "lines": 16864,
+ "lines": 17006,
  "builtFrom": [
   "std/common"
  ],
@@ -116,7 +116,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/io/frame/frame_io_protocol.em:966"
+   "at": "elara-os/epa/io/frame/frame_io_protocol.em:1007"
   },
   "ElaraDisplayModeRequestV1": {
    "fields": [
@@ -185,7 +185,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/io/frame/frame_io_protocol.em:869"
+   "at": "elara-os/epa/io/frame/frame_io_protocol.em:910"
   },
   "ElaraDisplayPortPolicyReplyV1": {
    "fields": [
@@ -270,7 +270,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/io/frame/frame_io_protocol.em:1753"
+   "at": "elara-os/epa/io/frame/frame_io_protocol.em:1794"
   },
   "ElaraDisplayPortPolicyRequestV1": {
    "fields": [
@@ -355,7 +355,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/io/frame/frame_io_protocol.em:1636"
+   "at": "elara-os/epa/io/frame/frame_io_protocol.em:1677"
   },
   "FrameBoot": {
    "fields": [
@@ -423,7 +423,7 @@
      "max": 255
     }
    ],
-   "at": "elara-os/epa/io/frame/frame_io_protocol.em:7509"
+   "at": "elara-os/epa/io/frame/frame_io_protocol.em:7550"
   },
   "FramePresentFlip": {
    "fields": [
@@ -452,7 +452,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/io/frame/frame_io_protocol.em:7595"
+   "at": "elara-os/epa/io/frame/frame_io_protocol.em:7636"
   }
  },
  "acl": [

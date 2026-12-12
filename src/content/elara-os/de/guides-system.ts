@@ -65,7 +65,7 @@ export const systemGuides: Guide[] = [
         heading: "Einen Benutzer anlegen",
         steps: ["Führe sudo adduser <name> <password> aus. Das Ergebnis ist „adduser: user added“ oder „adduser: user exists“."],
         paragraphs: [
-          "adduser --system <name> legt ein gesperrtes Dienstkonto an. Namen und Passwörter sind höchstens 16 Bytes lang, und ohne root geben beide Befehle „account: permission denied“ aus.",
+          "adduser --system <name> legt ein gesperrtes Dienstkonto an. Namen sind höchstens 16 Bytes lang und Passwörter höchstens 128, und ohne root geben beide Befehle „account: permission denied“ aus.",
         ],
       },
       {
@@ -84,6 +84,13 @@ export const systemGuides: Guide[] = [
           title: "Zwei Stellen",
           body: "Die Rolle im Control Panel ist die Mitgliedschaft in der Administratorgruppe. Für sudo muss der Benutzer zusätzlich in /etc/sudoers stehen.",
         },
+      },
+      {
+        heading: "Virtuelle und gebundene Konten",
+        paragraphs: [
+          "Ein virtuelles Konto ist ein Anmeldename mit eigenem Passwort, der ein echtes Konto anmeldet, sodass eine Team-App viele Mitglieder auf einem Systemkonto haben kann. Als root legt sudo vaccount add anna team <password> eines an, und sudo vaccount lock <name> <pair> lässt einen Namen nur über ein Paar aus Anmeldung und Desktop anmelden.",
+          "Settings › Users hat einen Abschnitt „Virtual login mapping“ für die Tabellen- und Feldnamen, die diese Zeilen verwenden.",
+        ],
       },
     ],
   },
@@ -107,7 +114,7 @@ export const systemGuides: Guide[] = [
       {
         heading: "Was beim Systemstart startet",
         paragraphs: [
-          "Die Liste steht in /etc/services.json. Standardmäßig starten indexed_records, network_manager, sshd, remote_desktop und update beim Systemstart; http_server nicht. Setze das boot-Flag eines Eintrags auf true oder false (als root), um das zu ändern. Eine Festplatte behält bei einem Update des Betriebssystems ihre eigene services.json, daher müssen neue Einträge eventuell von Hand ergänzt werden.",
+          "Die Liste steht in /etc/services.json. Standardmäßig starten indexed_records, network_manager, sshd, remote_desktop, update und privileged beim Systemstart; http_server nicht. Setze das boot-Flag eines Eintrags auf true oder false (als root), um das zu ändern. Ein Update des Betriebssystems ergänzt Dienste, die in der mitgelieferten Liste neu sind, und behält deine eigenen Einträge.",
         ],
       },
       {
@@ -116,7 +123,8 @@ export const systemGuides: Guide[] = [
           "/etc/ssh/sshd.json für den SSH-Server.",
           "/etc/networking/interfaces.json für den Netzwerkmanager.",
           "/etc/system.json für Systemrichtlinien wie Gebietsschema und Energieregeln.",
-          "/etc/desktop_manager.conf für das Paar aus Anmeldung und Desktop.",
+          "/etc/elara/privileged-ops dafür, wer über den Dienst privileged herunterfahren, neu starten, den Paketserver ändern und Dienste starten oder stoppen darf.",
+          "/etc/desktop_pairs.tab für die installierten Paare aus Anmeldung und Desktop.",
         ],
       },
     ],
@@ -141,7 +149,7 @@ export const systemGuides: Guide[] = [
         ],
         callout: {
           title: "Kein git init",
-          body: "Ein Repository entsteht, indem du eines klonst. Branch-Namen mit Schrägstrich und das Pushen von Merge-Commits werden noch nicht unterstützt.",
+          body: "Ein Repository entsteht, indem du eines klonst. Branch-Namen mit Schrägstrich werden noch nicht unterstützt.",
         },
       },
       {
@@ -227,6 +235,15 @@ export const systemGuides: Guide[] = [
         ],
       },
       {
+        heading: "Direkt vom Paketserver",
+        steps: [
+          "sudo sh /usr/share/elara/elara-get.sh versions <id> listet auf, was der Server anbietet.",
+          "sudo sh /usr/share/elara/elara-get.sh install <id> lädt die App herunter und installiert sie mit Signaturpflicht.",
+          "sudo sh /usr/share/elara/elara-get.sh update <id> aktualisiert sie, und remove <id> deinstalliert sie.",
+        ],
+        paragraphs: ["Eine App, die weitere Pakete vom Server braucht, lässt sich auf diesem Weg noch nicht installieren."],
+      },
+      {
         heading: "Was eine installierte App darf",
         paragraphs: [
           "Jede App lebt in ihrem eigenen versiegelten Verzeichnis unter /elara/apps/<id>/, das selbst root nicht direkt ändern kann. Ein Paket kann Einträge im Start-Menü, Boot-Dienste und Settings-Seiten nur über sein Installationsskript hinzufügen und nur seine eigenen Einträge ändern. Brauchen zwei Apps inkompatible Versionen einer Bibliothek, bekommt jede ihre eigene private Kopie.",
@@ -264,7 +281,7 @@ export const systemGuides: Guide[] = [
       {
         heading: "Wie das Repository synchron gehalten wird",
         paragraphs: [
-          "Der Update-Dienst spiegelt den konfigurierten Paketserver zwei Minuten nach dem Start und danach alle fünfzehn Minuten in ein lokales Repository. Das Software Centre listet diese lokale Kopie auf.",
+          "Der Update-Dienst spiegelt den Paketserver zwei Minuten nach dem Start und danach alle fünfzehn Minuten in ein lokales Repository. Das Software Centre listet diese lokale Kopie auf. Solange kein Administrator einen Server gewählt hat, wird der Standardserver des Systems genutzt.",
         ],
       },
     ],
@@ -297,6 +314,15 @@ export const systemGuides: Guide[] = [
         ],
       },
       {
+        heading: "Den Paketserver wählen",
+        steps: [
+          "Start › Settings › „Updates“ zeigt den „Server in use“.",
+          "Gib eine Adresse wie https://host:port in „New address“ ein und klicke auf „Apply“, oder klicke auf „Use default“, um zum Server des Systems zurückzukehren.",
+          "Warte auf „Server saved“. „Saved, but it does not answer“ bedeutet, dass die Adresse gespeichert wurde, der Server aber nicht geantwortet hat.",
+        ],
+        paragraphs: ["Nur Administratoren können ihn ändern; alle anderen sehen „Administrators only“. Adressen sind höchstens 32 Zeichen lang."],
+      },
+      {
         heading: "Sicherheitsrückrufe",
         paragraphs: [
           "Wird in einer App oder einem Release ein bestätigtes Sicherheitsproblem gefunden, ruft der Paketserver diese Version zurück, und Geräte erfahren davon über eine Prüfung im Hintergrund. Du siehst dann einen Systemdialog „Security recall“ mit „Update now“ und „Later“. Update now bringt dich auf die sichere Version; Later fragt beim nächsten Sitzungsbeginn erneut.",
@@ -306,7 +332,7 @@ export const systemGuides: Guide[] = [
         heading: "Wo die Updates stehen",
         callout: {
           title: "Update-System im Vorabstadium",
-          body: "App-Updates und der Kanal für System-Updates funktionieren mit kleinen Releases. Ein System-Release in voller Größe ist für den Weg in den Gast noch zu groß und zu langsam, der Update-Verkehr läuft über unverschlüsseltes HTTP, und die Signatur-Wurzel ist eine Attrappe (Mock). Die projekteigene Hürde für eine öffentliche Alpha ist noch nicht erreicht.",
+          body: "App-Updates und der Kanal für System-Updates funktionieren mit kleinen Releases. Ein System-Release in voller Größe ist für den Weg in den Gast noch zu groß und zu langsam, noch ist nicht der gesamte Update-Verkehr verschlüsselt, und die Signatur-Wurzel ist eine Attrappe (Mock). Die projekteigene Hürde für eine öffentliche Alpha ist noch nicht erreicht.",
         },
       },
     ],
@@ -389,15 +415,21 @@ export const systemGuides: Guide[] = [
     slug: "remote-access",
     title: "Fernzugriff und Tunnel",
     group: "Security & networking",
-    summary: "Per SSH einloggen, eine Webseite ausliefern – und wo Remote-Desktop steht.",
+    summary: "Per SSH einloggen, eine Webseite ausliefern und den Remote-Desktop nutzen, alles über Elara Tunnels.",
     apps: ["elara-tunnels", "elara-tor"],
     sections: [
+      {
+        heading: "Wie Netzwerkdienste erreicht werden",
+        paragraphs: [
+          "Elaras eigene Dienste wie sshd, der Webserver und der Remote-Desktop lauschen nur auf dem Rechner selbst. Nur Elara Tunnels darf im Netz lauschen, daher bekommt jeder Dienst, den du von außen erreichen willst, einen Tunnel-Eintrag: TLS für gewöhnliche Clients oder Elaras eigenen Handshake zwischen zwei Elara-Rechnern. Installiere Elara Tunnels und richte die Einträge auf seiner Seite in Settings ein.",
+        ],
+      },
       {
         heading: "Per SSH auf einen Elara-Rechner",
         steps: [
           "Stelle sicher, dass sshd läuft: service status sshd (es startet beim Systemstart).",
           "Lege deinen öffentlichen Ed25519-Schlüssel in ~/.ssh/authorized_keys des Kontos ab oder verwende die Passwort-Anmeldung, die standardmäßig eingeschaltet ist.",
-          "Verbinde dich mit einem normalen ssh-Client. Du bekommst eine interaktive Shell, Befehlsausführung und SFTP.",
+          "Lege einen Eintrag in Elara Tunnels für Port 22 an und verbinde dich darüber. Du bekommst eine interaktive Shell, Befehlsausführung und SFTP.",
         ],
         paragraphs: ["sshd liest /etc/ssh/sshd.json. Heute werden nur port und die beiden booleschen Werte für die Authentifizierung berücksichtigt."],
       },
@@ -405,24 +437,33 @@ export const systemGuides: Guide[] = [
         heading: "Eine Webseite ausliefern",
         steps: [
           "Lege Dateien in /var/www/<host>/ (oder /var/www/default) ab.",
-          "Führe sudo service start http_server aus. Er lauscht auf Port 80.",
+          "Führe sudo service start http_server aus. Er lauscht auf Port 80 der Loopback-Adresse.",
+          "Um ihn zu veröffentlichen, lege einen Eintrag in Elara Tunnels für Port 80 an. Ein TLS-Eintrag liefert ihn als HTTPS aus.",
         ],
         callout: {
           title: "Ein einfacher Server",
-          body: "http_server kann nur HTTP/1.0, ohne HTTPS. Halte ihn hinter der Firewall, sofern du ihn nicht bewusst veröffentlichen willst.",
+          body: "http_server selbst kann nur HTTP/1.0; die Verschlüsselung kommt vom Tunnel davor.",
         },
       },
       {
         heading: "Verschlüsselte Tunnel",
         paragraphs: [
-          "Elara Tunnels packt eine TCP-Verbindung in einen authentifizierten Tunnel mit geschichteter Verschlüsselung und kann über Tor routen. Siehe die Seite der App im Bereich Apps.",
+          "Elara Tunnels packt eine TCP-Verbindung in einen authentifizierten Tunnel mit geschichteter Verschlüsselung, bietet TLS-1.3-Einträge für gewöhnliche Clients und kann über Tor routen. Siehe die Seite der App im Bereich Apps.",
         ],
       },
       {
         heading: "Remote-Desktop",
+        steps: [
+          "Lege auf dem Elara-Rechner einen TLS-Eintrag in Elara Tunnels für den Remote-Desktop-Port 5959 an.",
+          "Installiere auf einem Linux-Computer das Paket elara-remote-desktop aus dem apt-Repository von Elara und starte elara-remote-desktop mit der Adresse des Rechners und eingeschaltetem TLS. Auf einem Handy nimmst du die App Elara Remote.",
+          "Melde dich an. Jeder Client bekommt seine eigene Desktop-Sitzung; ein Handy bekommt den mobilen Desktop.",
+        ],
+        paragraphs: [
+          "Programme in der Sitzung können Ton auf deinem Computer abspielen, sein Mikrofon oder seine Kamera anfordern und Video an ihn streamen. Der Client muss jedes Gerät erlauben, und ein Administrator kann jedes davon für alle Sitzungen sperren, mit dem Befehl policy oder der Seite Policy in Settings.",
+        ],
         callout: {
-          title: "Prototyp, nicht verschlüsselt",
-          body: "Der Remote-Desktop-Dienst gibt jedem sich verbindenden Client eine eigene Desktop-Sitzung, aber der Transport ist weder verschlüsselt noch authentifiziert. Betreibe ihn durch einen SSH-Tunnel oder hinter der Firewall und setze ihn keinem nicht vertrauenswürdigen Netz aus.",
+          title: "Noch in Entwicklung",
+          body: "Der Remote-Desktop läuft jetzt in einem TLS-Tunnel, ist aber noch in Arbeit: Einige Medienwege wurden auf echten Geräten nicht erprobt, und die Android-App wird noch getestet.",
         },
       },
     ],
@@ -447,13 +488,13 @@ export const systemGuides: Guide[] = [
         heading: "Was nicht fertig ist",
         callout: {
           title: "Ein Vertrauensanker als Attrappe",
-          body: "Die Zertifizierungsstelle für Entwickler und die Update-Befugnis sind Attrappen-Wurzeln (Mock) im Vertrauensprofil für die Entwicklung, daher steht in jedem Zertifikat MOCK. Unsignierte ausführbare Dateien sind erlaubt, solange die Richtlinie nicht eingeschaltet ist, und der Update-Verkehr läuft über unverschlüsseltes HTTP. Betrachte das Paketvertrauen als reine Mechanik, bis eine echte Zertifizierungsstelle ausgeliefert wird.",
+          body: "Die Zertifizierungsstelle für Entwickler und die Update-Befugnis sind Attrappen-Wurzeln (Mock) im Vertrauensprofil für die Entwicklung, daher steht in jedem Zertifikat MOCK. Unsignierte ausführbare Dateien sind erlaubt, solange die Richtlinie nicht eingeschaltet ist, und noch ist nicht der gesamte Update-Verkehr verschlüsselt. Betrachte das Paketvertrauen als reine Mechanik, bis eine echte Zertifizierungsstelle ausgeliefert wird.",
         },
       },
       {
         heading: "Überzeuge dich selbst",
         paragraphs: [
-          "Das Security Test Centre führt rund 75 Live-Prüfungen gegen das laufende Betriebssystem aus, etwa Pufferüberläufe, gefälschte Absenderidentitäten und Rechteausweitung, und zeigt PASS oder FAIL mit Nachweisen. Es ist ein Selbsttest dieser Prüfungen, keine Zertifizierung des Systems.",
+          "Das Security Test Centre führt rund 80 Live-Prüfungen gegen das laufende Betriebssystem aus, etwa Pufferüberläufe, gefälschte Absenderidentitäten und Rechteausweitung, und zeigt PASS oder FAIL mit Nachweisen. Es ist ein Selbsttest dieser Prüfungen, keine Zertifizierung des Systems.",
         ],
       },
     ],

@@ -7,7 +7,7 @@ summary: Signature checks for packages and programs, and the storage formats of 
 summary_es: Comprobación de firmas de paquetes y programas, y los formatos de almacenamiento del servidor de aprovisionamiento.
 summary_de: Signaturprüfung für Pakete und Programme sowie die Speicherformate des Provisionierungsservers.
 related: bin-eos, os-process, service-provisioning, lib-crypto
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

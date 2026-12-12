@@ -7,7 +7,7 @@ summary: The small kernel loaded into a program under test. It acts as its fault
 summary_es: El pequeño núcleo que se carga en el programa que se prueba. Hace de manejador de fallos y pasa las paradas al depurador.
 summary_de: Der kleine Kernel, der in das untersuchte Programm geladen wird. Er ist dessen Fault-Handler und meldet Haltepunkte an den Debugger.
 related: hv-control, ide-shim, hv-exits, os-entry
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

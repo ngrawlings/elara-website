@@ -1,13 +1,13 @@
 {
  "kernel": "elara.service.http_server",
  "entry": "elara-os/epa/app/service/http_server/entry.e",
- "kernelAt": "elara-os/epa/app/service/http_server/entry.e:1180",
+ "kernelAt": "elara-os/epa/app/service/http_server/entry.e:1184",
  "installed": [
   "/usr/services/http_server"
  ],
  "images": [],
  "files": 2,
- "lines": 3059,
+ "lines": 3071,
  "builtFrom": [
   "std/common"
  ],
@@ -34,7 +34,7 @@
     "HttpServerWorkerReady",
     "IoChipsetTimerEvent"
    ],
-   "at": "elara-os/epa/app/service/http_server/entry.e:1216",
+   "at": "elara-os/epa/app/service/http_server/entry.e:1220",
    "mailbox": 2048
   },
   {
@@ -707,7 +707,7 @@
      "max": 65535
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1232"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1239"
   },
   "TcpClosedEvent": {
    "fields": [
@@ -724,7 +724,7 @@
      "max": 5
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1805"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1903"
   },
   "TcpListenResult": {
    "fields": [
@@ -781,7 +781,7 @@
      "max": 2
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1069"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1076"
   },
   "TcpRecvEvent": {
    "fields": [
@@ -802,7 +802,7 @@
      "type": "fixed byte[]"
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1769"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1867"
   },
   "TcpUnlistenResult": {
    "fields": [
@@ -817,7 +817,7 @@
      "max": 5
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1205"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1212"
   },
   "UserLookupResult": {
    "fields": [
@@ -959,7 +959,7 @@
     "workerId": 2,
     "type": "IoChipsetTimerRequest",
     "at": [
-     "elara-os/epa/app/service/http_server/entry.e:1165"
+     "elara-os/epa/app/service/http_server/entry.e:1169"
     ]
    }
   ],
@@ -977,9 +977,9 @@
     "workerId": 2,
     "type": "ProcessTerminateRequest",
     "at": [
-     "elara-os/epa/app/service/http_server/entry.e:1699",
-     "elara-os/epa/app/service/http_server/entry.e:2793",
-     "elara-os/epa/app/service/http_server/entry.e:2819"
+     "elara-os/epa/app/service/http_server/entry.e:1704",
+     "elara-os/epa/app/service/http_server/entry.e:2805",
+     "elara-os/epa/app/service/http_server/entry.e:2831"
     ]
    }
   ],
@@ -999,7 +999,7 @@
     "workerId": 1,
     "type": "TcpCloseRequest",
     "at": [
-     "elara-os/epa/app/service/http_server/entry.e:689"
+     "elara-os/epa/app/service/http_server/entry.e:693"
     ]
    },
    {
@@ -1007,7 +1007,7 @@
     "workerId": 1,
     "type": "TcpHandoffRequest",
     "at": [
-     "elara-os/epa/app/service/http_server/entry.e:1678"
+     "elara-os/epa/app/service/http_server/entry.e:1683"
     ]
    },
    {
@@ -1015,7 +1015,7 @@
     "workerId": 1,
     "type": "TcpListenRequest",
     "at": [
-     "elara-os/epa/app/service/http_server/entry.e:1506"
+     "elara-os/epa/app/service/http_server/entry.e:1511"
     ]
    },
    {
@@ -1023,7 +1023,7 @@
     "workerId": 1,
     "type": "TcpRecvFlowRequest",
     "at": [
-     "elara-os/epa/app/service/http_server/entry.e:1529"
+     "elara-os/epa/app/service/http_server/entry.e:1534"
     ]
    },
    {
@@ -1031,7 +1031,7 @@
     "workerId": 1,
     "type": "TcpSendRequest",
     "at": [
-     "elara-os/epa/app/service/http_server/entry.e:677"
+     "elara-os/epa/app/service/http_server/entry.e:681"
     ]
    },
    {
@@ -1039,8 +1039,8 @@
     "workerId": 1,
     "type": "TcpUnlistenRequest",
     "at": [
-     "elara-os/epa/app/service/http_server/entry.e:1640",
-     "elara-os/epa/app/service/http_server/entry.e:2777"
+     "elara-os/epa/app/service/http_server/entry.e:1645",
+     "elara-os/epa/app/service/http_server/entry.e:2789"
     ]
    }
   ],
@@ -1060,34 +1060,34 @@
   {
    "type": "HttpServerWorkerReady",
    "at": [
-    "elara-os/epa/app/service/http_server/entry.e:1137"
+    "elara-os/epa/app/service/http_server/entry.e:1141"
    ]
   },
   {
    "type": "ServiceStartRequest",
    "at": [
-    "elara-os/epa/app/service/http_server/entry.e:1094"
+    "elara-os/epa/app/service/http_server/entry.e:1098"
    ]
   },
   {
    "type": "ServiceStartResult",
    "at": [
-    "elara-os/epa/app/service/http_server/entry.e:1111",
-    "elara-os/epa/app/service/http_server/entry.e:1738"
+    "elara-os/epa/app/service/http_server/entry.e:1115",
+    "elara-os/epa/app/service/http_server/entry.e:1743"
    ]
   },
   {
    "type": "ServiceStopRequest",
    "at": [
-    "elara-os/epa/app/service/http_server/entry.e:1088"
+    "elara-os/epa/app/service/http_server/entry.e:1092"
    ]
   },
   {
    "type": "ServiceStopResult",
    "at": [
-    "elara-os/epa/app/service/http_server/entry.e:1693",
-    "elara-os/epa/app/service/http_server/entry.e:2787",
-    "elara-os/epa/app/service/http_server/entry.e:2811"
+    "elara-os/epa/app/service/http_server/entry.e:1698",
+    "elara-os/epa/app/service/http_server/entry.e:2799",
+    "elara-os/epa/app/service/http_server/entry.e:2823"
    ]
   }
  ]

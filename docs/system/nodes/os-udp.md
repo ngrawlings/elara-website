@@ -7,7 +7,7 @@ summary: Owns UDP ports: binds sockets, sends datagrams and delivers the ones th
 summary_es: Es dueña de los puertos UDP: asigna sockets, envía datagramas y entrega los que llegan.
 summary_de: Verwaltet die UDP-Ports: bindet Sockets, sendet Datagramme und stellt eintreffende zu.
 related: os-network, os-dns, os-tcp
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

@@ -1,0 +1,507 @@
+{
+ "kernel": "elara.control_panel.sound",
+ "entry": "elara-os/epa/app/control_panel/tools/sound/entry.e",
+ "kernelAt": "elara-os/epa/app/control_panel/tools/sound/entry.e:350",
+ "installed": [
+  "/usr/control-panel/tools/sound"
+ ],
+ "images": [],
+ "files": 1,
+ "lines": 604,
+ "builtFrom": [
+  "std/common"
+ ],
+ "workers": [
+  {
+   "name": "sound_tool_ingress",
+   "id": 1,
+   "accepts": [
+    "ControlPanelPluginAttach",
+    "ControlPanelPluginAction",
+    "RemoteMediaStatus",
+    "RemoteMediaData"
+   ],
+   "at": "elara-os/epa/app/control_panel/tools/sound/entry.e:384",
+   "mailbox": 1024
+  },
+  {
+   "name": "default_fault_handler",
+   "id": 2,
+   "accepts": [
+    "EpaFaultEvent"
+   ],
+   "at": "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:246",
+   "mailbox": 512
+  }
+ ],
+ "types": {
+  "ControlPanelPluginAction": {
+   "fields": [
+    {
+     "name": "protocol_magic",
+     "type": "int"
+    },
+    {
+     "name": "plugin_slot",
+     "type": "int"
+    },
+    {
+     "name": "action_id",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/control_panel/control_panel_plugin_protocol.em:101"
+  },
+  "ControlPanelPluginAttach": {
+   "fields": [
+    {
+     "name": "protocol_magic",
+     "type": "int"
+    },
+    {
+     "name": "parent_pid",
+     "type": "int"
+    },
+    {
+     "name": "parent_worker",
+     "type": "int"
+    },
+    {
+     "name": "plugin_slot",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/control_panel/control_panel_plugin_protocol.em:59"
+  },
+  "ControlPanelPluginCommit": {
+   "fields": [
+    {
+     "name": "protocol_magic",
+     "type": "int"
+    },
+    {
+     "name": "plugin_slot",
+     "type": "int"
+    },
+    {
+     "name": "revision",
+     "type": "int"
+    },
+    {
+     "name": "row_count",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/control_panel/control_panel_plugin_protocol.em:342"
+  },
+  "ControlPanelPluginRow": {
+   "fields": [
+    {
+     "name": "protocol_magic",
+     "type": "int"
+    },
+    {
+     "name": "plugin_slot",
+     "type": "int"
+    },
+    {
+     "name": "revision",
+     "type": "int"
+    },
+    {
+     "name": "row_index",
+     "type": "int"
+    },
+    {
+     "name": "kind",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "label_len",
+     "type": "int"
+    },
+    {
+     "name": "label_w0",
+     "type": "int"
+    },
+    {
+     "name": "label_w1",
+     "type": "int"
+    },
+    {
+     "name": "label_w2",
+     "type": "int"
+    },
+    {
+     "name": "label_w3",
+     "type": "int"
+    },
+    {
+     "name": "label_w4",
+     "type": "int"
+    },
+    {
+     "name": "label_w5",
+     "type": "int"
+    },
+    {
+     "name": "label_w6",
+     "type": "int"
+    },
+    {
+     "name": "label_w7",
+     "type": "int"
+    },
+    {
+     "name": "value_len",
+     "type": "int"
+    },
+    {
+     "name": "value_w0",
+     "type": "int"
+    },
+    {
+     "name": "value_w1",
+     "type": "int"
+    },
+    {
+     "name": "value_w2",
+     "type": "int"
+    },
+    {
+     "name": "value_w3",
+     "type": "int"
+    },
+    {
+     "name": "value_w4",
+     "type": "int"
+    },
+    {
+     "name": "value_w5",
+     "type": "int"
+    },
+    {
+     "name": "value_w6",
+     "type": "int"
+    },
+    {
+     "name": "value_w7",
+     "type": "int"
+    },
+    {
+     "name": "button1_len",
+     "type": "int"
+    },
+    {
+     "name": "button1_w0",
+     "type": "int"
+    },
+    {
+     "name": "button1_w1",
+     "type": "int"
+    },
+    {
+     "name": "button1_w2",
+     "type": "int"
+    },
+    {
+     "name": "button1_w3",
+     "type": "int"
+    },
+    {
+     "name": "button1_action",
+     "type": "int"
+    },
+    {
+     "name": "button2_len",
+     "type": "int"
+    },
+    {
+     "name": "button2_w0",
+     "type": "int"
+    },
+    {
+     "name": "button2_w1",
+     "type": "int"
+    },
+    {
+     "name": "button2_w2",
+     "type": "int"
+    },
+    {
+     "name": "button2_w3",
+     "type": "int"
+    },
+    {
+     "name": "button2_action",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/control_panel/control_panel_plugin_protocol.em:146"
+  },
+  "EpaFaultEvent": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 1162235973,
+     "max": 1162235973
+    },
+    {
+     "name": "version",
+     "type": "int",
+     "min": 2,
+     "max": 2
+    },
+    {
+     "name": "code",
+     "type": "int"
+    },
+    {
+     "name": "policy",
+     "type": "int",
+     "min": 1,
+     "max": 3
+    },
+    {
+     "name": "source_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "source_owner_uid",
+     "type": "int",
+     "min": -2,
+     "max": 2147483647
+    },
+    {
+     "name": "source_kernel_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "source_kernel_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "source_worker_id",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "block_type",
+     "type": "int"
+    },
+    {
+     "name": "block_id",
+     "type": "int"
+    },
+    {
+     "name": "rel_pc",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "descriptor_off",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "descriptor_len",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "message_len",
+     "type": "int",
+     "min": 0,
+     "max": 64
+    },
+    {
+     "name": "soft_recovered",
+     "type": "int",
+     "min": 0,
+     "max": 1
+    },
+    {
+     "name": "fault_seq",
+     "type": "int"
+    },
+    {
+     "name": "message",
+     "type": "byte[64]"
+    }
+   ],
+   "at": "elara-os/epa/common/fault_protocol.em:291"
+  },
+  "RemoteMediaData": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "kind",
+     "type": "int"
+    },
+    {
+     "name": "stream_id",
+     "type": "int"
+    },
+    {
+     "name": "seq",
+     "type": "int"
+    },
+    {
+     "name": "offset",
+     "type": "int"
+    },
+    {
+     "name": "total",
+     "type": "int"
+    },
+    {
+     "name": "len",
+     "type": "int"
+    },
+    {
+     "name": "data",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/app/service/remote_desktop/remote_media_protocol.em:206"
+  },
+  "RemoteMediaStatus": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "kind",
+     "type": "int"
+    },
+    {
+     "name": "stream_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int"
+    },
+    {
+     "name": "p0",
+     "type": "int"
+    },
+    {
+     "name": "p1",
+     "type": "int"
+    },
+    {
+     "name": "p2",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/service/remote_desktop/remote_media_protocol.em:180"
+  }
+ },
+ "acl": [
+  {
+   "from": "elara.os.entry",
+   "worker": "default_fault_handler"
+  },
+  {
+   "from": "*",
+   "worker": "sound_tool_ingress"
+  }
+ ],
+ "gsm": [],
+ "gsmReads": [
+  "elara.os.exlog.config",
+  "elara.service.remote_desktop.media_caps",
+  "elara.service.remote_desktop.media_relay",
+  "elara.service.remote_desktop.media_volume"
+ ],
+ "sends": {
+  "elara.os.entry": [
+   {
+    "worker": "fault_handler_decision_ingress",
+    "type": "FaultHandlerDecision",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:140",
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:155"
+    ]
+   },
+   {
+    "worker": "fault_handler_registration_ingress",
+    "type": "FaultHandlerRegistration",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/fault_handler.em:50"
+    ]
+   }
+  ],
+  "elara.os.system_logger": [
+   {
+    "worker": "system_log_append_ingress",
+    "workerId": 1,
+    "type": "SystemLogAppendRequest",
+    "at": [
+     "libElaraParallelAssembly/e/stdlib/common/exlog.em:411"
+    ]
+   }
+  ],
+  "elara.service.remote_desktop": [
+   {
+    "worker": "remote_desktop_media_ingress",
+    "workerId": 6,
+    "type": "RemoteMediaData",
+    "at": [
+     "elara-os/epa/app/control_panel/tools/sound/entry.e:325"
+    ]
+   },
+   {
+    "worker": "remote_desktop_media_ingress",
+    "workerId": 6,
+    "type": "RemoteMediaRequest",
+    "at": [
+     "elara-os/epa/app/control_panel/tools/sound/entry.e:284"
+    ]
+   }
+  ]
+ },
+ "dynamicSends": 2,
+ "replies": [
+  {
+   "type": "ControlPanelPluginCommit",
+   "at": [
+    "elara-os/epa/app/control_panel/tools/sound/entry.e:111"
+   ]
+  },
+  {
+   "type": "ControlPanelPluginRow",
+   "at": [
+    "elara-os/epa/app/control_panel/tools/sound/entry.e:100"
+   ]
+  }
+ ]
+}

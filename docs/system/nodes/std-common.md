@@ -7,7 +7,7 @@ summary: The base of every E program: bytes, strings, logging, hashes and fault 
 summary_es: La base de todo programa en E: bytes, cadenas, registro, hashes y gestión de fallos.
 summary_de: Die Grundlage jedes E-Programms: Bytes, Zeichenketten, Protokoll, Hashes und Fehlerbehandlung.
 related: vm, e-compiler, os-system-logger, os-entry
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

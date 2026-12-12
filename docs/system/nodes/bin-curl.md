@@ -7,7 +7,7 @@ summary: An HTTP and HTTPS client with a bundled root store, key pinning and -k 
 summary_es: Un cliente HTTP y HTTPS con un almacén de raíces incluido, fijación de claves y -k para omitir la validación.
 summary_de: Ein HTTP- und HTTPS-Client mit mitgeliefertem Root-Zertifikatsspeicher, Key-Pinning und -k zum Überspringen der Prüfung.
 related: command-model
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

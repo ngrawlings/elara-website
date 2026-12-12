@@ -8,7 +8,7 @@ summary: Shows a password window and asks the process authority to start one pro
 summary_es: Muestra una ventana de contraseña y pide a la autoridad de procesos que inicie un programa como root.
 summary_de: Zeigt ein Passwortfenster und bittet die Prozess-Befugnis, ein Programm als root zu starten.
 related: bin-sudo, os-process, os-user, app-firewall
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

@@ -7,7 +7,7 @@ summary: Runs a program in an isolated group and answers, on its behalf, the cal
 summary_es: Ejecuta un programa en un grupo aislado y responde por él a las llamadas que la VM no le permite hacer.
 summary_de: Führt ein Programm in einer isolierten Gruppe aus und beantwortet stellvertretend die Aufrufe, die ihm die VM nicht erlaubt.
 related: bin-hvrun, os-process, vm, command-model
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

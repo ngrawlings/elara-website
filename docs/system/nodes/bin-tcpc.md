@@ -7,7 +7,7 @@ summary: Open a TCP connection, directly or through a named Elara Tunnels client
 summary_es: Abre una conexión TCP, directamente o a través de un túnel de cliente de Elara Tunnels con nombre, envía un mensaje e imprime la respuesta.
 summary_de: Eine TCP-Verbindung öffnen, direkt oder über einen benannten Client-Tunnel von Elara Tunnels, eine Nachricht senden und die Antwort ausgeben.
 related: command-model
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

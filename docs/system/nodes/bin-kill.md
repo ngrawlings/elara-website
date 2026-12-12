@@ -7,7 +7,7 @@ summary: Ends a process, or asks a desktop app to close.
 summary_es: Termina un proceso o pide a una aplicación de escritorio que se cierre.
 summary_de: Beendet einen Prozess oder bittet eine Desktop-App, sich zu schließen.
 related: command-model, bin-ps, os-process, os-shell
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

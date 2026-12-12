@@ -7,7 +7,7 @@
  ],
  "images": [],
  "files": 1,
- "lines": 2199,
+ "lines": 2204,
  "builtFrom": [
   "lib/json",
   "lib/text",
@@ -513,7 +513,7 @@
      "max": 65535
     }
    ],
-   "at": "elara-os/epa/io/stream/network/network_protocol.em:1154"
+   "at": "elara-os/epa/io/stream/network/network_protocol.em:1163"
   },
   "NetworkInterfaceConfigResult": {
    "fields": [
@@ -600,7 +600,7 @@
      "max": 65535
     }
    ],
-   "at": "elara-os/epa/io/stream/network/network_protocol.em:1527"
+   "at": "elara-os/epa/io/stream/network/network_protocol.em:1536"
   },
   "NetworkManagerConfigSetRequest": {
    "fields": [
@@ -1071,7 +1071,7 @@
     "at": [
      "elara-os/epa/app/service/network_manager/entry.e:678",
      "elara-os/epa/app/service/network_manager/entry.e:1222",
-     "elara-os/epa/app/service/network_manager/entry.e:2142"
+     "elara-os/epa/app/service/network_manager/entry.e:2147"
     ]
    },
    {
@@ -1126,9 +1126,9 @@
     "type": "NetworkInterfaceConfigRequest",
     "at": [
      "elara-os/epa/app/service/network_manager/entry.e:614",
-     "elara-os/epa/app/service/network_manager/entry.e:1682",
-     "elara-os/epa/app/service/network_manager/entry.e:1767",
-     "elara-os/epa/app/service/network_manager/entry.e:2108"
+     "elara-os/epa/app/service/network_manager/entry.e:1683",
+     "elara-os/epa/app/service/network_manager/entry.e:1769",
+     "elara-os/epa/app/service/network_manager/entry.e:2113"
     ]
    }
   ],
@@ -1138,7 +1138,7 @@
     "workerId": 2,
     "type": "ProcessTerminateRequest",
     "at": [
-     "elara-os/epa/app/service/network_manager/entry.e:2185"
+     "elara-os/epa/app/service/network_manager/entry.e:2190"
     ]
    }
   ],

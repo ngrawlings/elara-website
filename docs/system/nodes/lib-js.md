@@ -7,7 +7,7 @@ summary: EJS, Elara’s own JavaScript engine: compiler, interpreter and built-i
 summary_es: EJS, el motor de JavaScript propio de Elara: compilador, intérprete y objetos integrados.
 summary_de: EJS, Elaras eigene JavaScript-Engine: Compiler, Interpreter und eingebaute Objekte.
 related: bin-node, app-browser, lib-browser, lib-heap
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

@@ -7,7 +7,7 @@ summary: The main program of the EPA debugger: an IDE connects to it, and it lau
 summary_es: El programa principal del depurador de EPA: un IDE se conecta a él, y él lanza, detiene, reanuda y emula el programa que se prueba.
 summary_de: Das Hauptprogramm des EPA-Debuggers: Eine IDE verbindet sich damit, und es startet, hält, setzt fort und emuliert das untersuchte Programm.
 related: hv-exits, hv-agent, ide-shim, bin-hvrun, os-hypervisor, os-entry, vm
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

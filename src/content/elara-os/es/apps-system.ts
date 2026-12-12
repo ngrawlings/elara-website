@@ -1,6 +1,6 @@
 import type { App } from "../types";
 
-/** Aplicaciones de sistema, desarrollo y seguridad. Fuente: elara-os epa/app, instantánea de noviembre de 2026. */
+/** Aplicaciones de sistema, desarrollo y seguridad. Fuente: elara-os epa/app, master 36742b3a8 (12 de diciembre de 2026). */
 export const systemApps: App[] = [
   {
     slug: "software-centre",
@@ -67,7 +67,7 @@ export const systemApps: App[] = [
     limits: [
       "Por ahora el texto solo está en inglés.",
       "Calcular hashes y escribir dentro de la máquina virtual es lento: un paquete pequeño se instala en unos 10 segundos, y una aplicación de varios megabytes puede tardar muchos minutos.",
-      "La lista se lee de una caché local que el servicio de actualización vuelve a sincronizar con el servidor de paquetes cada 15 minutos.",
+      "La lista se lee de una caché local que el servicio de actualización vuelve a sincronizar con el servidor de paquetes cada 15 minutos. El servidor se configura en Settings › Updates.",
       "El índice del repositorio está limitado a 96 paquetes.",
     ],
   },
@@ -83,7 +83,7 @@ export const systemApps: App[] = [
     features: [
       "Barra de actividad con las vistas Explorer, Source Control, Auto Project y Certificates",
       "Editor con pestañas, con números de línea, resaltado de sintaxis, selección, portapapeles, deshacer/rehacer y sangría automática",
-      "Asistente New Project para proyectos de aplicación GUI, asistente LLM, línea de comandos, servicio del sistema, juego 2D y juego 3D",
+      "Asistente New Project para proyectos de aplicación GUI, asistente LLM, línea de comandos, servicio del sistema, juego 2D y juego 3D; un proyecto de servicio del sistema se registra en el gestor de servicios al instalarse",
       "Acción de compilar que ejecuta el compilador de proyectos y muestra la salida en un panel Build Output",
       "Vista Source Control que gestiona el git real de la línea de comandos: estado de staging, commit, pull, push y fetch",
       "Project Manager: un seguimiento de tareas con estado, prioridad, categorías y filtros",
@@ -150,6 +150,7 @@ export const systemApps: App[] = [
       "Ctrl+B solo funciona mientras hay una pestaña de archivo abierta.",
       "Las barras de desplazamiento solo admiten saltar con un clic; todavía no hay desplazamiento con la rueda del ratón ni arrastre del control deslizante.",
       "El árbol del explorador no se actualiza automáticamente.",
+      "Necesita una pantalla de al menos 800 × 440. En un móvil muestra “IDE has no layout for this display.” y se cierra.",
       "Los certificados de desarrollador proceden de una autoridad simulada y no son de confianza real.",
     ],
   },
@@ -274,8 +275,10 @@ export const systemApps: App[] = [
     features: [
       "Ventana “Run as root” con los campos Target, Password y Status y un botón Launch",
       "Comprueba el archivo sudoers y autentica contra el registro de usuarios",
+      "Se muestra la ruta completa del programa que se va a ejecutar, repartida en varias filas y nunca recortada",
       "Los tokens de lanzamiento son de un solo uso",
       "Mensajes de estado claros: “Not sudoer”, “Bad password”, “Launched as root”",
+      "Varias contraseñas incorrectas seguidas bloquean la cuenta durante un tiempo; lo aplica la autoridad de usuarios, no la ventana",
       "El mismo flujo lo usan sudo en el Terminal y la fila Admin password del Software Centre",
     ],
     status: "working",
@@ -298,8 +301,7 @@ export const systemApps: App[] = [
       },
     ],
     limits: [
-      "Los nombres de usuario y las contraseñas están limitados a 16 bytes.",
-      "Todavía no hay limitación de intentos de contraseña.",
+      "Los nombres de usuario están limitados a 16 bytes y las contraseñas a 128 bytes.",
       "Añadir un usuario a /etc/sudoers se hace editando el archivo; no se ha encontrado ninguna interfaz para ello.",
     ],
   },
@@ -359,6 +361,7 @@ export const systemApps: App[] = [
       "Una lista (Alpha, Beta, Gamma) y un indicador “Last event”",
       "Pruebas rápidas de fuentes: pangrama, pares de kerning, anchos mixtos",
       "Un área Notes de varias líneas con ajuste de línea y un contador de bytes",
+      "Una segunda disposición, en una sola columna, para sesiones de móvil (handheld): el mismo programa elige su disposición según la pantalla en la que se abre",
     ],
     status: "working",
     statusNote: "Una aplicación de prueba para desarrolladores; no conserva datos persistentes.",
@@ -369,6 +372,13 @@ export const systemApps: App[] = [
           "Start › Development › UI Test.",
           "Escribe un nombre en “Name” y haz clic en “Greet”.",
           "Haz clic en un elemento de la lista (Alpha, Beta o Gamma) y observa “Last event”.",
+        ],
+      },
+      {
+        title: "Ver la disposición para móvil",
+        steps: [
+          "Conéctate desde un móvil (por ejemplo con la aplicación Elara Remote para Android), para que la sesión use la pantalla de inicio del móvil.",
+          "Toca UI Test en la pantalla de inicio. El encabezado dice “Forms test: handheld, touch” y los widgets están en una sola columna.",
         ],
       },
     ],

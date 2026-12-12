@@ -10,11 +10,11 @@ summary: Shows the Start button, running apps, tray icons and the clock at the b
 summary_es: Muestra el botón Start, las aplicaciones abiertas, los iconos de la bandeja y el reloj en la parte inferior de la pantalla.
 summary_de: Zeigt Startknopf, laufende Apps, Infobereich und Uhr am unteren Bildschirmrand.
 related: os-shell, app-desktop-standard, os-io-chipset-timer, service-network-manager
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 
-The taskbar is an ordinary app with a fixed window. The session shell starts it after the desktop has registered. It shows running apps, lets you switch, close and start new instances, holds tray icons from other programs and shows the time.
+The taskbar is an ordinary app with a fixed window. The session shell starts it after the desktop has registered. Sessions on a single-app or handheld pair have no taskbar (see [[os-shell]]). It shows running apps, lets you switch, close and start new instances, holds tray icons from other programs and shows the time.
 
 ## How it works
 
@@ -27,7 +27,7 @@ A click becomes a request to another part:
 - the clock asks [[os-window-manager]] to open its calendar and world clock popup;
 - a switch in the network popup goes to [[service-network-manager]].
 
-The time comes from the wall clock record of [[os-io-chipset-timer]]. A timer tick only checks whether the minute has changed, so the bar is redrawn once a minute, not every second.
+The time comes from the wall clock record of [[os-io-chipset-timer]]. A timer tick only checks whether the minute has changed, so the bar is redrawn once a minute, not every second. A redraw caused by a tick waits until [[os-window-manager]] reports it has taken in the previous frame (`WindowManagerTaskbarFrameTaken`). Over remote desktop every redraw is network traffic that changes the network icon again, so without this wait the bar would never stop redrawing. After about a minute without that report it redraws anyway.
 
 ## Talk to it
 

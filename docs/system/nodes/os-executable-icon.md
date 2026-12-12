@@ -9,7 +9,7 @@ summary: Makes a lettered stand-in icon for a program and stores it in a shared 
 summary_es: Crea un icono provisional con letras para un programa y lo guarda en un catálogo compartido.
 summary_de: Erzeugt ein Ersatzsymbol mit Buchstaben für ein Programm und legt es in einem gemeinsamen Katalog ab.
 related: os-window-manager, os-shell, os-entry
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

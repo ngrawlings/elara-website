@@ -1,13 +1,13 @@
 {
  "kernel": "elara.control_panel.users",
  "entry": "elara-os/epa/app/control_panel/tools/users/entry.e",
- "kernelAt": "elara-os/epa/app/control_panel/tools/users/entry.e:157",
+ "kernelAt": "elara-os/epa/app/control_panel/tools/users/entry.e:242",
  "installed": [
   "/usr/control-panel/tools/users"
  ],
  "images": [],
  "files": 1,
- "lines": 468,
+ "lines": 668,
  "builtFrom": [
   "std/common"
  ],
@@ -20,9 +20,13 @@
     "ControlPanelToolCommand",
     "UserLookupResult",
     "UserGroupMembershipResult",
-    "UserAccountMutationResult"
+    "UserAccountMutationResult",
+    "ControlPanelVirtualLoginConfig",
+    "IndexedRecordsResponse",
+    "IndexedRecordsDataResponse"
    ],
-   "at": "elara-os/epa/app/control_panel/tools/users/entry.e:194"
+   "at": "elara-os/epa/app/control_panel/tools/users/entry.e:284",
+   "mailbox": 2048
   },
   {
    "name": "default_fault_handler",
@@ -110,7 +114,7 @@
      "type": "byte[112]"
     }
    ],
-   "at": "elara-os/epa/app/control_panel/control_panel_protocol.em:530"
+   "at": "elara-os/epa/app/control_panel/control_panel_protocol.em:536"
   },
   "ControlPanelToolFrame": {
    "fields": [
@@ -139,7 +143,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/app/control_panel/control_panel_protocol.em:633"
+   "at": "elara-os/epa/app/control_panel/control_panel_protocol.em:639"
   },
   "ControlPanelToolHostAttach": {
    "fields": [
@@ -168,7 +172,124 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/app/control_panel/control_panel_protocol.em:483"
+   "at": "elara-os/epa/app/control_panel/control_panel_protocol.em:489"
+  },
+  "ControlPanelVirtualLoginConfig": {
+   "fields": [
+    {
+     "name": "protocol_magic",
+     "type": "int"
+    },
+    {
+     "name": "op",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int"
+    },
+    {
+     "name": "table_len",
+     "type": "int"
+    },
+    {
+     "name": "table_ic0",
+     "type": "int"
+    },
+    {
+     "name": "table_ic1",
+     "type": "int"
+    },
+    {
+     "name": "table_ic2",
+     "type": "int"
+    },
+    {
+     "name": "table_ic3",
+     "type": "int"
+    },
+    {
+     "name": "account_len",
+     "type": "int"
+    },
+    {
+     "name": "account_ic0",
+     "type": "int"
+    },
+    {
+     "name": "account_ic1",
+     "type": "int"
+    },
+    {
+     "name": "account_ic2",
+     "type": "int"
+    },
+    {
+     "name": "account_ic3",
+     "type": "int"
+    },
+    {
+     "name": "password_len",
+     "type": "int"
+    },
+    {
+     "name": "password_ic0",
+     "type": "int"
+    },
+    {
+     "name": "password_ic1",
+     "type": "int"
+    },
+    {
+     "name": "password_ic2",
+     "type": "int"
+    },
+    {
+     "name": "password_ic3",
+     "type": "int"
+    },
+    {
+     "name": "pair_len",
+     "type": "int"
+    },
+    {
+     "name": "pair_ic0",
+     "type": "int"
+    },
+    {
+     "name": "pair_ic1",
+     "type": "int"
+    },
+    {
+     "name": "pair_ic2",
+     "type": "int"
+    },
+    {
+     "name": "pair_ic3",
+     "type": "int"
+    },
+    {
+     "name": "disabled_len",
+     "type": "int"
+    },
+    {
+     "name": "disabled_ic0",
+     "type": "int"
+    },
+    {
+     "name": "disabled_ic1",
+     "type": "int"
+    },
+    {
+     "name": "disabled_ic2",
+     "type": "int"
+    },
+    {
+     "name": "disabled_ic3",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/control_panel/control_panel_protocol.em:712"
   },
   "EpaFaultEvent": {
    "fields": [
@@ -269,6 +390,168 @@
    ],
    "at": "elara-os/epa/common/fault_protocol.em:291"
   },
+  "IndexedRecordsDataResponse": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int"
+    },
+    {
+     "name": "record_size",
+     "type": "int"
+    },
+    {
+     "name": "byte_count",
+     "type": "int"
+    },
+    {
+     "name": "sequence",
+     "type": "int"
+    },
+    {
+     "name": "record_count",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "data",
+     "type": "byte[512]"
+    }
+   ],
+   "at": "elara-os/epa/app/service/indexed_records/indexed_records_protocol.em:298"
+  },
+  "IndexedRecordsGetRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "reply_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "key_len",
+     "type": "int",
+     "min": 1,
+     "max": 32
+    },
+    {
+     "name": "offset",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "key",
+     "type": "byte[32]"
+    }
+   ],
+   "at": "elara-os/epa/app/service/indexed_records/indexed_records_protocol.em:134"
+  },
+  "IndexedRecordsPutRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "reply_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "key_len",
+     "type": "int",
+     "min": 1,
+     "max": 32
+    },
+    {
+     "name": "value_len",
+     "type": "int",
+     "min": 0,
+     "max": 512
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "key",
+     "type": "byte[32]"
+    },
+    {
+     "name": "value",
+     "type": "byte[512]"
+    }
+   ],
+   "at": "elara-os/epa/app/service/indexed_records/indexed_records_protocol.em:67"
+  },
+  "IndexedRecordsResponse": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int"
+    },
+    {
+     "name": "record_size",
+     "type": "int"
+    },
+    {
+     "name": "byte_count",
+     "type": "int"
+    },
+    {
+     "name": "sequence",
+     "type": "int"
+    },
+    {
+     "name": "record_count",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/service/indexed_records/indexed_records_protocol.em:248"
+  },
   "UserAccountMutationResult": {
    "fields": [
     {
@@ -306,7 +589,7 @@
      "max": 2147483647
     }
    ],
-   "at": "elara-os/epa/registry/user/user_protocol.em:867"
+   "at": "elara-os/epa/registry/user/user_protocol.em:895"
   },
   "UserGroupMembershipResult": {
    "fields": [
@@ -441,6 +724,10 @@
   {
    "from": "elara.os.user",
    "worker": "control_panel_users_tool_ingress"
+  },
+  {
+   "from": "elara.service.indexed_records",
+   "worker": "control_panel_users_tool_ingress"
   }
  ],
  "gsm": [],
@@ -471,7 +758,7 @@
     "workerId": 2,
     "type": "ProcessTerminateRequest",
     "at": [
-     "elara-os/epa/app/control_panel/tools/users/entry.e:278"
+     "elara-os/epa/app/control_panel/tools/users/entry.e:478"
     ]
    }
   ],
@@ -491,7 +778,7 @@
     "workerId": 5,
     "type": "UserGroupMembershipQueryRequest",
     "at": [
-     "elara-os/epa/app/control_panel/tools/users/entry.e:69"
+     "elara-os/epa/app/control_panel/tools/users/entry.e:71"
     ]
    },
    {
@@ -499,7 +786,7 @@
     "workerId": 4,
     "type": "UserGroupMembershipSetRequest",
     "at": [
-     "elara-os/epa/app/control_panel/tools/users/entry.e:55"
+     "elara-os/epa/app/control_panel/tools/users/entry.e:57"
     ]
    },
    {
@@ -507,7 +794,7 @@
     "workerId": 6,
     "type": "UserLookupRequest",
     "at": [
-     "elara-os/epa/app/control_panel/tools/users/entry.e:105"
+     "elara-os/epa/app/control_panel/tools/users/entry.e:107"
     ]
    },
    {
@@ -515,17 +802,35 @@
     "workerId": 9,
     "type": "UserPasswordSetRequest",
     "at": [
-     "elara-os/epa/app/control_panel/tools/users/entry.e:137"
+     "elara-os/epa/app/control_panel/tools/users/entry.e:139"
     ]
    }
   ]
  },
- "dynamicSends": 1,
+ "dynamicSends": 4,
  "replies": [
   {
    "type": "ControlPanelToolFrame",
    "at": [
-    "elara-os/epa/app/control_panel/tools/users/entry.e:35"
+    "elara-os/epa/app/control_panel/tools/users/entry.e:37"
+   ]
+  },
+  {
+   "type": "ControlPanelVirtualLoginConfig",
+   "at": [
+    "elara-os/epa/app/control_panel/tools/users/entry.e:174"
+   ]
+  },
+  {
+   "type": "IndexedRecordsGetRequest",
+   "at": [
+    "elara-os/epa/app/control_panel/tools/users/entry.e:195"
+   ]
+  },
+  {
+   "type": "IndexedRecordsPutRequest",
+   "at": [
+    "elara-os/epa/app/control_panel/tools/users/entry.e:227"
    ]
   }
  ]

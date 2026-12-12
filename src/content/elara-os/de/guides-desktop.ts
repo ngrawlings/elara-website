@@ -19,7 +19,8 @@ export const desktopGuides: Guide[] = [
       {
         heading: "Wie es heute läuft",
         paragraphs: [
-          "Elara OS läuft derzeit in einer virtuellen Maschine auf einem Linux-Host. Auslieferbares Elara-Silizium für den direkten Betrieb auf der Hardware gibt es noch nicht. Der Bildschirm hat 1280 × 720 Pixel, und die Anzeige wird dem Host als fertiges RGB24-Bild übergeben.",
+          "Elara OS läuft derzeit in einer virtuellen Maschine auf einem Linux-Host. Auslieferbares Elara-Silizium für den direkten Betrieb auf der Hardware gibt es noch nicht. Der Bildschirm der Konsole hat 1280 × 720 Pixel, und die Anzeige wird dem Host als fertiges RGB24-Bild übergeben.",
+          "Du kannst einen laufenden Elara-Rechner auch von einem anderen Computer oder einem Handy aus mit dem Remote-Desktop-Client erreichen. Ein Handy bekommt einen mobilen Desktop, der für seinen Bildschirm gemacht ist.",
         ],
         callout: {
           title: "Ein System vor der Veröffentlichung",
@@ -30,7 +31,7 @@ export const desktopGuides: Guide[] = [
         heading: "Wie dieses Handbuch aufgebaut ist",
         bullets: [
           "Erste Schritte: Anmelden und ein Rundgang über den Desktop.",
-          "Desktop: Fenster, das Start-Menü, Dateien, Designs, Sprache und die Uhr.",
+          "Desktop: Fenster, das Start-Menü, Dateien, Designs, Sprache, die Uhr und der mobile Desktop.",
           "Kommandozeile: das Terminal und die eingebauten Befehle.",
           "Software und Updates: Apps installieren, aktualisieren und entfernen.",
           "Sicherheit und Netzwerk: Konten, die Firewall, Netzwerkeinrichtung und Fernzugriff.",
@@ -54,9 +55,12 @@ export const desktopGuides: Guide[] = [
           "Wenn die Aufforderung zu password: wechselt, gib dein Passwort ein und drücke Enter.",
           "Eine Ladekarte („Elara OS - v. Genesis“) erscheint, während das System deine Zugangsdaten prüft; dann öffnet sich der Desktop.",
         ],
+        paragraphs: [
+          "Ist mehr als ein Paar aus Anmeldung und Desktop installiert, nennt eine Schaltfläche oben rechts auf dem Anmeldebildschirm das aktuelle. Klicke darauf, um vor der Anmeldung ein anderes zu wählen.",
+        ],
         callout: {
           title: "Falsches Passwort?",
-          body: "Du siehst die Meldung „Incorrect username or password“ (Benutzername oder Passwort falsch). Gib deinen Benutzernamen erneut ein und versuche es noch einmal. Benutzernamen und Passwörter sind auf 16 Bytes begrenzt.",
+          body: "Du siehst die Meldung „Incorrect username or password“ (Benutzername oder Passwort falsch). Gib deinen Benutzernamen erneut ein und versuche es noch einmal. Benutzernamen sind auf 16 Bytes begrenzt, Passwörter auf 128.",
         },
       },
       {
@@ -64,17 +68,17 @@ export const desktopGuides: Guide[] = [
         paragraphs: ["Es gibt zwei Wege, deine Sitzung zu beenden und zum Anmeldebildschirm zurückzukehren."],
         steps: [
           "Drücke Ctrl+Alt+Esc, während du auf dem Desktop arbeitest, oder",
-          "Klicke auf die Start-Schaltfläche, dann auf die Power-Schaltfläche (P) im linken Streifen, und wähle im Power-Dialog die Abmelde-Schaltfläche (L).",
+          "Klicke auf die Start-Schaltfläche, dann auf die Power-Schaltfläche (P) im linken Streifen, und wähle im Power-Dialog „Log out“.",
         ],
       },
       {
         heading: "Neu starten oder herunterfahren",
         steps: [
           "Klicke auf die Start-Schaltfläche und dann auf die Power-Schaltfläche (P).",
-          "Drücke im Dialog „Power“ S zum Herunterfahren oder R zum Neustarten.",
+          "Klicke im Dialog „Power“ auf „Shut down“ oder „Restart“.",
         ],
         paragraphs: [
-          "Im Terminal tun die Befehle shutdown und reboot dasselbe, erfordern aber standardmäßig Administratorrechte. Auf dem Anmeldebildschirm kannst du auch auf den Bereich zum Herunterfahren unten links klicken.",
+          "Im Terminal tun die Befehle shutdown und reboot dasselbe. Standardmäßig darf jeder Benutzer sie ausführen; ein Administrator kann das in /etc/elara/privileged-ops ändern. Auf dem Anmeldebildschirm kannst du auch auf den Bereich zum Herunterfahren unten links klicken.",
         ],
       },
     ],
@@ -347,6 +351,49 @@ export const desktopGuides: Guide[] = [
           title: "Gut zu wissen",
           body: "Die Einstellungen werden in ~/.config/locale.json gespeichert. Der Anmeldebildschirm folgt dem Systemstandard, weil sich noch niemand angemeldet hat. Sprachen mit Schrift von rechts nach links werden nicht ausgeliefert.",
         },
+      },
+    ],
+  },
+  {
+    slug: "mobile-desktop",
+    title: "Der mobile Desktop",
+    group: "Desktop",
+    summary: "Elara vom Handy aus nutzen: Startbildschirm, Zurück, Start und Zuletzt.",
+    sections: [
+      {
+        heading: "Was das ist",
+        paragraphs: [
+          "Ein Handy meldet sich am selben Elara-Rechner und mit demselben Konto an wie ein Computer, daher sind deine Apps und Dateien dieselben. Nur der Desktop ist anders: ein Startbildschirm mit einer Kachel pro App, und jede App, die du öffnest, füllt den Bildschirm zwischen einer Statusleiste und einer Navigationsleiste.",
+        ],
+      },
+      {
+        heading: "Vom Handy aus verbinden",
+        steps: [
+          "Sorge dafür, dass der Elara-Rechner einen Eintrag in Elara Tunnels für den Remote-Desktop hat, mit TLS.",
+          "Öffne die App Elara Remote, gib Serveradresse und Port ein und schalte TLS ein.",
+          "Verbinde dich. Ein Bildschirm in Handygröße passt nicht zum Standard-Desktop, daher bekommt die App den mobilen Desktop angeboten und verbindet sich damit neu.",
+          "Melde dich wie gewohnt auf der Anmeldekarte an.",
+        ],
+        callout: {
+          title: "Noch im Test",
+          body: "Die Android-App lief bisher nur in einem Emulator. Videostreams spielt sie noch nicht ab.",
+        },
+      },
+      {
+        heading: "Zurechtfinden",
+        bullets: [
+          "Tippe auf eine Kachel des Startbildschirms, um die App zu starten. Bis zu 20 Kacheln werden angezeigt.",
+          "Start legt alle Apps weg und zeigt die Kacheln. Die Apps laufen weiter.",
+          "Zurück legt die vorderste App weg und zeigt die darunter oder den Startbildschirm.",
+          "Zuletzt listet die laufenden Apps auf. Tippe auf eine, um sie nach vorn zu holen, oder auf ihr X, um sie zu beenden. Hier findest du auch das Abmelden.",
+          "Die Schaltfläche Keyboard oben rechts öffnet die Bildschirmtastatur. Langes Drücken ist ein Rechtsklick.",
+        ],
+      },
+      {
+        heading: "Aktuelle Grenzen",
+        paragraphs: [
+          "Manche Apps behalten ihr Desktop-Layout und werden am Rand abgeschnitten, und eine App ohne Layout für ein Handy sagt das und öffnet sich nicht. Zum Drehen des Handys musst du dich neu verbinden.",
+        ],
       },
     ],
   },

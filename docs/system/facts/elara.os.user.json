@@ -1,13 +1,13 @@
 {
  "kernel": "elara.os.user",
  "entry": "elara-os/epa/registry/user/user_authority.e",
- "kernelAt": "elara-os/epa/registry/user/user_authority.e:1124",
+ "kernelAt": "elara-os/epa/registry/user/user_authority.e:1565",
  "images": [
   "firmware",
   "kernel"
  ],
- "files": 4,
- "lines": 4977,
+ "files": 6,
+ "lines": 6200,
  "builtFrom": [
   "lib/crypto",
   "std/common"
@@ -19,7 +19,7 @@
    "accepts": [
     "UserDatabaseLoadRequest"
    ],
-   "at": "elara-os/epa/registry/user/user_authority.e:1185"
+   "at": "elara-os/epa/registry/user/user_authority.e:1633"
   },
   {
    "name": "user_file_open_result_ingress",
@@ -27,7 +27,7 @@
    "accepts": [
     "FileIoResponse"
    ],
-   "at": "elara-os/epa/registry/user/user_authority.e:1392"
+   "at": "elara-os/epa/registry/user/user_authority.e:1853"
   },
   {
    "name": "user_file_data_response_ingress",
@@ -41,9 +41,10 @@
     "UserAuthRequest",
     "UserAccountCreateRequest",
     "UserPasswordSetRequest",
-    "EntropyResponse"
+    "EntropyResponse",
+    "UserMappedAuthRequest"
    ],
-   "at": "elara-os/epa/registry/user/user_authority.e:1473",
+   "at": "elara-os/epa/registry/user/user_authority.e:1934",
    "mailbox": 2048
   },
   {
@@ -52,7 +53,7 @@
    "accepts": [
     "UserGroupMembershipSetRequest"
    ],
-   "at": "elara-os/epa/registry/user/user_authority.e:3502"
+   "at": "elara-os/epa/registry/user/user_authority.e:3998"
   },
   {
    "name": "user_group_membership_query_ingress",
@@ -60,7 +61,7 @@
    "accepts": [
     "UserGroupMembershipQueryRequest"
    ],
-   "at": "elara-os/epa/registry/user/user_authority.e:3517"
+   "at": "elara-os/epa/registry/user/user_authority.e:4013"
   },
   {
    "name": "user_lookup_ingress",
@@ -68,7 +69,7 @@
    "accepts": [
     "UserLookupRequest"
    ],
-   "at": "elara-os/epa/registry/user/user_authority.e:3553"
+   "at": "elara-os/epa/registry/user/user_authority.e:4049"
   },
   {
    "name": "user_auth_ingress",
@@ -76,7 +77,7 @@
    "accepts": [
     "UserAuthRequest"
    ],
-   "at": "elara-os/epa/registry/user/user_authority.e:3625",
+   "at": "elara-os/epa/registry/user/user_authority.e:4129",
    "mailbox": 2048
   },
   {
@@ -85,7 +86,7 @@
    "accepts": [
     "UserAccountCreateRequest"
    ],
-   "at": "elara-os/epa/registry/user/user_authority.e:3676"
+   "at": "elara-os/epa/registry/user/user_authority.e:4186"
   },
   {
    "name": "user_password_set_ingress",
@@ -93,7 +94,28 @@
    "accepts": [
     "UserPasswordSetRequest"
    ],
-   "at": "elara-os/epa/registry/user/user_authority.e:3706"
+   "at": "elara-os/epa/registry/user/user_authority.e:4216"
+  },
+  {
+   "name": "user_account_gate_ingress",
+   "id": 10,
+   "accepts": [
+    "UserAuthRequest",
+    "UserLookupRequest",
+    "IndexedRecordsResponse",
+    "IndexedRecordsDataResponse",
+    "UserGateTick"
+   ],
+   "at": "elara-os/epa/registry/user/user_authority.e:4298",
+   "mailbox": 2048
+  },
+  {
+   "name": "user_account_tick_ingress",
+   "id": 11,
+   "accepts": [
+    "IoChipsetTimerEvent"
+   ],
+   "at": "elara-os/epa/registry/user/user_authority.e:4482"
   }
  ],
  "types": {
@@ -250,6 +272,252 @@
    ],
    "at": "elara-os/epa/io/filesystem/file_io_protocol.em:364"
   },
+  "IndexedRecordsDataResponse": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int"
+    },
+    {
+     "name": "record_size",
+     "type": "int"
+    },
+    {
+     "name": "byte_count",
+     "type": "int"
+    },
+    {
+     "name": "sequence",
+     "type": "int"
+    },
+    {
+     "name": "record_count",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "data",
+     "type": "byte[512]"
+    }
+   ],
+   "at": "elara-os/epa/app/service/indexed_records/indexed_records_protocol.em:298"
+  },
+  "IndexedRecordsGetRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "reply_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "reply_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "key_len",
+     "type": "int",
+     "min": 1,
+     "max": 32
+    },
+    {
+     "name": "offset",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "byte_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "key",
+     "type": "byte[32]"
+    }
+   ],
+   "at": "elara-os/epa/app/service/indexed_records/indexed_records_protocol.em:134"
+  },
+  "IndexedRecordsResponse": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int"
+    },
+    {
+     "name": "record_size",
+     "type": "int"
+    },
+    {
+     "name": "byte_count",
+     "type": "int"
+    },
+    {
+     "name": "sequence",
+     "type": "int"
+    },
+    {
+     "name": "record_count",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/service/indexed_records/indexed_records_protocol.em:248"
+  },
+  "IoChipsetTimerEvent": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int",
+     "min": 7357702,
+     "max": 7357702
+    },
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int",
+     "min": 0,
+     "max": 4
+    },
+    {
+     "name": "target_pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "target_kernel_uid_lo",
+     "type": "int"
+    },
+    {
+     "name": "target_kernel_uid_hi",
+     "type": "int"
+    },
+    {
+     "name": "target_worker",
+     "type": "int",
+     "min": 0,
+     "max": 255
+    },
+    {
+     "name": "fired_count",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "monotonic_ms_lo",
+     "type": "int"
+    },
+    {
+     "name": "monotonic_ms_hi",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "unix_seconds_lo",
+     "type": "int"
+    },
+    {
+     "name": "unix_seconds_hi",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "nanoseconds",
+     "type": "int",
+     "min": 0,
+     "max": 999999999
+    },
+    {
+     "name": "year",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "month",
+     "type": "int",
+     "min": 1,
+     "max": 12
+    },
+    {
+     "name": "day",
+     "type": "int",
+     "min": 1,
+     "max": 31
+    },
+    {
+     "name": "hour",
+     "type": "int",
+     "min": 0,
+     "max": 23
+    },
+    {
+     "name": "minute",
+     "type": "int",
+     "min": 0,
+     "max": 59
+    },
+    {
+     "name": "second",
+     "type": "int",
+     "min": 0,
+     "max": 60
+    },
+    {
+     "name": "weekday",
+     "type": "int",
+     "min": 0,
+     "max": 6
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int",
+     "min": 0,
+     "max": 3
+    }
+   ],
+   "at": "elara-os/epa/io/chipset/io_chipset_protocol.em:544"
+  },
   "UserAccountCreateRequest": {
    "fields": [
     {
@@ -317,7 +585,7 @@
      "type": "byte[112]"
     }
    ],
-   "at": "elara-os/epa/registry/user/user_protocol.em:693"
+   "at": "elara-os/epa/registry/user/user_protocol.em:721"
   },
   "UserAccountMutationResult": {
    "fields": [
@@ -356,7 +624,7 @@
      "max": 2147483647
     }
    ],
-   "at": "elara-os/epa/registry/user/user_protocol.em:867"
+   "at": "elara-os/epa/registry/user/user_protocol.em:895"
   },
   "UserAuthRequest": {
    "fields": [
@@ -437,7 +705,7 @@
      "type": "byte[112]"
     }
    ],
-   "at": "elara-os/epa/registry/user/user_protocol.em:475"
+   "at": "elara-os/epa/registry/user/user_protocol.em:478"
   },
   "UserAuthResult": {
    "fields": [
@@ -506,9 +774,29 @@
     {
      "name": "arg3",
      "type": "int"
+    },
+    {
+     "name": "vname_len",
+     "type": "int"
+    },
+    {
+     "name": "vname_ic0",
+     "type": "int"
+    },
+    {
+     "name": "vname_ic1",
+     "type": "int"
+    },
+    {
+     "name": "vname_ic2",
+     "type": "int"
+    },
+    {
+     "name": "vname_ic3",
+     "type": "int"
     }
    ],
-   "at": "elara-os/epa/registry/user/user_protocol.em:577"
+   "at": "elara-os/epa/registry/user/user_protocol.em:580"
   },
   "UserDatabaseLoadRequest": {
    "fields": [
@@ -526,6 +814,15 @@
     }
    ],
    "at": "elara-os/epa/registry/user/user_protocol.em:246"
+  },
+  "UserGateTick": {
+   "fields": [
+    {
+     "name": "tick",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/registry/user/user_authority.e:1170"
   },
   "UserGroupMembershipQueryRequest": {
    "fields": [
@@ -770,6 +1067,87 @@
    ],
    "at": "elara-os/epa/registry/user/user_protocol.em:365"
   },
+  "UserMappedAuthRequest": {
+   "fields": [
+    {
+     "name": "request_id",
+     "type": "int"
+    },
+    {
+     "name": "username_len",
+     "type": "int"
+    },
+    {
+     "name": "username_ic0",
+     "type": "int"
+    },
+    {
+     "name": "username_ic1",
+     "type": "int"
+    },
+    {
+     "name": "username_ic2",
+     "type": "int"
+    },
+    {
+     "name": "username_ic3",
+     "type": "int"
+    },
+    {
+     "name": "password_len",
+     "type": "int"
+    },
+    {
+     "name": "password_ic0",
+     "type": "int"
+    },
+    {
+     "name": "password_ic1",
+     "type": "int"
+    },
+    {
+     "name": "password_ic2",
+     "type": "int"
+    },
+    {
+     "name": "password_ic3",
+     "type": "int"
+    },
+    {
+     "name": "reply_pid",
+     "type": "int"
+    },
+    {
+     "name": "reply_worker",
+     "type": "int"
+    },
+    {
+     "name": "kind",
+     "type": "int"
+    },
+    {
+     "name": "arg0",
+     "type": "int"
+    },
+    {
+     "name": "arg1",
+     "type": "int"
+    },
+    {
+     "name": "arg2",
+     "type": "int"
+    },
+    {
+     "name": "arg3",
+     "type": "int"
+    },
+    {
+     "name": "password_tail",
+     "type": "byte[112]"
+    }
+   ],
+   "at": "elara-os/epa/registry/user/user_authority.e:1146"
+  },
   "UserPasswordSetRequest": {
    "fields": [
     {
@@ -837,7 +1215,7 @@
      "type": "byte[112]"
     }
    ],
-   "at": "elara-os/epa/registry/user/user_protocol.em:780"
+   "at": "elara-os/epa/registry/user/user_protocol.em:808"
   }
  },
  "acl": [
@@ -883,6 +1261,10 @@
   },
   {
    "from": "elara.service.network_manager",
+   "worker": "user_group_membership_query_ingress"
+  },
+  {
+   "from": "elara.service.privileged",
    "worker": "user_group_membership_query_ingress"
   },
   {
@@ -940,10 +1322,23 @@
   {
    "from": "elara.control_panel.users",
    "worker": "user_account_create_ingress"
+  },
+  {
+   "from": "elara.os.user",
+   "worker": "user_account_gate_ingress"
+  },
+  {
+   "from": "elara.service.indexed_records",
+   "worker": "user_account_gate_ingress"
+  },
+  {
+   "from": "elara.os.io_chipset.timer",
+   "worker": "user_account_tick_ingress"
   }
  ],
  "gsm": [],
  "gsmReads": [
+  "elara.os.desktop_manager_registry.pairs",
   "elara.os.exlog.config",
   "elara.os.io_chipset.timer.wall_clock"
  ],
@@ -954,7 +1349,7 @@
     "workerId": 1,
     "type": "EntropyRequest",
     "at": [
-     "elara-os/epa/registry/user/user_authority.e:657"
+     "elara-os/epa/registry/user/user_authority.e:660"
     ]
    }
   ],
@@ -963,40 +1358,50 @@
     "worker": "file_io_close_ingress",
     "type": "FileIoRequest",
     "at": [
-     "elara-os/epa/registry/user/user_authority.e:1108",
-     "elara-os/epa/registry/user/user_authority.e:3445"
+     "elara-os/epa/registry/user/user_authority.e:1111",
+     "elara-os/epa/registry/user/user_authority.e:3941"
     ]
    },
    {
     "worker": "file_io_open_ingress",
     "type": "FileIoOpenRequest",
     "at": [
-     "elara-os/epa/registry/user/user_authority.e:1068",
-     "elara-os/epa/registry/user/user_authority.e:1211",
-     "elara-os/epa/registry/user/user_authority.e:3026",
-     "elara-os/epa/registry/user/user_authority.e:3188"
+     "elara-os/epa/registry/user/user_authority.e:1071",
+     "elara-os/epa/registry/user/user_authority.e:1659",
+     "elara-os/epa/registry/user/user_authority.e:3522",
+     "elara-os/epa/registry/user/user_authority.e:3684"
     ]
    },
    {
     "worker": "file_io_read_ingress",
     "type": "FileIoRequest",
     "at": [
-     "elara-os/epa/registry/user/user_authority.e:1388",
-     "elara-os/epa/registry/user/user_authority.e:1423"
+     "elara-os/epa/registry/user/user_authority.e:1849",
+     "elara-os/epa/registry/user/user_authority.e:1884"
     ]
    },
    {
     "worker": "file_io_write_ingress",
     "type": "UserFileIoWriteRequest",
     "at": [
-     "elara-os/epa/registry/user/user_authority.e:1093"
+     "elara-os/epa/registry/user/user_authority.e:1096"
     ]
    },
    {
     "worker": "filesystem_group_membership_result_ingress",
     "type": "UserGroupMembershipResult",
     "at": [
-     "elara-os/epa/registry/user/user_authority.e:1771"
+     "elara-os/epa/registry/user/user_authority.e:2240"
+    ]
+   }
+  ],
+  "elara.os.io_chipset.timer": [
+   {
+    "worker": "io_chipset_timer_request_ingress",
+    "workerId": 2,
+    "type": "IoChipsetTimerRequest",
+    "at": [
+     "elara-os/epa/registry/user/user_authority.e:1232"
     ]
    }
   ],
@@ -1006,14 +1411,15 @@
     "workerId": 8,
     "type": "ProcessLaunchTokenGrant",
     "at": [
-     "elara-os/epa/registry/user/user_authority.e:1454"
+     "elara-os/epa/registry/user/user_authority.e:1915"
     ]
    },
    {
     "worker": "reply_worker",
     "type": "UserAuthResult",
     "at": [
-     "elara-os/epa/registry/user/user_authority.e:2193"
+     "elara-os/epa/registry/user/user_authority.e:1393",
+     "elara-os/epa/registry/user/user_authority.e:2689"
     ]
    }
   ],
@@ -1029,6 +1435,30 @@
   ],
   "elara.os.user": [
    {
+    "worker": "user_account_gate_ingress",
+    "workerId": 10,
+    "type": "UserAuthRequest",
+    "at": [
+     "elara-os/epa/registry/user/user_authority.e:4179"
+    ]
+   },
+   {
+    "worker": "user_account_gate_ingress",
+    "workerId": 10,
+    "type": "UserGateTick",
+    "at": [
+     "elara-os/epa/registry/user/user_authority.e:4489"
+    ]
+   },
+   {
+    "worker": "user_account_gate_ingress",
+    "workerId": 10,
+    "type": "UserLookupRequest",
+    "at": [
+     "elara-os/epa/registry/user/user_authority.e:4092"
+    ]
+   },
+   {
     "worker": "user_file_data_response_ingress",
     "workerId": 3,
     "at": []
@@ -1038,7 +1468,7 @@
     "workerId": 3,
     "type": "FileIoResponse",
     "at": [
-     "elara-os/epa/registry/user/user_authority.e:1323"
+     "elara-os/epa/registry/user/user_authority.e:1784"
     ]
    },
    {
@@ -1046,9 +1476,9 @@
     "workerId": 3,
     "type": "UserAccountCreateRequest",
     "at": [
-     "elara-os/epa/registry/user/user_authority.e:1584",
-     "elara-os/epa/registry/user/user_authority.e:1629",
-     "elara-os/epa/registry/user/user_authority.e:3702"
+     "elara-os/epa/registry/user/user_authority.e:2053",
+     "elara-os/epa/registry/user/user_authority.e:2098",
+     "elara-os/epa/registry/user/user_authority.e:4212"
     ]
    },
    {
@@ -1056,12 +1486,13 @@
     "workerId": 3,
     "type": "UserAuthRequest",
     "at": [
-     "elara-os/epa/registry/user/user_authority.e:1581",
-     "elara-os/epa/registry/user/user_authority.e:1819",
-     "elara-os/epa/registry/user/user_authority.e:1851",
-     "elara-os/epa/registry/user/user_authority.e:2830",
-     "elara-os/epa/registry/user/user_authority.e:3407",
-     "elara-os/epa/registry/user/user_authority.e:3671"
+     "elara-os/epa/registry/user/user_authority.e:2050",
+     "elara-os/epa/registry/user/user_authority.e:2288",
+     "elara-os/epa/registry/user/user_authority.e:2320",
+     "elara-os/epa/registry/user/user_authority.e:3326",
+     "elara-os/epa/registry/user/user_authority.e:3903",
+     "elara-os/epa/registry/user/user_authority.e:4177",
+     "elara-os/epa/registry/user/user_authority.e:4278"
     ]
    },
    {
@@ -1069,7 +1500,7 @@
     "workerId": 3,
     "type": "UserGroupMembershipQueryRequest",
     "at": [
-     "elara-os/epa/registry/user/user_authority.e:3541"
+     "elara-os/epa/registry/user/user_authority.e:4037"
     ]
    },
    {
@@ -1077,7 +1508,7 @@
     "workerId": 3,
     "type": "UserGroupMembershipSetRequest",
     "at": [
-     "elara-os/epa/registry/user/user_authority.e:3513"
+     "elara-os/epa/registry/user/user_authority.e:4009"
     ]
    },
    {
@@ -1085,7 +1516,16 @@
     "workerId": 3,
     "type": "UserLookupRequest",
     "at": [
-     "elara-os/epa/registry/user/user_authority.e:3592"
+     "elara-os/epa/registry/user/user_authority.e:4095",
+     "elara-os/epa/registry/user/user_authority.e:4263"
+    ]
+   },
+   {
+    "worker": "user_file_data_response_ingress",
+    "workerId": 3,
+    "type": "UserMappedAuthRequest",
+    "at": [
+     "elara-os/epa/registry/user/user_authority.e:4271"
     ]
    },
    {
@@ -1093,40 +1533,52 @@
     "workerId": 3,
     "type": "UserPasswordSetRequest",
     "at": [
-     "elara-os/epa/registry/user/user_authority.e:1587",
-     "elara-os/epa/registry/user/user_authority.e:1630",
-     "elara-os/epa/registry/user/user_authority.e:3732"
+     "elara-os/epa/registry/user/user_authority.e:2056",
+     "elara-os/epa/registry/user/user_authority.e:2099",
+     "elara-os/epa/registry/user/user_authority.e:4242"
     ]
+   },
+   {
+    "worker": "wid",
+    "at": []
    }
   ]
  },
- "dynamicSends": 10,
+ "dynamicSends": 13,
  "replies": [
+  {
+   "type": "IndexedRecordsGetRequest",
+   "at": [
+    "elara-os/epa/registry/user/user_authority.e:1321"
+   ]
+  },
   {
    "type": "UserAccountMutationResult",
    "at": [
-    "elara-os/epa/registry/user/user_authority.e:676",
-    "elara-os/epa/registry/user/user_authority.e:2570",
-    "elara-os/epa/registry/user/user_authority.e:2762"
+    "elara-os/epa/registry/user/user_authority.e:679",
+    "elara-os/epa/registry/user/user_authority.e:3066",
+    "elara-os/epa/registry/user/user_authority.e:3258"
    ]
   },
   {
    "type": "UserAuthResult",
    "at": [
-    "elara-os/epa/registry/user/user_authority.e:2059",
-    "elara-os/epa/registry/user/user_authority.e:2186"
+    "elara-os/epa/registry/user/user_authority.e:1388",
+    "elara-os/epa/registry/user/user_authority.e:2534",
+    "elara-os/epa/registry/user/user_authority.e:2682"
    ]
   },
   {
    "type": "UserGroupMembershipResult",
    "at": [
-    "elara-os/epa/registry/user/user_authority.e:1765"
+    "elara-os/epa/registry/user/user_authority.e:2234"
    ]
   },
   {
    "type": "UserLookupResult",
    "at": [
-    "elara-os/epa/registry/user/user_authority.e:1975"
+    "elara-os/epa/registry/user/user_authority.e:1356",
+    "elara-os/epa/registry/user/user_authority.e:2444"
    ]
   }
  ]

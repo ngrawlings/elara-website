@@ -7,7 +7,7 @@ summary: Publishes where each partition begins and ends, so the block authority 
 summary_es: Publica dónde empieza y termina cada partición, para que la autoridad de bloques convierta sus sectores en sectores del disco.
 summary_de: Veröffentlicht Anfang und Ende jeder Partition, damit die Block-Befugnis Partitionssektoren in Plattensektoren umrechnen kann.
 related: os-io-chipset-block, os-ext4-driver, os-entry, host
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

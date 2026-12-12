@@ -7,7 +7,7 @@ summary: Lists USB devices, describes one, or watches them come and go.
 summary_es: Lista los dispositivos USB, describe uno o vigila cuándo se conectan y desconectan.
 summary_de: Listet USB-Geräte auf, beschreibt eines oder beobachtet, wie sie kommen und gehen.
 related: command-model, bin-securedev, os-io-chipset-usb
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

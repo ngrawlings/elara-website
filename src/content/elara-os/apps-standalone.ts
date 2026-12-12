@@ -2,7 +2,7 @@ import type { App } from "./types";
 
 /**
  * Standalone apps: built outside the OS tree, shipped as signed .eos bundles and never preinstalled.
- * Source: standalone-apps/*, snapshot Nov 2026.
+ * Source: standalone-apps/*, checked against master 36742b3a8 (12 Dec 2026).
  */
 export const standaloneApps: App[] = [
   {
@@ -108,9 +108,9 @@ export const standaloneApps: App[] = [
     slug: "elara-studio-3d",
     name: "Elara Studio 3D",
     category: "Creative",
-    tagline: "A 3D design studio where a person and Claude build scenes together, at stage 1.",
+    tagline: "A 3D design studio where a person and Claude build scenes together, in its first stages.",
     summary:
-      "Every scene is meant to be saved as a test case for the Elara 3D IR, the op stream that both the window manager’s software renderer and the remote-desktop client’s Vulkan pipeline execute. Today it is stage 1: a viewport and a small set of objects.",
+      "Every scene is meant to be saved as a test case for the Elara 3D IR, the op stream that both the window manager’s software renderer and the remote-desktop client’s Vulkan pipeline execute. Today it has the viewport stages of the plan: a viewport, a small set of objects and click to select.",
     launch: "Launch key studio3d (no Start menu entry is registered yet)",
     distribution: "standalone",
     features: [
@@ -118,18 +118,21 @@ export const standaloneApps: App[] = [
       "Starting scene with ground plane, box, sphere and a directional light; Lambert shading with back-face culling",
       "Orbit camera: left or middle drag orbits, right drag pans, wheel and +/− zoom, R resets",
       "Add a box (B), sphere (S) or plane tile (P); Delete removes the selection",
+      "Click an object to select it; the pick is what is drawn, on the machine’s screen and in a remote session alike",
+      "A ground grid under the scene",
       "Several studio windows can run side by side",
     ],
     status: "partial",
     statusNote:
-      "Stage 1 of a staged plan, with no live-run record yet. Saving scenes, an outliner, picking and the Claude collaboration are later stages and are not shipped.",
+      "The viewport stages of a staged plan, seen working live in November 2026. Saving and loading scenes, the outliner and properties panels, a transform gizmo and the Claude collaboration are later stages and are not shipped.",
     tasks: [
       {
         title: "Look around and add objects",
         steps: [
           "Install the org.elara.studio3d bundle from the Software Centre or with sudo eos install.",
           "Drag to orbit, right-drag to pan, scroll to zoom, or click “Reset view”.",
-          "Press B, S or P (or use the buttons) to add a box, sphere or plane tile; press Delete to remove the selection.",
+          "Press B, S or P (or use the buttons) to add a box, sphere or plane tile. The new object is selected.",
+          "Click an object to select it, or the background to deselect. Press Delete (or click “Delete”) to remove the selection.",
         ],
       },
     ],
@@ -186,14 +189,15 @@ export const standaloneApps: App[] = [
     slug: "elara-tunnels",
     name: "Elara Tunnels",
     category: "Internet",
-    tagline: "Persistent encrypted TCP tunnels with a layered cipher stack and a Control Panel page.",
+    tagline: "Persistent encrypted TCP tunnels with a layered cipher stack, TLS 1.3 server tunnels and a Control Panel page.",
     summary:
-      "One bundle installs the tunneld service and a Settings page called Tunnels. A tunnel is either a server (accepts, authenticates and relays to a local target) or a client (listens locally and wraps each connection in an encrypted tunnel).",
+      "One bundle installs the tunneld service and a Settings page called Tunnels. A tunnel is either a server (accepts, authenticates and relays to a local target) or a client (listens locally and wraps each connection in an encrypted tunnel). A server tunnel can also speak standard TLS 1.3, which is how Elara services are put on the network.",
     launch: "Settings › Tunnels",
     distribution: "standalone",
     features: [
       "Per-tunnel authentication: pre-shared key, asymmetric (ephemeral P-256 ECDH with Ed25519 identities) or hybrid",
       "One to four ordered encryption layers from aes128-ctr, aes128-gcm, sha256-ctr and hmac-sha256, with at least one authenticating layer",
+      "TLS 1.3 server tunnels: ordinary clients such as curl or a web browser reach a service that itself listens only on the machine",
       "Replayed, dropped or reordered frames end the session",
       "One Ed25519 identity per service, shown as the Identity key",
       "Optional routing of a client tunnel through Elara Tor, and publishing a server tunnel as an onion service",
@@ -201,12 +205,12 @@ export const standaloneApps: App[] = [
     ],
     status: "working",
     statusNote:
-      "A tested prototype: verified live on a booted guest, with data up to 1 MB through chained tunnels and the Control Panel page driven live. Throughput is low because the crypto runs in the VM.",
+      "A tested prototype: verified live on a booted guest, with data up to 1 MB through chained tunnels and the Control Panel page driven live. TLS server tunnels are how the provisioning server is reached over HTTPS. Throughput is low because the crypto runs in the VM.",
     tasks: [
       {
         title: "Install and open the page",
         steps: [
-          "Install with sudo eos install org.elara.tunnels-0.1.0.eos (or from the Software Centre). The service starts straight away and at each boot.",
+          "Install with sudo eos install org.elara.tunnels-0.1.3.eos (or from the Software Centre). The service starts straight away and at each boot.",
           "Open Start › Settings and choose “Tunnels” in the left list.",
         ],
       },
@@ -249,7 +253,7 @@ export const standaloneApps: App[] = [
       {
         title: "Install and open Local",
         steps: [
-          "As an administrator run sudo eos install org.elara.local-0.1.0.eos.",
+          "As an administrator run sudo eos install org.elara.local-0.1.2.eos.",
           "Each user opens Local by its launch key; add a Start menu entry by hand in ~/.config/start_menu.json if wanted.",
         ],
       },
@@ -261,7 +265,11 @@ export const standaloneApps: App[] = [
         ],
       },
     ],
-    limits: ["Nothing leaves the machine: it is not a network chat.", "Paged history, card checklists and comment threads are still to do."],
+    limits: [
+      "Nothing leaves the machine: it is not a network chat.",
+      "The hub serves the last 4096 messages across all channels; each user may hold up to 1024 of them and 256 attachments (“You hold your share; wait a bit”).",
+      "Paged history, card checklists and comment threads are still to do.",
+    ],
   },
   {
     slug: "provisioning-server",
@@ -278,24 +286,25 @@ export const standaloneApps: App[] = [
       "Update protocol that plans a whole transaction with dependencies, artifact URLs, hashes and install order",
       "System release channels, validation-gap findings, recalls and signed recall advisories",
       "Append-only, CRC-protected storage with content-addressed blobs",
+      "HTTPS through an Elara Tunnels TLS tunnel in front of it; by default the server itself listens only on the machine",
+      "Long upload checks can answer later: a client that asks for it gets an upload number and fetches the outcome",
       "A /healthz endpoint",
     ],
     status: "partial",
     statusNote:
-      "The engine is verified against a reference planner and the worker has run live on a dedicated virtual disk. It serves plain HTTP only and handles one request at a time.",
+      "The engine is verified against a reference planner, and the server has run live on a dedicated virtual disk; a live system-update test runs it behind an Elara Tunnels TLS tunnel. It handles one request at a time.",
     tasks: [
       {
         title: "Set up a package server",
         steps: [
           "Build the bundle with the provisioning build tool.",
           "Install it by hand with eos install <bundle> --require-signed on a machine with the network configured.",
-          "Check it with an HTTP GET to /healthz.",
+          "Put an Elara Tunnels TLS tunnel in front of it, then check it with an HTTPS GET to /healthz through the tunnel.",
         ],
       },
     ],
     limits: [
-      "No TLS: plain HTTP only.",
-      "Who is withdrawing or reserving an id is a claim, not proof.",
+      "No TLS of its own: HTTPS comes from the Elara Tunnels TLS tunnel in front of it.",
       "Package resolve and developer endpoints are deferred.",
     ],
   },

@@ -1,13 +1,13 @@
 {
  "kernel": "elara.os.entry",
  "entry": "elara-os/epa/entry.e",
- "kernelAt": "elara-os/epa/entry.e:154",
+ "kernelAt": "elara-os/epa/entry.e:155",
  "images": [
   "firmware",
   "kernel"
  ],
- "files": 19,
- "lines": 17858,
+ "files": 20,
+ "lines": 18604,
  "builtFrom": [
   "std/common"
  ],
@@ -18,7 +18,7 @@
    "accepts": [
     "EntryTick"
    ],
-   "at": "elara-os/epa/entry.e:286"
+   "at": "elara-os/epa/entry.e:298"
   },
   {
    "name": "dynamic_acl_authority",
@@ -26,7 +26,7 @@
    "accepts": [
     "DynamicACLRequest"
    ],
-   "at": "elara-os/epa/entry.e:307"
+   "at": "elara-os/epa/entry.e:319"
   },
   {
    "name": "process_lifecycle_authority",
@@ -35,7 +35,7 @@
     "ProcessLifecycleEvent",
     "ProcessLifecycleSubscription"
    ],
-   "at": "elara-os/epa/entry.e:677",
+   "at": "elara-os/epa/entry.e:689",
    "mailbox": 2048
   },
   {
@@ -44,7 +44,7 @@
    "accepts": [
     "ElaraBootQuery"
    ],
-   "at": "elara-os/epa/entry.e:841"
+   "at": "elara-os/epa/entry.e:853"
   },
   {
    "name": "entry_boot_descriptor_ingress",
@@ -52,7 +52,7 @@
    "accepts": [
     "BootDeviceList"
    ],
-   "at": "elara-os/epa/entry.e:989"
+   "at": "elara-os/epa/entry.e:1005"
   },
   {
    "name": "entry_fault_listener",
@@ -60,7 +60,7 @@
    "accepts": [
     "EpaFaultEvent"
    ],
-   "at": "elara-os/epa/entry.e:1203"
+   "at": "elara-os/epa/entry.e:1246"
   },
   {
    "name": "fault_handler_registration_ingress",
@@ -68,7 +68,7 @@
    "accepts": [
     "EntryFaultHandlerRegistrationWire"
    ],
-   "at": "elara-os/epa/entry.e:1302"
+   "at": "elara-os/epa/entry.e:1345"
   },
   {
    "name": "fault_handler_decision_ingress",
@@ -76,7 +76,7 @@
    "accepts": [
     "EntryFaultHandlerDecisionWire"
    ],
-   "at": "elara-os/epa/entry.e:1339"
+   "at": "elara-os/epa/entry.e:1382"
   },
   {
    "name": "video_mode_host_ingress",
@@ -84,7 +84,7 @@
    "accepts": [
     "ElaraDisplayModeRequestV1"
    ],
-   "at": "elara-os/epa/entry.e:1372",
+   "at": "elara-os/epa/entry.e:1415",
    "mailbox": 2048
   },
   {
@@ -93,7 +93,7 @@
    "accepts": [
     "BootKernelSlot"
    ],
-   "at": "elara-os/epa/entry.e:1412"
+   "at": "elara-os/epa/entry.e:1455"
   },
   {
    "name": "entry_secure_keystore",
@@ -101,7 +101,7 @@
    "accepts": [
     "SecureKeystoreRequest"
    ],
-   "at": "elara-os/epa/entry.e:1441"
+   "at": "elara-os/epa/entry.e:1484"
   }
  ],
  "types": {
@@ -270,7 +270,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/io/frame/frame_io_protocol.em:869"
+   "at": "elara-os/epa/io/frame/frame_io_protocol.em:910"
   },
   "EntryFaultHandlerDecisionWire": {
    "fields": [
@@ -299,7 +299,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/entry.e:113"
+   "at": "elara-os/epa/entry.e:114"
   },
   "EntryFaultHandlerRegistrationWire": {
    "fields": [
@@ -312,7 +312,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/entry.e:95"
+   "at": "elara-os/epa/entry.e:96"
   },
   "EntryTick": {
    "fields": [
@@ -321,7 +321,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/entry.e:43"
+   "at": "elara-os/epa/entry.e:44"
   },
   "EpaFaultEvent": {
    "fields": [
@@ -649,6 +649,11 @@
    "key": "elara.os.display.block",
    "who": "elara.os.window_manager.*",
    "mode": "r"
+  },
+  {
+   "key": "elara.os.display.native_view",
+   "who": "elara.os.window_manager.*",
+   "mode": "r"
   }
  ],
  "gsmReads": [
@@ -662,7 +667,7 @@
     "worker": "entropy_authority_ingress",
     "type": "EntropyStartRequest",
     "at": [
-     "elara-os/epa/entry.e:925"
+     "elara-os/epa/entry.e:938"
     ]
    }
   ],
@@ -671,14 +676,14 @@
     "worker": "dynamic_acl_authority",
     "type": "DynamicACLRequest",
     "at": [
-     "elara-os/epa/entry.e:1052"
+     "elara-os/epa/entry.e:1095"
     ]
    },
    {
     "worker": "entry_boot_block_ingress",
     "type": "ElaraBootQuery",
     "at": [
-     "elara-os/epa/entry.e:185"
+     "elara-os/epa/entry.e:195"
     ]
    }
   ],
@@ -687,7 +692,7 @@
     "worker": "register_mount",
     "type": "FileSystemMount",
     "at": [
-     "elara-os/epa/entry.e:1150"
+     "elara-os/epa/entry.e:1193"
     ]
    }
   ],
@@ -696,14 +701,14 @@
     "worker": "filesystem_entry_ready_wait_ingress",
     "type": "ElaraEntryReady",
     "at": [
-     "elara-os/epa/entry.e:811"
+     "elara-os/epa/entry.e:823"
     ]
    },
    {
     "worker": "process_lifecycle_ingress",
     "type": "ProcessLifecycleEvent",
     "at": [
-     "elara-os/epa/entry.e:783"
+     "elara-os/epa/entry.e:795"
     ]
    }
   ],
@@ -712,14 +717,14 @@
     "worker": "publish_boot_frame",
     "type": "FrameBoot",
     "at": [
-     "elara-os/epa/entry.e:1057"
+     "elara-os/epa/entry.e:1100"
     ]
    },
    {
     "worker": "video_controller_authority",
     "type": "ElaraDisplayModeRequestV1",
     "at": [
-     "elara-os/epa/entry.e:1396"
+     "elara-os/epa/entry.e:1439"
     ]
    }
   ],
@@ -728,7 +733,7 @@
     "worker": "hv_ingress",
     "type": "HvBootRequest",
     "at": [
-     "elara-os/epa/entry.e:928"
+     "elara-os/epa/entry.e:944"
     ]
    }
   ],
@@ -737,7 +742,7 @@
     "worker": "register_block_device",
     "type": "BlockDeviceRegistration",
     "at": [
-     "elara-os/epa/entry.e:1108"
+     "elara-os/epa/entry.e:1151"
     ]
    }
   ],
@@ -746,7 +751,7 @@
     "worker": "io_chipset_boot_timing_ingress",
     "type": "IoChipsetBootTiming",
     "at": [
-     "elara-os/epa/entry.e:1187"
+     "elara-os/epa/entry.e:1230"
     ]
    }
   ],
@@ -755,7 +760,7 @@
     "worker": "register_partition",
     "type": "PartitionRegistration",
     "at": [
-     "elara-os/epa/entry.e:1153"
+     "elara-os/epa/entry.e:1196"
     ]
    }
   ],
@@ -764,16 +769,16 @@
     "worker": "process_authority_ingress",
     "type": "ProcessLaunchRequest",
     "at": [
-     "elara-os/epa/entry.e:912",
-     "elara-os/epa/entry.e:936",
-     "elara-os/epa/entry.e:943"
+     "elara-os/epa/entry.e:925",
+     "elara-os/epa/entry.e:952",
+     "elara-os/epa/entry.e:959"
     ]
    },
    {
     "worker": "process_authority_ingress",
     "type": "ProcessPathLaunchInternalRequest",
     "at": [
-     "elara-os/epa/entry.e:961"
+     "elara-os/epa/entry.e:977"
     ]
    }
   ],
@@ -782,27 +787,27 @@
     "worker": "register_mount",
     "type": "RegistryMountRegistration",
     "at": [
-     "elara-os/epa/entry.e:1174"
+     "elara-os/epa/entry.e:1217"
     ]
    },
    {
     "worker": "register_partition",
     "type": "RegistryPartitionRegistration",
     "at": [
-     "elara-os/epa/entry.e:1163"
+     "elara-os/epa/entry.e:1206"
     ]
    },
    {
     "worker": "registry_ingress",
     "type": "RegistryRequest",
     "at": [
-     "elara-os/epa/entry.e:361",
-     "elara-os/epa/entry.e:367",
      "elara-os/epa/entry.e:373",
      "elara-os/epa/entry.e:379",
      "elara-os/epa/entry.e:385",
      "elara-os/epa/entry.e:391",
-     "elara-os/epa/entry.e:401"
+     "elara-os/epa/entry.e:397",
+     "elara-os/epa/entry.e:403",
+     "elara-os/epa/entry.e:413"
     ]
    }
   ],
@@ -812,7 +817,7 @@
     "workerId": 1,
     "type": "SecureKeystoreReply",
     "at": [
-     "elara-os/epa/entry.e:1514"
+     "elara-os/epa/entry.e:1557"
     ]
    }
   ],
@@ -821,14 +826,14 @@
     "worker": "process_lifecycle_ingress",
     "type": "ProcessLifecycleEvent",
     "at": [
-     "elara-os/epa/entry.e:779"
+     "elara-os/epa/entry.e:791"
     ]
    },
    {
     "worker": "shell_crash_ingress",
     "type": "ShellCrashFaultNotice",
     "at": [
-     "elara-os/epa/entry.e:1266"
+     "elara-os/epa/entry.e:1309"
     ]
    }
   ],
@@ -847,14 +852,14 @@
     "worker": "process_lifecycle_ingress",
     "type": "ProcessLifecycleEvent",
     "at": [
-     "elara-os/epa/entry.e:773"
+     "elara-os/epa/entry.e:785"
     ]
    },
    {
     "worker": "tcp_entry_ready_wait_ingress",
     "type": "ElaraEntryReady",
     "at": [
-     "elara-os/epa/entry.e:801"
+     "elara-os/epa/entry.e:813"
     ]
    }
   ],
@@ -864,7 +869,16 @@
     "workerId": 1,
     "type": "UserDatabaseLoadRequest",
     "at": [
-     "elara-os/epa/entry.e:921"
+     "elara-os/epa/entry.e:934"
+    ]
+   }
+  ],
+  "elara.service.desktop_manager_registry": [
+   {
+    "worker": "desktop_manager_registry_ingress",
+    "type": "DesktopManagerRegistryBoot",
+    "at": [
+     "elara-os/epa/entry.e:941"
     ]
    }
   ]

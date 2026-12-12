@@ -7,7 +7,7 @@ summary: Builds a whole E project inside Elara OS from its epa_config.json.
 summary_es: Compila un proyecto completo de E dentro de Elara OS a partir de su epa_config.json.
 summary_de: Baut innerhalb von Elara OS ein ganzes E-Projekt aus seiner epa_config.json.
 related: command-model, native-compiler, bin-e2epabin, app-ide
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

@@ -10,7 +10,7 @@ summary: The shared service behind Local: owns the machine’s chats, files and 
 summary_es: El servicio común de Local: gestiona los chats, archivos y tableros de proyecto del ordenador.
 summary_de: Der gemeinsame Dienst hinter Local: verwaltet Chats, Dateien und Projekttafeln des Rechners.
 related: local-client, lib-store, service-service-manager, os-filesystem
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

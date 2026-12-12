@@ -7,7 +7,7 @@ summary: Collects log lines from every kernel, passes them to the host log and c
 summary_es: Recoge las líneas de registro de todos los núcleos, las pasa al registro del host y controla cuánto se registra.
 summary_de: Sammelt Protokollzeilen aller Kernel, reicht sie an das Host-Protokoll weiter und steuert, wie viel protokolliert wird.
 related: std-common, bin-loglevel, host, os-filesystem
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

@@ -7,7 +7,7 @@
   "kernel"
  ],
  "files": 2,
- "lines": 1256,
+ "lines": 1258,
  "builtFrom": [
   "std/common"
  ],
@@ -18,7 +18,7 @@
    "accepts": [
     "IoChipsetTimerEvent"
    ],
-   "at": "elara-os/epa/io/chipset/io_chipset_authority.e:177",
+   "at": "elara-os/epa/io/chipset/io_chipset_authority.e:179",
    "mailbox": 256
   },
   {
@@ -27,7 +27,7 @@
    "accepts": [
     "IoChipsetTimerRequest"
    ],
-   "at": "elara-os/epa/io/chipset/io_chipset_authority.e:266",
+   "at": "elara-os/epa/io/chipset/io_chipset_authority.e:268",
    "mailbox": 256
   },
   {
@@ -36,7 +36,7 @@
    "accepts": [
     "IoChipsetBootTiming"
    ],
-   "at": "elara-os/epa/io/chipset/io_chipset_authority.e:445"
+   "at": "elara-os/epa/io/chipset/io_chipset_authority.e:447"
   },
   {
    "name": "io_chipset_bootstrap_ingress",
@@ -44,7 +44,7 @@
    "accepts": [
     "IoChipsetBootstrap"
    ],
-   "at": "elara-os/epa/io/chipset/io_chipset_authority.e:454"
+   "at": "elara-os/epa/io/chipset/io_chipset_authority.e:456"
   }
  ],
  "types": {
@@ -325,6 +325,10 @@
    "worker": "io_chipset_timer_request_ingress"
   },
   {
+   "from": "elara.app.desktop_mobile",
+   "worker": "io_chipset_timer_request_ingress"
+  },
+  {
    "from": "elara.app.ide",
    "worker": "io_chipset_timer_request_ingress"
   },
@@ -374,8 +378,8 @@
     "worker": "io_chipset_timer_request_ingress",
     "type": "IoChipsetTimerRequest",
     "at": [
-     "elara-os/epa/io/chipset/io_chipset_authority.e:395",
-     "elara-os/epa/io/chipset/io_chipset_authority.e:473"
+     "elara-os/epa/io/chipset/io_chipset_authority.e:397",
+     "elara-os/epa/io/chipset/io_chipset_authority.e:475"
     ]
    }
   ]

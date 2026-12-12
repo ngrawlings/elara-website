@@ -7,7 +7,7 @@ summary: Keeps the list of partitions and mounts, and publishes the mounts so th
 summary_es: Guarda la lista de particiones y montajes, y publica los montajes para que el sistema de archivos sepa a dónde va cada ruta.
 summary_de: Führt die Liste der Partitionen und Einhängepunkte und veröffentlicht sie, damit das Dateisystem einen Pfad zuordnen kann.
 related: os-entry, os-filesystem, os-partition-io
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

@@ -138,7 +138,7 @@
      "name": "action",
      "type": "int",
      "min": 1,
-     "max": 3
+     "max": 5
     },
     {
      "name": "is_main",
@@ -147,7 +147,7 @@
      "max": 1
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1058"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1129"
   },
   "CommandExitEvent": {
    "fields": [
@@ -851,7 +851,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1663"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1773"
   },
   "ShellInputEvent": {
    "fields": [
@@ -1012,7 +1012,7 @@
     "workerId": 11,
     "type": "ShellAppRouteRegistration",
     "at": [
-     "elara-os/epa/lib/ui/ui_runtime.em:761"
+     "elara-os/epa/lib/ui/ui_runtime.em:766"
     ]
    },
    {
@@ -1020,7 +1020,7 @@
     "workerId": 11,
     "type": "ShellAppWindowClosed",
     "at": [
-     "elara-os/epa/app/shell/shell_input_protocol.em:1774"
+     "elara-os/epa/app/shell/shell_input_protocol.em:1884"
     ]
    },
    {
@@ -1028,7 +1028,7 @@
     "workerId": 11,
     "type": "WidgetCompactMenuBegin",
     "at": [
-     "elara-os/epa/lib/ui/ui_runtime.em:627"
+     "elara-os/epa/lib/ui/ui_runtime.em:632"
     ]
    },
    {
@@ -1036,7 +1036,7 @@
     "workerId": 11,
     "type": "WidgetCompactMenuItem",
     "at": [
-     "elara-os/epa/lib/ui/ui_runtime.em:523"
+     "elara-os/epa/lib/ui/ui_runtime.em:528"
     ]
    },
    {
@@ -1045,7 +1045,7 @@
     "type": "WidgetFrameBegin",
     "at": [
      "elara-os/epa/lib/i18n/i18n_picker.em:108",
-     "elara-os/epa/lib/ui/ui_runtime.em:670"
+     "elara-os/epa/lib/ui/ui_runtime.em:675"
     ]
    },
    {
@@ -1054,7 +1054,7 @@
     "type": "WidgetFrameCommit",
     "at": [
      "elara-os/epa/lib/i18n/i18n_picker.em:149",
-     "elara-os/epa/lib/ui/ui_runtime.em:695"
+     "elara-os/epa/lib/ui/ui_runtime.em:700"
     ]
    },
    {
@@ -1063,7 +1063,7 @@
     "type": "WidgetNode",
     "at": [
      "elara-os/epa/lib/i18n/i18n_picker.em:64",
-     "elara-os/epa/lib/ui/ui_runtime.em:404",
+     "elara-os/epa/lib/ui/ui_runtime.em:409",
      "elara-os/epa/lib/ui/ui_textarea.em:654"
     ]
    }

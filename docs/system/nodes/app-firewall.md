@@ -8,7 +8,7 @@ summary_es: La ventana del filtro de paquetes del núcleo de red: muestra reglas
 summary_de: Das Fenster zum Paketfilter im Netzwerk-Kernel: Es zeigt Regeln und Zähler und schickt Änderungen, wenn es als Administrator läuft.
 related: app-model, os-network, bin-iptables, app-gsudo, lib-ui
 app: firewall
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

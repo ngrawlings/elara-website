@@ -9,7 +9,7 @@ summary: Decodes PNG files for any program and returns the pixels.
 summary_es: Decodifica archivos PNG para cualquier programa y devuelve los píxeles.
 summary_de: Decodiert PNG-Dateien für jedes Programm und liefert die Pixel zurück.
 related: lib-png, os-window-manager, modules-jpeg, modules-bmp
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

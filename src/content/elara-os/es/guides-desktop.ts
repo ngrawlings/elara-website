@@ -19,7 +19,8 @@ export const desktopGuides: Guide[] = [
       {
         heading: "Cómo se ejecuta hoy",
         paragraphs: [
-          "Elara OS se ejecuta actualmente en una máquina virtual sobre un host Linux. Todavía no existe silicio Elara que funcione directamente sobre el hardware. La pantalla es de 1280 × 720 y se presenta al host como un fotograma RGB24 final.",
+          "Elara OS se ejecuta actualmente en una máquina virtual sobre un host Linux. Todavía no existe silicio Elara que funcione directamente sobre el hardware. La pantalla de la consola es de 1280 × 720 y se presenta al host como un fotograma RGB24 final.",
+          "También puedes acceder a una máquina Elara en marcha desde otro ordenador o desde un móvil con el cliente de escritorio remoto. Un móvil recibe un escritorio móvil hecho para su pantalla.",
         ],
         callout: {
           title: "Un sistema en versión preliminar",
@@ -30,7 +31,7 @@ export const desktopGuides: Guide[] = [
         heading: "Cómo está organizada esta guía",
         bullets: [
           "Getting started: iniciar sesión y un recorrido por el escritorio.",
-          "Desktop: ventanas, el menú Start, archivos, temas, idioma y el reloj.",
+          "Desktop: ventanas, el menú Start, archivos, temas, idioma, el reloj y el escritorio móvil.",
           "Command line: el Terminal y los comandos integrados.",
           "Software & updates: instalar, actualizar y quitar apps.",
           "Security & networking: cuentas, el cortafuegos, la configuración de red y el acceso remoto.",
@@ -54,9 +55,12 @@ export const desktopGuides: Guide[] = [
           "Cuando el indicador cambie a password:, escribe tu contraseña y pulsa Enter.",
           "Aparece una tarjeta de carga («Elara OS - v. Genesis») mientras el sistema comprueba tus credenciales y después se abre el escritorio.",
         ],
+        paragraphs: [
+          "Si hay más de un par de inicio de sesión y escritorio instalado, un botón en la esquina superior derecha de la pantalla de inicio de sesión muestra el actual. Haz clic en él para elegir otro antes de iniciar sesión.",
+        ],
         callout: {
           title: "¿Contraseña incorrecta?",
-          body: "Verás el mensaje «Incorrect username or password» (usuario o contraseña incorrectos). Escribe de nuevo tu nombre de usuario y vuelve a intentarlo. Los nombres de usuario y las contraseñas están limitados a 16 bytes.",
+          body: "Verás el mensaje «Incorrect username or password» (usuario o contraseña incorrectos). Escribe de nuevo tu nombre de usuario y vuelve a intentarlo. Los nombres de usuario están limitados a 16 bytes y las contraseñas, a 128.",
         },
       },
       {
@@ -64,17 +68,17 @@ export const desktopGuides: Guide[] = [
         paragraphs: ["Hay dos formas de terminar tu sesión y volver a la pantalla de inicio de sesión."],
         steps: [
           "Pulsa Ctrl+Alt+Esc mientras trabajas en el escritorio, o bien",
-          "Haz clic en el botón Start, haz clic en el botón Power (P) de la franja izquierda y elige el botón de cierre de sesión (L) en el cuadro de diálogo Power.",
+          "Haz clic en el botón Start, haz clic en el botón Power (P) de la franja izquierda y elige «Cerrar sesión» en el cuadro de diálogo Power.",
         ],
       },
       {
         heading: "Reiniciar o apagar",
         steps: [
           "Haz clic en el botón Start y después en el botón Power (P).",
-          "En el cuadro de diálogo «Power» pulsa S para apagar o R para reiniciar.",
+          "En el cuadro de diálogo «Power» haz clic en «Apagar» o «Reiniciar».",
         ],
         paragraphs: [
-          "Desde el Terminal, los comandos shutdown y reboot hacen lo mismo, pero por defecto requieren derechos de administrador. En la pantalla de inicio de sesión también puedes hacer clic en la zona de apagado de la esquina inferior izquierda.",
+          "Desde el Terminal, los comandos shutdown y reboot hacen lo mismo. Por defecto cualquier usuario puede ejecutarlos; un administrador puede cambiarlo en /etc/elara/privileged-ops. En la pantalla de inicio de sesión también puedes hacer clic en la zona de apagado de la esquina inferior izquierda.",
         ],
       },
     ],
@@ -347,6 +351,49 @@ export const desktopGuides: Guide[] = [
           title: "Conviene saber",
           body: "Los ajustes se guardan en ~/.config/locale.json. La pantalla de inicio de sesión sigue el valor predeterminado del sistema porque todavía nadie ha iniciado sesión. No se incluyen idiomas de escritura de derecha a izquierda.",
         },
+      },
+    ],
+  },
+  {
+    slug: "mobile-desktop",
+    title: "El escritorio móvil",
+    group: "Desktop",
+    summary: "Usa Elara desde un móvil: pantalla de inicio, Atrás, Inicio y Recientes.",
+    sections: [
+      {
+        heading: "Qué es",
+        paragraphs: [
+          "Un móvil inicia sesión en la misma máquina Elara y con la misma cuenta que un ordenador, así que tus apps y archivos son los mismos. Solo cambia el escritorio: una pantalla de inicio con un mosaico por app, y cada app que abres llena la pantalla entre una barra de estado y una barra de navegación.",
+        ],
+      },
+      {
+        heading: "Conectarse desde un móvil",
+        steps: [
+          "Comprueba que la máquina Elara tiene una entrada de Elara Tunnels para el escritorio remoto, con TLS.",
+          "Abre la app Elara Remote, escribe la dirección y el puerto del servidor y activa TLS.",
+          "Conéctate. Una pantalla del tamaño de un móvil no cabe en el escritorio estándar, así que a la app se le ofrece el escritorio móvil y vuelve a conectarse con él.",
+          "Inicia sesión en la tarjeta de inicio de sesión como siempre.",
+        ],
+        callout: {
+          title: "Aún en pruebas",
+          body: "De momento, la app para Android solo se ha ejecutado en un emulador. Todavía no reproduce flujos de vídeo.",
+        },
+      },
+      {
+        heading: "Moverse por él",
+        bullets: [
+          "Toca un mosaico de la pantalla de inicio para abrir la app. Se muestran hasta 20 mosaicos.",
+          "Inicio guarda todas las apps y muestra los mosaicos. Las apps siguen en marcha.",
+          "Atrás guarda la app de delante y muestra la que hay debajo, o la pantalla de inicio.",
+          "Recientes lista las apps en marcha. Toca una para traerla al frente, o su X para cerrarla. Aquí también está el cierre de sesión.",
+          "El botón Keyboard de la esquina superior derecha abre el teclado en pantalla. Una pulsación larga equivale a un clic derecho.",
+        ],
+      },
+      {
+        heading: "Límites actuales",
+        paragraphs: [
+          "Algunas apps mantienen su diseño de escritorio y quedan cortadas por el borde, y una app sin diseño para móvil lo dice y no se abre. Girar el móvil requiere volver a conectarse.",
+        ],
       },
     ],
   },

@@ -7,7 +7,7 @@ summary: The one place programs open, read, write and manage files. Checks permi
 summary_es: El único lugar donde los programas abren, leen, escriben y gestionan archivos. Comprueba permisos, guarda los descriptores y usa ext4 por debajo.
 summary_de: Die eine Stelle, an der Programme Dateien öffnen, lesen, schreiben und verwalten. Prüft Rechte, führt die Handles und nutzt darunter ext4.
 related: os-ext4-driver, os-io-chipset-block, os-user, os-registry, os-install, lib-fs, bin-cat, bin-ls
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

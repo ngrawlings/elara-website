@@ -1,7 +1,7 @@
 {
  "library": "lib/font",
  "entry": "elara-os/epa/lib/font",
- "functionCount": 73,
+ "functionCount": 75,
  "files": [
   {
    "file": "elara-os/epa/lib/font/core_metrics.em",
@@ -53,7 +53,7 @@
   },
   {
    "file": "elara-os/epa/lib/font/font_cff.em",
-   "lines": 638,
+   "lines": 650,
    "functions": [
     {
      "name": "fe_cff_u8",
@@ -111,55 +111,55 @@
     },
     {
      "name": "fe_cff_glyph_subrs",
-     "line": 195,
-     "params": "local_ref fe, int face, int gid",
+     "line": 198,
+     "params": "local_ref fe, int face, int gid, int bi, int bg",
      "returns": "int"
     },
     {
      "name": "fe_cubic",
-     "line": 224,
+     "line": 235,
      "params": "int bi, int bg, int x0, int y0, int ax, int ay, int bx, int by, int x1, int y1",
      "returns": "int"
     },
     {
      "name": "fe_cff_pt",
-     "line": 283,
+     "line": 294,
      "params": "local_ref xf, int x, int y, int q, int upem, int italic, local_ref out, int at",
      "returns": "int"
     },
     {
      "name": "fe_cff_line",
-     "line": 293,
+     "line": 304,
      "params": "local_ref st, local_ref xf, int q, int upem, int italic, int bi, int bg, int x, int y",
      "returns": "int"
     },
     {
      "name": "fe_cff_curve",
-     "line": 302,
+     "line": 313,
      "params": "local_ref st, local_ref xf, int q, int upem, int italic, int bi, int bg, int ax, int ay, int bx, int by, int x, int y",
      "returns": "int"
     },
     {
      "name": "fe_cff_close",
-     "line": 316,
+     "line": 327,
      "params": "local_ref st, local_ref xf, int q, int upem, int italic, int bi, int bg",
      "returns": "int"
     },
     {
      "name": "fe_cff_move",
-     "line": 325,
+     "line": 336,
      "params": "local_ref st, local_ref xf, int q, int upem, int italic, int bi, int bg, int x, int y",
      "returns": "int"
     },
     {
      "name": "fe_cff_arg",
-     "line": 335,
+     "line": 346,
      "params": "local_ref stack, int i",
      "returns": "int"
     },
     {
      "name": "fe_cff_outline",
-     "line": 340,
+     "line": 351,
      "params": "local_ref fe, int face, int gid, local_ref xf, int q, int italic, int bi, int bg",
      "returns": "int"
     }
@@ -167,294 +167,306 @@
   },
   {
    "file": "elara-os/epa/lib/font/font_engine.em",
-   "lines": 1509,
+   "lines": 1592,
    "functions": [
     {
      "name": "fe_u8",
-     "line": 159,
+     "line": 166,
      "params": "int fi, int fg, int off",
      "returns": "int"
     },
     {
      "name": "fe_u16",
-     "line": 163,
+     "line": 170,
      "params": "int fi, int fg, int off",
      "returns": "int"
     },
     {
      "name": "fe_s16",
-     "line": 167,
+     "line": 174,
      "params": "int fi, int fg, int off",
      "returns": "int"
     },
     {
      "name": "fe_u32",
-     "line": 173,
+     "line": 180,
      "params": "int fi, int fg, int off",
      "returns": "int"
     },
     {
      "name": "fe_eget",
-     "line": 177,
+     "line": 184,
      "params": "local_ref fe, int off",
      "returns": "int"
     },
     {
      "name": "fe_eset",
-     "line": 181,
+     "line": 188,
      "params": "local_ref fe, int off, int v",
      "returns": "int"
     },
     {
      "name": "fe_fget",
-     "line": 186,
+     "line": 193,
      "params": "local_ref fe, int face, int field",
      "returns": "int"
     },
     {
      "name": "fe_fset",
-     "line": 190,
+     "line": 197,
      "params": "local_ref fe, int face, int field, int v",
      "returns": "int"
     },
     {
      "name": "fe_sget",
-     "line": 194,
+     "line": 201,
      "params": "local_ref fe, int slot, int field",
      "returns": "int"
     },
     {
      "name": "fe_sset",
-     "line": 198,
+     "line": 205,
      "params": "local_ref fe, int slot, int field, int v",
      "returns": "int"
     },
     {
      "name": "fe_scale",
-     "line": 204,
+     "line": 211,
      "params": "int value, int q, int upem",
      "returns": "int"
     },
     {
      "name": "fe_init",
-     "line": 224,
+     "line": 231,
      "params": "local_ref fe",
      "returns": "int"
     },
     {
      "name": "fe_free",
-     "line": 244,
+     "line": 251,
      "params": "local_ref fe",
      "returns": "int"
     },
     {
      "name": "fe_table",
-     "line": 267,
+     "line": 274,
      "params": "int fi, int fg, int flen, int tag, local_ref out",
      "returns": "int"
     },
     {
      "name": "fe_face_set",
-     "line": 322,
+     "line": 329,
      "params": "local_ref fe, int face, int fi, int fg, int flen",
      "returns": "int"
     },
     {
      "name": "fe_face_add",
-     "line": 461,
+     "line": 468,
      "params": "local_ref fe, int fi, int fg, int flen",
      "returns": "int"
     },
     {
      "name": "fe_face_evict",
-     "line": 469,
+     "line": 476,
      "params": "local_ref fe, int face",
      "returns": "int"
     },
     {
      "name": "fe_glyph_index",
-     "line": 497,
+     "line": 505,
      "params": "local_ref fe, int face, int cp",
      "returns": "int"
     },
     {
      "name": "fe_advance_units",
-     "line": 572,
+     "line": 580,
      "params": "local_ref fe, int face, int gid",
      "returns": "int"
     },
     {
      "name": "fe_advance64",
-     "line": 582,
-     "params": "local_ref fe, int face, int gid, int px, int flags",
+     "line": 590,
+     "params": "local_ref fe, int face, int gid, int px16, int flags",
      "returns": "int"
     },
     {
      "name": "fe_bold_px",
-     "line": 589,
-     "params": "int px",
+     "line": 598,
+     "params": "int px16",
      "returns": "int"
     },
     {
      "name": "fe_kern_units",
-     "line": 595,
+     "line": 605,
      "params": "local_ref fe, int face, int left, int right",
      "returns": "int"
     },
     {
      "name": "fe_units64",
-     "line": 630,
-     "params": "int units, int px, int upem",
+     "line": 640,
+     "params": "int units, int px16, int upem",
      "returns": "int"
     },
     {
      "name": "fe_metrics",
-     "line": 637,
-     "params": "local_ref fe, int face, int px, local_ref m",
+     "line": 647,
+     "params": "local_ref fe, int face, int px16, local_ref m",
      "returns": "int"
     },
     {
      "name": "fe_glyph_data",
-     "line": 670,
+     "line": 680,
      "params": "local_ref fe, int face, int gid, local_ref out",
      "returns": "int"
     },
     {
      "name": "fe_edge",
-     "line": 720,
+     "line": 734,
      "params": "int bi, int bg, int x0, int y0, int x1, int y1",
      "returns": "int"
     },
     {
      "name": "fe_work",
-     "line": 744,
+     "line": 758,
      "params": "int bi, int bg",
      "returns": "int"
     },
     {
      "name": "fe_work_n",
-     "line": 750,
+     "line": 764,
      "params": "int bi, int bg, int n",
      "returns": "int"
     },
     {
      "name": "fe_bound",
-     "line": 757,
+     "line": 771,
      "params": "int bi, int bg, int x, int y",
      "returns": "int"
     },
     {
      "name": "fe_isqrt",
-     "line": 765,
+     "line": 779,
      "params": "int v",
      "returns": "int"
     },
     {
      "name": "fe_quad",
-     "line": 772,
+     "line": 786,
      "params": "int bi, int bg, int x0, int y0, int cx, int cy, int x1, int y1",
      "returns": "int"
     },
     {
      "name": "fe_tx",
-     "line": 826,
+     "line": 840,
      "params": "local_ref xf, int x, int y",
      "returns": "int"
     },
     {
      "name": "fe_ty",
-     "line": 830,
+     "line": 844,
      "params": "local_ref xf, int x, int y",
      "returns": "int"
     },
     {
      "name": "fe_outline",
-     "line": 836,
+     "line": 850,
      "params": "local_ref fe, int face, int gid, local_ref xf, int q, int italic, int bi, int bg, int pi, int pg, int depth",
      "returns": "int"
     },
     {
      "name": "fe_line",
-     "line": 1081,
+     "line": 1095,
      "params": "int ai, int ag, int stride, int h, int x0, int y0, int x1, int y1",
      "returns": "int"
     },
     {
      "name": "fe_acc_add",
-     "line": 1169,
+     "line": 1183,
      "params": "int ai, int ag, int index, int v, int stride",
      "returns": "int"
     },
     {
      "name": "fe_render",
-     "line": 1190,
-     "params": "local_ref fe, int face, int gid, int px, int flags, int slot",
+     "line": 1206,
+     "params": "local_ref fe, int face, int gid, int px16, int flags, int slot",
+     "returns": "int"
+    },
+    {
+     "name": "fe_cache_flush",
+     "line": 1372,
+     "params": "local_ref fe",
      "returns": "int"
     },
     {
      "name": "fe_glyph",
-     "line": 1321,
-     "params": "local_ref fe, int face, int gid, int px, int flags",
+     "line": 1388,
+     "params": "local_ref fe, int face, int gid, int px16, int flags",
+     "returns": "int"
+    },
+    {
+     "name": "fe_last_cost",
+     "line": 1447,
+     "params": "local_ref fe",
      "returns": "int"
     },
     {
      "name": "fe_slot_width",
-     "line": 1366,
+     "line": 1448,
      "params": "local_ref fe, int slot",
      "returns": "int"
     },
     {
      "name": "fe_slot_height",
-     "line": 1367,
+     "line": 1449,
      "params": "local_ref fe, int slot",
      "returns": "int"
     },
     {
      "name": "fe_slot_left",
-     "line": 1369,
+     "line": 1451,
      "params": "local_ref fe, int slot",
      "returns": "int"
     },
     {
      "name": "fe_slot_top",
-     "line": 1370,
+     "line": 1452,
      "params": "local_ref fe, int slot",
      "returns": "int"
     },
     {
      "name": "fe_slot_coverage",
-     "line": 1372,
+     "line": 1454,
      "params": "local_ref fe, int slot, int x, int y",
      "returns": "int"
     },
     {
      "name": "fe_slot_idx",
-     "line": 1375,
+     "line": 1457,
      "params": "local_ref fe, int slot",
      "returns": "int"
     },
     {
      "name": "fe_slot_gen",
-     "line": 1376,
+     "line": 1458,
      "params": "local_ref fe, int slot",
      "returns": "int"
     },
     {
      "name": "fe_measure",
-     "line": 1398,
-     "params": "local_ref fe, int face, int px, int flags, int si, int sg, int soff, int slen, int pi, int pg, int cap",
+     "line": 1480,
+     "params": "local_ref fe, int face, int px16, int flags, int si, int sg, int soff, int slen, int pi, int pg, int cap",
      "returns": "int"
     },
     {
      "name": "fe_latin_slot",
-     "line": 1405,
+     "line": 1487,
      "params": "int cp",
      "returns": "int"
     },
     {
      "name": "fe_measure_pairs",
-     "line": 1444,
-     "params": "local_ref fe, int face, int px, int flags, int si, int sg, int soff, int slen, int pi, int pg, int cap, int mi, int mg",
+     "line": 1526,
+     "params": "local_ref fe, int face, int px16, int flags, int si, int sg, int soff, int slen, int pi, int pg, int cap, int mi, int mg",
      "returns": "int"
     }
    ]

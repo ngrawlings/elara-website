@@ -7,7 +7,7 @@ summary: Keeps the local package cache fresh, checks for security recalls and as
 summary_es: Mantiene al día la caché local de paquetes, busca retiradas de seguridad y pide planes de actualización al servidor.
 summary_de: Hält den lokalen Paket-Cache aktuell, prüft auf Sicherheitsrückrufe und fragt den Server nach Update-Plänen.
 related: app-software-centre, bin-eos, service-provisioning, os-shell, lib-install
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 
@@ -37,7 +37,7 @@ Every request gets a matching result at the sender's own process. While another 
 ## Good to know
 
 - Plans are counted, not carried out. No program in the system source sends a plan request today; app updates use the same server interface from a script.
-- Its own connections use plain HTTP, by default to a server on the same machine. A TLS endpoint is refused. The scripts use [[bin-curl]], which can do HTTPS, with the server in `/etc/elara/package-server`.
+- Its own connections use plain HTTP, by default to [[service-provisioning]] on the same machine at port 880. Only root, the system image or the provisioning server may listen on that port, so the service can trust the answer. A TLS endpoint is refused. The scripts use [[bin-curl]], which can do HTTPS, with the server in `/etc/elara/package-server`.
 - A request must fit one 1460-byte segment; a response may be 64 KiB.
 - Installing a new system release is not started here. See the flow "Update the system".
 

@@ -7,7 +7,7 @@ summary: Developer test of the large-JSON library, run inside the real system.
 summary_es: Prueba para desarrolladores de la biblioteca de JSON grande, ejecutada en el sistema real.
 summary_de: Entwicklertest der Bibliothek für sehr große JSON-Dateien, ausgeführt im echten System.
 related: command-model, lib-ljson
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

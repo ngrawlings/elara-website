@@ -1,6 +1,6 @@
 import type { App } from "../types";
 
-/** Alltags- und Demo-Apps. Quelle: elara-os epa/app, Stand November 2026. */
+/** Alltags- und Demo-Apps. Quelle: elara-os epa/app, abgeglichen mit master 36742b3a8 (12. Dezember 2026). */
 export const everydayApps: App[] = [
   {
     slug: "file-manager",
@@ -63,7 +63,7 @@ export const everydayApps: App[] = [
     ],
     limits: [
       "Ein Klick auf eine Datei wählt sie nur aus; „Öffnen mit“ gibt es noch nicht.",
-      "Pro Ordner werden nur 15 Einträge aufgelistet, und Namen werden auf 16 Bytes gekürzt.",
+      "Pro Ordner werden nur 15 Einträge aufgelistet, und Namen werden auf 16 Bytes gekürzt angezeigt. Eine Datei mit längerem Namen kann hier nicht umbenannt, gelöscht, kopiert oder verschoben werden.",
       "Beim Kopieren werden nur die ersten 4096 Bytes einer Datei dupliziert.",
       "Keine Suche, kein Drag-and-drop, kein Papierkorb und keine Tastenkürzel für die Menüs.",
       "Ordner können nicht zum Umbenennen, Löschen, Ausschneiden oder Kopieren ausgewählt werden.",
@@ -172,21 +172,25 @@ export const everydayApps: App[] = [
     category: "Internet",
     tagline: "Ein in E geschriebener Webbrowser mit eigenen HTML-, CSS- und JavaScript-Engines.",
     summary:
-      "Lädt http- und https-Seiten über Elaras eigenen TCP-, DNS- und TLS-Stack, führt Seitenskripte aus und zeichnet die Seite ins Fenster. Er hat Reiter und kann den gesamten Verkehr über Tor leiten.",
+      "Lädt http- und https-Seiten über Elaras eigenen TCP-, DNS- und TLS-Stack, führt Seitenskripte aus und zeichnet die Seite ins Fenster. Er hat Reiter, kann den gesamten Verkehr über Tor leiten und in einer Remote-Sitzung Video und Audio abspielen.",
     launch: "Start › Internet › Browser",
     distribution: "bundled",
     features: [
       "Bis zu acht Reiter, eine Adressleiste, eine Go-Schaltfläche und ein Umschalter für die Route direkt/Tor",
-      "HTML-Parsing, die CSS-Kaskade, @media, calc(), moderne Farbfunktionen, Verläufe, :has(), Tabellen und Sticky-Positionierung",
-      "Webfonts (TrueType, WOFF, WOFF2) sowie PNG-, JPEG- und BMP-Bilder",
-      "Seiten-JavaScript über die EJS-Engine: klassische und Modul-Skripte, fetch, XMLHttpRequest, Timer, Ereignisse und Formularübermittlung",
-      "HTTPS über einen eingebauten TLS-1.2-Client",
+      "HTML-Parsing und die CSS-Kaskade: @media, calc(), Container-Query-Einheiten, moderne Farbfunktionen, :has(), Tabellen, mehrspaltiges Layout und Sticky-Positionierung",
+      "Visuelle Effekte: Verläufe, Schatten, 2D- und 3D-Transformationen, CSS-Übergänge und -Animationen, Filter (Unschärfe, drop-shadow, Farbfilter), clip-path-Formen, Verlaufsmasken, Mischmodi und Rahmenbilder",
+      "Text: Rechts-nach-links- und arabischer Text, vertikale Schreibmodi, Emoji, Silbentrennung, ausgeglichener Zeilenumbruch und Textdekorationen, gezeichnet wie in Chromium",
+      "Helle und dunkle Farbschemata, nativ wirkende Formularelemente, Fortschrittsbalken und Messanzeigen",
+      "Webfonts (TrueType, WOFF, WOFF2); PNG-, JPEG-, GIF-, BMP- und SVG-Bilder; Inline-SVG und 2D-Zeichnen auf <canvas>",
+      "Seiten-JavaScript über die EJS-Engine: klassische und Modul-Skripte, fetch und XMLHttpRequest (Text oder binär), Timer, Ereignisse und Formularübermittlung",
+      "<video> und <audio> in einer Remote-Sitzung: Der Browser holt die Medien und streamt sie an den Remote-Desktop-Client, der sie dekodiert und abspielt; Seiten steuern sie mit play(), pause(), Medienereignissen und MediaSource",
+      "HTTPS über Elaras eigenen TLS-Client, der TLS 1.3 anbietet und auf TLS 1.2 zurückfällt",
       ".onion-Adressen über Tor, mit Namensauflösung durch Tor",
       "Ladephasen als gewöhnliche Seiten angezeigt: Resolving, Loading, Securing, Receiving",
     ],
     status: "partial",
     statusNote:
-      "In aktiver Entwicklung und an Chromium gemessen. Noch nicht vorhanden: Cookies, CORS, Textauswahl, <select>-Popups, Formularvalidierung, Datei-Uploads und window.open.",
+      "In aktiver Entwicklung und an Chromium gemessen. Videowiedergabe in einer Remote-Sitzung lief am 12. Dezember 2026 zum ersten Mal von Anfang bis Ende. Noch nicht vorhanden: Cookies, CORS, Textauswahl, <select>-Popups, Formularvalidierung, Datei-Uploads und window.open.",
     tasks: [
       {
         title: "Eine Webseite öffnen",
@@ -220,10 +224,21 @@ export const everydayApps: App[] = [
         title: "Auf einer Seite scrollen",
         steps: ["Nutze das Mausrad, Page Up/Page Down oder die Pfeiltasten Up/Down, oder ziehe die Bildlaufleiste."],
       },
+      {
+        title: "Ein Video abspielen",
+        steps: [
+          "Verbinde dich mit dem Remote-Desktop-Client mit Elara.",
+          "Öffne eine Seite mit einem <video>- oder <audio>-Element.",
+          "Klicke auf das Video, um es abzuspielen oder anzuhalten. Ein stummgeschaltetes Autoplay-Video startet von selbst, sobald die Seite bereit ist.",
+        ],
+        note: "Auf dem eigenen Bildschirm des Rechners bleibt die Videofläche grau und meldet, dass Video dort nicht unterstützt wird. Außerdem kann ein Administrator Videostreams für eine Installation abschalten.",
+      },
     ],
     limits: [
       "Noch keine Vor-/Zurück-Schaltflächen, Lesezeichen, Verlaufsliste, Downloads oder Suche auf der Seite.",
       "Der HTTP-Antwortpuffer ist auf 2 MiB begrenzt, daher wird eine längere Seite abgeschnitten.",
+      "Video und Audio laufen nur in einer Remote-Sitzung, mit höchstens zwei Videostreams gleichzeitig.",
+      "Ein Reiter im Hintergrund läuft nicht weiter: Seine Seite wird neu geladen, wenn du ihn auswählst.",
       "Wie das Zertifikatsvertrauen dem Benutzer angezeigt wird, ist noch nicht bestätigt.",
       "Pixelgenaue Übereinstimmung mit Chromium ist nicht zu erwarten: Schriften, Betriebssystem und CPU unterscheiden sich.",
     ],
@@ -337,13 +352,14 @@ export const everydayApps: App[] = [
     category: "Development",
     tagline: "Eine Entwickler-Demo des erweiterten Elara-Widget-Satzes.",
     summary:
-      "Checkboxen, Radiobuttons, Umschalter, Schieberegler, Stepper, eine Farbauswahl, Fortschrittsbalken und mehr, aufgebaut aus einem JSON-Formular. Sie beweist das Formularsystem; ihre Schalter sind Demo-Steuerelemente und ändern keine echten Einstellungen.",
+      "Checkboxen, Radiobuttons, Umschalter, Schieberegler, Stepper, eine Farbauswahl, Fortschrittsbalken, eine Video-Box und mehr, aufgebaut aus einem JSON-Formular. Sie beweist das Formularsystem; ihre Schalter sind Demo-Steuerelemente und ändern keine echten Einstellungen.",
     launch: "Start › Development › Gallery",
     distribution: "bundled",
     features: [
       "Gruppe „Choices“ mit Checkboxen, Radiobuttons und einem Umschalter",
       "Gruppe „Values“ mit Schieberegler, Bereichsschieberegler, Stepper, Zahlenfeld und Farbauswahl",
       "Fortschrittsbalken, Ladekreisel, Karte und Link",
+      "Eine Video-Box, die in einer Remote-Sitzung einen Beispielclip abspielt",
       "Eine Ereigniszeile, die jede Interaktion wiedergibt",
     ],
     status: "working",
@@ -352,6 +368,14 @@ export const everydayApps: App[] = [
       {
         title: "Die Widgets ausprobieren",
         steps: ["Start › Development › Gallery.", "Klicke oder ziehe an den Steuerelementen; die Statusbeschriftung unten meldet, was sich geändert hat."],
+      },
+      {
+        title: "Das Beispielvideo abspielen",
+        steps: [
+          "Öffne die Gallery in einer Sitzung über den Remote-Desktop-Client.",
+          "Klicke in der Video-Box auf „Play“. Die Beschriftung darunter zeigt Loading, Playing und dann Finished.",
+        ],
+        note: "Ohne Remote-Client zeigt die Beschriftung „No remote client“; ist Video für die Installation abgeschaltet, zeigt sie „Denied by policy“.",
       },
     ],
   },

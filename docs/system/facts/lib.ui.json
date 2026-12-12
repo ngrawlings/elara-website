@@ -1,11 +1,89 @@
 {
  "library": "lib/ui",
  "entry": "elara-os/epa/lib/ui",
- "functionCount": 134,
+ "functionCount": 151,
  "files": [
   {
+   "file": "elara-os/epa/lib/ui/display_profile.em",
+   "lines": 135,
+   "functions": [
+    {
+     "name": "display_profile_ready",
+     "line": 40,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "display_input_kind",
+     "line": 45,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "display_form",
+     "line": 51,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "display_screen_width",
+     "line": 57,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "display_screen_height",
+     "line": 58,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "display_density_percent",
+     "line": 60,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "display_area_width",
+     "line": 66,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "display_area_height",
+     "line": 72,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "display_aspect_permille",
+     "line": 78,
+     "params": "",
+     "returns": "int"
+    },
+    {
+     "name": "display_layout_fits",
+     "line": 87,
+     "params": "int min_w, int min_h, int aspect_min, int aspect_max, int inputs",
+     "returns": "int"
+    },
+    {
+     "name": "display_profile_refuse",
+     "line": 98,
+     "params": "int app_id, local_ref name, int name_len",
+     "returns": "int"
+    },
+    {
+     "name": "display_profile_first_view",
+     "line": 125,
+     "params": "int generation",
+     "returns": "int"
+    }
+   ]
+  },
+  {
    "file": "elara-os/epa/lib/ui/rich_text_client.em",
-   "lines": 633,
+   "lines": 692,
    "functions": [
     {
      "name": "rtc_reset",
@@ -40,19 +118,19 @@
     {
      "name": "rtc_run_header",
      "line": 162,
-     "params": "int bi, int bg, int x, int baseline, int px, int face, int flags, int rgba, int text_at, int len",
+     "params": "int bi, int bg, int x, int baseline, int px16, int face, int flags, int rgba, int text_at, int len",
      "returns": "int"
     },
     {
      "name": "rtc_run",
      "line": 183,
-     "params": "int bi, int bg, int x, int baseline, int px, int face, int flags, int rgba, local_ref s, int len",
+     "params": "int bi, int bg, int x, int baseline, int px16, int face, int flags, int rgba, local_ref s, int len",
      "returns": "int"
     },
     {
      "name": "rtc_run_ghs",
      "line": 202,
-     "params": "int bi, int bg, int x, int baseline, int px, int face, int flags, int rgba, int si, int sg, int soff, int len",
+     "params": "int bi, int bg, int x, int baseline, int px16, int face, int flags, int rgba, int si, int sg, int soff, int len",
      "returns": "int"
     },
     {
@@ -110,93 +188,123 @@
      "returns": "int"
     },
     {
-     "name": "rtc_layer_begin_mask",
+     "name": "rtc_layer_begin_blend",
      "line": 387,
+     "params": "int bi, int bg, int alpha, int x16, int y16, int w16, int h16, int mode",
+     "returns": "int"
+    },
+    {
+     "name": "rtc_layer_begin_projective",
+     "line": 398,
+     "params": "int bi, int bg, int alpha, int x16, int y16, int w16, int h16, int bx0, int by0, int bx1, int by1, local_ref hb",
+     "returns": "int"
+    },
+    {
+     "name": "rtc_layer_begin_mask",
+     "line": 414,
      "params": "int bi, int bg, int alpha, int x16, int y16, int w16, int h16, int kind, local_ref geo, local_ref stops, int n",
      "returns": "int"
     },
     {
      "name": "rtc_layer_begin_shadow",
-     "line": 408,
+     "line": 435,
      "params": "int bi, int bg, int alpha, int x16, int y16, int w16, int h16, int dx16, int dy16, int sigma16, int rgba",
      "returns": "int"
     },
     {
+     "name": "rtc_stream_rect",
+     "line": 446,
+     "params": "int bi, int bg, int x16, int y16, int w16, int h16, int stream_id",
+     "returns": "int"
+    },
+    {
      "name": "rtc_layer_begin_clip",
-     "line": 419,
+     "line": 456,
      "params": "int bi, int bg, int alpha, int x16, int y16, int w16, int h16",
      "returns": "int"
     },
     {
+     "name": "rtc_layer_begin_textclip",
+     "line": 466,
+     "params": "int bi, int bg, int x16, int y16, int w16, int h16",
+     "returns": "int"
+    },
+    {
+     "name": "rtc_layer_begin_inkskip",
+     "line": 476,
+     "params": "int bi, int bg, int x16, int y16, int w16, int h16, int top16, int bot16, int dil16",
+     "returns": "int"
+    },
+    {
      "name": "rtc_layer_begin_color",
-     "line": 428,
+     "line": 487,
      "params": "int bi, int bg, int alpha, int x16, int y16, int w16, int h16, local_ref m",
      "returns": "int"
     },
     {
      "name": "rtc_gradient",
-     "line": 444,
+     "line": 503,
      "params": "int bi, int bg, int kind, int x16, int y16, int w16, int h16, int cx16, int cy16, int cw16, int ch16, int r16, local_ref geo, local_ref tile, local_ref stops, int n",
      "returns": "int"
     },
     {
      "name": "rtc_layer_begin",
-     "line": 468,
+     "line": 527,
      "params": "int bi, int bg, int alpha, int x16, int y16, int w16, int h16",
      "returns": "int"
     },
     {
      "name": "rtc_layer_end",
-     "line": 473,
+     "line": 532,
      "params": "int bi, int bg",
      "returns": "int"
     },
     {
      "name": "rtc_polygon_begin",
-     "line": 481,
+     "line": 540,
      "params": "int bi, int bg, int rgba",
      "returns": "int"
     },
     {
      "name": "rtc_polyline_begin",
-     "line": 486,
+     "line": 545,
      "params": "int bi, int bg, int rgba, int width16",
      "returns": "int"
     },
     {
      "name": "rtc_line",
-     "line": 491,
+     "line": 550,
      "params": "int bi, int bg, int x0, int y0, int x1, int y1, int width16, int rgba",
      "returns": "int"
     },
     {
      "name": "rtc_trigger",
-     "line": 512,
+     "line": 571,
      "params": "local_ref trigger, int bi, int bg, int child_id, int x, int y, int width, int height, int generation",
      "returns": "int"
     },
     {
      "name": "rtc_pipeline_fill",
-     "line": 526,
+     "line": 585,
      "params": "local_ref t, int my_i, int my_g",
      "returns": "int"
     },
     {
      "name": "rtc_publish",
-     "line": 587,
+     "line": 646,
      "params": "local_ref t, int pipeline_worker",
      "returns": "int"
     },
     {
      "name": "rtc_pipeline_wm_pid",
-     "line": 597,
+     "line": 656,
      "params": "",
      "returns": "int"
     },
     {
      "name": "rtc_measure",
-     "line": 613,
-     "params": "int request_id, int reply_worker, int face, int px, local_ref s, int len",
+     "line": 672,
+     "params": "int request_id, int reply_worker, int face, int px16, local_ref s, int len",
      "returns": "int"
     }
    ]
@@ -244,127 +352,127 @@
     {
      "name": "ui_icon_draw_folder",
      "line": 44,
-     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b",
+     "params": "local_ref native_view, int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b",
      "returns": "int"
     },
     {
      "name": "ui_icon_draw_file",
      "line": 56,
-     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b, int bg_r, int bg_g, int bg_b",
+     "params": "local_ref native_view, int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b, int bg_r, int bg_g, int bg_b",
      "returns": "int"
     },
     {
      "name": "ui_icon_draw_triangle_left",
      "line": 87,
-     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b",
+     "params": "local_ref native_view, int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b",
      "returns": "int"
     },
     {
      "name": "ui_icon_draw_triangle_right",
      "line": 103,
-     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b",
+     "params": "local_ref native_view, int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b",
      "returns": "int"
     },
     {
      "name": "ui_icon_draw_triangle_up",
      "line": 119,
-     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b",
+     "params": "local_ref native_view, int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b",
      "returns": "int"
     },
     {
      "name": "ui_icon_draw_refresh",
      "line": 146,
-     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b, int bg_r, int bg_g, int bg_b",
+     "params": "local_ref native_view, int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b, int bg_r, int bg_g, int bg_b",
      "returns": "int"
     },
     {
      "name": "ui_icon_draw_new_folder",
      "line": 161,
-     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b",
+     "params": "local_ref native_view, int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b",
      "returns": "int"
     },
     {
      "name": "ui_icon_draw_delete",
      "line": 178,
-     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b",
+     "params": "local_ref native_view, int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b",
      "returns": "int"
     },
     {
      "name": "ui_icon_draw_view_list",
      "line": 215,
-     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b",
+     "params": "local_ref native_view, int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b",
      "returns": "int"
     },
     {
      "name": "ui_icon_draw_view_grid",
      "line": 232,
-     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b",
+     "params": "local_ref native_view, int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b",
      "returns": "int"
     },
     {
      "name": "ui_icon_draw_close",
      "line": 245,
-     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b",
+     "params": "local_ref native_view, int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b",
      "returns": "int"
     },
     {
      "name": "ui_icon_draw_save",
      "line": 267,
-     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b, int bg_r, int bg_g, int bg_b",
+     "params": "local_ref native_view, int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b, int bg_r, int bg_g, int bg_b",
      "returns": "int"
     },
     {
      "name": "ui_icon_draw_new_file",
      "line": 280,
-     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b, int bg_r, int bg_g, int bg_b",
+     "params": "local_ref native_view, int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b, int bg_r, int bg_g, int bg_b",
      "returns": "int"
     },
     {
      "name": "ui_icon_draw_search",
      "line": 297,
-     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b, int bg_r, int bg_g, int bg_b",
+     "params": "local_ref native_view, int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b, int bg_r, int bg_g, int bg_b",
      "returns": "int"
     },
     {
      "name": "ui_icon_draw_branch",
      "line": 326,
-     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b",
+     "params": "local_ref native_view, int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b",
      "returns": "int"
     },
     {
      "name": "ui_icon_draw_auto",
      "line": 342,
-     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b, int bg_r, int bg_g, int bg_b",
+     "params": "local_ref native_view, int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b, int bg_r, int bg_g, int bg_b",
      "returns": "int"
     },
     {
      "name": "ui_icon_draw_key",
      "line": 354,
-     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b, int bg_r, int bg_g, int bg_b",
+     "params": "local_ref native_view, int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b, int bg_r, int bg_g, int bg_b",
      "returns": "int"
     },
     {
      "name": "ui_icon_draw_glyph",
      "line": 383,
-     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int cx, int cy, int size, int cp, int flags, int r, int g, int b",
+     "params": "local_ref native_view, int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int cx, int cy, int size, int cp, int flags, int r, int g, int b",
      "returns": "int"
     },
     {
      "name": "ui_icon_draw_align",
      "line": 412,
-     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int align, int r, int g, int b",
+     "params": "local_ref native_view, int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int align, int r, int g, int b",
      "returns": "int"
     },
     {
      "name": "ui_icon_draw_open",
      "line": 433,
-     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b, int bg_r, int bg_g, int bg_b",
+     "params": "local_ref native_view, int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b, int bg_r, int bg_g, int bg_b",
      "returns": "int"
     },
     {
      "name": "ui_icon_draw_power",
      "line": 454,
-     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b, int bg_r, int bg_g, int bg_b",
+     "params": "local_ref native_view, int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int x0, int y0, int s, int r, int g, int b, int bg_r, int bg_g, int bg_b",
      "returns": "int"
     },
     {
@@ -376,7 +484,7 @@
     {
      "name": "ui_icon_paint",
      "line": 511,
-     "params": "int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int cx, int cy, int size_in, int icon_id, int r, int g, int b, int bg_r, int bg_g, int bg_b",
+     "params": "local_ref native_view, int src_idx, int src_gen, int mask_idx, int mask_gen, int fw, int fh, int cx, int cy, int size_in, int icon_id, int r, int g, int b, int bg_r, int bg_g, int bg_b",
      "returns": "int"
     }
    ]
@@ -388,7 +496,7 @@
   },
   {
    "file": "elara-os/epa/lib/ui/ui_runtime.em",
-   "lines": 766,
+   "lines": 771,
    "functions": [
     {
      "name": "ui_handle_event",
@@ -440,73 +548,73 @@
     },
     {
      "name": "ui_window_menu_root",
-     "line": 428,
+     "line": 433,
      "params": "int ui_idx, int ui_gen, int index",
      "returns": "int"
     },
     {
      "name": "ui_window_menu_menu",
-     "line": 441,
+     "line": 446,
      "params": "int ui_idx, int ui_gen, int index",
      "returns": "int"
     },
     {
      "name": "ui_window_menu_submenu",
-     "line": 455,
+     "line": 460,
      "params": "int ui_idx, int ui_gen, int index",
      "returns": "int"
     },
     {
      "name": "ui_window_menu_item",
-     "line": 461,
+     "line": 466,
      "params": "int ui_idx, int ui_gen, int index",
      "returns": "int"
     },
     {
      "name": "ui_send_window_menu_item",
-     "line": 482,
+     "line": 487,
      "params": "int ui_idx, int ui_gen, int frame_id, int index, int parent_wid, int order",
      "returns": "int"
     },
     {
      "name": "ui_window_menu_count",
-     "line": 540,
+     "line": 545,
      "params": "int ui_idx, int ui_gen",
      "returns": "int"
     },
     {
      "name": "ui_send_window_menu",
-     "line": 558,
+     "line": 563,
      "params": "int ui_idx, int ui_gen, int frame_id",
      "returns": "int"
     },
     {
      "name": "ui_send_title",
-     "line": 604,
+     "line": 609,
      "params": "int ui_idx, int ui_gen, int frame_id",
      "returns": "int"
     },
     {
      "name": "ui_paint",
-     "line": 646,
+     "line": 651,
      "params": "int ui_idx, int ui_gen",
      "returns": "int"
     },
     {
      "name": "ui_paint_if_dirty",
-     "line": 701,
+     "line": 706,
      "params": "int ui_idx, int ui_gen",
      "returns": "int"
     },
     {
      "name": "ui_close_window",
-     "line": 724,
+     "line": 729,
      "params": "int ui_idx, int ui_gen",
      "returns": "int"
     },
     {
      "name": "ui_register_app",
-     "line": 747,
+     "line": 752,
      "params": "int app_id, int surface_id, int worker_ordinal, int window_x, int window_y, int width, int height, int route_flags",
      "returns": "int"
     }

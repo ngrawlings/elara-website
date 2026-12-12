@@ -71,7 +71,7 @@
   },
   {
    "file": "elara-os/epa/lib/crypto/bignum.em",
-   "lines": 398,
+   "lines": 400,
    "functions": [
     {
      "name": "bignum_zero_tail",
@@ -87,37 +87,37 @@
     },
     {
      "name": "bignum_reduce_2n",
-     "line": 82,
+     "line": 84,
      "params": "local_ref value2n, local_ref modulus, local_ref out, int n",
      "returns": "int"
     },
     {
      "name": "bignum_modmul",
-     "line": 109,
+     "line": 110,
      "params": "local_ref a, local_ref b, local_ref modulus, local_ref out, int n",
      "returns": "int"
     },
     {
      "name": "bignum_modexp_slow",
-     "line": 133,
+     "line": 135,
      "params": "local_ref base_in, local_ref exp, local_ref modulus, local_ref out, int n",
      "returns": "int"
     },
     {
      "name": "mask_for_bit",
-     "line": 189,
+     "line": 191,
      "params": "int b",
      "returns": "int"
     },
     {
      "name": "bignum_mont_mul",
-     "line": 199,
+     "line": 201,
      "params": "local_ref a, local_ref b, local_ref m, local_ref np, local_ref out, int n",
      "returns": "int"
     },
     {
      "name": "bignum_modexp",
-     "line": 255,
+     "line": 257,
      "params": "local_ref base_in, local_ref exp, local_ref modulus, local_ref out, int n",
      "returns": "int"
     }

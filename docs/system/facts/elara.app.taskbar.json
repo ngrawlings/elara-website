@@ -1,13 +1,13 @@
 {
  "kernel": "elara.app.taskbar",
  "entry": "elara-os/epa/app/taskbar/entry.e",
- "kernelAt": "elara-os/epa/app/taskbar/entry.e:2195",
+ "kernelAt": "elara-os/epa/app/taskbar/entry.e:2197",
  "installed": [
   "/elara/system/taskbar.epa.bin"
  ],
  "images": [],
  "files": 2,
- "lines": 3794,
+ "lines": 3831,
  "builtFrom": [
   "lib/i18n",
   "lib/text",
@@ -25,9 +25,10 @@
     "IoChipsetTimerEvent",
     "TaskbarTrayIconSet",
     "TaskbarTrayIconClear",
-    "NetworkManagerInterfaceSetResult"
+    "NetworkManagerInterfaceSetResult",
+    "WindowManagerTaskbarFrameTaken"
    ],
-   "at": "elara-os/epa/app/taskbar/entry.e:2325"
+   "at": "elara-os/epa/app/taskbar/entry.e:2332"
   },
   {
    "name": "taskbar_state_ingress",
@@ -40,9 +41,10 @@
     "IoChipsetTimerEvent",
     "TaskbarTrayIconOwnerSet",
     "TaskbarTrayIconOwnerClear",
-    "NetworkManagerInterfaceSetResult"
+    "NetworkManagerInterfaceSetResult",
+    "WindowManagerTaskbarFrameTaken"
    ],
-   "at": "elara-os/epa/app/taskbar/entry.e:2369"
+   "at": "elara-os/epa/app/taskbar/entry.e:2376"
   },
   {
    "name": "taskbar_publish_content_pipeline_ingress",
@@ -50,7 +52,7 @@
    "accepts": [
     "TaskbarRenderRequest"
    ],
-   "at": "elara-os/epa/app/taskbar/entry.e:3409"
+   "at": "elara-os/epa/app/taskbar/entry.e:3446"
   },
   {
    "name": "taskbar_fault_handler",
@@ -58,7 +60,7 @@
    "accepts": [
     "EpaFaultEvent"
    ],
-   "at": "elara-os/epa/app/taskbar/entry.e:3541",
+   "at": "elara-os/epa/app/taskbar/entry.e:3578",
    "mailbox": 512
   },
   {
@@ -67,7 +69,7 @@
    "accepts": [
     "WindowManagerCalendarOpenRequest"
    ],
-   "at": "elara-os/epa/app/taskbar/entry.e:3582"
+   "at": "elara-os/epa/app/taskbar/entry.e:3619"
   },
   {
    "name": "session_settings_client_ingress",
@@ -89,7 +91,7 @@
    "accepts": [
     "WindowManagerView"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_view_client.em:101",
+   "at": "elara-os/epa/io/frame/window/window_manager_view_client.em:102",
    "mailbox": 256
   }
  ],
@@ -596,7 +598,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1663"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1773"
   },
   "ShellInputEvent": {
    "fields": [
@@ -724,7 +726,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1389"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1499"
   },
   "TaskbarRenderRequest": {
    "fields": [
@@ -827,7 +829,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/app/taskbar/entry.e:186"
+   "at": "elara-os/epa/app/taskbar/entry.e:188"
   },
   "TaskbarTrayIconClear": {
    "fields": [
@@ -915,7 +917,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/app/taskbar/entry.e:172"
+   "at": "elara-os/epa/app/taskbar/entry.e:174"
   },
   "WindowManagerCalendarOpenRequest": {
    "fields": [
@@ -930,7 +932,18 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:107"
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:128"
+  },
+  "WindowManagerTaskbarFrameTaken": {
+   "fields": [
+    {
+     "name": "frame_id",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    }
+   ],
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:111"
   },
   "WindowManagerView": {
    "fields": [
@@ -971,9 +984,37 @@
     {
      "name": "active_sequence",
      "type": "int"
+    },
+    {
+     "name": "input_kind",
+     "type": "int"
+    },
+    {
+     "name": "form",
+     "type": "int"
+    },
+    {
+     "name": "area_x",
+     "type": "int"
+    },
+    {
+     "name": "area_y",
+     "type": "int"
+    },
+    {
+     "name": "area_width",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "area_height",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
     }
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:3342"
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:3412"
   }
  },
  "acl": [
@@ -1067,21 +1108,21 @@
     "worker": "taskbar_dispatch_ingress",
     "type": "TaskbarWindowInit",
     "at": [
-     "elara-os/epa/app/taskbar/entry.e:2214"
+     "elara-os/epa/app/taskbar/entry.e:2216"
     ]
    },
    {
     "worker": "taskbar_state_ingress",
     "type": "TaskbarTrayIconOwnerClear",
     "at": [
-     "elara-os/epa/app/taskbar/entry.e:2352"
+     "elara-os/epa/app/taskbar/entry.e:2359"
     ]
    },
    {
     "worker": "taskbar_state_ingress",
     "type": "TaskbarTrayIconOwnerSet",
     "at": [
-     "elara-os/epa/app/taskbar/entry.e:2347"
+     "elara-os/epa/app/taskbar/entry.e:2354"
     ]
    }
   ],
@@ -1108,7 +1149,7 @@
     "workerId": 2,
     "type": "IoChipsetTimerRequest",
     "at": [
-     "elara-os/epa/app/taskbar/entry.e:1909"
+     "elara-os/epa/app/taskbar/entry.e:1911"
     ]
    }
   ],
@@ -1118,7 +1159,7 @@
     "workerId": 11,
     "type": "AppWindowAction",
     "at": [
-     "elara-os/epa/app/taskbar/entry.e:3075"
+     "elara-os/epa/app/taskbar/entry.e:3109"
     ]
    },
    {
@@ -1126,8 +1167,8 @@
     "workerId": 11,
     "type": "ShellAppKeyLaunchRequest",
     "at": [
-     "elara-os/epa/app/taskbar/entry.e:3258",
-     "elara-os/epa/app/taskbar/entry.e:3592"
+     "elara-os/epa/app/taskbar/entry.e:3292",
+     "elara-os/epa/app/taskbar/entry.e:3629"
     ]
    },
    {
@@ -1135,9 +1176,9 @@
     "workerId": 11,
     "type": "ShellAppLaunchRequest",
     "at": [
-     "elara-os/epa/app/taskbar/entry.e:3042",
-     "elara-os/epa/app/taskbar/entry.e:3089",
-     "elara-os/epa/app/taskbar/entry.e:3216"
+     "elara-os/epa/app/taskbar/entry.e:3076",
+     "elara-os/epa/app/taskbar/entry.e:3123",
+     "elara-os/epa/app/taskbar/entry.e:3250"
     ]
    },
    {
@@ -1145,7 +1186,7 @@
     "workerId": 11,
     "type": "ShellAppRouteRegistration",
     "at": [
-     "elara-os/epa/app/taskbar/entry.e:1035"
+     "elara-os/epa/app/taskbar/entry.e:1037"
     ]
    },
    {
@@ -1153,7 +1194,7 @@
     "workerId": 11,
     "type": "ShellInputEvent",
     "at": [
-     "elara-os/epa/app/taskbar/entry.e:3149"
+     "elara-os/epa/app/taskbar/entry.e:3183"
     ]
    },
    {
@@ -1161,7 +1202,7 @@
     "workerId": 11,
     "type": "WidgetFrameBegin",
     "at": [
-     "elara-os/epa/app/taskbar/entry.e:1547"
+     "elara-os/epa/app/taskbar/entry.e:1549"
     ]
    },
    {
@@ -1169,7 +1210,7 @@
     "workerId": 11,
     "type": "WidgetFrameCommit",
     "at": [
-     "elara-os/epa/app/taskbar/entry.e:1879"
+     "elara-os/epa/app/taskbar/entry.e:1881"
     ]
    },
    {
@@ -1177,7 +1218,7 @@
     "workerId": 11,
     "type": "WidgetNode",
     "at": [
-     "elara-os/epa/app/taskbar/entry.e:1258"
+     "elara-os/epa/app/taskbar/entry.e:1260"
     ]
    },
    {
@@ -1225,7 +1266,7 @@
     "workerId": 21,
     "type": "WindowManagerClockPopupToggle",
     "at": [
-     "elara-os/epa/app/taskbar/entry.e:3135"
+     "elara-os/epa/app/taskbar/entry.e:3169"
     ]
    },
    {
@@ -1233,7 +1274,7 @@
     "workerId": 8,
     "type": "WindowManagerChildContentBlob",
     "at": [
-     "elara-os/epa/app/taskbar/entry.e:3494"
+     "elara-os/epa/app/taskbar/entry.e:3531"
     ]
    },
    {
@@ -1241,7 +1282,7 @@
     "workerId": 8,
     "type": "WindowManagerCreateWindow",
     "at": [
-     "elara-os/epa/app/taskbar/entry.e:1068"
+     "elara-os/epa/app/taskbar/entry.e:1070"
     ]
    },
    {
@@ -1249,7 +1290,7 @@
     "workerId": 8,
     "type": "WindowManagerUpdateWindow",
     "at": [
-     "elara-os/epa/app/taskbar/entry.e:1124"
+     "elara-os/epa/app/taskbar/entry.e:1126"
     ]
    }
   ]
@@ -1259,7 +1300,7 @@
   {
    "type": "NetworkManagerInterfaceSetRequest",
    "at": [
-    "elara-os/epa/app/taskbar/entry.e:3001"
+    "elara-os/epa/app/taskbar/entry.e:3035"
    ]
   },
   {
@@ -1271,7 +1312,7 @@
   {
    "type": "TaskbarTrayIconClicked",
    "at": [
-    "elara-os/epa/app/taskbar/entry.e:3276"
+    "elara-os/epa/app/taskbar/entry.e:3310"
    ]
   }
  ]

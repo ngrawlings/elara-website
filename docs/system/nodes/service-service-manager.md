@@ -7,7 +7,7 @@ summary: Starts the boot services listed in /etc/services.json, each as its own 
 summary_es: Inicia los servicios de arranque de /etc/services.json, cada uno con su usuario, y reintenta los que fallan.
 summary_de: Startet die Boot-Dienste aus /etc/services.json, jeden unter seinem Benutzer, und versucht Fehlstarts erneut.
 related: bin-service, os-process, os-user, bin-eos, host
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

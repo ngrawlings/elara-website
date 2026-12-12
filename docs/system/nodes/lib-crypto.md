@@ -7,7 +7,7 @@ summary: Hashes, ciphers, signatures and the TLS handshake pieces, written entir
 summary_es: Hashes, cifrados, firmas y las piezas del protocolo de enlace TLS, escritos por completo en E.
 summary_de: Hashes, Verschlüsselung, Signaturen und die Bausteine des TLS-Handshakes, komplett in E geschrieben.
 related: os-entropy, lib-curl, lib-ssh, lib-x509, lib-store
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 
@@ -20,6 +20,7 @@ The cryptographic base of the system. It sits under TLS in [[lib-curl]], SSH in 
 - Signatures: `ed25519_sign`, `ed25519_verify`, `p256_ecdsa_sign`, `p256f_ecdsa_verify`, `p384_ecdsa_verify`.
 - Post-quantum checks: `mld65_verify` and `slh128s_verify`.
 - Large data: `th_digest_ghs`, the tree hash that OS signatures are made over.
+- Big numbers: `bignum_modexp` and `bignum_modmul`, modular arithmetic on numbers up to 4096 bits (RSA-4096); odd moduli take a fast path, any other modulus a slower one that always works.
 
 ## Good to know
 

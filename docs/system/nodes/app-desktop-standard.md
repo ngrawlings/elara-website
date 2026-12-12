@@ -10,7 +10,7 @@ summary: Runs the Start menu and the power dialog, and marks the area that windo
 summary_es: Gestiona el menú Start y el diálogo de apagado, y marca la zona que pueden usar las ventanas.
 summary_de: Steuert das Startmenü und den Ausschaltdialog und legt den Bereich fest, den Fenster nutzen dürfen.
 related: os-shell, os-window-manager, app-taskbar, app-desktop-layout
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 
@@ -28,7 +28,7 @@ A typical launch:
 2. While it is open, the window manager sends keys and the mouse wheel here, for search and scrolling.
 3. Choosing an entry sends `ShellAppKeyLaunchRequest` to the shell. Enter launches the first search result the same way.
 
-The power dialog sends `ShellPowerRequest` or `ShellDesktopLogoutRequest`.
+The power dialog sends `ShellDesktopLogoutRequest` to its session shell. Shutdown and Restart send `ShellPowerRequest` to the default shell instead: it is the only shell allowed to shut down the machine, and it refuses the request from a remote session's desktop.
 
 ## Good to know
 

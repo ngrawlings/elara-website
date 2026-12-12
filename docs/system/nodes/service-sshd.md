@@ -7,7 +7,7 @@ summary: An SSH server with a login shell, single commands and SFTP, one connect
 summary_es: Un servidor SSH con shell interactiva, órdenes sueltas y SFTP; una conexión a la vez.
 summary_de: Ein SSH-Server mit Login-Shell, Einzelbefehlen und SFTP, für eine Verbindung zur selben Zeit.
 related: lib-ssh, bin-ssh, bin-sftp-server, os-shell, tunnels-service
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 
@@ -30,7 +30,7 @@ From outside, use any OpenSSH client (`ssh`, `sftp`, `scp`). Inside the system t
 ## Good to know
 
 - It listens on loopback only, like every service. To reach it from another machine, put a tunnel in front of it: see [[tunnels-service]].
-- One connection at a time. A second client is refused until the first has gone.
+- One connection at a time. Up to four more clients wait in line, oldest first, and are taken in turn when the slot frees; only a fifth is refused. A client that reconnects at once goes to the back of the line.
 - A client has 30 seconds and three password attempts to log in.
 - Key login works for the account `elara` only, with the first Ed25519 line in its `authorized_keys`. The file is read at start, so restart the service after changing it.
 - User names and passwords may be 16 bytes long, and a command 256 bytes.

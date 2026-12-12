@@ -9,7 +9,7 @@ summary: Places the icon on the desktop, opens it and remembers where you dragge
 summary_es: Coloca el icono en el escritorio, lo abre y recuerda adónde lo has arrastrado.
 summary_de: Platziert das Symbol auf dem Desktop, öffnet es und merkt sich, wohin du es gezogen hast.
 related: app-desktop-standard, os-window-manager, os-filesystem, app-file-manager
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

@@ -8,7 +8,7 @@ summary_es: La ventana de chat de la asistente integrada: guarda la conversació
 summary_de: Das Chatfenster der eingebauten Assistentin: Es hält das Gespräch, ruft die Claude-API selbst auf und zeichnet die Antworten als Sprechblasen.
 related: app-model, app-control-panel, app-persona, app-taskbar, lib-claude, bin-claude
 app: elara-assistant
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

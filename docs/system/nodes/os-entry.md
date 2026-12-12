@@ -6,8 +6,8 @@ status: working
 summary: The first OS kernel. Takes the boot device list, starts the other authorities and relays process and fault events.
 summary_es: El primer núcleo del sistema. Recibe la lista de dispositivos, pone en marcha las demás autoridades y retransmite eventos de procesos y fallos.
 summary_de: Der erste Kernel des Systems. Übernimmt die Geräteliste beim Start, startet die übrigen Befugnisse und leitet Prozess- und Fehlerereignisse weiter.
-related: std-common, os-boot, os-process, os-registry, os-filesystem, host
-commit: 40117c5d4
+related: std-common, os-boot, os-process, os-registry, os-filesystem, service-desktop-manager-registry, host
+commit: 36742b3a8
 ---
 ## What it does
 
@@ -30,8 +30,12 @@ picture on [[os-frame-io]], registers every drive with [[os-io-chipset-block]] a
 [[os-partition-io]] and [[os-registry]], and mounts the root partition as mount 1 on [[os-ext4-driver]]. [[os-boot]] then
 loads the real kernel and switches to it.
 
+The device list may also carry boot flags. Entry publishes the headless flag in the shared record
+`elara.os.display.native_view`: on a machine without a display, [[os-window-manager]] then still prepares the picture for
+remote clients but paints nothing locally.
+
 **Record found: this is the running system.** Entry tells [[os-user]] to load the accounts, [[os-entropy]] to load its
-seed and [[os-hypervisor]] to register itself. It then asks [[os-process]] to launch the input process ([[os-hid]], PID 2),
+seed, [[service-desktop-manager-registry]] to scan for login/desktop pairs and [[os-hypervisor]] to register itself. It then asks [[os-process]] to launch the input process ([[os-hid]], PID 2),
 the session router ([[os-shell]], PID 3) and [[service-service-manager]] (PID 4).
 
 The flow "Power on" shows both stages message by message.

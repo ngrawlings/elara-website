@@ -10,7 +10,7 @@ summary: Diagnostic that tries the image and font decoders on files from the dis
 summary_es: Diagnóstico que prueba los decodificadores de imágenes y fuentes con archivos del disco.
 summary_de: Diagnose, die Bild- und Schriftdecoder mit Dateien vom Datenträger ausprobiert.
 related: modules-png, modules-jpeg, modules-bmp, modules-font
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

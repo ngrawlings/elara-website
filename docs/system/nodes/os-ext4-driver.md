@@ -7,7 +7,7 @@ summary: Understands the ext4 disk format: finds files, maps them to sectors and
 summary_es: Entiende el formato de disco ext4: localiza archivos, los traduce a sectores y cambia los metadatos mediante un diario.
 summary_de: Versteht das Plattenformat ext4: findet Dateien, bildet sie auf Sektoren ab und ändert Metadaten über ein Journal.
 related: os-filesystem, os-io-chipset-block, os-partition-io, os-boot
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

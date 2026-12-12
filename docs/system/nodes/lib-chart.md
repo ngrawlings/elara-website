@@ -7,7 +7,7 @@ summary: Draws column, bar, line, area, pie, doughnut and scatter charts.
 summary_es: Dibuja gráficos de columnas, barras, líneas, áreas, circulares, de anillo y de dispersión.
 summary_de: Zeichnet Säulen-, Balken-, Linien-, Flächen-, Kreis-, Ring- und Punktdiagramme.
 related: office-sheets, lib-ui, lib-pdf, std-num
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

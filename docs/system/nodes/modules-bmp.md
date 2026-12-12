@@ -9,7 +9,7 @@ summary: Checks a BMP file's header and reports its size and colour depth.
 summary_es: Comprueba la cabecera de un archivo BMP e informa de su tamaño y profundidad de color.
 summary_de: Prüft den Header einer BMP-Datei und meldet Größe und Farbtiefe.
 related: lib-bmp, os-graphics-probe, modules-png
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

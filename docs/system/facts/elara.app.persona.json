@@ -80,7 +80,7 @@
    "accepts": [
     "WindowManagerView"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_view_client.em:101",
+   "at": "elara-os/epa/io/frame/window/window_manager_view_client.em:102",
    "mailbox": 256
   }
  ],
@@ -549,7 +549,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1663"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1773"
   },
   "ShellInputEvent": {
    "fields": [
@@ -636,9 +636,37 @@
     {
      "name": "active_sequence",
      "type": "int"
+    },
+    {
+     "name": "input_kind",
+     "type": "int"
+    },
+    {
+     "name": "form",
+     "type": "int"
+    },
+    {
+     "name": "area_x",
+     "type": "int"
+    },
+    {
+     "name": "area_y",
+     "type": "int"
+    },
+    {
+     "name": "area_width",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "area_height",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
     }
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:3342"
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:3412"
   }
  },
  "acl": [

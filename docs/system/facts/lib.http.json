@@ -1,7 +1,7 @@
 {
  "library": "lib/http",
  "entry": "elara-os/epa/lib/http",
- "functionCount": 187,
+ "functionCount": 188,
  "files": [
   {
    "file": "elara-os/epa/lib/http/http_message.em",
@@ -953,7 +953,7 @@
   },
   {
    "file": "elara-os/epa/lib/http/https_client.em",
-   "lines": 515,
+   "lines": 570,
    "functions": [
     {
      "name": "https_hv",
@@ -1106,8 +1106,14 @@
      "returns": "int"
     },
     {
+     "name": "https_next",
+     "line": 506,
+     "params": "local_ref h, local_ref ev, int req_idx, int req_gen, int req_len",
+     "returns": "int"
+    },
+    {
      "name": "https_eof",
-     "line": 504,
+     "line": 553,
      "params": "local_ref h",
      "returns": "int"
     }

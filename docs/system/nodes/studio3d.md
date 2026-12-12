@@ -8,7 +8,7 @@ summary_es: Un editor de escenas 3D en fase inicial: la aplicación envía malla
 summary_de: Ein früher 3D-Szeneneditor: Die App sendet Netze, Kamera und Licht, der Fenstermanager macht daraus das Bild.
 related: app-model, app-viewport3d, std-gfx3d, lib-game3d, os-window-manager, service-remote-desktop
 app: elara-studio-3d
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

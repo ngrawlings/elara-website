@@ -7,7 +7,7 @@ summary: Checks the files of an installed neural-network model; it does not run 
 summary_es: Comprueba los archivos de un modelo de red neuronal instalado; no ejecuta el modelo.
 summary_de: Prüft die Dateien eines installierten neuronalen Netzes; das Modell selbst wird nicht ausgeführt.
 related: command-model, std-nn
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

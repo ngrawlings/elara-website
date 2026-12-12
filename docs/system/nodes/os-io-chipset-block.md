@@ -7,7 +7,7 @@ summary: The border to the disk: passes sector reads and writes to the host and 
 summary_es: La frontera con el disco: pasa lecturas y escrituras de sectores al host y retiene los cambios de metadatos hasta que el diario es seguro.
 summary_de: Die Grenze zur Platte: reicht Sektorzugriffe an den Host weiter und hält Metadatenänderungen zurück, bis das Journal gesichert ist.
 related: os-ext4-driver, os-partition-io, os-filesystem, os-boot, host
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

@@ -7,7 +7,7 @@ summary: Prints the table of known neighbours on the local network, or resolves 
 summary_es: Muestra la tabla de vecinos conocidos de la red local, o resuelve una dirección.
 summary_de: Zeigt die Tabelle bekannter Nachbarn im lokalen Netz oder löst eine einzelne Adresse auf.
 related: command-model, bin-ip, bin-icmp, os-network
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

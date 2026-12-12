@@ -5,7 +5,7 @@
  "files": [
   {
    "file": "elara-os/epa/lib/jpeg/jpeg_decode.em",
-   "lines": 1282,
+   "lines": 1285,
    "functions": [
     {
      "name": "jd_get",
@@ -153,49 +153,49 @@
     },
     {
      "name": "jd_idct",
-     "line": 834,
+     "line": 837,
      "params": "local_ref st, int gi, int gg, int off, int qt, int pi, int pg, int pstride, int px, int py",
      "returns": "int"
     },
     {
      "name": "jd_clamp",
-     "line": 960,
+     "line": 963,
      "params": "int v",
      "returns": "int"
     },
     {
      "name": "jd_plane",
-     "line": 980,
+     "line": 983,
      "params": "int pi, int pg, int pstride, int x, int y",
      "returns": "int"
     },
     {
      "name": "jd_sample",
-     "line": 986,
+     "line": 989,
      "params": "local_ref st, local_ref comps, int c, int x, int y",
      "returns": "int"
     },
     {
      "name": "jd_output",
-     "line": 1052,
+     "line": 1055,
      "params": "local_ref st, local_ref comps, int oi, int og",
      "returns": "int"
     },
     {
      "name": "jd_free",
-     "line": 1131,
+     "line": 1134,
      "params": "local_ref comps",
      "returns": "int"
     },
     {
      "name": "jd_run",
-     "line": 1158,
+     "line": 1161,
      "params": "local_ref st, local_ref comps, int max_pixels",
      "returns": "int"
     },
     {
      "name": "jpgd_decode",
-     "line": 1235,
+     "line": 1238,
      "params": "int si, int sg, int slen, int max_pixels, local_ref result",
      "returns": "int"
     }

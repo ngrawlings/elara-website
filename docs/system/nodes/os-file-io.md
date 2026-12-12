@@ -7,7 +7,7 @@ summary: An early, minimal file-handle kernel. It returns no data; real file acc
 summary_es: Un núcleo antiguo y mínimo de descriptores de archivo. No devuelve datos; el acceso real pasa por la autoridad del sistema de archivos.
 summary_de: Ein früher, minimaler Kernel für Datei-Handles. Er liefert keine Daten; echter Dateizugriff läuft über die Dateisystem-Befugnis.
 related: os-filesystem, os-shell
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

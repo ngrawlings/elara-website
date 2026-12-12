@@ -8,7 +8,7 @@ summary_es: Un editor de texto sin formato con pestañas. Buen modelo para una a
 summary_de: Ein Texteditor mit Tabs. Ein gutes Vorbild für Apps, die Dateien öffnen und speichern und ihren Text als Zellenraster zeichnen.
 related: app-model, app-ide, app-terminal, os-filesystem, lib-edit, lib-text
 app: text-editor
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

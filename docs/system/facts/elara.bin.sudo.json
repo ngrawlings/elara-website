@@ -525,9 +525,29 @@
     {
      "name": "arg3",
      "type": "int"
+    },
+    {
+     "name": "vname_len",
+     "type": "int"
+    },
+    {
+     "name": "vname_ic0",
+     "type": "int"
+    },
+    {
+     "name": "vname_ic1",
+     "type": "int"
+    },
+    {
+     "name": "vname_ic2",
+     "type": "int"
+    },
+    {
+     "name": "vname_ic3",
+     "type": "int"
     }
    ],
-   "at": "elara-os/epa/registry/user/user_protocol.em:577"
+   "at": "elara-os/epa/registry/user/user_protocol.em:580"
   },
   "UserLookupResult": {
    "fields": [

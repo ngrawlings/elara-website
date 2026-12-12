@@ -65,7 +65,7 @@ export const systemGuides: Guide[] = [
         heading: "Add a user",
         steps: ["Run sudo adduser <name> <password>. The result is “adduser: user added” or “adduser: user exists”."],
         paragraphs: [
-          "adduser --system <name> makes a locked service account. Names and passwords are at most 16 bytes, and both commands print “account: permission denied” without root.",
+          "adduser --system <name> makes a locked service account. Names are at most 16 bytes and passwords at most 128, and both commands print “account: permission denied” without root.",
         ],
       },
       {
@@ -84,6 +84,13 @@ export const systemGuides: Guide[] = [
           title: "Two places",
           body: "The Control Panel role is membership of the administrator group. Using sudo also requires the user to appear in /etc/sudoers.",
         },
+      },
+      {
+        heading: "Virtual accounts and locked accounts",
+        paragraphs: [
+          "A virtual account is a login name with its own password that signs in a real account, so a team app can have many members on one system account. As root, sudo vaccount add anna team <password> creates one, and sudo vaccount lock <name> <pair> lets a name sign in only through one login and desktop pair.",
+          "Settings › Users has a “Virtual login mapping” section for the table and field names these rows use.",
+        ],
       },
     ],
   },
@@ -107,7 +114,7 @@ export const systemGuides: Guide[] = [
       {
         heading: "What starts at boot",
         paragraphs: [
-          "The list lives in /etc/services.json. By default indexed_records, network_manager, sshd, remote_desktop and update start at boot; http_server does not. Set an entry’s boot flag to true or false (as root) to change it. A disk keeps its own services.json when the OS is updated, so new entries may need adding by hand.",
+          "The list lives in /etc/services.json. By default indexed_records, network_manager, sshd, remote_desktop, update and privileged start at boot; http_server does not. Set an entry’s boot flag to true or false (as root) to change it. An OS update adds services that are new in the shipped list and keeps your own entries.",
         ],
       },
       {
@@ -116,7 +123,8 @@ export const systemGuides: Guide[] = [
           "/etc/ssh/sshd.json for the SSH server.",
           "/etc/networking/interfaces.json for the network manager.",
           "/etc/system.json for system policy such as locale and power rules.",
-          "/etc/desktop_manager.conf for the login and desktop pair.",
+          "/etc/elara/privileged-ops for who may shut down, restart, change the package server and start or stop services through the privileged service.",
+          "/etc/desktop_pairs.tab for the installed login and desktop pairs.",
         ],
       },
     ],
@@ -141,7 +149,7 @@ export const systemGuides: Guide[] = [
         ],
         callout: {
           title: "No git init",
-          body: "Create a repository by cloning one. Branch names containing a slash, and pushing merge commits, are not supported yet.",
+          body: "Create a repository by cloning one. Branch names containing a slash are not supported yet.",
         },
       },
       {
@@ -227,6 +235,15 @@ export const systemGuides: Guide[] = [
         ],
       },
       {
+        heading: "Straight from the package server",
+        steps: [
+          "sudo sh /usr/share/elara/elara-get.sh versions <id> lists what the server offers.",
+          "sudo sh /usr/share/elara/elara-get.sh install <id> downloads the app and installs it with signatures required.",
+          "sudo sh /usr/share/elara/elara-get.sh update <id> updates it, and remove <id> uninstalls it.",
+        ],
+        paragraphs: ["An app that needs other packages from the server cannot be installed this way yet."],
+      },
+      {
         heading: "What an installed app can do",
         paragraphs: [
           "Each app lives in its own sealed home under /elara/apps/<id>/, which even root cannot modify directly. A package can add Start menu entries, boot services and Settings pages only through its install script, and can only change its own entries. Where two apps need incompatible versions of a library, each gets its own private copy.",
@@ -264,7 +281,7 @@ export const systemGuides: Guide[] = [
       {
         heading: "How the repository is kept in sync",
         paragraphs: [
-          "The update service mirrors the configured package server into a local repository two minutes after start and then every fifteen minutes. The Software Centre lists that local copy.",
+          "The update service mirrors the package server into a local repository two minutes after start and then every fifteen minutes. The Software Centre lists that local copy. Until an administrator chooses a server, the system’s default server is used.",
         ],
       },
     ],
@@ -297,6 +314,15 @@ export const systemGuides: Guide[] = [
         ],
       },
       {
+        heading: "Choose the package server",
+        steps: [
+          "Start › Settings › “Updates” shows the “Server in use”.",
+          "Type an address such as https://host:port in “New address” and click “Apply”, or click “Use default” to go back to the system’s server.",
+          "Wait for “Server saved”. “Saved, but it does not answer” means the address was kept but the server did not reply.",
+        ],
+        paragraphs: ["Only administrators can change it; others see “Administrators only”. Addresses are at most 32 characters."],
+      },
+      {
         heading: "Security recalls",
         paragraphs: [
           "If a confirmed security problem is found in an app or release, the package server recalls that version and devices learn about it through a background check. You will see a system dialog, “Security recall”, with “Update now” and “Later”. Choosing Update now moves you to the safe version; Later asks again at the next session start.",
@@ -306,7 +332,7 @@ export const systemGuides: Guide[] = [
         heading: "Where updates stand",
         callout: {
           title: "Pre-release update system",
-          body: "App updates and the system-update channel work with small releases. A full-size system release is still too large and slow for the guest path, update traffic is plain HTTP, and the signing root is a mock. The project’s own gate for a public alpha is not met yet.",
+          body: "App updates and the system-update channel work with small releases. A full-size system release is still too large and slow for the guest path, not all update traffic is encrypted yet, and the signing root is a mock. The project’s own gate for a public alpha is not met yet.",
         },
       },
     ],
@@ -389,15 +415,21 @@ export const systemGuides: Guide[] = [
     slug: "remote-access",
     title: "Remote access and tunnels",
     group: "Security & networking",
-    summary: "SSH in, serve a web page, and where remote desktop stands.",
+    summary: "SSH in, serve a web page and use the remote desktop, all through Elara Tunnels.",
     apps: ["elara-tunnels", "elara-tor"],
     sections: [
+      {
+        heading: "How network services are reached",
+        paragraphs: [
+          "Elara’s own services, such as sshd, the web server and the remote desktop, listen only on the machine itself. Only Elara Tunnels may listen on the network, so each service you want to reach from outside gets a tunnel entry: TLS for ordinary clients, or Elara’s own handshake between two Elara machines. Install Elara Tunnels and set the entries up on its Settings page.",
+        ],
+      },
       {
         heading: "SSH into an Elara machine",
         steps: [
           "Make sure sshd is running: service status sshd (it starts at boot).",
           "Put your Ed25519 public key in ~/.ssh/authorized_keys on the account, or use password login, which is on by default.",
-          "Connect with a normal ssh client. You get an interactive shell, command execution and SFTP.",
+          "Add an Elara Tunnels entry for port 22 and connect through it. You get an interactive shell, command execution and SFTP.",
         ],
         paragraphs: ["sshd reads /etc/ssh/sshd.json. Only port and the two authentication booleans are honoured today."],
       },
@@ -405,24 +437,33 @@ export const systemGuides: Guide[] = [
         heading: "Serve a web page",
         steps: [
           "Put files in /var/www/<host>/ (or /var/www/default).",
-          "Run sudo service start http_server. It listens on port 80.",
+          "Run sudo service start http_server. It listens on port 80 of the loopback address.",
+          "To publish it, add an Elara Tunnels entry for port 80. A TLS entry serves it as HTTPS.",
         ],
         callout: {
           title: "A basic server",
-          body: "http_server is HTTP/1.0 only with no HTTPS. Keep it behind the firewall unless you mean to publish it.",
+          body: "http_server itself speaks HTTP/1.0 only; encryption comes from the tunnel in front of it.",
         },
       },
       {
         heading: "Encrypted tunnels",
         paragraphs: [
-          "Elara Tunnels wraps a TCP connection in an authenticated, layered-cipher tunnel, and can route through Tor. See its page in the apps section.",
+          "Elara Tunnels wraps a TCP connection in an authenticated, layered-cipher tunnel, offers TLS 1.3 entries for ordinary clients, and can route through Tor. See its page in the apps section.",
         ],
       },
       {
         heading: "Remote desktop",
+        steps: [
+          "On the Elara machine, add an Elara Tunnels TLS entry for the remote desktop port, 5959.",
+          "On a Linux computer, install the elara-remote-desktop package from the Elara apt repository and run elara-remote-desktop with the machine’s address and TLS on. On a phone, use the Elara Remote app.",
+          "Sign in. Each client gets its own desktop session; a phone gets the mobile desktop.",
+        ],
+        paragraphs: [
+          "Programs in the session can play sound on your computer, ask for its microphone or camera, and stream video to it. The client must allow each device, and an administrator can deny any of them for every session with the policy command or the Policy page in Settings.",
+        ],
         callout: {
-          title: "Prototype, not encrypted",
-          body: "The remote-desktop service gives each connecting client its own desktop session, but the transport is not encrypted or authenticated. Run it through an SSH tunnel or behind the firewall, and do not expose it to an untrusted network.",
+          title: "Still in development",
+          body: "The remote desktop now travels inside a TLS tunnel, but it is still a work in progress: some media paths have not been tried on real devices, and the Android app is in testing.",
         },
       },
     ],
@@ -447,13 +488,13 @@ export const systemGuides: Guide[] = [
         heading: "What is not finished",
         callout: {
           title: "A mock trust root",
-          body: "The developer certificate authority and the update authority are mock roots in the development trust profile, so every certificate says MOCK. Unsigned executables are allowed unless the policy is switched on, and update traffic is plain HTTP. Treat package trust as mechanics-only until a real authority ships.",
+          body: "The developer certificate authority and the update authority are mock roots in the development trust profile, so every certificate says MOCK. Unsigned executables are allowed unless the policy is switched on, and not all update traffic is encrypted yet. Treat package trust as mechanics-only until a real authority ships.",
         },
       },
       {
         heading: "See for yourself",
         paragraphs: [
-          "The Security Test Centre runs about 75 live probes against the running OS, such as buffer overflows, forged sender identities and privilege growth, and shows PASS or FAIL with evidence. It is a self-test of those probes, not a certification of the system.",
+          "The Security Test Centre runs about 80 live probes against the running OS, such as buffer overflows, forged sender identities and privilege growth, and shows PASS or FAIL with evidence. It is a self-test of those probes, not a certification of the system.",
         ],
       },
     ],

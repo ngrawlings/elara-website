@@ -6,8 +6,8 @@
   "firmware",
   "kernel"
  ],
- "files": 6,
- "lines": 4119,
+ "files": 7,
+ "lines": 6819,
  "builtFrom": [
   "std/common"
  ],

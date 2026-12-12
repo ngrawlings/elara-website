@@ -9,7 +9,7 @@ summary: Gives the physical screen, keyboard and mouse to one session's window m
 summary_es: Entrega la pantalla, el teclado y el ratón físicos al gestor de ventanas de una sola sesión a la vez.
 summary_de: Gibt Bildschirm, Tastatur und Maus immer genau einem Fenstermanager einer Sitzung.
 related: os-window-manager, os-frame-io, os-io-chipset-hid, os-shell
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 
@@ -43,6 +43,7 @@ Ordinary programs do not. The senders are fixed: the shell router for the lease,
 - The pointer is its own layer. Moving it repaints only a small area and does not make the session redraw.
 - A frame from a window manager without the lease, or of the wrong size, is refused with `WindowManagerDisplayFrameDropped`. After a mode change this is normal for frames already under way.
 - Without a lease holder, physical input is discarded.
+- On a machine booted without a display (headless), the lease is still recorded so input reaches the right session, but the window manager is not told to start painting frames: nobody would see them. Remote clients still get its drawing commands.
 - The source file is called `window_manager.e`, and older comments call this kernel the boot window manager.
 
 ## Where to start

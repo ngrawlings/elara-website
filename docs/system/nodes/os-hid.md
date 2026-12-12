@@ -9,7 +9,7 @@ summary: Turns key events into characters for the shell; the current input path 
 summary_es: Convierte eventos de teclado en caracteres para el shell; la ruta de entrada actual no pasa por él.
 summary_de: Wandelt Tastenereignisse in Zeichen für die Shell um; der aktuelle Eingabeweg führt nicht über ihn.
 related: os-io-chipset-hid, os-window-manager, os-shell
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

@@ -8,7 +8,7 @@ summary_es: Una demostración de elementos de ventana: menús, barra de herramie
 summary_de: Eine Widget-Demo für Fensterelemente: Menüs, Symbolleiste, Dialoge und Datumsauswahl. Mit dem Browser Chrome hat sie nichts zu tun.
 related: app-model, app-gallery, app-lists, lib-ui, std-dev
 app: menus-and-more
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

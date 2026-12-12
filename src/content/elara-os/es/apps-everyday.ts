@@ -1,6 +1,6 @@
 import type { App } from "../types";
 
-/** Aplicaciones cotidianas y de demostración. Fuente: elara-os epa/app, instantánea de noviembre de 2026. */
+/** Aplicaciones cotidianas y de demostración. Fuente: elara-os epa/app, comprobado con master 36742b3a8 (12 de diciembre de 2026). */
 export const everydayApps: App[] = [
   {
     slug: "file-manager",
@@ -63,7 +63,7 @@ export const everydayApps: App[] = [
     ],
     limits: [
       "Hacer clic en un archivo solo lo selecciona; todavía no existe «abrir con».",
-      "Solo se listan 15 entradas por carpeta, y los nombres se cortan a 16 bytes.",
+      "Solo se listan 15 entradas por carpeta, y los nombres se muestran cortados a 16 bytes. Un archivo con un nombre más largo no se puede renombrar, eliminar, copiar ni mover desde aquí.",
       "Copy duplica solo los primeros 4096 bytes de un archivo.",
       "No hay búsqueda, arrastrar y soltar, papelera ni atajos de teclado para los menús.",
       "No se pueden seleccionar carpetas para renombrar, eliminar, cortar o copiar.",
@@ -172,21 +172,25 @@ export const everydayApps: App[] = [
     category: "Internet",
     tagline: "Un navegador web escrito en E, con sus propios motores de HTML, CSS y JavaScript.",
     summary:
-      "Carga páginas http y https sobre la pila propia de Elara de TCP, DNS y TLS, ejecuta los scripts de la página y la dibuja en la ventana. Tiene pestañas y puede enrutar todo el tráfico a través de Tor.",
+      "Carga páginas http y https sobre la pila propia de Elara de TCP, DNS y TLS, ejecuta los scripts de la página y la dibuja en la ventana. Tiene pestañas, puede enrutar todo el tráfico a través de Tor y, en una sesión remota, puede reproducir vídeo y audio.",
     launch: "Start › Internet › Browser",
     distribution: "bundled",
     features: [
       "Hasta ocho pestañas, una barra de direcciones, un botón Go y un interruptor de ruta direct/Tor",
-      "Análisis de HTML, la cascada de CSS, @media, calc(), funciones de color modernas, degradados, :has(), tablas y posicionamiento sticky",
-      "Fuentes web (TrueType, WOFF, WOFF2) e imágenes PNG, JPEG y BMP",
-      "JavaScript de página mediante el motor EJS: scripts clásicos y de módulo, fetch, XMLHttpRequest, temporizadores, eventos y envío de formularios",
-      "HTTPS mediante un cliente TLS 1.2 integrado",
+      "Análisis de HTML y la cascada de CSS: @media, calc(), unidades de consultas de contenedor, funciones de color modernas, :has(), tablas, diseño en varias columnas y posicionamiento sticky",
+      "Efectos visuales: degradados, sombras, transformaciones 2D y 3D, transiciones y animaciones CSS, filtros (desenfoque, drop-shadow, filtros de color), formas de clip-path, máscaras de degradado, modos de fusión e imágenes de borde",
+      "Texto: texto de derecha a izquierda y árabe, modos de escritura vertical, emoji, división silábica, ajuste de líneas equilibrado y decoraciones de texto dibujadas como las dibuja Chromium",
+      "Esquemas de color claro y oscuro, controles de formulario de aspecto nativo, barras de progreso y medidores",
+      "Fuentes web (TrueType, WOFF, WOFF2); imágenes PNG, JPEG, GIF, BMP y SVG; SVG en línea y dibujo 2D en <canvas>",
+      "JavaScript de página mediante el motor EJS: scripts clásicos y de módulo, fetch y XMLHttpRequest (texto o binario), temporizadores, eventos y envío de formularios",
+      "<video> y <audio> en una sesión remota: el navegador descarga el contenido y lo transmite al cliente de escritorio remoto, que lo descodifica y reproduce; las páginas pueden controlarlo con play(), pause(), eventos multimedia y MediaSource",
+      "HTTPS mediante el cliente TLS propio de Elara, que ofrece TLS 1.3 y recurre a TLS 1.2",
       "Direcciones .onion a través de Tor, con los nombres resueltos por Tor",
       "Las etapas de carga se muestran como páginas normales: Resolving, Loading, Securing, Receiving",
     ],
     status: "partial",
     statusNote:
-      "En desarrollo activo y medido frente a Chromium. Todavía no hay: cookies, CORS, selección de texto, ventanas emergentes de <select>, validación de formularios, subida de archivos ni window.open.",
+      "En desarrollo activo y medido frente a Chromium. La reproducción de vídeo en una sesión remota se vio funcionar de principio a fin por primera vez el 12 de diciembre de 2026. Todavía no hay: cookies, CORS, selección de texto, ventanas emergentes de <select>, validación de formularios, subida de archivos ni window.open.",
     tasks: [
       {
         title: "Abrir una página web",
@@ -220,10 +224,21 @@ export const everydayApps: App[] = [
         title: "Desplazarse por una página",
         steps: ["Usa la rueda del ratón, Page Up/Page Down o las flechas arriba/abajo, o arrastra la barra de desplazamiento."],
       },
+      {
+        title: "Reproducir un vídeo",
+        steps: [
+          "Conéctate a Elara con el cliente de escritorio remoto.",
+          "Abre una página con un elemento <video> o <audio>.",
+          "Haz clic en el vídeo para reproducirlo o detenerlo. Un vídeo silenciado con reproducción automática empieza solo cuando la página está lista.",
+        ],
+        note: "En la pantalla propia de la máquina, la zona del vídeo se queda gris e indica que allí no se admite vídeo. Además, un administrador puede desactivar los flujos de vídeo en una instalación.",
+      },
     ],
     limits: [
       "Todavía no hay botones de atrás/adelante, marcadores, lista de historial, descargas ni búsqueda en la página.",
       "El búfer de respuesta HTTP está limitado a 2 MiB, así que una página más larga se trunca.",
+      "El vídeo y el audio solo se reproducen en una sesión remota, con un máximo de dos flujos de vídeo a la vez.",
+      "Una pestaña en segundo plano no sigue ejecutándose: su página se vuelve a cargar al seleccionarla.",
       "No se ha confirmado cómo se le muestra al usuario la confianza en un certificado.",
       "No se espera identidad de píxeles con Chromium: las fuentes, el sistema operativo y la CPU difieren.",
     ],
@@ -337,13 +352,14 @@ export const everydayApps: App[] = [
     category: "Development",
     tagline: "Una demostración para desarrolladores del conjunto ampliado de widgets de Elara.",
     summary:
-      "Casillas de verificación, botones de opción, interruptores, deslizadores, selectores numéricos, un selector de color, barras de progreso y más, construidos a partir de un formulario JSON. Demuestra el sistema de formularios; sus interruptores son controles de demostración y no cambian ningún ajuste real.",
+      "Casillas de verificación, botones de opción, interruptores, deslizadores, selectores numéricos, un selector de color, barras de progreso, un cuadro de vídeo y más, construidos a partir de un formulario JSON. Demuestra el sistema de formularios; sus interruptores son controles de demostración y no cambian ningún ajuste real.",
     launch: "Start › Development › Gallery",
     distribution: "bundled",
     features: [
       "Grupo Choices con casillas de verificación, botones de opción y un interruptor",
       "Grupo Values con un deslizador, un deslizador de rango, un selector numérico, una entrada numérica y un selector de color",
       "Barra de progreso, spinner, tarjeta y enlace",
+      "Un cuadro Video que reproduce un clip de muestra en una sesión remota",
       "Una línea de eventos que repite cada interacción",
     ],
     status: "working",
@@ -352,6 +368,14 @@ export const everydayApps: App[] = [
       {
         title: "Probar los widgets",
         steps: ["Start › Development › Gallery.", "Haz clic o arrastra los controles; la etiqueta de estado inferior informa de lo que ha cambiado."],
+      },
+      {
+        title: "Reproducir el vídeo de muestra",
+        steps: [
+          "Abre la Gallery en una sesión desde el cliente de escritorio remoto.",
+          "En el cuadro Video haz clic en «Play». La etiqueta de debajo muestra Loading, Playing y luego Finished.",
+        ],
+        note: "Sin un cliente remoto la etiqueta dice «No remote client»; si el vídeo está desactivado en la instalación, dice «Denied by policy».",
       },
     ],
   },

@@ -4,7 +4,7 @@
  "kernelAt": "standalone-apps/elara-tor/service/entry.e:16",
  "images": [],
  "files": 4,
- "lines": 4190,
+ "lines": 4208,
  "builtFrom": [
   "lib/crypto",
   "lib/curl",
@@ -602,7 +602,7 @@
      "max": 65535
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1232"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1239"
   },
   "TcpCloseResult": {
    "fields": [
@@ -617,7 +617,7 @@
      "max": 5
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1726"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1824"
   },
   "TcpClosedEvent": {
    "fields": [
@@ -634,7 +634,7 @@
      "max": 5
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1805"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1903"
   },
   "TcpConnectResult": {
    "fields": [
@@ -655,7 +655,7 @@
      "max": 1990000000
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1393"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1400"
   },
   "TcpListenResult": {
    "fields": [
@@ -712,7 +712,7 @@
      "max": 2
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1069"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1076"
   },
   "TcpRecvEvent": {
    "fields": [
@@ -733,7 +733,7 @@
      "type": "fixed byte[]"
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1769"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1867"
   },
   "TcpSendResult": {
    "fields": [
@@ -770,7 +770,7 @@
      "max": 65536
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1533"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1540"
   },
   "TcpUnlistenResult": {
    "fields": [
@@ -785,7 +785,7 @@
      "max": 5
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1205"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1212"
   }
  },
  "acl": [
@@ -845,14 +845,14 @@
     "workerId": 6,
     "type": "FileIoOpenRequest",
     "at": [
-     "standalone-apps/elara-tor/service/tor_client.em:530"
+     "standalone-apps/elara-tor/service/tor_client.em:537"
     ]
    },
    {
     "worker": "fs_worker",
     "type": "FileIoRequest",
     "at": [
-     "standalone-apps/elara-tor/service/tor_client.em:547"
+     "standalone-apps/elara-tor/service/tor_client.em:554"
     ]
    }
   ],
@@ -862,7 +862,7 @@
     "workerId": 2,
     "type": "IoChipsetTimerRequest",
     "at": [
-     "standalone-apps/elara-tor/service/tor_client.em:1785"
+     "standalone-apps/elara-tor/service/tor_client.em:1796"
     ]
    }
   ],
@@ -893,7 +893,7 @@
     "workerId": 1,
     "type": "TcpCloseRequest",
     "at": [
-     "standalone-apps/elara-tor/service/tor_client.em:478"
+     "standalone-apps/elara-tor/service/tor_client.em:485"
     ]
    },
    {
@@ -901,7 +901,7 @@
     "workerId": 1,
     "type": "TcpConnectRequest",
     "at": [
-     "standalone-apps/elara-tor/service/tor_client.em:467"
+     "standalone-apps/elara-tor/service/tor_client.em:474"
     ]
    },
    {
@@ -909,7 +909,7 @@
     "workerId": 1,
     "type": "TcpListenRequest",
     "at": [
-     "standalone-apps/elara-tor/service/tor_client.em:658"
+     "standalone-apps/elara-tor/service/tor_client.em:665"
     ]
    },
    {
@@ -917,7 +917,7 @@
     "workerId": 1,
     "type": "TcpRecvFlowRequest",
     "at": [
-     "standalone-apps/elara-tor/service/tor_client.em:500"
+     "standalone-apps/elara-tor/service/tor_client.em:507"
     ]
    },
    {
@@ -925,8 +925,8 @@
     "workerId": 1,
     "type": "TcpSendRequest",
     "at": [
-     "standalone-apps/elara-tor/service/tor_client.em:321",
-     "standalone-apps/elara-tor/service/tor_client.em:491"
+     "standalone-apps/elara-tor/service/tor_client.em:328",
+     "standalone-apps/elara-tor/service/tor_client.em:498"
     ]
    },
    {

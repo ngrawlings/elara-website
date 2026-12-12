@@ -7,7 +7,7 @@
   "kernel"
  ],
  "files": 2,
- "lines": 1259,
+ "lines": 1262,
  "builtFrom": [
   "std/common"
  ],
@@ -19,7 +19,7 @@
     "UsbIoEvent",
     "UsbIoStampedRequest"
    ],
-   "at": "elara-os/epa/io/usb/usb_io_authority.e:448",
+   "at": "elara-os/epa/io/usb/usb_io_authority.e:451",
    "mailbox": 16384
   },
   {
@@ -28,7 +28,7 @@
    "accepts": [
     "UsbIoRequest"
    ],
-   "at": "elara-os/epa/io/usb/usb_io_authority.e:754",
+   "at": "elara-os/epa/io/usb/usb_io_authority.e:757",
    "mailbox": 16384
   },
   {
@@ -37,7 +37,7 @@
    "accepts": [
     "UsbIoBootstrap"
    ],
-   "at": "elara-os/epa/io/usb/usb_io_authority.e:820"
+   "at": "elara-os/epa/io/usb/usb_io_authority.e:823"
   }
  ],
  "types": {
@@ -257,8 +257,8 @@
     "worker": "usb_io_ingress",
     "type": "UsbIoStampedRequest",
     "at": [
-     "elara-os/epa/io/usb/usb_io_authority.e:806",
-     "elara-os/epa/io/usb/usb_io_authority.e:842"
+     "elara-os/epa/io/usb/usb_io_authority.e:809",
+     "elara-os/epa/io/usb/usb_io_authority.e:845"
     ]
    }
   ]

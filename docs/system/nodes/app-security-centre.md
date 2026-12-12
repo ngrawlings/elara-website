@@ -8,7 +8,7 @@ summary_es: Ejecuta pruebas contra el sistema en marcha, cada una en un proceso 
 summary_de: Führt Tests gegen das laufende System aus, jeden in einem Wegwerfprozess, und meldet bestanden oder nicht, mit Belegen.
 related: app-model, os-process, os-hypervisor, service-update, bin-eos, app-firewall
 app: security-test-centre
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

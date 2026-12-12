@@ -7,7 +7,7 @@ summary: Developer identity and certificate tool for signing apps. Every run sta
 summary_es: Herramienta de identidad y certificados de desarrollador para firmar apps. En cada ejecución indica que la PKI es un MOCK (simulada).
 summary_de: Werkzeug für Entwickleridentität und Zertifikate zum Signieren von Apps. Jeder Aufruf weist darauf hin, dass die PKI ein MOCK ist.
 related: command-model
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

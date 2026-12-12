@@ -8,7 +8,7 @@ summary_es: Una ventana de terminal: pide una sesi√≥n de shell, convierte los c√
 summary_de: Ein Terminalfenster: Es fordert eine Shell-Sitzung an, setzt Escape-Codes in ein Zellenraster um und schickt deine Tasten an die Shell.
 related: app-model, bin-bash, os-shell, os-window-manager, command-model, lib-edit
 app: terminal
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

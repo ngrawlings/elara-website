@@ -10,7 +10,7 @@ summary: Publishes local services to the network and connects to remote ones, th
 summary_es: Publica servicios locales en la red y conecta con otros remotos mediante túneles cifrados.
 summary_de: Macht lokale Dienste im Netz erreichbar und verbindet sich mit entfernten, über verschlüsselte Tunnel.
 related: tunnels-panel, tor-service, os-tcp, lib-net, lib-crypto
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 
@@ -25,7 +25,7 @@ Tunnels are defined in `/var/lib/tunnels/tunnels.json` and come up at boot. Each
 
 Between two Elara machines, both sides prove who they are with a shared key, with Ed25519 identities, or with both. Data then goes through one to four encryption layers of your choice, at least one of which must authenticate. A replayed, missing or reordered frame ends the session.
 
-A server tunnel can speak standard TLS 1.3 instead, so browsers, `curl` and other ordinary clients can use it.
+A server tunnel can speak standard TLS 1.3 instead, so browsers, `curl` and other ordinary clients can use it. Such a session normally ends after five idle minutes, but while the client has spoken last and the local service still owes the answer it waits up to two hours, so a slow job such as checking a large upload on [[service-provisioning]] still gets its reply.
 
 Bytes are sent only when [[os-tcp]] is known to have room, and received bytes are reported as consumed only when the other side can take more. A slow end therefore slows the fast one, and nothing is lost.
 
@@ -42,6 +42,8 @@ Control is for [[tunnels-panel]]: `TunnelsControlRequest` to worker 1 enables, d
 - The file holds the service's identity and keys. Only its own account can read it.
 - A change of layers applies to new sessions only, and both ends must match.
 - Throughput is low because the cryptography runs in E: about 40 KiB per second in tests.
+- A target given as a host name is looked up through [[os-dns]] when a session connects. An answer that points at this machine or at broadcast is refused: a local target must be given as an address.
+- A session ends before its frame counter could repeat; a new session derives new keys.
 - IPv4 and TCP only.
 
 ## Where to start

@@ -7,7 +7,7 @@ summary: Control the packet filter (filter table only). Listing is open to anyon
 summary_es: Controla el filtro de paquetes (solo la tabla filter). Listar está abierto a cualquiera; cambiar requiere root.
 summary_de: Den Paketfilter steuern (nur die filter-Tabelle). Auflisten darf jeder; Änderungen brauchen root.
 related: command-model
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

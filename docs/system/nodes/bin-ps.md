@@ -7,7 +7,7 @@ summary: Lists the running processes with their number, owner and program.
 summary_es: Lista los procesos en ejecución con su número, propietario y programa.
 summary_de: Listet laufende Prozesse mit Nummer, Besitzer und Programm auf.
 related: command-model, bin-kill, os-process
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

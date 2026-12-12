@@ -9,7 +9,7 @@ summary: Lists USB devices and carries transfers between a driver and the device
 summary_es: Enumera los dispositivos USB y lleva las transferencias entre un controlador y el dispositivo que ha reclamado.
 summary_de: Listet USB-Geräte auf und überträgt Daten zwischen einem Treiber und dem Gerät, das er beansprucht hat.
 related: os-secure-devices, bin-lsusb, host
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 
@@ -32,7 +32,7 @@ A driver sends `UsbIoRequest` and names its reply worker. Everything comes back 
 3. **transfer**, as often as needed: control, bulk or interrupt. A control transfer's payload starts with the 8-byte setup packet.
 4. **release** when done.
 
-A watch, claim or release is answered with a reply event, and a transfer with a completion that carries your transfer id.
+A watch, claim or release is answered with a reply event, and a transfer with a completion that carries your transfer id. Answers and events go only to the kernel that asked, in the process it asked from.
 
 ## Good to know
 

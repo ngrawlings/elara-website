@@ -7,7 +7,7 @@ summary: Run a command under the hypervisor, or as the main kernel of an isolate
 summary_es: Ejecuta un comando bajo el hipervisor, o como kernel principal de un grupo aislado (root).
 summary_de: Einen Befehl unter dem Hypervisor ausführen oder als Hauptkernel einer isolierten Gruppe (root).
 related: command-model
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

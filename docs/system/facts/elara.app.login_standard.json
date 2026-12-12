@@ -1,13 +1,13 @@
 {
  "kernel": "elara.app.login_standard",
  "entry": "elara-os/epa/app/desktop_managers/login_standard/entry.e",
- "kernelAt": "elara-os/epa/app/desktop_managers/login_standard/entry.e:578",
+ "kernelAt": "elara-os/epa/app/desktop_managers/login_standard/entry.e:579",
  "installed": [
   "/elara/system/login_standard.epa.bin"
  ],
  "images": [],
  "files": 5,
- "lines": 2098,
+ "lines": 2203,
  "builtFrom": [
   "lib/i18n",
   "lib/text",
@@ -21,7 +21,7 @@
     "LoginFormWindowInit",
     "IoChipsetTimerEvent"
    ],
-   "at": "elara-os/epa/app/desktop_managers/login_standard/entry.e:522"
+   "at": "elara-os/epa/app/desktop_managers/login_standard/entry.e:523"
   },
   {
    "name": "login_os_message_dispatch_ingress",
@@ -33,7 +33,7 @@
     "IoChipsetTimerEvent",
     "LoginCaretPositions"
    ],
-   "at": "elara-os/epa/app/desktop_managers/login_standard/entry.e:694"
+   "at": "elara-os/epa/app/desktop_managers/login_standard/entry.e:695"
   },
   {
    "name": "login_os_message_state_ingress",
@@ -44,7 +44,7 @@
     "ShellLoginControl",
     "IoChipsetTimerEvent"
    ],
-   "at": "elara-os/epa/app/desktop_managers/login_standard/entry.e:729"
+   "at": "elara-os/epa/app/desktop_managers/login_standard/entry.e:745"
   },
   {
    "name": "default_fault_handler",
@@ -61,7 +61,7 @@
    "accepts": [
     "WindowManagerView"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_view_client.em:101",
+   "at": "elara-os/epa/io/frame/window/window_manager_view_client.em:102",
    "mailbox": 256
   }
  ],
@@ -479,7 +479,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:608"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:649"
   },
   "WindowManagerView": {
    "fields": [
@@ -520,9 +520,37 @@
     {
      "name": "active_sequence",
      "type": "int"
+    },
+    {
+     "name": "input_kind",
+     "type": "int"
+    },
+    {
+     "name": "form",
+     "type": "int"
+    },
+    {
+     "name": "area_x",
+     "type": "int"
+    },
+    {
+     "name": "area_y",
+     "type": "int"
+    },
+    {
+     "name": "area_width",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "area_height",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
     }
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:3342"
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:3412"
   }
  },
  "acl": [
@@ -601,7 +629,7 @@
     "workerId": 11,
     "type": "ShellBackgroundLoadRequest",
     "at": [
-     "elara-os/epa/app/desktop_managers/login_standard/entry.e:614"
+     "elara-os/epa/app/desktop_managers/login_standard/entry.e:615"
     ]
    },
    {
@@ -609,7 +637,15 @@
     "workerId": 11,
     "type": "ShellKeyboardSubscription",
     "at": [
-     "elara-os/epa/app/desktop_managers/login_standard/entry.e:607"
+     "elara-os/epa/app/desktop_managers/login_standard/entry.e:608"
+    ]
+   },
+   {
+    "worker": "shell_os_message_dispatch_ingress",
+    "workerId": 11,
+    "type": "ShellLoginPairSelect",
+    "at": [
+     "elara-os/epa/app/desktop_managers/login_standard/entry.e:1190"
     ]
    },
    {
@@ -617,7 +653,7 @@
     "workerId": 11,
     "type": "ShellLoginSubmit",
     "at": [
-     "elara-os/epa/app/desktop_managers/login_standard/entry.e:1303"
+     "elara-os/epa/app/desktop_managers/login_standard/entry.e:1354"
     ]
    },
    {
@@ -625,7 +661,7 @@
     "workerId": 11,
     "type": "ShellOsRouteRegistration",
     "at": [
-     "elara-os/epa/app/desktop_managers/login_standard/entry.e:600"
+     "elara-os/epa/app/desktop_managers/login_standard/entry.e:601"
     ]
    },
    {
@@ -633,7 +669,7 @@
     "workerId": 11,
     "type": "ShellPowerRequest",
     "at": [
-     "elara-os/epa/app/desktop_managers/login_standard/entry.e:1140"
+     "elara-os/epa/app/desktop_managers/login_standard/entry.e:1174"
     ]
    },
    {
@@ -642,7 +678,7 @@
     "type": "WidgetFrameBegin",
     "at": [
      "elara-os/epa/app/desktop_managers/login_standard/entry.e:283",
-     "elara-os/epa/app/desktop_managers/login_standard/entry.e:419"
+     "elara-os/epa/app/desktop_managers/login_standard/entry.e:420"
     ]
    },
    {
@@ -651,7 +687,7 @@
     "type": "WidgetFrameCommit",
     "at": [
      "elara-os/epa/app/desktop_managers/login_standard/entry.e:308",
-     "elara-os/epa/app/desktop_managers/login_standard/entry.e:464"
+     "elara-os/epa/app/desktop_managers/login_standard/entry.e:465"
     ]
    },
    {
@@ -665,12 +701,12 @@
      "elara-os/epa/app/desktop_managers/login_standard/entry.e:295",
      "elara-os/epa/app/desktop_managers/login_standard/entry.e:298",
      "elara-os/epa/app/desktop_managers/login_standard/entry.e:301",
-     "elara-os/epa/app/desktop_managers/login_standard/entry.e:424",
-     "elara-os/epa/app/desktop_managers/login_standard/entry.e:429",
-     "elara-os/epa/app/desktop_managers/login_standard/entry.e:434",
-     "elara-os/epa/app/desktop_managers/login_standard/entry.e:439",
-     "elara-os/epa/app/desktop_managers/login_standard/entry.e:445",
-     "elara-os/epa/app/desktop_managers/login_standard/entry.e:457"
+     "elara-os/epa/app/desktop_managers/login_standard/entry.e:425",
+     "elara-os/epa/app/desktop_managers/login_standard/entry.e:430",
+     "elara-os/epa/app/desktop_managers/login_standard/entry.e:435",
+     "elara-os/epa/app/desktop_managers/login_standard/entry.e:440",
+     "elara-os/epa/app/desktop_managers/login_standard/entry.e:446",
+     "elara-os/epa/app/desktop_managers/login_standard/entry.e:458"
     ]
    },
    {
@@ -697,7 +733,7 @@
     "workerId": 8,
     "type": "WindowManagerCreateWindow",
     "at": [
-     "elara-os/epa/app/desktop_managers/login_standard/entry.e:506"
+     "elara-os/epa/app/desktop_managers/login_standard/entry.e:507"
     ]
    }
   ]

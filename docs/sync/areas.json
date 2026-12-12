@@ -1,0 +1,599 @@
+{
+  "_about": "Which elara.cpp paths feed which parts of this site. scripts/elara-sync.py groups the commits and changed files since the last sync by these areas. A path belongs to every area whose prefix it starts with; paths in no area are listed as unmapped so this file can grow. 'site' are files in this repository, 'tracker' are project slugs on /projects. 'ignore' prefixes are skipped entirely (never read docs/security_ledger for the site). A path with '*' is a glob (fnmatch; '*' also crosses '/').",
+  "ignore": [
+    "docs/security_ledger/",
+    "tools/jailbreak_search/",
+    "valgrind-logs/",
+    "artifacts/",
+    "libElaraParallelAssembly/unittests/tests/",
+    "libElaraParallelAssembly/tools/native_emit_oracle/rounds/",
+    "demos/",
+    "tools/ejs/",
+    "elara-www/",
+    ".gitignore",
+    "autom4te.cache/",
+    "build/"
+  ],
+  "tracker_sources": [
+    "unresolved_bugs.md",
+    "E_STATUS.md",
+    "E_ROUGH_EDGES.md",
+    "ELARA_PRIORITY_TASKS.md"
+  ],
+  "areas": [
+    {
+      "id": "app:software-centre",
+      "paths": [
+        "elara-os/epa/app/software_centre/"
+      ],
+      "site": [
+        "src/content/elara-os/apps-system.ts"
+      ],
+      "tracker": [
+        "app-software-centre"
+      ]
+    },
+    {
+      "id": "app:elara-ide",
+      "paths": [
+        "elara-os/epa/app/ide/"
+      ],
+      "site": [
+        "src/content/elara-os/apps-system.ts"
+      ],
+      "tracker": [
+        "app-elara-ide"
+      ]
+    },
+    {
+      "id": "app:security-test-centre",
+      "paths": [
+        "elara-os/epa/app/security_centre/"
+      ],
+      "site": [
+        "src/content/elara-os/apps-system.ts"
+      ],
+      "tracker": [
+        "app-security-test-centre"
+      ]
+    },
+    {
+      "id": "app:firewall",
+      "paths": [
+        "elara-os/epa/app/firewall/"
+      ],
+      "site": [
+        "src/content/elara-os/apps-system.ts"
+      ],
+      "tracker": [
+        "app-firewall"
+      ]
+    },
+    {
+      "id": "app:run-as-root",
+      "paths": [
+        "elara-os/epa/app/gsudo/"
+      ],
+      "site": [
+        "src/content/elara-os/apps-system.ts"
+      ],
+      "tracker": [
+        "app-run-as-root"
+      ]
+    },
+    {
+      "id": "app:evc-designer",
+      "paths": [
+        "elara-os/epa/app/evc_designer/"
+      ],
+      "site": [
+        "src/content/elara-os/apps-system.ts"
+      ],
+      "tracker": [
+        "app-evc-designer"
+      ]
+    },
+    {
+      "id": "app:ui-forms-test",
+      "paths": [
+        "elara-os/epa/app/uitest/"
+      ],
+      "site": [
+        "src/content/elara-os/apps-system.ts"
+      ],
+      "tracker": [
+        "app-ui-forms-test"
+      ]
+    },
+    {
+      "id": "app:graphics-probe",
+      "paths": [
+        "elara-os/epa/app/graphics_probe/"
+      ],
+      "site": [
+        "src/content/elara-os/apps-system.ts"
+      ],
+      "tracker": [
+        "app-graphics-probe"
+      ]
+    },
+    {
+      "id": "app:control-panel",
+      "paths": [
+        "elara-os/epa/app/control_panel/"
+      ],
+      "site": [
+        "src/content/elara-os/apps-desktop.ts"
+      ],
+      "tracker": [
+        "app-control-panel"
+      ]
+    },
+    {
+      "id": "app:taskbar",
+      "paths": [
+        "elara-os/epa/app/taskbar/"
+      ],
+      "site": [
+        "src/content/elara-os/apps-desktop.ts"
+      ],
+      "tracker": [
+        "app-taskbar"
+      ]
+    },
+    {
+      "id": "app:phone-home-screen",
+      "paths": [
+        "elara-os/epa/app/desktop_managers/desktop_mobile/"
+      ],
+      "site": [
+        "src/content/elara-os/apps-desktop.ts",
+        "src/content/elara-os/guides-desktop.ts"
+      ],
+      "tracker": [
+        "app-phone-home-screen"
+      ]
+    },
+    {
+      "id": "desktop:managers",
+      "paths": [
+        "elara-os/epa/app/desktop_managers/",
+        "elara-os/epa/app/shell/",
+        "elara-os/epa/app/shell_router/",
+        "elara-os/epa/app/hid/",
+        "elara-os/epa/app/mvc/"
+      ],
+      "site": [
+        "src/content/elara-os/apps-desktop.ts",
+        "src/content/elara-os/guides-desktop.ts",
+        "src/content/elara-os/features.ts"
+      ],
+      "tracker": [
+        "app-login-screen",
+        "app-start-menu",
+        "app-windows-and-clock",
+        "app-taskbar",
+        "elara-os-core"
+      ]
+    },
+    {
+      "id": "app:desktop-mascot",
+      "paths": [
+        "elara-os/epa/app/persona/"
+      ],
+      "site": [
+        "src/content/elara-os/apps-desktop.ts"
+      ],
+      "tracker": [
+        "app-desktop-mascot"
+      ]
+    },
+    {
+      "id": "app:file-manager",
+      "paths": [
+        "elara-os/epa/app/file_manager/"
+      ],
+      "site": [
+        "src/content/elara-os/apps-everyday.ts"
+      ],
+      "tracker": [
+        "app-file-manager"
+      ]
+    },
+    {
+      "id": "app:text-editor",
+      "paths": [
+        "elara-os/epa/app/text_editor/"
+      ],
+      "site": [
+        "src/content/elara-os/apps-everyday.ts"
+      ],
+      "tracker": [
+        "app-text-editor"
+      ]
+    },
+    {
+      "id": "app:terminal",
+      "paths": [
+        "elara-os/epa/app/terminal/"
+      ],
+      "site": [
+        "src/content/elara-os/apps-everyday.ts"
+      ],
+      "tracker": [
+        "app-terminal"
+      ]
+    },
+    {
+      "id": "app:browser",
+      "paths": [
+        "elara-os/epa/app/browser/"
+      ],
+      "site": [
+        "src/content/elara-os/apps-everyday.ts"
+      ],
+      "tracker": [
+        "app-browser"
+      ]
+    },
+    {
+      "id": "app:calendar",
+      "paths": [
+        "elara-os/epa/app/calendar/"
+      ],
+      "site": [
+        "src/content/elara-os/apps-everyday.ts"
+      ],
+      "tracker": [
+        "app-calendar"
+      ]
+    },
+    {
+      "id": "app:elara-assistant",
+      "paths": [
+        "elara-os/epa/app/assistant/"
+      ],
+      "site": [
+        "src/content/elara-os/apps-everyday.ts"
+      ],
+      "tracker": [
+        "app-elara-assistant"
+      ]
+    },
+    {
+      "id": "app:widget-gallery",
+      "paths": [
+        "elara-os/epa/app/gallery/"
+      ],
+      "site": [
+        "src/content/elara-os/apps-everyday.ts"
+      ],
+      "tracker": [
+        "app-widget-gallery"
+      ]
+    },
+    {
+      "id": "app:lists-and-nav",
+      "paths": [
+        "elara-os/epa/app/lists/"
+      ],
+      "site": [
+        "src/content/elara-os/apps-everyday.ts"
+      ],
+      "tracker": [
+        "app-lists-and-nav"
+      ]
+    },
+    {
+      "id": "app:menus-and-more",
+      "paths": [
+        "elara-os/epa/app/chrome/"
+      ],
+      "site": [
+        "src/content/elara-os/apps-everyday.ts"
+      ],
+      "tracker": [
+        "app-menus-and-more"
+      ]
+    },
+    {
+      "id": "app:viewport-3d",
+      "paths": [
+        "elara-os/epa/app/viewport3d/"
+      ],
+      "site": [
+        "src/content/elara-os/apps-everyday.ts"
+      ],
+      "tracker": [
+        "app-viewport-3d"
+      ]
+    },
+    {
+      "id": "app:elara-word",
+      "paths": [
+        "standalone-apps/elara-office/word/"
+      ],
+      "site": [
+        "src/content/elara-os/apps-standalone.ts"
+      ],
+      "tracker": [
+        "app-elara-word"
+      ]
+    },
+    {
+      "id": "app:elara-sheets",
+      "paths": [
+        "standalone-apps/elara-office/sheets/"
+      ],
+      "site": [
+        "src/content/elara-os/apps-standalone.ts"
+      ],
+      "tracker": [
+        "app-elara-sheets"
+      ]
+    },
+    {
+      "id": "app:elara-office-shared",
+      "paths": [
+        "standalone-apps/elara-office/"
+      ],
+      "site": [
+        "src/content/elara-os/apps-standalone.ts"
+      ],
+      "tracker": [
+        "app-elara-word",
+        "app-elara-sheets"
+      ]
+    },
+    {
+      "id": "app:elara-studio-3d",
+      "paths": [
+        "standalone-apps/elara-studio3d/"
+      ],
+      "site": [
+        "src/content/elara-os/apps-standalone.ts"
+      ],
+      "tracker": [
+        "app-elara-studio-3d"
+      ]
+    },
+    {
+      "id": "app:elara-tor",
+      "paths": [
+        "standalone-apps/elara-tor/"
+      ],
+      "site": [
+        "src/content/elara-os/apps-standalone.ts"
+      ],
+      "tracker": [
+        "app-elara-tor"
+      ]
+    },
+    {
+      "id": "app:elara-tunnels",
+      "paths": [
+        "standalone-apps/elara-tunnels/"
+      ],
+      "site": [
+        "src/content/elara-os/apps-standalone.ts"
+      ],
+      "tracker": [
+        "app-elara-tunnels"
+      ]
+    },
+    {
+      "id": "app:local",
+      "paths": [
+        "standalone-apps/local/"
+      ],
+      "site": [
+        "src/content/elara-os/apps-standalone.ts"
+      ],
+      "tracker": [
+        "app-local"
+      ]
+    },
+    {
+      "id": "app:provisioning-server",
+      "paths": [
+        "standalone-apps/provisioning/"
+      ],
+      "site": [
+        "src/content/elara-os/apps-standalone.ts"
+      ],
+      "tracker": [
+        "app-provisioning-server"
+      ]
+    },
+    {
+      "id": "os:commands",
+      "paths": [
+        "elara-os/epa/app/cli/"
+      ],
+      "site": [
+        "src/content/elara-os/commands.ts",
+        "src/content/elara-os/guides-system.ts"
+      ],
+      "tracker": [
+        "elara-os-core"
+      ]
+    },
+    {
+      "id": "os:services",
+      "paths": [
+        "elara-os/epa/app/service/",
+        "elara-os/epa/app/system/"
+      ],
+      "site": [
+        "src/content/elara-os/platform.ts",
+        "src/content/elara-os/features.ts",
+        "src/content/elara-os/guides-system.ts"
+      ],
+      "tracker": [
+        "elara-os-core"
+      ]
+    },
+    {
+      "id": "os:core",
+      "paths": [
+        "elara-os/epa/boot.e",
+        "elara-os/epa/entry.e",
+        "elara-os/epa/boot_protocol.em",
+        "elara-os/epa/dynamic_acl_protocol.em",
+        "elara-os/epa/common/",
+        "elara-os/epa/io/",
+        "elara-os/epa/lib/",
+        "elara-os/epa/registry/",
+        "elara-os/epa/profiles/",
+        "elara-os/epa/diagnostics/"
+      ],
+      "site": [
+        "src/content/elara-os/platform.ts",
+        "src/content/elara-os/features.ts",
+        "docs/system/"
+      ],
+      "tracker": [
+        "elara-os-core"
+      ]
+    },
+    {
+      "id": "os:host-and-tools",
+      "paths": [
+        "elara-os/cpp/",
+        "elara-os/python/",
+        "elara-os/scripts/",
+        "elara-os/tools/",
+        "elara-os/appliance/",
+        "elara-os/etc/",
+        "elara-os/windows-compat/",
+        "elara-os/native_toolchain_cloud/",
+        "elara-os/build_epa.sh",
+        "elara-os/epa_config.json",
+        "elara-os/assets/"
+      ],
+      "site": [
+        "src/content/elara-os/platform.ts",
+        "src/content/elara-os/guides-system.ts"
+      ],
+      "tracker": [
+        "elara-os-core"
+      ]
+    },
+    {
+      "id": "os:i18n",
+      "paths": [
+        "elara-os/i18n/"
+      ],
+      "site": [
+        "src/content/elara-os/features.ts"
+      ],
+      "tracker": [
+        "elara-os-core"
+      ]
+    },
+    {
+      "id": "os:tests",
+      "paths": [
+        "elara-os/tests/",
+        "elara-os/epa/test/",
+        "elara-os/benchmarks/"
+      ],
+      "site": [],
+      "tracker": [
+        "elara-os-core"
+      ]
+    },
+    {
+      "id": "e:native-compiler",
+      "paths": [
+        "libElaraParallelAssembly/e/stdlib/dev/compiler/"
+      ],
+      "site": [
+        "src/content/developer/"
+      ],
+      "tracker": [
+        "e-native-compiler"
+      ]
+    },
+    {
+      "id": "e:language",
+      "paths": [
+        "libElaraParallelAssembly/e/"
+      ],
+      "site": [
+        "src/content/developer/"
+      ],
+      "tracker": [
+        "e-cross-compiler"
+      ]
+    },
+    {
+      "id": "ui:clients",
+      "paths": [
+        "ElaraUiService/",
+        "ElaraUiAndroid/",
+        "libElaraUI/",
+        "libElaraUiRpc/",
+        "ElaraReplClient/"
+      ],
+      "site": [
+        "src/content/elara-os/platform.ts",
+        "src/content/elara-os/features.ts",
+        "src/content/elara-os/guides-desktop.ts"
+      ],
+      "tracker": [
+        "elara-os-core"
+      ]
+    },
+    {
+      "id": "app:epadbg",
+      "paths": [
+        "standalone-apps/epadbg/"
+      ],
+      "site": [],
+      "tracker": []
+    },
+    {
+      "id": "vm:epa",
+      "paths": [
+        "libElaraParallelAssembly/",
+        "epavm/",
+        "epa-dbg/",
+        "epa-ide/"
+      ],
+      "site": [
+        "src/content/architecture/",
+        "docs/system/"
+      ],
+      "tracker": [
+        "elara-os-core"
+      ]
+    },
+    {
+      "id": "silicon:vhdl",
+      "paths": [
+        "vhdl/"
+      ],
+      "site": [
+        "src/content/architecture/"
+      ],
+      "tracker": [
+        "elara-silicon"
+      ]
+    },
+    {
+      "id": "docs:design",
+      "paths": [
+        "docs/",
+        "elara-os/docs/",
+        "elara-os/*.md",
+        "*.md"
+      ],
+      "site": [
+        "src/content/elara-os/",
+        "src/content/architecture/"
+      ],
+      "tracker": []
+    }
+  ]
+}

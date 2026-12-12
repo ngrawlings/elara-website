@@ -7,7 +7,7 @@ summary: Turns a host name into one IPv4 address for any program that asks.
 summary_es: Convierte un nombre de host en una dirección IPv4 para cualquier programa que lo pida.
 summary_de: Löst für jedes Programm, das fragt, einen Hostnamen in eine IPv4-Adresse auf.
 related: os-udp, os-entropy, bin-dig, bin-curl
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

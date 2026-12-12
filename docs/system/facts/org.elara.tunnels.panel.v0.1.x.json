@@ -1,10 +1,10 @@
 {
  "kernel": "org.elara.tunnels.panel.v0.1.x",
  "entry": "standalone-apps/elara-tunnels/panel/entry.e",
- "kernelAt": "standalone-apps/elara-tunnels/panel/entry.e:794",
+ "kernelAt": "standalone-apps/elara-tunnels/panel/entry.e:799",
  "images": [],
  "files": 1,
- "lines": 926,
+ "lines": 937,
  "builtFrom": [
   "lib/crypto",
   "lib/net",
@@ -20,7 +20,7 @@
     "ControlPanelPluginAction",
     "TunnelsControlResult"
    ],
-   "at": "standalone-apps/elara-tunnels/panel/entry.e:823"
+   "at": "standalone-apps/elara-tunnels/panel/entry.e:828"
   },
   {
    "name": "default_fault_handler",

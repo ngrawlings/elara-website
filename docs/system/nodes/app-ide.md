@@ -8,7 +8,7 @@ summary_es: La ventana de desarrollo: editor, árbol del proyecto, git, tareas y
 summary_de: Das Entwicklungsfenster: Editor, Projektbaum, Git, Aufgaben und Builds. Die schwere Arbeit erledigen Befehle, die es startet.
 related: app-model, bin-epa-builder, bin-git, bin-elara-cert, bin-claude, lib-autoproject, app-text-editor
 app: elara-ide
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 
@@ -44,6 +44,8 @@ Each view runs one command at a time and refuses a second click instead of queue
 - Messages typed to an agent in the Agents panel are only recorded. Real work goes through Auto Project.
 - The build pane keeps the last 16 KiB of output, where the result is.
 - There is no run or debug command.
+- It has one layout, for a wide display. On a display smaller than 800 by 440 (a phone session, for example) it does not open: the window manager shows that the IDE has no layout for this display.
+- The New Project wizard's service template registers the program with the service manager when its package is installed, set to start by hand, and removes it again on uninstall.
 
 ## Where to start
 

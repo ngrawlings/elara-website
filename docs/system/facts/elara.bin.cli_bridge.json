@@ -1,13 +1,13 @@
 {
  "kernel": "elara.bin.cli_bridge",
  "entry": "elara-os/epa/app/cli/cli_bridge/entry.e",
- "kernelAt": "elara-os/epa/app/cli/cli_bridge/entry.e:26",
+ "kernelAt": "elara-os/epa/app/cli/cli_bridge/entry.e:28",
  "installed": [
   "/usr/bin/cli_bridge"
  ],
  "images": [],
  "files": 1,
- "lines": 597,
+ "lines": 620,
  "builtFrom": [
   "std/common"
  ],
@@ -18,7 +18,7 @@
    "accepts": [
     "CliBridgeIngressWire"
    ],
-   "at": "elara-os/epa/app/cli/cli_bridge/entry.e:158",
+   "at": "elara-os/epa/app/cli/cli_bridge/entry.e:160",
    "mailbox": 1024
   },
   {
@@ -27,7 +27,7 @@
    "accepts": [
     "CliBridgeIngressWire"
    ],
-   "at": "elara-os/epa/app/cli/cli_bridge/entry.e:196",
+   "at": "elara-os/epa/app/cli/cli_bridge/entry.e:198",
    "mailbox": 1024
   },
   {
@@ -36,7 +36,7 @@
    "accepts": [
     "CliBridgeIngressWire"
    ],
-   "at": "elara-os/epa/app/cli/cli_bridge/entry.e:257",
+   "at": "elara-os/epa/app/cli/cli_bridge/entry.e:259",
    "mailbox": 4096
   },
   {
@@ -45,7 +45,7 @@
    "accepts": [
     "CliBridgeIngressWire"
    ],
-   "at": "elara-os/epa/app/cli/cli_bridge/entry.e:540",
+   "at": "elara-os/epa/app/cli/cli_bridge/entry.e:563",
    "mailbox": 4096
   },
   {
@@ -54,7 +54,7 @@
    "accepts": [
     "EpaFaultEvent"
    ],
-   "at": "elara-os/epa/app/cli/cli_bridge/entry.e:576",
+   "at": "elara-os/epa/app/cli/cli_bridge/entry.e:599",
    "mailbox": 512
   }
  ],
@@ -66,7 +66,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/app/cli/cli_bridge/entry.e:99"
+   "at": "elara-os/epa/app/cli/cli_bridge/entry.e:101"
   },
   "CliBridgeInternalRunRequest": {
    "fields": [
@@ -333,8 +333,8 @@
     "worker": "cli_bridge_host_out",
     "type": "CliBridgeHostEvent",
     "at": [
-     "elara-os/epa/app/cli/cli_bridge/entry.e:138",
-     "elara-os/epa/app/cli/cli_bridge/entry.e:485"
+     "elara-os/epa/app/cli/cli_bridge/entry.e:140",
+     "elara-os/epa/app/cli/cli_bridge/entry.e:508"
     ]
    }
   ],
@@ -361,7 +361,7 @@
     "workerId": 1,
     "type": "ProcessPathLaunchRequest",
     "at": [
-     "elara-os/epa/app/cli/cli_bridge/entry.e:412"
+     "elara-os/epa/app/cli/cli_bridge/entry.e:435"
     ]
    }
   ]
@@ -371,20 +371,20 @@
   {
    "type": "CliBridgeInternalRunRequest",
    "at": [
-    "elara-os/epa/app/cli/cli_bridge/entry.e:185"
+    "elara-os/epa/app/cli/cli_bridge/entry.e:187"
    ]
   },
   {
    "type": "CommandStartRequest",
    "at": [
-    "elara-os/epa/app/cli/cli_bridge/entry.e:444"
+    "elara-os/epa/app/cli/cli_bridge/entry.e:467"
    ]
   },
   {
    "type": "CommandStdinEvent",
    "at": [
-    "elara-os/epa/app/cli/cli_bridge/entry.e:221",
-    "elara-os/epa/app/cli/cli_bridge/entry.e:514"
+    "elara-os/epa/app/cli/cli_bridge/entry.e:223",
+    "elara-os/epa/app/cli/cli_bridge/entry.e:537"
    ]
   }
  ]

@@ -7,7 +7,7 @@ summary: The interactive shell. Runs simple lines itself and hands pipes, lists,
 summary_es: La shell interactiva. Ejecuta ella misma las líneas simples y pasa a sh las canalizaciones, listas, bucles y comodines. No es GNU bash.
 summary_de: Die interaktive Shell. Führt einfache Zeilen selbst aus und übergibt Pipes, Listen, Schleifen und Globs an sh. Nicht GNU bash.
 related: command-model
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

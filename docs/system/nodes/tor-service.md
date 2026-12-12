@@ -10,7 +10,7 @@ summary: A Tor client written in E: a local SOCKS5 port, onion addresses and hos
 summary_es: Un cliente Tor escrito en E: un puerto SOCKS5 local, direcciones .onion y servicios onion propios.
 summary_de: Ein in E geschriebener Tor-Client: lokaler SOCKS5-Port, .onion-Adressen und eigene Onion-Dienste.
 related: tunnels-service, app-browser, os-tcp, lib-crypto, lib-net
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

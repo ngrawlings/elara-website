@@ -7,7 +7,7 @@ summary: Shows the network interfaces with their addresses, gateway and state.
 summary_es: Muestra las interfaces de red con sus direcciones, puerta de enlace y estado.
 summary_de: Zeigt die Netzwerkschnittstellen mit Adressen, Gateway und Zustand.
 related: command-model, bin-arp, bin-dhcp, os-network
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

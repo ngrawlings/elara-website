@@ -1,14 +1,15 @@
 {
  "kernel": "elara.app.gallery",
  "entry": "elara-os/epa/app/gallery/entry.e",
- "kernelAt": "elara-os/epa/app/gallery/entry.e:24",
+ "kernelAt": "elara-os/epa/app/gallery/entry.e:26",
  "installed": [
   "/elara/apps/org.elara.gallery/gallery.epa.bin"
  ],
  "images": [],
  "files": 3,
- "lines": 819,
+ "lines": 1153,
  "builtFrom": [
+  "lib/fs",
   "lib/i18n",
   "lib/text",
   "lib/ui",
@@ -25,7 +26,7 @@
     "ShellInputEvent",
     "AppWindowAction"
    ],
-   "at": "elara-os/epa/app/gallery/entry.e:78",
+   "at": "elara-os/epa/app/gallery/entry.e:83",
    "mailbox": 2048
   },
   {
@@ -35,9 +36,10 @@
     "ShellAppPaintRequest",
     "AppWidgetActivated",
     "ShellInputEvent",
-    "I18nReady"
+    "I18nReady",
+    "GalleryVideoState"
    ],
-   "at": "elara-os/epa/app/gallery/entry.e:247",
+   "at": "elara-os/epa/app/gallery/entry.e:388",
    "mailbox": 4096
   },
   {
@@ -55,7 +57,7 @@
    "accepts": [
     "AppWindowAction"
    ],
-   "at": "elara-os/epa/app/gallery/entry.e:395"
+   "at": "elara-os/epa/app/gallery/entry.e:553"
   },
   {
    "name": "i18n_loader_ingress",
@@ -69,6 +71,19 @@
    ],
    "at": "elara-os/epa/lib/i18n/i18n_loader.em:286",
    "mailbox": 64
+  },
+  {
+   "name": "gallery_video_ingress",
+   "id": 6,
+   "accepts": [
+    "GalleryVideoPlay",
+    "RemoteMediaStatus",
+    "FileIoResponse",
+    "FileIoDataResponse",
+    "FileIoLargeDataResponse"
+   ],
+   "at": "elara-os/epa/app/gallery/entry.e:583",
+   "mailbox": 1024
   }
  ],
  "types": {
@@ -129,7 +144,7 @@
      "name": "action",
      "type": "int",
      "min": 1,
-     "max": 3
+     "max": 5
     },
     {
      "name": "is_main",
@@ -138,7 +153,7 @@
      "max": 1
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1058"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1129"
   },
   "EpaFaultEvent": {
    "fields": [
@@ -400,6 +415,36 @@
    ],
    "at": "elara-os/epa/io/filesystem/file_io_protocol.em:364"
   },
+  "GalleryVideoPlay": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "op",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/gallery/entry.e:249"
+  },
+  "GalleryVideoState": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "note",
+     "type": "int"
+    },
+    {
+     "name": "detail",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/gallery/entry.e:263"
+  },
   "I18nLoadRequest": {
    "fields": [
     {
@@ -513,6 +558,39 @@
    ],
    "at": "elara-os/epa/registry/process/process_protocol.em:887"
   },
+  "RemoteMediaStatus": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "kind",
+     "type": "int"
+    },
+    {
+     "name": "stream_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int"
+    },
+    {
+     "name": "p0",
+     "type": "int"
+    },
+    {
+     "name": "p1",
+     "type": "int"
+    },
+    {
+     "name": "p2",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/service/remote_desktop/remote_media_protocol.em:180"
+  },
   "ShellAppPaintRequest": {
    "fields": [
     {
@@ -538,7 +616,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1663"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1773"
   },
   "ShellInputEvent": {
    "fields": [
@@ -594,13 +672,18 @@
   {
    "from": "elara.app.gallery",
    "worker": "gallery_state_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "gallery_video_ingress"
   }
  ],
  "gsm": [],
  "gsmReads": [
   "elara.os.exlog.config",
   "elara.os.shell.locale",
-  "elara.os.shell.user_locales"
+  "elara.os.shell.user_locales",
+  "elara.service.remote_desktop.media_relay"
  ],
  "sends": {
   "elara.os.entry": [
@@ -626,7 +709,15 @@
     "workerId": 8,
     "type": "FileIoRequest",
     "at": [
+     "elara-os/epa/lib/fs/app_file.em:311",
      "elara-os/epa/lib/i18n/i18n_loader.em:112"
+    ]
+   },
+   {
+    "worker": "file_io_create_ingress",
+    "type": "FileIoCreateRequest",
+    "at": [
+     "elara-os/epa/lib/fs/app_file.em:433"
     ]
    },
    {
@@ -634,6 +725,7 @@
     "workerId": 6,
     "type": "FileIoOpenRequest",
     "at": [
+     "elara-os/epa/lib/fs/app_file.em:293",
      "elara-os/epa/lib/i18n/i18n_loader.em:423"
     ]
    },
@@ -642,7 +734,31 @@
     "workerId": 7,
     "type": "FileIoRequest",
     "at": [
+     "elara-os/epa/lib/fs/app_file.em:309",
      "elara-os/epa/lib/i18n/i18n_loader.em:97"
+    ]
+   },
+   {
+    "worker": "file_io_truncate_ingress",
+    "workerId": 10,
+    "type": "FileIoTruncateRequest",
+    "at": [
+     "elara-os/epa/lib/fs/app_file.em:375"
+    ]
+   },
+   {
+    "worker": "file_io_unlink_ingress",
+    "type": "FileIoUnlinkRequest",
+    "at": [
+     "elara-os/epa/lib/fs/app_file.em:559"
+    ]
+   },
+   {
+    "worker": "file_io_write_ingress",
+    "workerId": 9,
+    "type": "AppFileWriteRequest",
+    "at": [
+     "elara-os/epa/lib/fs/app_file.em:361"
     ]
    }
   ],
@@ -663,7 +779,7 @@
     "workerId": 11,
     "type": "ShellAppRouteRegistration",
     "at": [
-     "elara-os/epa/lib/ui/ui_runtime.em:761"
+     "elara-os/epa/lib/ui/ui_runtime.em:766"
     ]
    },
    {
@@ -671,7 +787,7 @@
     "workerId": 11,
     "type": "ShellAppWindowClosed",
     "at": [
-     "elara-os/epa/app/shell/shell_input_protocol.em:1774"
+     "elara-os/epa/app/shell/shell_input_protocol.em:1884"
     ]
    },
    {
@@ -679,7 +795,7 @@
     "workerId": 11,
     "type": "WidgetCompactMenuBegin",
     "at": [
-     "elara-os/epa/lib/ui/ui_runtime.em:627"
+     "elara-os/epa/lib/ui/ui_runtime.em:632"
     ]
    },
    {
@@ -687,7 +803,7 @@
     "workerId": 11,
     "type": "WidgetCompactMenuItem",
     "at": [
-     "elara-os/epa/lib/ui/ui_runtime.em:523"
+     "elara-os/epa/lib/ui/ui_runtime.em:528"
     ]
    },
    {
@@ -696,7 +812,7 @@
     "type": "WidgetFrameBegin",
     "at": [
      "elara-os/epa/lib/i18n/i18n_picker.em:108",
-     "elara-os/epa/lib/ui/ui_runtime.em:670"
+     "elara-os/epa/lib/ui/ui_runtime.em:675"
     ]
    },
    {
@@ -705,7 +821,7 @@
     "type": "WidgetFrameCommit",
     "at": [
      "elara-os/epa/lib/i18n/i18n_picker.em:149",
-     "elara-os/epa/lib/ui/ui_runtime.em:695"
+     "elara-os/epa/lib/ui/ui_runtime.em:700"
     ]
    },
    {
@@ -714,7 +830,7 @@
     "type": "WidgetNode",
     "at": [
      "elara-os/epa/lib/i18n/i18n_picker.em:64",
-     "elara-os/epa/lib/ui/ui_runtime.em:404",
+     "elara-os/epa/lib/ui/ui_runtime.em:409",
      "elara-os/epa/lib/ui/ui_textarea.em:654"
     ]
    }
@@ -728,10 +844,40 @@
      "libElaraParallelAssembly/e/stdlib/common/exlog.em:411"
     ]
    }
+  ],
+  "elara.service.remote_desktop": [
+   {
+    "worker": "remote_desktop_media_ingress",
+    "workerId": 6,
+    "type": "RemoteMediaData",
+    "at": [
+     "elara-os/epa/app/gallery/entry.e:332"
+    ]
+   },
+   {
+    "worker": "remote_desktop_media_ingress",
+    "workerId": 6,
+    "type": "RemoteMediaRequest",
+    "at": [
+     "elara-os/epa/app/gallery/entry.e:311"
+    ]
+   }
   ]
  },
- "dynamicSends": 2,
+ "dynamicSends": 4,
  "replies": [
+  {
+   "type": "GalleryVideoPlay",
+   "at": [
+    "elara-os/epa/app/gallery/entry.e:286"
+   ]
+  },
+  {
+   "type": "GalleryVideoState",
+   "at": [
+    "elara-os/epa/app/gallery/entry.e:297"
+   ]
+  },
   {
    "type": "I18nLoadRequest",
    "at": [

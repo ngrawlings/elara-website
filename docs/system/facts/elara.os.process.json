@@ -1,13 +1,13 @@
 {
  "kernel": "elara.os.process",
  "entry": "elara-os/epa/registry/process/process_authority.e",
- "kernelAt": "elara-os/epa/registry/process/process_authority.e:356",
+ "kernelAt": "elara-os/epa/registry/process/process_authority.e:357",
  "images": [
   "firmware",
   "kernel"
  ],
  "files": 4,
- "lines": 7793,
+ "lines": 7924,
  "builtFrom": [
   "lib/archive",
   "lib/crypto",
@@ -25,7 +25,7 @@
    "accepts": [
     "ProcessPathLaunchRequest"
    ],
-   "at": "elara-os/epa/registry/process/process_authority.e:427",
+   "at": "elara-os/epa/registry/process/process_authority.e:428",
    "mailbox": 256
   },
   {
@@ -44,7 +44,7 @@
     "ProcessTerminateRequest",
     "ProcessPathLaunchResult"
    ],
-   "at": "elara-os/epa/registry/process/process_authority.e:490",
+   "at": "elara-os/epa/registry/process/process_authority.e:491",
    "mailbox": 4096
   },
   {
@@ -53,7 +53,7 @@
    "accepts": [
     "ProcessPathLaunchRequest"
    ],
-   "at": "elara-os/epa/registry/process/process_authority.e:3184",
+   "at": "elara-os/epa/registry/process/process_authority.e:3243",
    "mailbox": 256
   },
   {
@@ -62,7 +62,7 @@
    "accepts": [
     "ProcessKillRequest"
    ],
-   "at": "elara-os/epa/registry/process/process_authority.e:3261",
+   "at": "elara-os/epa/registry/process/process_authority.e:3320",
    "mailbox": 256
   },
   {
@@ -71,7 +71,7 @@
    "accepts": [
     "ProcessKeyLaunchRequest"
    ],
-   "at": "elara-os/epa/registry/process/process_authority.e:3296",
+   "at": "elara-os/epa/registry/process/process_authority.e:3355",
    "mailbox": 256
   },
   {
@@ -80,7 +80,7 @@
    "accepts": [
     "ProcessContextChangeRequest"
    ],
-   "at": "elara-os/epa/registry/process/process_authority.e:3351",
+   "at": "elara-os/epa/registry/process/process_authority.e:3410",
    "mailbox": 256
   },
   {
@@ -89,7 +89,7 @@
    "accepts": [
     "ProcessPathLaunchAsRequest"
    ],
-   "at": "elara-os/epa/registry/process/process_authority.e:3447",
+   "at": "elara-os/epa/registry/process/process_authority.e:3506",
    "mailbox": 256
   },
   {
@@ -99,7 +99,7 @@
     "ProcessLaunchTokenGrant",
     "ProcessLaunchTokenCheck"
    ],
-   "at": "elara-os/epa/registry/process/process_authority.e:3668",
+   "at": "elara-os/epa/registry/process/process_authority.e:3727",
    "mailbox": 256
   }
  ],
@@ -360,14 +360,14 @@
      "name": "flags",
      "type": "int",
      "min": 0,
-     "max": 0
+     "max": 458752
     },
     {
      "name": "password_tail",
      "type": "byte[112]"
     }
    ],
-   "at": "elara-os/epa/registry/process/process_protocol.em:1151"
+   "at": "elara-os/epa/registry/process/process_protocol.em:1157"
   },
   "ProcessContextChangeRequest": {
    "fields": [
@@ -396,7 +396,7 @@
      "max": 30000000
     }
    ],
-   "at": "elara-os/epa/registry/process/process_protocol.em:1717"
+   "at": "elara-os/epa/registry/process/process_protocol.em:1754"
   },
   "ProcessKeyLaunchRequest": {
    "fields": [
@@ -596,7 +596,7 @@
      "max": 1
     }
    ],
-   "at": "elara-os/epa/registry/process/process_protocol.em:1877"
+   "at": "elara-os/epa/registry/process/process_protocol.em:1914"
   },
   "ProcessLaunchTokenGrant": {
    "fields": [
@@ -629,7 +629,7 @@
      "max": 255
     }
    ],
-   "at": "elara-os/epa/registry/process/process_protocol.em:1806"
+   "at": "elara-os/epa/registry/process/process_protocol.em:1843"
   },
   "ProcessLaunchTokenNotice": {
    "fields": [
@@ -658,7 +658,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/registry/process/process_protocol.em:1851"
+   "at": "elara-os/epa/registry/process/process_protocol.em:1888"
   },
   "ProcessPathLaunchAsRequest": {
    "fields": [
@@ -709,7 +709,7 @@
      "type": "byte[120]"
     }
    ],
-   "at": "elara-os/epa/registry/process/process_protocol.em:1912"
+   "at": "elara-os/epa/registry/process/process_protocol.em:1949"
   },
   "ProcessPathLaunchInternalRequest": {
    "fields": [
@@ -957,7 +957,7 @@
      "max": 2147483647
     }
    ],
-   "at": "elara-os/epa/registry/process/process_protocol.em:1669"
+   "at": "elara-os/epa/registry/process/process_protocol.em:1706"
   },
   "UserAuthResult": {
    "fields": [
@@ -1026,9 +1026,29 @@
     {
      "name": "arg3",
      "type": "int"
+    },
+    {
+     "name": "vname_len",
+     "type": "int"
+    },
+    {
+     "name": "vname_ic0",
+     "type": "int"
+    },
+    {
+     "name": "vname_ic1",
+     "type": "int"
+    },
+    {
+     "name": "vname_ic2",
+     "type": "int"
+    },
+    {
+     "name": "vname_ic3",
+     "type": "int"
     }
    ],
-   "at": "elara-os/epa/registry/user/user_protocol.em:577"
+   "at": "elara-os/epa/registry/user/user_protocol.em:580"
   }
  },
  "acl": [
@@ -1112,6 +1132,7 @@
   }
  ],
  "gsmReads": [
+  "elara.os.desktop_manager_registry.pairs",
   "elara.os.exlog.config",
   "elara.os.io_chipset.timer.wall_clock",
   "elara.os.libraries.pid1",
@@ -1129,21 +1150,21 @@
     "worker": "file_io_close_ingress",
     "type": "FileIoRequest",
     "at": [
-     "elara-os/epa/registry/process/process_authority.e:2037",
-     "elara-os/epa/registry/process/process_authority.e:2148",
-     "elara-os/epa/registry/process/process_authority.e:2200",
-     "elara-os/epa/registry/process/process_authority.e:2258",
-     "elara-os/epa/registry/process/process_authority.e:2396",
-     "elara-os/epa/registry/process/process_dependencies.em:621"
+     "elara-os/epa/registry/process/process_authority.e:2080",
+     "elara-os/epa/registry/process/process_authority.e:2191",
+     "elara-os/epa/registry/process/process_authority.e:2243",
+     "elara-os/epa/registry/process/process_authority.e:2301",
+     "elara-os/epa/registry/process/process_authority.e:2439",
+     "elara-os/epa/registry/process/process_dependencies.em:622"
     ]
    },
    {
     "worker": "file_io_open_ingress",
     "type": "FileIoOpenRequest",
     "at": [
-     "elara-os/epa/registry/process/process_authority.e:1370",
-     "elara-os/epa/registry/process/process_dependencies.em:584",
-     "elara-os/epa/registry/process/process_dependencies.em:689"
+     "elara-os/epa/registry/process/process_authority.e:1394",
+     "elara-os/epa/registry/process/process_dependencies.em:585",
+     "elara-os/epa/registry/process/process_dependencies.em:690"
     ]
    },
    {
@@ -1154,16 +1175,16 @@
     "worker": "file_io_read_ingress",
     "type": "FileIoRequest",
     "at": [
-     "elara-os/epa/registry/process/process_authority.e:2078",
-     "elara-os/epa/registry/process/process_authority.e:2187",
-     "elara-os/epa/registry/process/process_authority.e:2239",
-     "elara-os/epa/registry/process/process_authority.e:2297",
-     "elara-os/epa/registry/process/process_authority.e:2454",
-     "elara-os/epa/registry/process/process_authority.e:2491",
-     "elara-os/epa/registry/process/process_authority.e:2693",
-     "elara-os/epa/registry/process/process_authority.e:2715",
-     "elara-os/epa/registry/process/process_authority.e:3093",
-     "elara-os/epa/registry/process/process_dependencies.em:602"
+     "elara-os/epa/registry/process/process_authority.e:2121",
+     "elara-os/epa/registry/process/process_authority.e:2230",
+     "elara-os/epa/registry/process/process_authority.e:2282",
+     "elara-os/epa/registry/process/process_authority.e:2340",
+     "elara-os/epa/registry/process/process_authority.e:2497",
+     "elara-os/epa/registry/process/process_authority.e:2534",
+     "elara-os/epa/registry/process/process_authority.e:2752",
+     "elara-os/epa/registry/process/process_authority.e:2774",
+     "elara-os/epa/registry/process/process_authority.e:3152",
+     "elara-os/epa/registry/process/process_dependencies.em:603"
     ]
    }
   ],
@@ -1176,33 +1197,33 @@
     "worker": "process_authority_ingress",
     "type": "ProcessKillInternalRequest",
     "at": [
-     "elara-os/epa/registry/process/process_authority.e:3275"
+     "elara-os/epa/registry/process/process_authority.e:3334"
     ]
    },
    {
     "worker": "process_authority_ingress",
     "type": "ProcessPathLaunchInternalRequest",
     "at": [
-     "elara-os/epa/registry/process/process_authority.e:471",
-     "elara-os/epa/registry/process/process_authority.e:3243",
-     "elara-os/epa/registry/process/process_authority.e:3336",
-     "elara-os/epa/registry/process/process_authority.e:3509"
+     "elara-os/epa/registry/process/process_authority.e:472",
+     "elara-os/epa/registry/process/process_authority.e:3302",
+     "elara-os/epa/registry/process/process_authority.e:3395",
+     "elara-os/epa/registry/process/process_authority.e:3568"
     ]
    },
    {
     "worker": "process_authority_ingress",
     "type": "ProcessPathLaunchResult",
     "at": [
-     "elara-os/epa/registry/process/process_authority.e:316",
-     "elara-os/epa/registry/process/process_authority.e:3046"
+     "elara-os/epa/registry/process/process_authority.e:317",
+     "elara-os/epa/registry/process/process_authority.e:3105"
     ]
    },
    {
     "worker": "process_authority_ingress",
     "type": "ProcessTerminateRequest",
     "at": [
-     "elara-os/epa/registry/process/process_authority.e:2847",
-     "elara-os/epa/registry/process/process_authority.e:2861"
+     "elara-os/epa/registry/process/process_authority.e:2906",
+     "elara-os/epa/registry/process/process_authority.e:2920"
     ]
    }
   ],
@@ -1211,15 +1232,15 @@
     "worker": "shell_boot_login_check_ingress",
     "type": "ShellBootLoginRequest",
     "at": [
-     "elara-os/epa/registry/process/process_authority.e:2642"
+     "elara-os/epa/registry/process/process_authority.e:2701"
     ]
    },
    {
     "worker": "shell_os_message_dispatch_ingress",
     "type": "ProcessAuthResult",
     "at": [
-     "elara-os/epa/registry/process/process_authority.e:1530",
-     "elara-os/epa/registry/process/process_authority.e:1590"
+     "elara-os/epa/registry/process/process_authority.e:1559",
+     "elara-os/epa/registry/process/process_authority.e:1633"
     ]
    }
   ],
@@ -1239,7 +1260,7 @@
     "workerId": 7,
     "type": "UserAuthRequest",
     "at": [
-     "elara-os/epa/registry/process/process_authority.e:1510"
+     "elara-os/epa/registry/process/process_authority.e:1534"
     ]
    }
   ]
@@ -1249,38 +1270,38 @@
   {
    "type": "CommandExitEvent",
    "at": [
-    "elara-os/epa/registry/process/process_authority.e:1894"
+    "elara-os/epa/registry/process/process_authority.e:1937"
    ]
   },
   {
    "type": "ProcessKillResult",
    "at": [
-    "elara-os/epa/registry/process/process_authority.e:1951"
+    "elara-os/epa/registry/process/process_authority.e:1994"
    ]
   },
   {
    "type": "ProcessLaunchTokenNotice",
    "at": [
-    "elara-os/epa/registry/process/process_authority.e:3712"
+    "elara-os/epa/registry/process/process_authority.e:3771"
    ]
   },
   {
    "type": "ProcessPathLaunchResult",
    "at": [
-    "elara-os/epa/registry/process/process_authority.e:336",
-    "elara-os/epa/registry/process/process_authority.e:471",
-    "elara-os/epa/registry/process/process_authority.e:1081",
-    "elara-os/epa/registry/process/process_authority.e:3243",
-    "elara-os/epa/registry/process/process_authority.e:3336",
-    "elara-os/epa/registry/process/process_authority.e:3482",
-    "elara-os/epa/registry/process/process_authority.e:3509"
+    "elara-os/epa/registry/process/process_authority.e:337",
+    "elara-os/epa/registry/process/process_authority.e:472",
+    "elara-os/epa/registry/process/process_authority.e:1091",
+    "elara-os/epa/registry/process/process_authority.e:3302",
+    "elara-os/epa/registry/process/process_authority.e:3395",
+    "elara-os/epa/registry/process/process_authority.e:3541",
+    "elara-os/epa/registry/process/process_authority.e:3568"
    ]
   },
   {
    "type": "ProcessQueryResult",
    "at": [
-    "elara-os/epa/registry/process/process_authority.e:1772",
-    "elara-os/epa/registry/process/process_authority.e:1781"
+    "elara-os/epa/registry/process/process_authority.e:1815",
+    "elara-os/epa/registry/process/process_authority.e:1824"
    ]
   }
  ]

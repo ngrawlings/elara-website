@@ -7,7 +7,7 @@
   "kernel"
  ],
  "files": 4,
- "lines": 14524,
+ "lines": 14531,
  "builtFrom": [
   "std/common"
  ],
@@ -424,7 +424,7 @@
    "accepts": [
     "ProcessLifecycleEvent"
    ],
-   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:7934"
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:7941"
   },
   {
    "name": "filesystem_entry_ready_wait_ingress",
@@ -433,7 +433,7 @@
     "FileSystemEntryReadyWaitTick",
     "ElaraEntryReady"
    ],
-   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:7949"
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:7956"
   }
  ],
  "types": {
@@ -2484,7 +2484,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:7919"
+   "at": "elara-os/epa/io/filesystem/filesystem_authority.e:7926"
   },
   "FileSystemShutdownRequest": {
    "fields": [
@@ -3224,7 +3224,7 @@
     "worker": "process_lifecycle_authority",
     "type": "ProcessLifecycleSubscription",
     "at": [
-     "elara-os/epa/io/filesystem/filesystem_authority.e:7973"
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7980"
     ]
    }
   ],
@@ -3407,7 +3407,7 @@
     "worker": "file_io_open_ingress",
     "type": "FileIoOwnerTerminated",
     "at": [
-     "elara-os/epa/io/filesystem/filesystem_authority.e:7940"
+     "elara-os/epa/io/filesystem/filesystem_authority.e:7947"
     ]
    },
    {

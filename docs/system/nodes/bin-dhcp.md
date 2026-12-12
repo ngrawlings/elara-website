@@ -7,7 +7,7 @@ summary: Asks for a new DHCP lease on eth0 and prints the result.
 summary_es: Pide una nueva concesión DHCP en eth0 y muestra el resultado.
 summary_de: Fordert eine neue DHCP-Lease für eth0 an und zeigt das Ergebnis.
 related: command-model, bin-ip, os-network, service-network-manager
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

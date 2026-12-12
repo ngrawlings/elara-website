@@ -1,13 +1,13 @@
 {
  "kernel": "elara.service.update",
  "entry": "elara-os/epa/app/service/update_service/entry.e",
- "kernelAt": "elara-os/epa/app/service/update_service/entry.e:764",
+ "kernelAt": "elara-os/epa/app/service/update_service/entry.e:766",
  "installed": [
   "/usr/services/update"
  ],
  "images": [],
  "files": 4,
- "lines": 4532,
+ "lines": 4538,
  "builtFrom": [
   "lib/archive",
   "lib/crypto",
@@ -45,7 +45,7 @@
     "TcpRecvEvent",
     "TcpClosedEvent"
    ],
-   "at": "elara-os/epa/app/service/update_service/entry.e:803",
+   "at": "elara-os/epa/app/service/update_service/entry.e:805",
    "mailbox": 16384
   },
   {
@@ -54,7 +54,7 @@
    "accepts": [
     "EpaFaultEvent"
    ],
-   "at": "elara-os/epa/app/service/update_service/entry.e:1515",
+   "at": "elara-os/epa/app/service/update_service/entry.e:1517",
    "mailbox": 512
   }
  ],
@@ -784,7 +784,7 @@
      "max": 5
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1805"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1903"
   },
   "TcpConnectResult": {
    "fields": [
@@ -805,7 +805,7 @@
      "max": 1990000000
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1393"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1400"
   },
   "TcpRecvEvent": {
    "fields": [
@@ -826,7 +826,7 @@
      "type": "fixed byte[]"
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1769"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1867"
   },
   "TcpSendResult": {
    "fields": [
@@ -863,7 +863,7 @@
      "max": 65536
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1533"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1540"
   },
   "UpdateServiceAdvisoryCheckRequest": {
    "fields": [
@@ -888,7 +888,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/app/service/update_service/update_service_protocol.em:875"
+   "at": "elara-os/epa/app/service/update_service/update_service_protocol.em:879"
   },
   "UpdateServiceAdvisoryResult": {
    "fields": [
@@ -939,7 +939,7 @@
      "max": 2147483647
     }
    ],
-   "at": "elara-os/epa/app/service/update_service/update_service_protocol.em:909"
+   "at": "elara-os/epa/app/service/update_service/update_service_protocol.em:913"
   },
   "UpdateServiceFindingReport": {
    "fields": [
@@ -1036,7 +1036,7 @@
      "type": "byte[16]"
     }
    ],
-   "at": "elara-os/epa/app/service/update_service/update_service_protocol.em:566"
+   "at": "elara-os/epa/app/service/update_service/update_service_protocol.em:570"
   },
   "UpdateServiceFindingResult": {
    "fields": [
@@ -1071,7 +1071,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/app/service/update_service/update_service_protocol.em:761"
+   "at": "elara-os/epa/app/service/update_service/update_service_protocol.em:765"
   },
   "UpdateServiceFuzzFindingReport": {
    "fields": [
@@ -1210,7 +1210,7 @@
      "type": "byte[4096]"
     }
    ],
-   "at": "elara-os/epa/app/service/update_service/update_service_protocol.em:636"
+   "at": "elara-os/epa/app/service/update_service/update_service_protocol.em:640"
   },
   "UpdateServiceOnlineCheckRequest": {
    "fields": [
@@ -1267,7 +1267,7 @@
      "type": "byte[256]"
     }
    ],
-   "at": "elara-os/epa/app/service/update_service/update_service_protocol.em:402"
+   "at": "elara-os/epa/app/service/update_service/update_service_protocol.em:406"
   },
   "UpdateServiceOnlineCheckResult": {
    "fields": [
@@ -1324,7 +1324,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/app/service/update_service/update_service_protocol.em:463"
+   "at": "elara-os/epa/app/service/update_service/update_service_protocol.em:467"
   },
   "UpdateServiceRecallApplyRequest": {
    "fields": [
@@ -1351,7 +1351,7 @@
      "max": 2147483647
     }
    ],
-   "at": "elara-os/epa/app/service/update_service/update_service_protocol.em:985"
+   "at": "elara-os/epa/app/service/update_service/update_service_protocol.em:989"
   },
   "UpdateServiceRecallApplyResult": {
    "fields": [
@@ -1376,7 +1376,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/app/service/update_service/update_service_protocol.em:1026"
+   "at": "elara-os/epa/app/service/update_service/update_service_protocol.em:1030"
   }
  },
  "acl": [
@@ -1417,7 +1417,7 @@
     "workerId": 1,
     "type": "DnsResolveARequest",
     "at": [
-     "elara-os/epa/app/service/update_service/entry.e:572"
+     "elara-os/epa/app/service/update_service/entry.e:574"
     ]
    }
   ],
@@ -1497,7 +1497,7 @@
     "workerId": 2,
     "type": "IoChipsetTimerRequest",
     "at": [
-     "elara-os/epa/app/service/update_service/entry.e:592"
+     "elara-os/epa/app/service/update_service/entry.e:594"
     ]
    }
   ],
@@ -1507,7 +1507,7 @@
     "workerId": 2,
     "type": "ProcessTerminateRequest",
     "at": [
-     "elara-os/epa/app/service/update_service/entry.e:970"
+     "elara-os/epa/app/service/update_service/entry.e:972"
     ]
    },
    {
@@ -1515,7 +1515,7 @@
     "workerId": 1,
     "type": "ProcessPathLaunchRequest",
     "at": [
-     "elara-os/epa/app/service/update_service/entry.e:640"
+     "elara-os/epa/app/service/update_service/entry.e:642"
     ]
    }
   ],
@@ -1525,9 +1525,9 @@
     "workerId": 1,
     "type": "TcpCloseRequest",
     "at": [
-     "elara-os/epa/app/service/update_service/entry.e:749",
-     "elara-os/epa/app/service/update_service/entry.e:958",
-     "elara-os/epa/app/service/update_service/entry.e:1393"
+     "elara-os/epa/app/service/update_service/entry.e:751",
+     "elara-os/epa/app/service/update_service/entry.e:960",
+     "elara-os/epa/app/service/update_service/entry.e:1395"
     ]
    },
    {
@@ -1535,8 +1535,8 @@
     "workerId": 1,
     "type": "TcpConnectRequest",
     "at": [
-     "elara-os/epa/app/service/update_service/entry.e:557",
-     "elara-os/epa/app/service/update_service/entry.e:1226"
+     "elara-os/epa/app/service/update_service/entry.e:559",
+     "elara-os/epa/app/service/update_service/entry.e:1228"
     ]
    },
    {
@@ -1544,8 +1544,8 @@
     "workerId": 1,
     "type": "TcpSendRequest",
     "at": [
-     "elara-os/epa/app/service/update_service/entry.e:1288",
-     "elara-os/epa/app/service/update_service/entry.e:1323"
+     "elara-os/epa/app/service/update_service/entry.e:1290",
+     "elara-os/epa/app/service/update_service/entry.e:1325"
     ]
    }
   ]
@@ -1555,43 +1555,43 @@
   {
    "type": "CommandStartRequest",
    "at": [
-    "elara-os/epa/app/service/update_service/entry.e:670"
+    "elara-os/epa/app/service/update_service/entry.e:672"
    ]
   },
   {
    "type": "ServiceStartResult",
    "at": [
-    "elara-os/epa/app/service/update_service/entry.e:188"
+    "elara-os/epa/app/service/update_service/entry.e:190"
    ]
   },
   {
    "type": "ServiceStopResult",
    "at": [
-    "elara-os/epa/app/service/update_service/entry.e:208"
+    "elara-os/epa/app/service/update_service/entry.e:210"
    ]
   },
   {
    "type": "UpdateServiceAdvisoryResult",
    "at": [
-    "elara-os/epa/app/service/update_service/entry.e:507"
+    "elara-os/epa/app/service/update_service/entry.e:509"
    ]
   },
   {
    "type": "UpdateServiceFindingResult",
    "at": [
-    "elara-os/epa/app/service/update_service/entry.e:485"
+    "elara-os/epa/app/service/update_service/entry.e:487"
    ]
   },
   {
    "type": "UpdateServiceOnlineCheckResult",
    "at": [
-    "elara-os/epa/app/service/update_service/entry.e:238"
+    "elara-os/epa/app/service/update_service/entry.e:240"
    ]
   },
   {
    "type": "UpdateServiceRecallApplyResult",
    "at": [
-    "elara-os/epa/app/service/update_service/entry.e:620"
+    "elara-os/epa/app/service/update_service/entry.e:622"
    ]
   }
  ]

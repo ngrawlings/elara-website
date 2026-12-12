@@ -1,13 +1,13 @@
 import type { FeatureGroup } from "../types";
 
-/** El estado de cada elemento se ha juzgado a partir del código fuente de Elara OS y sus documentos de diseño, instantánea de noviembre de 2026. */
+/** El estado de cada elemento se ha juzgado a partir del código fuente de Elara OS y sus documentos de diseño, instantánea del 12 de diciembre de 2026. */
 export const featureGroups: FeatureGroup[] = [
   {
     slug: "desktop",
     title: "Escritorio y ventanas",
     summary: "Un escritorio nativo de estilo cristal dibujado por el propio sistema: inicio de sesión, barra de tareas, menú Start y un administrador de ventanas.",
     items: [
-      { name: "Pantalla de inicio de sesión", description: "Inicio de sesión a pantalla completa en dos etapas, con campo de contraseña enmascarado, una tarjeta de carga y texto traducido.", status: "working" },
+      { name: "Pantalla de inicio de sesión", description: "Inicio de sesión a pantalla completa en dos etapas, con campo de contraseña enmascarado, una tarjeta de carga y texto traducido. Cuando hay varios pares de inicio de sesión y escritorio instalados, un botón permite elegir uno.", status: "working" },
       { name: "Barra de tareas", description: "Botón Start, mosaicos agrupados de las apps en ejecución con listas de ventanas y vistas previas al pasar el cursor, una bandeja y un reloj.", status: "working" },
       { name: "Menú Start con búsqueda", description: "Menú categorizado, basado en JSON, que los paquetes pueden ampliar, con búsqueda al escribir.", status: "working" },
       { name: "Administrador de ventanas", description: "Barras de título, arrastrar y redimensionar, menús plegables, esquinas redondeadas, sombras y 40 cursores vectoriales.", status: "working" },
@@ -15,6 +15,8 @@ export const featureGroups: FeatureGroup[] = [
       { name: "Ventana emergente del reloj y World Clock", description: "Calendario más 241 capitales con hora local e información de días laborables. Solo hora estándar, sin horario de verano.", status: "working" },
       { name: "Temas", description: "Nueve temas listos para usar, un personalizador por partes e importación y exportación. Se aplica en el siguiente inicio de sesión; la aplicación en vivo está planificada.", status: "partial" },
       { name: "Efecto cristal", description: "Superficies translúcidas con alfa de 0 a 255. Existe un interruptor del renderizador Alpha; el ajuste de difusión por usuario no está construido.", status: "partial" },
+      { name: "Escritorio móvil", description: "Una pantalla de inicio al estilo de un móvil, con mosaicos de apps, una barra de estado y Atrás, Inicio y Recientes. Un cliente remoto con pantalla de tamaño móvil lo recibe automáticamente.", status: "partial" },
+      { name: "Pares de inicio de sesión y escritorio", description: "Una sesión ejecuta un par con nombre de programas de inicio de sesión y escritorio, así que una sola app puede ser toda la interfaz de una sesión. Instalar un par desde un paquete aún no está construido.", status: "partial" },
       { name: "Iconos de escritorio", description: "Hoy, un único icono Files que se puede arrastrar; una cuadrícula de iconos y los widgets de escritorio son trabajo posterior.", status: "partial" },
       { name: "Ajuste de ventanas, escritorios virtuales, Alt+Tab", description: "No existen en el código fuente.", status: "planned" },
     ],
@@ -28,8 +30,12 @@ export const featureGroups: FeatureGroup[] = [
       { name: "Identidad del emisor sellada por la VM", description: "La VM sella cada mensaje con el emisor real; un proceso no puede reclamar la identidad de otro usuario en una carga útil (payload).", status: "working" },
       { name: "Archivos del sistema propiedad del kernel", description: "Los directorios de las apps y las carpetas del sistema pertenecen a un propietario por encima de root, así que root solo cambia el software mediante el instalador.", status: "working" },
       { name: "sudo y Run as root gráfico", description: "Elevación explícita, comprobada contra sudoers y la contraseña del usuario, con tokens de lanzamiento de un solo uso.", status: "working" },
+      { name: "Servicio de operaciones privilegiadas", description: "Permite a usuarios que no son root apagar, reiniciar, cambiar el servidor de paquetes o iniciar y detener servicios, cada operación autorizada por un archivo de política propiedad de root.", status: "working" },
+      { name: "Servicios de red en loopback", description: "Los servicios escuchan solo en la propia máquina. El kernel de red solo deja escuchar en la red a programas de una lista blanca, que por defecto contiene únicamente Elara Tunnels.", status: "working" },
+      { name: "Cuentas virtuales y bloqueo a un par", description: "Muchos nombres de inicio de sesión asociados a una cuenta real, y una cuenta bloqueada a un par de inicio de sesión y escritorio. Algunas rutas aún no se han probado en vivo.", status: "partial" },
+      { name: "Política multimedia de la instalación", description: "Un administrador puede denegar el sonido, el micrófono, la cámara, los flujos de vídeo o la compresión de audio en todas las sesiones remotas.", status: "working" },
       { name: "Firewall", description: "Un filtro de paquetes al estilo iptables dentro del kernel de red, con una interfaz gráfica y un gemelo en línea de comandos.", status: "working" },
-      { name: "Security Test Centre", description: "Unas 75 sondas en vivo sobre seguridad de memoria, privilegios e identidad del emisor, con evidencia PASS y FAIL.", status: "partial" },
+      { name: "Security Test Centre", description: "Unas 80 sondas en vivo sobre seguridad de memoria, privilegios e identidad del emisor, con evidencia PASS y FAIL.", status: "partial" },
       { name: "Paquetes y ejecutables firmados", description: "Firmas Ed25519, firmas poscuánticas opcionales y un pipeline de retirada (recall). Las raíces de confianza son simuladas hoy.", status: "partial" },
       { name: "Autoridad de entropía por software", description: "Mezcla host, reloj, jitter y una semilla persistente; se niega a servir si no está sembrada. Todavía no hay una fuente de aleatoriedad por hardware.", status: "working" },
       { name: "Dispositivos USB seguros", description: "Un dispositivo recordado comparte una clave de 128 bits guardada en el TPM; cada trama se sella con AES-128-GCM.", status: "working" },
@@ -40,13 +46,14 @@ export const featureGroups: FeatureGroup[] = [
   {
     slug: "storage",
     title: "Almacenamiento y sistema de archivos",
-    summary: "Una única autoridad de sistema de archivos sobre la E/S de bloques y de particiones, con un controlador ext4.",
+    summary: "Una única autoridad de sistema de archivos sobre la E/S de bloques y de particiones, con un controlador ext4 y su diario.",
     items: [
       { name: "E/S de bloques y de particiones", description: "Solo la autoridad de bloques habla en bloques en bruto; la E/S de particiones lee la GPT por encima de ella.", status: "working" },
       { name: "Autoridad del sistema de archivos ext4", description: "Búsqueda de rutas, decodificación de inodos y extents, sumas de comprobación de metadatos y utilidades de archivos de estilo POSIX.", status: "working" },
       { name: "Carpetas personales por usuario", description: "/root para el administrador y /home/<name> para todos los demás, con propiedad y permisos.", status: "working" },
-      { name: "Almacén persistente de registros", description: "Un diario clave-valor duradero con tramas comprobadas por CRC y recuperación tras fallos.", status: "working" },
-      { name: "Rendimiento de escritura y journaling", description: "Las escrituras son de 512 bytes por solicitud, sin fsync ni diario ext4 por ahora; el trabajo de rendimiento está planificado.", status: "planned" },
+      { name: "Almacén persistente de registros", description: "Un diario clave-valor duradero con tramas comprobadas por CRC, recuperación tras fallos y un índice B-tree en disco dimensionado para dos millones de registros. Aún sin borrado.", status: "working" },
+      { name: "Diario ext4", description: "Los cambios de metadatos se registran en el diario con el formato jbd2 de Linux y se reproducen al montar. Las pruebas de fallos siguen en curso.", status: "partial" },
+      { name: "Velocidad de escritura", description: "Las escrituras viajan en solicitudes de hasta 4096 bytes. Aún no hay solicitud de vaciado (flush), y la E/S de archivos en la VM sigue siendo lenta.", status: "partial" },
     ],
   },
   {
@@ -57,12 +64,14 @@ export const featureGroups: FeatureGroup[] = [
       { name: "Ethernet, ARP e IPv4", description: "Un controlador de red sobre el flujo de paquetes del host, configurado por DHCP o con una dirección estática.", status: "working" },
       { name: "TCP", description: "Cliente y listeners con retransmisión, control de congestión, SACK y una ventana de recepción de 64 KiB.", status: "working" },
       { name: "UDP y DNS", description: "Sockets de datagramas de hasta 1472 bytes y un resolvedor del sistema para registros A, incluidos nombres internacionalizados.", status: "working" },
-      { name: "Servidor SSH y SFTP", description: "SSH con Ed25519 con shell interactiva, ejecución de comandos y SFTP, en el puerto 22 por defecto.", status: "working" },
-      { name: "Servidor web", description: "Un servidor HTTP/1.0 básico con hosts virtuales, archivos estáticos y rutas dinámicas. No se inicia en el arranque; sin HTTPS.", status: "partial" },
-      { name: "Escritorio remoto", description: "Cada cliente obtiene su propia sesión de escritorio. Un prototipo cuyo transporte no está cifrado.", status: "partial" },
-      { name: "Túneles cifrados", description: "Elara Tunnels: túneles TCP persistentes con una pila de cifrado por capas y enrutamiento opcional por Tor.", status: "working" },
+      { name: "Servidor SSH y SFTP", description: "SSH con Ed25519 con shell interactiva, ejecución de comandos y SFTP, en el puerto 22 de la dirección loopback; desde la red se llega a través de Elara Tunnels.", status: "working" },
+      { name: "Servidor web", description: "Un servidor HTTP/1.0 básico con hosts virtuales, archivos estáticos y rutas dinámicas. No se inicia en el arranque; el HTTPS lo pone una entrada de Elara Tunnels delante.", status: "partial" },
+      { name: "Escritorio remoto", description: "Cada cliente obtiene su propia sesión de escritorio, a través de un túnel TLS de Elara. El sonido, el micrófono, la cámara y los flujos de vídeo viajan con ella; algunas rutas multimedia aún se están probando.", status: "partial" },
+      { name: "Clientes de escritorio remoto", description: "Un cliente para Linux empaquetado para amd64 y arm64, y una app para Android que aún está en pruebas.", status: "partial" },
+      { name: "Túneles cifrados", description: "Elara Tunnels: túneles TCP persistentes con una pila de cifrado por capas, entradas TLS 1.3 para clientes corrientes y enrutamiento opcional por Tor.", status: "working" },
+      { name: "TLS", description: "Un servidor TLS 1.3 en Elara Tunnels, y un cliente que habla TLS 1.3 con TLS 1.2 como respaldo.", status: "working" },
       { name: "Cliente Tor", description: "SOCKS5 y servicios onion, verificados en una red de pruebas privada; la red pública no se ha probado.", status: "partial" },
-      { name: "IPv6, Wi-Fi y un servidor TLS", description: "No existen; la pila es IPv4 y el cliente TLS es TLS 1.2.", status: "planned" },
+      { name: "IPv6 y Wi-Fi", description: "No existen; la pila es IPv4 sobre Ethernet.", status: "planned" },
     ],
   },
   {
@@ -74,8 +83,9 @@ export const featureGroups: FeatureGroup[] = [
       { name: "Directorios de apps sellados y rangos de dependencias", description: "Cada app vive en su propio directorio propiedad del kernel; las versiones de dependencias incompatibles obtienen copias privadas.", status: "working" },
       { name: "Software Centre", description: "Páginas Discover, Installed y Updates con reversión si falla una actualización.", status: "partial" },
       { name: "Servidor de aprovisionamiento", description: "Guarda todas las versiones publicadas, planifica actualizaciones y sirve canales de versiones del sistema.", status: "partial" },
+      { name: "Servidor de paquetes predeterminado", description: "Cada versión indica un servidor predeterminado. Un administrador puede elegir otro o volver al predeterminado en Settings › Actualizaciones.", status: "working" },
       { name: "Actualizaciones del sistema y retiradas (recalls)", description: "Versiones firmadas con protección contra retroceso y una ranura (slot) de kernel A/B, más retiradas de seguridad firmadas. Las versiones de tamaño completo siguen siendo demasiado lentas.", status: "partial" },
-      { name: "Instalar por id de paquete desde un servidor", description: "eos install <id> directamente desde un repositorio, instalaciones por usuario y puntuaciones de desarrolladores.", status: "planned" },
+      { name: "Instalar por id de paquete desde un servidor", description: "El script elara-get instala, actualiza y elimina apps por id desde el servidor. Las dependencias desde el servidor, las instalaciones por usuario y las puntuaciones de desarrolladores aún no están construidas.", status: "partial" },
     ],
   },
   {
@@ -92,12 +102,13 @@ export const featureGroups: FeatureGroup[] = [
       { name: "Elara Word y Elara Sheets", description: "Un procesador de textos DOCX y PDF y una hoja de cálculo con gráficos. Sheets todavía no tiene fórmulas.", status: "partial" },
       { name: "Elara Studio 3D y 3D Viewport", description: "Un estudio 3D de etapa 1 y una demostración de la base 3D.", status: "partial" },
       { name: "Local", description: "Chat y tableros de proyecto por máquina, construidos pero todavía no ejecutados en un SO arrancado.", status: "partial" },
+      { name: "Apps de equipo", description: "Una app compartida a pantalla completa para todo un equipo, escrita como un único archivo de definición sin código. Por ahora, cualquier miembro puede cambiar cualquier registro.", status: "partial" },
     ],
   },
   {
     slug: "cli",
     title: "Línea de comandos y herramientas para desarrolladores",
-    summary: "Unos cincuenta comandos, un cliente Git integrado y un toolchain dentro del invitado.",
+    summary: "Más de cincuenta comandos, un cliente Git integrado y un toolchain dentro del invitado.",
     items: [
       { name: "Shell y coreutils", description: "Shell al estilo bash con un sh POSIX detrás, más ls, cat, cp, grep, find, sed, sort y compañía.", status: "working" },
       { name: "Cliente Git", description: "clone, fetch, push, ramas, merge, stash y más, por HTTPS y SSH. Sin git init.", status: "working" },
@@ -128,7 +139,7 @@ export const featureGroups: FeatureGroup[] = [
       { name: "Catálogo de widgets", description: "71 tipos de widget en 11 categorías, desde botones hasta cuadrículas de datos, dibujados por el administrador de ventanas.", status: "working" },
       { name: "Formularios declarativos", description: "Archivos de formulario JSON generan el código E de las ventanas. El diseñador gráfico está en curso.", status: "partial" },
       { name: "Texto enriquecido y fuentes", description: "Seis familias de fuentes en tamaños de hasta 256 px, con cifras idénticas de medición y de rasterizado.", status: "working" },
-      { name: "Imágenes y documentos", description: "Decodificación de PNG, de la cabecera JPEG y de BMP, un escritor de PDF 1.4 y un motor de gráficos.", status: "working" },
+      { name: "Imágenes y documentos", description: "Decodificación de PNG, GIF, de la cabecera JPEG y de BMP, un escritor de PDF 1.4 y un motor de gráficos.", status: "working" },
       { name: "Base 3D", description: "Escena, cámara, descarte y corte en E, ejecutados como una lista de dibujo 2D por el administrador de ventanas.", status: "partial" },
     ],
   },

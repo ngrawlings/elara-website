@@ -7,7 +7,7 @@ summary: Runs commands that come from the host machine and returns their output 
 summary_es: Ejecuta las órdenes que llegan de la máquina anfitriona y le devuelve la salida.
 summary_de: Führt Befehle aus, die vom Hostrechner kommen, und schickt ihm die Ausgabe zurück.
 related: command-model, host, bin-bash, os-cli-bridge, os-process
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 
@@ -22,3 +22,5 @@ The link between the [[host]]'s development console and programs inside Elara OS
 ## Good to know
 
 It accepts runs only from the host, recognised by the sender the [[vm]] records. A command line is at most 256 bytes, a direct program path 120.
+
+One run at a time: a run request that arrives while a command is still running is answered at once with exit code 75 (busy, try again later), and the running command keeps the bridge. If the running command's process has vanished without reporting its exit, its run is ended with exit 1 and the new run goes ahead.

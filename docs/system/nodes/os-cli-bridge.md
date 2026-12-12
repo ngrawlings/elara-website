@@ -7,7 +7,7 @@ summary: Development tool: lets the host run a command inside the system and rea
 summary_es: Herramienta de desarrollo: permite al host ejecutar una orden dentro del sistema y leer su salida.
 summary_de: Entwicklungswerkzeug: lässt den Host einen Befehl im System ausführen und dessen Ausgabe lesen.
 related: host, bin-bash, os-process, command-model
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

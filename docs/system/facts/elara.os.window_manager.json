@@ -1,13 +1,13 @@
 {
  "kernel": "elara.os.window_manager",
  "entry": "elara-os/epa/io/frame/window/window_manager_session.e",
- "kernelAt": "elara-os/epa/io/frame/window/window_manager_session.e:1807",
+ "kernelAt": "elara-os/epa/io/frame/window/window_manager_session.e:1870",
  "installed": [
   "/elara/system/wmi.epa.bin"
  ],
  "images": [],
  "files": 61,
- "lines": 75139,
+ "lines": 76806,
  "builtFrom": [
   "lib/browser",
   "lib/crypto",
@@ -100,7 +100,7 @@
     "FontRasterizeGlyphResult",
     "RemoteDesktopAssetFetch"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_state.em:380"
+   "at": "elara-os/epa/io/frame/window/window_manager_state.em:386"
   },
   {
    "name": "window_manager_shell_session_request_ingress",
@@ -109,7 +109,7 @@
     "WindowManagerShellSessionRequest",
     "WindowManagerRequest"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_session.e:2200"
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:2265"
   },
   {
    "name": "window_manager_widget_frame_begin_pipeline_ingress",
@@ -117,7 +117,7 @@
    "accepts": [
     "WindowManagerWidgetFrameBegin"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_session.e:2273",
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:2338",
    "mailbox": 1024
   },
   {
@@ -126,7 +126,7 @@
    "accepts": [
     "WindowManagerWidgetNode"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_session.e:2278",
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:2343",
    "mailbox": 4096
   },
   {
@@ -135,7 +135,7 @@
    "accepts": [
     "WindowManagerWidgetFrameCommit"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_session.e:2283",
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:2348",
    "mailbox": 1024
   },
   {
@@ -144,7 +144,7 @@
    "accepts": [
     "WindowManagerCompactMenuBegin"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_session.e:2288",
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:2353",
    "mailbox": 1024
   },
   {
@@ -153,7 +153,7 @@
    "accepts": [
     "WindowManagerCompactMenuItem"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_session.e:2293",
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:2358",
    "mailbox": 4096
   },
   {
@@ -185,7 +185,7 @@
     "WindowManagerChildContentBlob",
     "WindowManagerSystemMessage"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_session.e:2310",
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:2375",
    "mailbox": 4096
   },
   {
@@ -194,7 +194,7 @@
    "accepts": [
     "WindowManagerBackgroundChanged"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_session.e:2387"
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:2452"
   },
   {
    "name": "window_manager_desktop_render_ingress",
@@ -202,7 +202,7 @@
    "accepts": [
     "WindowManagerDesktopRenderRequest"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3129",
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3211",
    "mailbox": 1024
   },
   {
@@ -211,7 +211,7 @@
    "accepts": [
     "WindowManagerLoginWidgetRenderRequest"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3580",
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3780",
    "mailbox": 2048
   },
   {
@@ -220,7 +220,7 @@
    "accepts": [
     "FileIoResponse"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3671",
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3874",
    "mailbox": 4096
   },
   {
@@ -229,7 +229,7 @@
    "accepts": [
     "FileIoDataResponse"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3730",
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3933",
    "mailbox": 4096
   },
   {
@@ -238,7 +238,7 @@
    "accepts": [
     "FontDirectoryResult"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3786",
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3989",
    "mailbox": 4096
   },
   {
@@ -247,7 +247,7 @@
    "accepts": [
     "FontTableSliceResult"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3792",
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3995",
    "mailbox": 4096
   },
   {
@@ -256,7 +256,7 @@
    "accepts": [
     "FontRasterizeGlyphResult"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3798",
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:4001",
    "mailbox": 16384
   },
   {
@@ -265,7 +265,7 @@
    "accepts": [
     "HidInputEvent"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3818",
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:4021",
    "mailbox": 4096
   },
   {
@@ -275,7 +275,7 @@
     "WindowManagerRemoteAttach",
     "WindowManagerRemoteDetach"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3848",
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:4051",
    "mailbox": 64
   },
   {
@@ -284,7 +284,7 @@
    "accepts": [
     "PngRasterGhsResult"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3898",
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:4101",
    "mailbox": 4096
   },
   {
@@ -294,7 +294,7 @@
     "PngRasterChunkResult",
     "PngImageDecodeProgress"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3909",
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:4112",
    "mailbox": 4096
   },
   {
@@ -303,7 +303,7 @@
    "accepts": [
     "WindowManagerClockPopupToggle"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3932"
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:4135"
   },
   {
    "name": "window_manager_rich_text_ingress",
@@ -311,7 +311,7 @@
    "accepts": [
     "WindowManagerRichTextBlob"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3964",
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:4167",
    "mailbox": 4096
   },
   {
@@ -320,7 +320,7 @@
    "accepts": [
     "WindowManagerTextMeasureRequest"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3977",
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:4180",
    "mailbox": 4096
   },
   {
@@ -329,7 +329,7 @@
    "accepts": [
     "WindowManagerRichTextImage"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_session.e:3990",
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:4193",
    "mailbox": 64
   },
   {
@@ -338,7 +338,7 @@
    "accepts": [
     "WindowManagerRichTextFont"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_session.e:4003",
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:4206",
    "mailbox": 16
   },
   {
@@ -347,7 +347,7 @@
    "accepts": [
     "EpaFaultEvent"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_session.e:4064",
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:4267",
    "mailbox": 512
   },
   {
@@ -359,7 +359,7 @@
     "WindowManagerTerminalGridBlob",
     "WindowManagerView3dBlob"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_session.e:4102",
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:4305",
    "mailbox": 1024
   },
   {
@@ -368,7 +368,7 @@
    "accepts": [
     "AgentUiRequest"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_session.e:4145",
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:4348",
    "mailbox": 256
   },
   {
@@ -377,7 +377,7 @@
    "accepts": [
     "ProcessQueryResult"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_session.e:4151",
+   "at": "elara-os/epa/io/frame/window/window_manager_session.e:4354",
    "mailbox": 64
   },
   {
@@ -406,7 +406,7 @@
     "PngRasterGhsResult",
     "PngRasterChunkResult"
    ],
-   "at": "elara-os/epa/io/frame/window/wallpaper_loader.em:522",
+   "at": "elara-os/epa/io/frame/window/wallpaper_loader.em:535",
    "mailbox": 4096
   },
   {
@@ -415,7 +415,7 @@
    "accepts": [
     "RemoteDesktopAssetFetch"
    ],
-   "at": "elara-os/epa/io/frame/window/wallpaper_loader.em:794",
+   "at": "elara-os/epa/io/frame/window/wallpaper_loader.em:807",
    "mailbox": 64
   },
   {
@@ -425,7 +425,7 @@
     "WindowManagerViewSubscribe",
     "WindowManagerViewChanged"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_view.em:126",
+   "at": "elara-os/epa/io/frame/window/window_manager_view.em:193",
    "mailbox": 256
   },
   {
@@ -587,7 +587,7 @@
      "max": 0
     }
    ],
-   "at": "elara-os/epa/io/frame/frame_io_protocol.em:1081"
+   "at": "elara-os/epa/io/frame/frame_io_protocol.em:1122"
   },
   "EpaFaultEvent": {
    "fields": [
@@ -1448,7 +1448,7 @@
      "max": 2147483647
     }
    ],
-   "at": "elara-os/epa/app/service/remote_desktop/remote_desktop_protocol.em:465"
+   "at": "elara-os/epa/app/service/remote_desktop/remote_desktop_protocol.em:507"
   },
   "SessionClipboardPasteRequest": {
    "fields": [
@@ -1711,7 +1711,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:1083"
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:1104"
   },
   "WindowManagerChildContentBlob": {
    "fields": [
@@ -1756,7 +1756,7 @@
      "max": 2147483647
     }
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:808"
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:829"
   },
   "WindowManagerClockPopupToggle": {
    "fields": [
@@ -1960,7 +1960,7 @@
      "max": 255
     }
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:552"
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:573"
   },
   "WindowManagerCreateWindow": {
    "fields": [
@@ -2007,7 +2007,7 @@
      "max": 255
     }
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:386"
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:407"
   },
   "WindowManagerDesktopRenderRequest": {
    "fields": [
@@ -2040,7 +2040,7 @@
      "type": "int[17]"
     }
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:1336"
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:1357"
   },
   "WindowManagerDestroyChild": {
    "fields": [
@@ -2063,7 +2063,7 @@
      "max": 255
     }
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:664"
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:685"
   },
   "WindowManagerDestroyWindow": {
    "fields": [
@@ -2084,7 +2084,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:480"
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:501"
   },
   "WindowManagerDisplayAttach": {
    "fields": [
@@ -2217,7 +2217,7 @@
      "max": 255
     }
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:967"
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:988"
   },
   "WindowManagerPreviewCacheRequest": {
    "fields": [
@@ -2244,7 +2244,7 @@
      "max": 255
     }
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:241"
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:262"
   },
   "WindowManagerPublishChildContent": {
    "fields": [
@@ -2287,7 +2287,7 @@
      "max": 255
     }
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:718"
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:739"
   },
   "WindowManagerRemoteAttach": {
    "fields": [
@@ -2304,7 +2304,7 @@
      "max": 255
     }
    ],
-   "at": "elara-os/epa/app/service/remote_desktop/remote_desktop_protocol.em:215"
+   "at": "elara-os/epa/app/service/remote_desktop/remote_desktop_protocol.em:257"
   },
   "WindowManagerRemoteDetach": {
    "fields": [
@@ -2315,7 +2315,7 @@
      "max": 0
     }
    ],
-   "at": "elara-os/epa/app/service/remote_desktop/remote_desktop_protocol.em:252"
+   "at": "elara-os/epa/app/service/remote_desktop/remote_desktop_protocol.em:294"
   },
   "WindowManagerRenderSettings": {
    "fields": [
@@ -2342,7 +2342,7 @@
      "max": 255
     }
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:182"
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:203"
   },
   "WindowManagerRequest": {
    "fields": [
@@ -2373,7 +2373,7 @@
      "max": 255
     }
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:279"
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:300"
   },
   "WindowManagerRichTextBlob": {
    "fields": [
@@ -2460,7 +2460,7 @@
      "max": 16384
     }
    ],
-   "at": "elara-os/epa/io/frame/window/rich_text_protocol.em:161"
+   "at": "elara-os/epa/io/frame/window/rich_text_protocol.em:169"
   },
   "WindowManagerRichTextFont": {
    "fields": [
@@ -2499,7 +2499,7 @@
      "max": 2147483647
     }
    ],
-   "at": "elara-os/epa/io/frame/window/rich_text_protocol.em:417"
+   "at": "elara-os/epa/io/frame/window/rich_text_protocol.em:425"
   },
   "WindowManagerRichTextImage": {
    "fields": [
@@ -2538,7 +2538,7 @@
      "max": 2147483647
     }
    ],
-   "at": "elara-os/epa/io/frame/window/rich_text_protocol.em:332"
+   "at": "elara-os/epa/io/frame/window/rich_text_protocol.em:340"
   },
   "WindowManagerSessionContext": {
    "fields": [
@@ -2569,7 +2569,7 @@
      "max": 255
     }
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:321"
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:342"
   },
   "WindowManagerSetWindowVisible": {
    "fields": [
@@ -2596,7 +2596,7 @@
      "max": 255
     }
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:511"
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:532"
   },
   "WindowManagerShapedUpdate": {
    "fields": [
@@ -2773,7 +2773,7 @@
      "name": "kind",
      "type": "int",
      "min": 0,
-     "max": 4
+     "max": 5
     },
     {
      "name": "status",
@@ -2808,7 +2808,7 @@
      "max": 255
     }
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:2558"
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:2590"
   },
   "WindowManagerTerminalGridBlob": {
    "fields": [
@@ -2926,10 +2926,10 @@
      "max": 23
     },
     {
-     "name": "px",
+     "name": "px16",
      "type": "int",
      "min": 1,
-     "max": 256
+     "max": 4096
     },
     {
      "name": "text_len",
@@ -2982,7 +2982,7 @@
      "type": "int[256]"
     }
    ],
-   "at": "elara-os/epa/io/frame/window/rich_text_protocol.em:584"
+   "at": "elara-os/epa/io/frame/window/rich_text_protocol.em:592"
   },
   "WindowManagerTextMeasureRequest": {
    "fields": [
@@ -3003,10 +3003,10 @@
      "max": 23
     },
     {
-     "name": "px",
+     "name": "px16",
      "type": "int",
      "min": 1,
-     "max": 256
+     "max": 4096
     },
     {
      "name": "text_len",
@@ -3025,7 +3025,7 @@
      "max": 2147483647
     }
    ],
-   "at": "elara-os/epa/io/frame/window/rich_text_protocol.em:498"
+   "at": "elara-os/epa/io/frame/window/rich_text_protocol.em:506"
   },
   "WindowManagerUpdateChild": {
    "fields": [
@@ -3068,7 +3068,7 @@
      "max": 255
     }
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:605"
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:626"
   },
   "WindowManagerUpdateWindow": {
    "fields": [
@@ -3105,7 +3105,7 @@
      "max": 255
     }
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:438"
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:459"
   },
   "WindowManagerView": {
    "fields": [
@@ -3146,9 +3146,37 @@
     {
      "name": "active_sequence",
      "type": "int"
+    },
+    {
+     "name": "input_kind",
+     "type": "int"
+    },
+    {
+     "name": "form",
+     "type": "int"
+    },
+    {
+     "name": "area_x",
+     "type": "int"
+    },
+    {
+     "name": "area_y",
+     "type": "int"
+    },
+    {
+     "name": "area_width",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "area_height",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
     }
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:3342"
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:3412"
   },
   "WindowManagerView3dBlob": {
    "fields": [
@@ -3211,7 +3239,7 @@
      "max": 255
     }
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:3312"
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:3344"
   },
   "WindowManagerWallpaperLoad": {
    "fields": [
@@ -3268,7 +3296,7 @@
      "type": "byte[64]"
     }
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:1142"
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:1163"
   },
   "WindowManagerWidgetFrameBegin": {
    "fields": [
@@ -3561,7 +3589,7 @@
      "max": 255
     }
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:2127"
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:2148"
   },
   "WmGlyphCall": {
    "fields": [
@@ -3975,6 +4003,11 @@
    "mode": "rw"
   },
   {
+   "key": "elara.os.window_manager.display_profile",
+   "who": "elara.os.window_manager.*",
+   "mode": "rw"
+  },
+  {
    "key": "elara.os.window_manager.view_subscribers",
    "who": "elara.os.window_manager.*",
    "mode": "rw"
@@ -4096,7 +4129,9 @@
   }
  ],
  "gsmReads": [
+  "elara.os.desktop_manager_registry.pairs",
   "elara.os.display.block",
+  "elara.os.display.native_view",
   "elara.os.executable_icon.catalog",
   "elara.os.exlog.config",
   "elara.os.io_chipset.timer.wall_clock",
@@ -4121,6 +4156,7 @@
   "elara.os.window_manager.app_icon_state",
   "elara.os.window_manager.clock_capital_map_table",
   "elara.os.window_manager.clock_capitals_table",
+  "elara.os.window_manager.display_profile",
   "elara.os.window_manager.display_ring",
   "elara.os.window_manager.extension_icon_load_state",
   "elara.os.window_manager.font_abandon",
@@ -4140,6 +4176,7 @@
   "elara.os.window_manager.wallpaper",
   "elara.os.window_manager.wallpaper_asset",
   "elara.os.window_manager.wallpaper_state",
+  "elara.service.remote_desktop.display",
   "elara.service.update.recalls"
  ],
  "sends": {
@@ -4149,7 +4186,7 @@
     "workerId": 2,
     "type": "LoginCaretPositions",
     "at": [
-     "elara-os/epa/io/frame/window/window_manager_session.e:3514"
+     "elara-os/epa/io/frame/window/window_manager_session.e:3712"
     ]
    }
   ],
@@ -4161,6 +4198,14 @@
     "at": [
      "elara-os/epa/io/frame/window/clock_popup_render.em:704"
     ]
+   },
+   {
+    "worker": "taskbar_dispatch_ingress",
+    "workerId": 1,
+    "type": "WindowManagerTaskbarFrameTaken",
+    "at": [
+     "elara-os/epa/io/frame/window/window_manager_routines.em:2477"
+    ]
    }
   ],
   "elara.os.display_dispatcher": [
@@ -4168,7 +4213,7 @@
     "worker": "window_manager_cursor_layer_repaint_ingress",
     "type": "WindowManagerCursorLayerRepaint",
     "at": [
-     "elara-os/epa/io/frame/window/window_manager_routines.em:2689"
+     "elara-os/epa/io/frame/window/window_manager_routines.em:2926"
     ]
    },
    {
@@ -4215,7 +4260,7 @@
      "elara-os/epa/io/frame/window/app_icon_cache.em:561",
      "elara-os/epa/io/frame/window/extension_icon_registry.em:267",
      "elara-os/epa/io/frame/window/extension_icon_registry.em:302",
-     "elara-os/epa/io/frame/window/rich_text_render.em:277",
+     "elara-os/epa/io/frame/window/rich_text_render.em:278",
      "elara-os/epa/io/frame/window/wallpaper_loader.em:259"
     ]
    },
@@ -4242,7 +4287,7 @@
     "workerId": 6,
     "type": "ProcessContextChangeRequest",
     "at": [
-     "elara-os/epa/registry/process/process_protocol.em:1785"
+     "elara-os/epa/registry/process/process_protocol.em:1822"
     ]
    }
   ],
@@ -4252,7 +4297,7 @@
     "workerId": 2,
     "type": "WindowManagerWallpaperLoaded",
     "at": [
-     "elara-os/epa/io/frame/window/wallpaper_loader.em:489"
+     "elara-os/epa/io/frame/window/wallpaper_loader.em:502"
     ]
    },
    {
@@ -4261,10 +4306,10 @@
     "type": "AppWidgetActivated",
     "at": [
      "elara-os/epa/io/frame/window/agent_ui.em:424",
-     "elara-os/epa/io/frame/window/window_manager_routines.em:3127",
-     "elara-os/epa/io/frame/window/window_manager_routines.em:4164",
-     "elara-os/epa/io/frame/window/window_manager_routines.em:4205",
-     "elara-os/epa/io/frame/window/window_manager_routines.em:4958"
+     "elara-os/epa/io/frame/window/window_manager_routines.em:3374",
+     "elara-os/epa/io/frame/window/window_manager_routines.em:4411",
+     "elara-os/epa/io/frame/window/window_manager_routines.em:4452",
+     "elara-os/epa/io/frame/window/window_manager_routines.em:5211"
     ]
    },
    {
@@ -4272,7 +4317,7 @@
     "workerId": 11,
     "type": "AppWidgetMoved",
     "at": [
-     "elara-os/epa/io/frame/window/window_manager_routines.em:4173"
+     "elara-os/epa/io/frame/window/window_manager_routines.em:4420"
     ]
    },
    {
@@ -4280,7 +4325,7 @@
     "workerId": 11,
     "type": "AppWindowAction",
     "at": [
-     "elara-os/epa/io/frame/window/window_manager_routines.em:4758"
+     "elara-os/epa/io/frame/window/window_manager_routines.em:5005"
     ]
    },
    {
@@ -4306,18 +4351,18 @@
     "type": "ShellInputEvent",
     "at": [
      "elara-os/epa/io/frame/window/agent_ui.em:364",
-     "elara-os/epa/io/frame/window/window_manager_routines.em:2748",
-     "elara-os/epa/io/frame/window/window_manager_routines.em:2786",
-     "elara-os/epa/io/frame/window/window_manager_routines.em:2829",
-     "elara-os/epa/io/frame/window/window_manager_routines.em:2862",
-     "elara-os/epa/io/frame/window/window_manager_routines.em:3154",
-     "elara-os/epa/io/frame/window/window_manager_routines.em:3246",
-     "elara-os/epa/io/frame/window/window_manager_routines.em:4042",
-     "elara-os/epa/io/frame/window/window_manager_routines.em:4229",
-     "elara-os/epa/io/frame/window/window_manager_routines.em:5034",
-     "elara-os/epa/io/frame/window/window_manager_routines.em:5088",
-     "elara-os/epa/io/frame/window/window_manager_routines.em:5178",
-     "elara-os/epa/io/frame/window/window_manager_routines.em:5463"
+     "elara-os/epa/io/frame/window/window_manager_routines.em:2990",
+     "elara-os/epa/io/frame/window/window_manager_routines.em:3033",
+     "elara-os/epa/io/frame/window/window_manager_routines.em:3076",
+     "elara-os/epa/io/frame/window/window_manager_routines.em:3109",
+     "elara-os/epa/io/frame/window/window_manager_routines.em:3401",
+     "elara-os/epa/io/frame/window/window_manager_routines.em:3493",
+     "elara-os/epa/io/frame/window/window_manager_routines.em:4289",
+     "elara-os/epa/io/frame/window/window_manager_routines.em:4476",
+     "elara-os/epa/io/frame/window/window_manager_routines.em:5287",
+     "elara-os/epa/io/frame/window/window_manager_routines.em:5341",
+     "elara-os/epa/io/frame/window/window_manager_routines.em:5431",
+     "elara-os/epa/io/frame/window/window_manager_routines.em:5744"
     ]
    },
    {
@@ -4326,8 +4371,8 @@
     "type": "WindowManagerCompactMenuItemActivated",
     "at": [
      "elara-os/epa/io/frame/window/agent_ui.em:491",
-     "elara-os/epa/io/frame/window/window_manager_routines.em:4615",
-     "elara-os/epa/io/frame/window/window_manager_routines.em:4667"
+     "elara-os/epa/io/frame/window/window_manager_routines.em:4862",
+     "elara-os/epa/io/frame/window/window_manager_routines.em:4914"
     ]
    },
    {
@@ -4335,7 +4380,7 @@
     "workerId": 11,
     "type": "WindowManagerSystemMessageAnswer",
     "at": [
-     "elara-os/epa/io/frame/window/system_message.em:134"
+     "elara-os/epa/io/frame/window/system_message.em:142"
     ]
    },
    {
@@ -4343,7 +4388,7 @@
     "workerId": 14,
     "type": "ShellSessionCreateRequest",
     "at": [
-     "elara-os/epa/io/frame/window/window_manager_session.e:2245"
+     "elara-os/epa/io/frame/window/window_manager_session.e:2310"
     ]
    },
    {
@@ -4404,7 +4449,7 @@
     "worker": "window_manager_hid_input_pipeline_ingress",
     "type": "HidInputEvent",
     "at": [
-     "elara-os/epa/io/frame/window/window_manager_session.e:3827"
+     "elara-os/epa/io/frame/window/window_manager_session.e:4030"
     ]
    },
    {
@@ -4412,95 +4457,95 @@
     "workerId": 8,
     "type": "WindowManagerRequest",
     "at": [
-     "elara-os/epa/io/frame/window/window_manager_session.e:2427"
+     "elara-os/epa/io/frame/window/window_manager_session.e:2492"
     ]
    },
    {
     "worker": "window_manager_state",
     "at": [
-     "elara-os/epa/io/frame/window/window_manager_session.e:2362",
-     "elara-os/epa/io/frame/window/window_manager_session.e:3913",
-     "elara-os/epa/io/frame/window/window_manager_session.e:4106",
-     "elara-os/epa/io/frame/window/window_manager_session.e:4112",
-     "elara-os/epa/io/frame/window/window_manager_session.e:4119",
-     "elara-os/epa/io/frame/window/window_manager_session.e:4126"
+     "elara-os/epa/io/frame/window/window_manager_session.e:2427",
+     "elara-os/epa/io/frame/window/window_manager_session.e:4116",
+     "elara-os/epa/io/frame/window/window_manager_session.e:4309",
+     "elara-os/epa/io/frame/window/window_manager_session.e:4315",
+     "elara-os/epa/io/frame/window/window_manager_session.e:4322",
+     "elara-os/epa/io/frame/window/window_manager_session.e:4329"
     ]
    },
    {
     "worker": "window_manager_state",
     "type": "FileIoDataResponse",
     "at": [
-     "elara-os/epa/io/frame/window/window_manager_session.e:3746"
+     "elara-os/epa/io/frame/window/window_manager_session.e:3949"
     ]
    },
    {
     "worker": "window_manager_state",
     "type": "FileIoResponse",
     "at": [
-     "elara-os/epa/io/frame/window/window_manager_session.e:3693"
+     "elara-os/epa/io/frame/window/window_manager_session.e:3896"
     ]
    },
    {
     "worker": "window_manager_state",
     "type": "FontDirectoryResult",
     "at": [
-     "elara-os/epa/io/frame/window/window_manager_session.e:3788"
+     "elara-os/epa/io/frame/window/window_manager_session.e:3991"
     ]
    },
    {
     "worker": "window_manager_state",
     "type": "FontRasterizeGlyphResult",
     "at": [
-     "elara-os/epa/io/frame/window/window_manager_session.e:3800"
+     "elara-os/epa/io/frame/window/window_manager_session.e:4003"
     ]
    },
    {
     "worker": "window_manager_state",
     "type": "FontTableSliceResult",
     "at": [
-     "elara-os/epa/io/frame/window/window_manager_session.e:3794"
+     "elara-os/epa/io/frame/window/window_manager_session.e:3997"
     ]
    },
    {
     "worker": "window_manager_state",
     "type": "PngRasterGhsResult",
     "at": [
-     "elara-os/epa/io/frame/window/window_manager_session.e:3902"
+     "elara-os/epa/io/frame/window/window_manager_session.e:4105"
     ]
    },
    {
     "worker": "window_manager_state",
     "type": "RemoteDesktopAssetFetch",
     "at": [
-     "elara-os/epa/io/frame/window/wallpaper_loader.em:865"
+     "elara-os/epa/io/frame/window/wallpaper_loader.em:878"
     ]
    },
    {
     "worker": "window_manager_state",
     "type": "WindowManagerRichTextBlob",
     "at": [
-     "elara-os/epa/io/frame/window/window_manager_session.e:3968"
+     "elara-os/epa/io/frame/window/window_manager_session.e:4171"
     ]
    },
    {
     "worker": "window_manager_state",
     "type": "WindowManagerRichTextFont",
     "at": [
-     "elara-os/epa/io/frame/window/window_manager_session.e:4007"
+     "elara-os/epa/io/frame/window/window_manager_session.e:4210"
     ]
    },
    {
     "worker": "window_manager_state",
     "type": "WindowManagerRichTextImage",
     "at": [
-     "elara-os/epa/io/frame/window/window_manager_session.e:3994"
+     "elara-os/epa/io/frame/window/window_manager_session.e:4197"
     ]
    },
    {
     "worker": "window_manager_state",
     "type": "WindowManagerTextMeasureRequest",
     "at": [
-     "elara-os/epa/io/frame/window/window_manager_session.e:3981"
+     "elara-os/epa/io/frame/window/window_manager_session.e:4184"
     ]
    },
    {
@@ -4514,14 +4559,14 @@
     "worker": "window_manager_wallpaper_ingress",
     "type": "FileIoDataResponse",
     "at": [
-     "elara-os/epa/io/frame/window/window_manager_session.e:3749"
+     "elara-os/epa/io/frame/window/window_manager_session.e:3952"
     ]
    },
    {
     "worker": "window_manager_wallpaper_ingress",
     "type": "FileIoResponse",
     "at": [
-     "elara-os/epa/io/frame/window/window_manager_session.e:3681"
+     "elara-os/epa/io/frame/window/window_manager_session.e:3884"
     ]
    }
   ],
@@ -4532,7 +4577,7 @@
     "type": "RemoteDesktopAssetData",
     "at": [
      "elara-os/epa/io/frame/window/rich_text_assets.em:199",
-     "elara-os/epa/io/frame/window/wallpaper_loader.em:887"
+     "elara-os/epa/io/frame/window/wallpaper_loader.em:900"
     ]
    },
    {
@@ -4540,7 +4585,7 @@
     "workerId": 3,
     "type": "RemoteDesktopIrChunk",
     "at": [
-     "elara-os/epa/io/frame/window/render_ir_recorder.em:509"
+     "elara-os/epa/io/frame/window/render_ir_recorder.em:538"
     ]
    }
   ],
@@ -4586,8 +4631,8 @@
     "worker": "png_image_decode_ingress",
     "workerId": 2,
     "at": [
-     "elara-os/epa/io/frame/window/wallpaper_loader.em:667",
-     "elara-os/epa/io/frame/window/window_manager_state.em:3422"
+     "elara-os/epa/io/frame/window/wallpaper_loader.em:680",
+     "elara-os/epa/io/frame/window/window_manager_state.em:3497"
     ]
    }
   ]
@@ -4597,14 +4642,14 @@
   {
    "type": "WindowManagerTextMeasureReply",
    "at": [
-    "elara-os/epa/io/frame/window/window_manager_state.em:3682"
+    "elara-os/epa/io/frame/window/window_manager_state.em:3757"
    ]
   },
   {
    "type": "WindowManagerView",
    "at": [
-    "elara-os/epa/io/frame/window/window_manager_view.em:206",
-    "elara-os/epa/io/frame/window/window_manager_view.em:229"
+    "elara-os/epa/io/frame/window/window_manager_view.em:273",
+    "elara-os/epa/io/frame/window/window_manager_view.em:296"
    ]
   }
  ]

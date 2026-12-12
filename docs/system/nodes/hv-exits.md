@@ -7,7 +7,7 @@ summary: The stop table of the EPA debugger as a kernel of its own, used to test
 summary_es: La tabla de paradas del depurador de EPA como núcleo independiente, para probarla sin el servidor de control.
 summary_de: Die Haltetabelle des EPA-Debuggers als eigener Kernel, um sie ohne den Kontrollserver zu testen.
 related: hv-control, hv-agent, ide-shim, vm
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

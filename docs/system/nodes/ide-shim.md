@@ -7,7 +7,7 @@ summary: The agent plus a routing table: it lets the debugger decide, worker by 
 summary_es: El agente más una tabla de rutas: permite al depurador decidir, worker a worker, qué se ejecuta de forma nativa y qué asume él.
 summary_de: Der Agent plus eine Routingtabelle: Der Debugger entscheidet damit für jeden Worker, was nativ läuft und was er übernimmt.
 related: hv-control, hv-agent, hv-exits, app-ide
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

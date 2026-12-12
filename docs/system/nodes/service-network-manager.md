@@ -7,7 +7,7 @@ summary: Applies the saved network settings to eth0, keeps a DHCP lease and save
 summary_es: Aplica a eth0 la configuración de red guardada, mantiene la concesión DHCP y guarda los cambios.
 summary_de: Wendet die gespeicherten Netzwerkeinstellungen auf eth0 an, holt die DHCP-Adresse und speichert Änderungen.
 related: os-network, app-control-panel, app-taskbar, bin-ip, bin-dhcp
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 
@@ -39,6 +39,7 @@ To show the state, read the status record instead of asking. The network page of
 - The interface changes before the file is saved. A `persist_failed` answer therefore means "applied, but gone after a restart".
 - The file is written from scratch each time, so extra keys or comments you add are lost.
 - One change at a time; a second one is answered `busy`.
+- After a switch to static, a DHCP answer still on its way is ignored, so it cannot replace the address you set.
 - Stopping the service leaves the address in place.
 - There is no DNS setting: [[os-dns]] uses a fixed server.
 

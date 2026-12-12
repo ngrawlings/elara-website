@@ -7,7 +7,7 @@
  ],
  "images": [],
  "files": 2,
- "lines": 2006,
+ "lines": 2010,
  "builtFrom": [
   "lib/browser",
   "lib/css",
@@ -40,7 +40,7 @@
    "accepts": [
     "DesktopPopupRenderRequest"
    ],
-   "at": "elara-os/epa/app/desktop_managers/desktop_standard/entry.e:1653"
+   "at": "elara-os/epa/app/desktop_managers/desktop_standard/entry.e:1657"
   },
   {
    "name": "default_fault_handler",
@@ -71,7 +71,7 @@
    "accepts": [
     "WindowManagerView"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_view_client.em:101",
+   "at": "elara-os/epa/io/frame/window/window_manager_view_client.em:102",
    "mailbox": 256
   }
  ],
@@ -529,9 +529,37 @@
     {
      "name": "active_sequence",
      "type": "int"
+    },
+    {
+     "name": "input_kind",
+     "type": "int"
+    },
+    {
+     "name": "form",
+     "type": "int"
+    },
+    {
+     "name": "area_x",
+     "type": "int"
+    },
+    {
+     "name": "area_y",
+     "type": "int"
+    },
+    {
+     "name": "area_width",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "area_height",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
     }
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:3342"
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:3412"
   }
  },
  "acl": [
@@ -617,8 +645,8 @@
     "workerId": 11,
     "type": "ShellAppKeyLaunchRequest",
     "at": [
-     "elara-os/epa/app/desktop_managers/desktop_standard/entry.e:1425",
-     "elara-os/epa/app/desktop_managers/desktop_standard/entry.e:1472"
+     "elara-os/epa/app/desktop_managers/desktop_standard/entry.e:1429",
+     "elara-os/epa/app/desktop_managers/desktop_standard/entry.e:1476"
     ]
    },
    {
@@ -626,7 +654,7 @@
     "workerId": 11,
     "type": "ShellAppLaunchRequest",
     "at": [
-     "elara-os/epa/app/desktop_managers/desktop_standard/entry.e:1488"
+     "elara-os/epa/app/desktop_managers/desktop_standard/entry.e:1492"
     ]
    },
    {
@@ -643,7 +671,7 @@
     "type": "ShellDesktopFrame",
     "at": [
      "elara-os/epa/app/desktop_managers/desktop_standard/entry.e:713",
-     "elara-os/epa/app/desktop_managers/desktop_standard/entry.e:1633"
+     "elara-os/epa/app/desktop_managers/desktop_standard/entry.e:1637"
     ]
    },
    {
@@ -651,7 +679,7 @@
     "workerId": 11,
     "type": "ShellDesktopLogoutRequest",
     "at": [
-     "elara-os/epa/app/desktop_managers/desktop_standard/entry.e:1220"
+     "elara-os/epa/app/desktop_managers/desktop_standard/entry.e:1224"
     ]
    },
    {
@@ -675,8 +703,8 @@
     "workerId": 11,
     "type": "ShellPowerRequest",
     "at": [
-     "elara-os/epa/app/desktop_managers/desktop_standard/entry.e:1205",
-     "elara-os/epa/app/desktop_managers/desktop_standard/entry.e:1214"
+     "elara-os/epa/app/desktop_managers/desktop_standard/entry.e:1207",
+     "elara-os/epa/app/desktop_managers/desktop_standard/entry.e:1218"
     ]
    },
    {
@@ -725,7 +753,7 @@
     "workerId": 8,
     "type": "WindowManagerChildContentBlob",
     "at": [
-     "elara-os/epa/app/desktop_managers/desktop_standard/entry.e:1892"
+     "elara-os/epa/app/desktop_managers/desktop_standard/entry.e:1896"
     ]
    },
    {

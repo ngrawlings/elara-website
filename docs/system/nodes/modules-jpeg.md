@@ -9,7 +9,7 @@ summary: Reads size, precision and component count from the start of a JPEG file
 summary_es: Lee el tamaño, la precisión y el número de componentes al principio de un archivo JPEG.
 summary_de: Liest Größe, Genauigkeit und Komponentenzahl aus dem Anfang einer JPEG-Datei.
 related: lib-jpeg, os-graphics-probe, modules-png
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

@@ -7,7 +7,7 @@
  ],
  "images": [],
  "files": 1,
- "lines": 1235,
+ "lines": 1228,
  "builtFrom": [
   "lib/i18n",
   "lib/json",
@@ -963,7 +963,7 @@
    }
   ]
  },
- "dynamicSends": 11,
+ "dynamicSends": 10,
  "replies": [
   {
    "type": "BootKernelSlotArmRequest",
@@ -982,11 +982,10 @@
    "at": [
     "elara-os/epa/app/cli/service/entry.e:80",
     "elara-os/epa/app/cli/service/entry.e:1006",
-    "elara-os/epa/app/cli/service/entry.e:1021",
-    "elara-os/epa/app/cli/service/entry.e:1046",
-    "elara-os/epa/app/cli/service/entry.e:1109",
-    "elara-os/epa/app/cli/service/entry.e:1123",
-    "elara-os/epa/app/cli/service/entry.e:1150"
+    "elara-os/epa/app/cli/service/entry.e:1039",
+    "elara-os/epa/app/cli/service/entry.e:1102",
+    "elara-os/epa/app/cli/service/entry.e:1116",
+    "elara-os/epa/app/cli/service/entry.e:1143"
    ]
   },
   {

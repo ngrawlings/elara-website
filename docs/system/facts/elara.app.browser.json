@@ -1,13 +1,13 @@
 {
  "kernel": "elara.app.browser",
  "entry": "elara-os/epa/app/browser/entry.e",
- "kernelAt": "elara-os/epa/app/browser/entry.e:1680",
+ "kernelAt": "elara-os/epa/app/browser/entry.e:1706",
  "installed": [
   "/elara/apps/org.elara.browser/browser.epa.bin"
  ],
  "images": [],
- "files": 3,
- "lines": 4751,
+ "files": 4,
+ "lines": 6253,
  "builtFrom": [
   "lib/bmp",
   "lib/browser",
@@ -20,6 +20,7 @@
   "lib/gif",
   "lib/git",
   "lib/heap",
+  "lib/http",
   "lib/i18n",
   "lib/jpeg",
   "lib/js",
@@ -53,7 +54,7 @@
     "FileIoLargeDataResponse",
     "EntropyResponse"
    ],
-   "at": "elara-os/epa/app/browser/entry.e:1783",
+   "at": "elara-os/epa/app/browser/entry.e:1816",
    "mailbox": 4096
   },
   {
@@ -74,9 +75,10 @@
     "FileIoResponse",
     "FileIoDataResponse",
     "FileIoLargeDataResponse",
-    "EntropyResponse"
+    "EntropyResponse",
+    "BrowserMediaNote"
    ],
-   "at": "elara-os/epa/app/browser/entry.e:1821",
+   "at": "elara-os/epa/app/browser/entry.e:2115",
    "mailbox": 4096
   },
   {
@@ -94,7 +96,7 @@
    "accepts": [
     "AppWindowAction"
    ],
-   "at": "elara-os/epa/app/browser/entry.e:4075"
+   "at": "elara-os/epa/app/browser/entry.e:4587"
   },
   {
    "name": "i18n_loader_ingress",
@@ -115,7 +117,7 @@
    "accepts": [
     "RichTextBlobLoan"
    ],
-   "at": "elara-os/epa/app/browser/entry.e:4102"
+   "at": "elara-os/epa/app/browser/entry.e:4614"
   },
   {
    "name": "browser_image_pipeline",
@@ -123,7 +125,7 @@
    "accepts": [
     "RichTextBlobLoan"
    ],
-   "at": "elara-os/epa/app/browser/entry.e:4124"
+   "at": "elara-os/epa/app/browser/entry.e:4636"
   },
   {
    "name": "browser_font_pipeline",
@@ -131,7 +133,7 @@
    "accepts": [
     "RichTextBlobLoan"
    ],
-   "at": "elara-os/epa/app/browser/entry.e:4146"
+   "at": "elara-os/epa/app/browser/entry.e:4658"
   },
   {
    "name": "session_settings_client_ingress",
@@ -146,6 +148,24 @@
     "SessionSettingsSet"
    ],
    "at": "elara-os/epa/app/shell/session_settings_client.em:412"
+  },
+  {
+   "name": "browser_media_ingress",
+   "id": 10,
+   "accepts": [
+    "BrowserMediaOrder",
+    "RemoteMediaStatus",
+    "DnsResolveAResult",
+    "TcpConnectResult",
+    "TcpSendResult",
+    "TcpRecvEvent",
+    "TcpClosedEvent",
+    "FileIoResponse",
+    "FileIoDataResponse",
+    "FileIoLargeDataResponse"
+   ],
+   "at": "elara-os/epa/app/browser/entry.e:4689",
+   "mailbox": 4096
   }
  ],
  "types": {
@@ -206,7 +226,7 @@
      "name": "action",
      "type": "int",
      "min": 1,
-     "max": 3
+     "max": 5
     },
     {
      "name": "is_main",
@@ -215,7 +235,77 @@
      "max": 1
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1058"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1129"
+  },
+  "BrowserMediaNote": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "note",
+     "type": "int"
+    },
+    {
+     "name": "node",
+     "type": "int"
+    },
+    {
+     "name": "detail",
+     "type": "int"
+    },
+    {
+     "name": "track",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/browser/browser_media.em:118"
+  },
+  "BrowserMediaOrder": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "op",
+     "type": "int"
+    },
+    {
+     "name": "node",
+     "type": "int"
+    },
+    {
+     "name": "width",
+     "type": "int"
+    },
+    {
+     "name": "height",
+     "type": "int"
+    },
+    {
+     "name": "flags",
+     "type": "int"
+    },
+    {
+     "name": "url_at",
+     "type": "int"
+    },
+    {
+     "name": "url_len",
+     "type": "int"
+    },
+    {
+     "name": "piece_len",
+     "type": "int"
+    },
+    {
+     "name": "piece",
+     "type": "fixed byte[]"
+    }
+   ],
+   "at": "elara-os/epa/app/browser/browser_media.em:89"
   },
   "BrowserScriptStep": {
    "fields": [
@@ -224,7 +314,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/app/browser/entry.e:39"
+   "at": "elara-os/epa/app/browser/entry.e:40"
   },
   "DnsResolveAResult": {
    "fields": [
@@ -802,6 +892,39 @@
    ],
    "at": "elara-os/epa/registry/process/process_protocol.em:887"
   },
+  "RemoteMediaStatus": {
+   "fields": [
+    {
+     "name": "magic",
+     "type": "int"
+    },
+    {
+     "name": "kind",
+     "type": "int"
+    },
+    {
+     "name": "stream_id",
+     "type": "int"
+    },
+    {
+     "name": "status",
+     "type": "int"
+    },
+    {
+     "name": "p0",
+     "type": "int"
+    },
+    {
+     "name": "p1",
+     "type": "int"
+    },
+    {
+     "name": "p2",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/service/remote_desktop/remote_media_protocol.em:180"
+  },
   "RichTextBlobLoan": {
    "fields": [
     {
@@ -1027,7 +1150,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1663"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1773"
   },
   "ShellInputEvent": {
    "fields": [
@@ -1081,7 +1204,7 @@
      "max": 5
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1805"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1903"
   },
   "TcpConnectResult": {
    "fields": [
@@ -1102,7 +1225,7 @@
      "max": 1990000000
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1393"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1400"
   },
   "TcpRecvEvent": {
    "fields": [
@@ -1123,7 +1246,7 @@
      "type": "fixed byte[]"
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1769"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1867"
   },
   "TcpSendResult": {
    "fields": [
@@ -1160,7 +1283,7 @@
      "max": 65536
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1533"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1540"
   }
  },
  "acl": [
@@ -1199,6 +1322,10 @@
   {
    "from": "elara.app.browser",
    "worker": "session_settings_client_ingress"
+  },
+  {
+   "from": "*",
+   "worker": "browser_media_ingress"
   }
  ],
  "gsm": [
@@ -1215,6 +1342,7 @@
   "elara.os.session.browser_config",
   "elara.os.shell.locale",
   "elara.os.shell.user_locales",
+  "elara.service.remote_desktop.media_relay",
   "org.elara.tor.status"
  ],
  "sends": {
@@ -1224,7 +1352,8 @@
     "workerId": 1,
     "type": "DnsResolveARequest",
     "at": [
-     "elara-os/epa/app/browser/entry.e:3846"
+     "elara-os/epa/app/browser/entry.e:4290",
+     "elara-os/epa/app/browser/entry.e:5304"
     ]
    }
   ],
@@ -1234,7 +1363,7 @@
     "workerId": 1,
     "type": "EntropyRequest",
     "at": [
-     "elara-os/epa/app/browser/entry.e:2236"
+     "elara-os/epa/app/browser/entry.e:2590"
     ]
    }
   ],
@@ -1320,7 +1449,7 @@
     "workerId": 2,
     "type": "IoChipsetTimerRequest",
     "at": [
-     "elara-os/epa/app/browser/entry.e:1546"
+     "elara-os/epa/app/browser/entry.e:1572"
     ]
    }
   ],
@@ -1341,7 +1470,7 @@
     "workerId": 11,
     "type": "ShellAppRouteRegistration",
     "at": [
-     "elara-os/epa/app/browser/entry.e:1715"
+     "elara-os/epa/app/browser/entry.e:1745"
     ]
    },
    {
@@ -1349,7 +1478,7 @@
     "workerId": 11,
     "type": "ShellAppWindowClosed",
     "at": [
-     "elara-os/epa/app/shell/shell_input_protocol.em:1774"
+     "elara-os/epa/app/shell/shell_input_protocol.em:1884"
     ]
    },
    {
@@ -1357,7 +1486,7 @@
     "workerId": 11,
     "type": "WidgetCompactMenuBegin",
     "at": [
-     "elara-os/epa/app/browser/entry.e:601"
+     "elara-os/epa/app/browser/entry.e:605"
     ]
    },
    {
@@ -1365,7 +1494,7 @@
     "workerId": 11,
     "type": "WidgetFrameBegin",
     "at": [
-     "elara-os/epa/app/browser/entry.e:585",
+     "elara-os/epa/app/browser/entry.e:589",
      "elara-os/epa/lib/i18n/i18n_picker.em:108"
     ]
    },
@@ -1374,7 +1503,7 @@
     "workerId": 11,
     "type": "WidgetFrameCommit",
     "at": [
-     "elara-os/epa/app/browser/entry.e:704",
+     "elara-os/epa/app/browser/entry.e:708",
      "elara-os/epa/lib/i18n/i18n_picker.em:149"
     ]
    },
@@ -1383,7 +1512,7 @@
     "workerId": 11,
     "type": "WidgetNode",
     "at": [
-     "elara-os/epa/app/browser/entry.e:376",
+     "elara-os/epa/app/browser/entry.e:380",
      "elara-os/epa/lib/i18n/i18n_picker.em:64"
     ]
    },
@@ -1415,7 +1544,7 @@
     "workerId": 1,
     "type": "SystemLogAppendRequest",
     "at": [
-     "elara-os/epa/app/browser/entry.e:1446",
+     "elara-os/epa/app/browser/entry.e:1472",
      "libElaraParallelAssembly/e/stdlib/common/exlog.em:411"
     ]
    }
@@ -1424,10 +1553,19 @@
    {
     "worker": "tcp_ingress",
     "workerId": 1,
+    "type": "TcpCloseRequest",
+    "at": [
+     "elara-os/epa/app/browser/browser_media.em:229"
+    ]
+   },
+   {
+    "worker": "tcp_ingress",
+    "workerId": 1,
     "type": "TcpConnectRequest",
     "at": [
-     "elara-os/epa/app/browser/entry.e:3817",
-     "elara-os/epa/app/browser/entry.e:3829"
+     "elara-os/epa/app/browser/entry.e:4261",
+     "elara-os/epa/app/browser/entry.e:4273",
+     "elara-os/epa/app/browser/entry.e:5324"
     ]
    },
    {
@@ -1435,7 +1573,9 @@
     "workerId": 1,
     "type": "TcpSendRequest",
     "at": [
-     "elara-os/epa/app/browser/entry.e:1060"
+     "elara-os/epa/app/browser/browser_media.em:204",
+     "elara-os/epa/app/browser/browser_media.em:218",
+     "elara-os/epa/app/browser/entry.e:1086"
     ]
    }
   ],
@@ -1445,7 +1585,7 @@
     "workerId": 25,
     "type": "WindowManagerRichTextFont",
     "at": [
-     "elara-os/epa/app/browser/entry.e:4151"
+     "elara-os/epa/app/browser/entry.e:4663"
     ]
    },
    {
@@ -1453,7 +1593,7 @@
     "workerId": 24,
     "type": "WindowManagerRichTextImage",
     "at": [
-     "elara-os/epa/app/browser/entry.e:4129"
+     "elara-os/epa/app/browser/entry.e:4641"
     ]
    },
    {
@@ -1461,20 +1601,53 @@
     "workerId": 22,
     "type": "WindowManagerRichTextBlob",
     "at": [
-     "elara-os/epa/app/browser/entry.e:4107"
+     "elara-os/epa/app/browser/entry.e:4619"
+    ]
+   }
+  ],
+  "elara.service.remote_desktop": [
+   {
+    "worker": "remote_desktop_media_ingress",
+    "workerId": 6,
+    "type": "RemoteMediaData",
+    "at": [
+     "elara-os/epa/app/browser/browser_media.em:253"
+    ]
+   },
+   {
+    "worker": "remote_desktop_media_ingress",
+    "workerId": 6,
+    "type": "RemoteMediaRequest",
+    "at": [
+     "elara-os/epa/app/browser/entry.e:1985"
     ]
    }
   ]
  },
- "dynamicSends": 8,
+ "dynamicSends": 13,
  "replies": [
+  {
+   "type": "BrowserMediaNote",
+   "at": [
+    "elara-os/epa/app/browser/entry.e:1860",
+    "elara-os/epa/app/browser/entry.e:1874"
+   ]
+  },
+  {
+   "type": "BrowserMediaOrder",
+   "at": [
+    "elara-os/epa/app/browser/entry.e:1905",
+    "elara-os/epa/app/browser/entry.e:1937",
+    "elara-os/epa/app/browser/entry.e:1967"
+   ]
+  },
   {
    "type": "BrowserScriptStep",
    "at": [
-    "elara-os/epa/app/browser/entry.e:3211",
-    "elara-os/epa/app/browser/entry.e:3518",
-    "elara-os/epa/app/browser/entry.e:3620",
-    "elara-os/epa/app/browser/entry.e:3938"
+    "elara-os/epa/app/browser/entry.e:3625",
+    "elara-os/epa/app/browser/entry.e:3932",
+    "elara-os/epa/app/browser/entry.e:4035",
+    "elara-os/epa/app/browser/entry.e:4382"
    ]
   },
   {

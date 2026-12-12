@@ -1,6 +1,6 @@
 import type { App } from "./types";
 
-/** System, developer and security apps. Source: elara-os epa/app, snapshot Nov 2026. */
+/** System, developer and security apps. Source: elara-os epa/app, master 36742b3a8 (12 Dec 2026). */
 export const systemApps: App[] = [
   {
     slug: "software-centre",
@@ -64,7 +64,7 @@ export const systemApps: App[] = [
     limits: [
       "Text is English only for now.",
       "Hashing and writing inside the VM are slow: a small package installs in about 10 seconds, a multi-megabyte app can take many minutes.",
-      "The list is read from a local cache that the update service re-syncs from the package server every 15 minutes.",
+      "The list is read from a local cache that the update service re-syncs from the package server every 15 minutes. The server is set in Settings › Updates.",
       "The repository index is limited to 96 packages.",
     ],
   },
@@ -80,7 +80,7 @@ export const systemApps: App[] = [
     features: [
       "Activity bar with Explorer, Source Control, Auto Project and Certificates views",
       "Tabbed editor with line numbers, syntax highlighting, selection, clipboard, undo/redo and auto-indent",
-      "New Project wizard for GUI application, LLM assistant, command line, system service, 2D game and 3D game projects",
+      "New Project wizard for GUI application, LLM assistant, command line, system service, 2D game and 3D game projects; a system service project registers itself with the service manager when installed",
       "Build action that runs the project builder and shows output in a Build Output pane",
       "Source Control view driving the real git CLI: stage state, commit, pull, push and fetch",
       "Project Manager: a task tracker with status, priority, categories and filters",
@@ -147,6 +147,7 @@ export const systemApps: App[] = [
       "Ctrl+B only works while a file tab is open.",
       "Scrollbars support click-to-jump only; no mouse-wheel scrolling or thumb dragging yet.",
       "The explorer tree does not refresh automatically.",
+      "It needs a display of at least 800 × 440. On a phone it shows “IDE has no layout for this display.” and closes.",
       "Developer certificates come from a mock authority and are not trusted for real.",
     ],
   },
@@ -268,8 +269,10 @@ export const systemApps: App[] = [
     features: [
       "“Run as root” window with Target, Password and Status fields and a Launch button",
       "Checks the sudoers file and authenticates against the user registry",
+      "The full path of the program to be run is shown, wrapped over several rows, never shortened",
       "Launch tokens are single-use",
       "Clear status messages: “Not sudoer”, “Bad password”, “Launched as root”",
+      "Several wrong passwords in a row lock the account for a while; the user authority enforces this, not the window",
       "The same flow is used by sudo in the Terminal and by the Software Centre’s Admin password row",
     ],
     status: "working",
@@ -292,8 +295,7 @@ export const systemApps: App[] = [
       },
     ],
     limits: [
-      "User names and passwords are limited to 16 bytes.",
-      "There is no rate limiting on password attempts yet.",
+      "User names are limited to 16 bytes and passwords to 128 bytes.",
       "Adding a user to /etc/sudoers is done by editing the file; no UI for it has been found.",
     ],
   },
@@ -351,6 +353,7 @@ export const systemApps: App[] = [
       "A list (Alpha, Beta, Gamma) and a “Last event” readout",
       "Font smoke tests: pangram, kerning pairs, mixed widths",
       "A multi-line Notes area with word wrap and a byte counter",
+      "A second, one-column layout for phone (handheld) sessions: the same program picks its layout from the display it opens on",
     ],
     status: "working",
     statusNote: "A developer test app; it keeps no persistent data.",
@@ -361,6 +364,13 @@ export const systemApps: App[] = [
           "Start › Development › UI Test.",
           "Type a name in “Name” and click “Greet”.",
           "Click a list item (Alpha, Beta or Gamma) and watch “Last event”.",
+        ],
+      },
+      {
+        title: "See the phone layout",
+        steps: [
+          "Connect from a phone (for example with the Elara Remote app for Android), so the session runs the phone home screen.",
+          "Tap UI Test on the home screen. The heading reads “Forms test: handheld, touch” and the widgets are in one column.",
         ],
       },
     ],

@@ -8,7 +8,7 @@ summary_es: La hoja de cálculo: almacén disperso de celdas, hojas con nombre, 
 summary_de: Die Tabellenkalkulation: sparsamer Zellspeicher, benannte Blätter, Diagramme und CSV-Export. Formeln werden gespeichert, aber noch nicht berechnet.
 related: app-model, office-word, lib-chart, std-num, lib-font, app-software-centre
 app: elara-sheets
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

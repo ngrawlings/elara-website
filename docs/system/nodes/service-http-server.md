@@ -7,7 +7,7 @@ summary: A small HTTP/1.0 web server with virtual hosts, static files and pages 
 summary_es: Un pequeño servidor web HTTP/1.0 con hosts virtuales, archivos estáticos y páginas generadas por núcleos E.
 summary_de: Ein kleiner HTTP/1.0-Webserver mit virtuellen Hosts, statischen Dateien und Seiten aus E-Kerneln.
 related: os-tcp, os-filesystem, bin-service, tunnels-service
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 
@@ -19,7 +19,7 @@ Two processes run the same program. The first is root, because only root may lis
 
 The `www` process reads the request and looks for the site in this order: the exact host name, then wildcard directories such as `*.example.com` from the most specific, then `default`. A URI ending in `/` means `index.html`. The file is read in 512-byte pieces from [[os-filesystem]] as user `www`, so ordinary file permissions decide what is visible.
 
-**Dynamic pages.** When no static file matches, the server looks for `dynamic_content_app/<uri>.epa.bin` in the site's directory. It loads that kernel into its own process, remembers it and sends it an `HttpDynamicRequest`.
+**Dynamic pages.** When no static file matches, the server looks for `dynamic_content_app/<uri>.epa.bin` in the site's directory. It loads that kernel into its own process, remembers it and sends it an `HttpDynamicRequest`. A handler kernel that the system has already loaded is sent the request directly, without loading anything.
 
 ## Talk to it
 

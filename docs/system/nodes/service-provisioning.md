@@ -10,7 +10,7 @@ summary: The Elara package repository: stores every published version and serves
 summary_es: El repositorio de paquetes de Elara: guarda todas las versiones publicadas y sirve actualizaciones por HTTP.
 summary_de: Das Elara-Paket-Repository: speichert jede veröffentlichte Version und liefert Updates über HTTP aus.
 related: lib-store, lib-http, lib-install, service-update, tunnels-service
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 
@@ -26,7 +26,7 @@ The service is an engine with a thin shell. The engine does no input or output: 
 
 ## Talk to it
 
-It is an HTTP/1.1 interface with JSON, on port 8080:
+It is an HTTP/1.1 interface with JSON, on port 880. That port is privileged: [[os-tcp]] lets only root, the system image or this server listen on it, so [[service-update]] can trust whatever answers there.
 
 | Request | Purpose |
 | --- | --- |
@@ -35,19 +35,24 @@ It is an HTTP/1.1 interface with JSON, on port 8080:
 | `GET /v1/artifacts/<id>@<version>` | Download a bundle |
 | `GET /v1/blobs/<sha256>` | Download by hash |
 | `POST /v1/packages` | Publish a signed bundle |
+| `GET /v1/uploads/<n>` | The outcome of an asynchronous upload |
 | `POST /v1/updates/plan` | Plan an update with its dependencies |
 | `GET /v1/system/<channel>/next?installed=<n>` | The next system release for a machine |
 | `GET /v1/advisories?since=<n>` | Signed recall notices |
 
-Withdrawing a version and reserving an id need a signed request. On a client machine, `elara-os/etc/packages/elara-get.sh@sync` and `elara-os/etc/system-update/elara-update.sh@apply_release` use this interface with [[bin-curl]].
+Withdrawing a version and reserving an id need a signed request.
+
+Checking a large upload can take longer than a firewall or tunnel keeps a silent connection open. An upload that sends `Prefer: respond-async` is therefore answered 202 with an upload number as soon as its check starts; `GET /v1/uploads/<n>` answers 202 while it runs and then gives the real answer. Only the latest outcome is kept. Without the header the upload is answered when it is done, as before. On a client machine, `elara-os/etc/packages/elara-get.sh@sync` and `elara-os/etc/system-update/elara-update.sh@apply_release` use this interface with [[bin-curl]].
 
 Counters are published in `elara.service.provisioning.status`.
 
 ## Good to know
 
 - It speaks plain HTTP and listens on loopback. The network reaches it through a TLS tunnel of [[tunnels-service]].
-- Requests are served one at a time. Up to 16 connections can be open, and a long download makes the others wait.
-- Only one upload may run at a time. The bundle, at most 256 MiB by default, is held in memory while it is inspected.
+- Requests are served one at a time, and up to 16 connections can be open. A client that stops reading no longer holds up the others, and a slow download is given up when another request is waiting.
+- Only one upload may run at a time. The bundle, at most 256 MiB by default, is held in memory while it is inspected. The upload must average at least 8 KB/s.
+- A complete upload is never thrown away because its connection closed: its check goes on, and the result shows in the index.
+- The stores of crash reports and security findings are rolling windows: when full, the oldest reports and decided findings make room for new ones.
 - `/v1/packages/resolve` and `/v1/developers/…` answer "not implemented".
 - The signing root in use is still a mock one.
 - Some source notes still call every publisher "anonymous". The code requires signed bundles.

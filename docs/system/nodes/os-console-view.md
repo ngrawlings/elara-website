@@ -9,7 +9,7 @@ summary: Asks Frame IO to show and repaint the early boot view.
 summary_es: Pide a Frame IO que muestre y vuelva a dibujar la vista de arranque.
 summary_de: Bittet Frame IO, die frühe Startansicht anzuzeigen und neu zu zeichnen.
 related: os-frame-io, os-boot
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

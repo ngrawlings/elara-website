@@ -7,7 +7,7 @@
   "kernel"
  ],
  "files": 7,
- "lines": 7728,
+ "lines": 7831,
  "builtFrom": [
   "std/common"
  ],
@@ -166,7 +166,7 @@
      "max": 0
     }
    ],
-   "at": "elara-os/epa/io/frame/frame_io_protocol.em:1081"
+   "at": "elara-os/epa/io/frame/frame_io_protocol.em:1122"
   },
   "EpaFaultEvent": {
    "fields": [
@@ -335,7 +335,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:2995"
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:3027"
   },
   "WindowManagerDisplayFrame": {
    "fields": [
@@ -459,6 +459,7 @@
  ],
  "gsmReads": [
   "elara.os.display.block",
+  "elara.os.display.native_view",
   "elara.os.exlog.config",
   "elara.os.session.window_manager_view",
   "elara.os.video.port.0.cursor.layer.0",

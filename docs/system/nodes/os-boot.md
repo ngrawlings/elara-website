@@ -7,7 +7,7 @@ summary: Firmware-stage kernel that reads the real OS kernel from disk, checks i
 summary_es: Núcleo de la fase de firmware: lee del disco el núcleo real del sistema, comprueba su firma y cambia a él.
 summary_de: Kernel der Firmware-Phase: liest den eigentlichen Systemkernel vom Datenträger, prüft dessen Signatur und wechselt zu ihm.
 related: os-entry, os-filesystem, os-ext4-driver, os-io-chipset-block, host
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

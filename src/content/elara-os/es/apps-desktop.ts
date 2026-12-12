@@ -1,6 +1,6 @@
 import type { App } from "../types";
 
-/** El propio entorno de escritorio: inicio de sesión, barra de tareas, menú Start, ventanas, Control Panel. */
+/** El propio entorno de escritorio: inicio de sesión, barra de tareas, menú Start, pantalla de inicio del móvil, ventanas, Control Panel. Fuente: master 36742b3a8 (12 de diciembre de 2026). */
 export const desktopApps: App[] = [
   {
     slug: "login-screen",
@@ -18,11 +18,13 @@ export const desktopApps: App[] = [
       "Edición de texto completa: Backspace, Delete, Left/Right, Home/End y colocación del cursor con un clic",
       "Fondo de pantalla detrás de la tarjeta de inicio de sesión, configurado por separado del fondo del escritorio",
       "Zona de apagado en la esquina inferior izquierda",
+      "Un botón en la esquina superior derecha indica el escritorio que usará la sesión y te deja elegir otro de los instalados",
+      "En un móvil la tarjeta se estrecha para caber en la pantalla",
       "Traducida a los 24 idiomas del SO",
     ],
     status: "working",
     statusNote:
-      "El inicio de sesión con nombre de usuario y contraseña funciona. Todavía no se muestra un selector visible del tipo de sesión (escritorio completo frente a escritorio simple de consola) y no hay un selector de idioma y teclado para el primer arranque.",
+      "El inicio de sesión con nombre de usuario y contraseña funciona, tanto en la pantalla del propio equipo como a través de una conexión remota. No hay un selector de idioma y teclado para el primer arranque.",
     tasks: [
       {
         title: "Iniciar sesión",
@@ -34,6 +36,15 @@ export const desktopApps: App[] = [
         ],
       },
       {
+        title: "Elegir qué escritorio arrancar",
+        steps: [
+          "Antes de iniciar sesión, haz clic en el botón de la esquina superior derecha. Muestra el nombre del escritorio actual, por ejemplo “standard”.",
+          "Haz clic en una fila de la lista para elegir ese escritorio. Elara OS incluye “standard” y “handheld” (la pantalla de inicio del móvil).",
+          "Inicia sesión como siempre. La elección dura hasta que elijas otro o se reinicie el equipo.",
+        ],
+        note: "El botón solo aparece en la pantalla del propio equipo y solo cuando se puede elegir más de un escritorio. Un cliente remoto indica su escritorio al conectarse.",
+      },
+      {
         title: "Apagar desde la pantalla de inicio de sesión",
         steps: ["Haz clic en la zona de apagado, en la esquina inferior izquierda de la pantalla de inicio de sesión."],
       },
@@ -43,7 +54,7 @@ export const desktopApps: App[] = [
       },
     ],
     limits: [
-      "Solo se envían los primeros 16 bytes del nombre de usuario y de la contraseña.",
+      "Los nombres de usuario tienen hasta 16 bytes y las contraseñas hasta 128 bytes. El campo muestra 16 caracteres a la vez y se desplaza.",
       "La pantalla de inicio de sesión usa el idioma predeterminado del sistema, porque todavía no ha iniciado sesión ningún usuario.",
     ],
   },
@@ -153,6 +164,57 @@ export const desktopApps: App[] = [
     ],
   },
   {
+    slug: "phone-home-screen",
+    name: "Phone home screen (escritorio móvil)",
+    category: "Desktop",
+    tagline: "Un escritorio de móvil: mosaicos de aplicaciones, una barra de estado y botones Back, Home y de aplicaciones en ejecución.",
+    summary:
+      "El escritorio que usa Elara OS cuando te conectas desde un móvil. En lugar de una barra de tareas y ventanas libres hay una pantalla de inicio con mosaicos de aplicaciones, y cada aplicación se abre encima, ocupando la pantalla entre una barra de estado y una barra de navegación. Inicias sesión en la misma cuenta que en un ordenador, así que las aplicaciones y los archivos son los mismos; solo cambia el escritorio.",
+    launch: "Se elige automáticamente cuando se conecta un móvil; en la pantalla del propio equipo, elige “handheld” con el botón de escritorio de la pantalla de inicio de sesión",
+    distribution: "bundled",
+    features: [
+      "Barra de estado con un título y el reloj, en tu zona horaria de casa como en la barra de tareas",
+      "Pantalla de inicio con un mosaico por cada entrada del menú Start (hasta 20); toca un mosaico para iniciar la aplicación",
+      "Barra de navegación con tres botones: Back (izquierda) guarda la aplicación que está delante, Home (centro) guarda todas las aplicaciones, que siguen en ejecución, y el botón de lista (derecha) muestra las aplicaciones en ejecución",
+      "“Running apps” lista hasta 8 aplicaciones: toca una para traerla al frente, o su X para cerrarla; aquí también está Sign out",
+      "Cada ventana de aplicación ocupa el espacio entre las dos barras y no se puede arrastrar",
+      "Los mismos programas que en el escritorio: una aplicación puede traer una disposición para móvil (el Control Panel y UI Test la tienen), y una aplicación que no puede funcionar en una pantalla pequeña, como el IDE, lo dice y se cierra",
+      "A un cliente remoto se le ofrece este escritorio cuando el escritorio estándar no cabe en su pantalla",
+    ],
+    status: "partial",
+    statusNote:
+      "Nuevo en diciembre de 2026 y comprobado en vivo desde un móvil Android: inicio de sesión, los mosaicos, Files y Terminal abriéndose, Home, Back y la lista de aplicaciones en ejecución. La mayoría de las aplicaciones todavía solo tienen su disposición de escritorio y se muestran tal cual.",
+    tasks: [
+      {
+        title: "Abrir una aplicación",
+        steps: ["Toca su mosaico en la pantalla de inicio."],
+      },
+      {
+        title: "Volver a la pantalla de inicio",
+        steps: ["Toca Home, el botón del centro. Las aplicaciones siguen en ejecución.", "O toca Back, el botón de la izquierda, para guardar solo la aplicación que está delante."],
+      },
+      {
+        title: "Cambiar a una aplicación en ejecución o cerrarla",
+        steps: [
+          "Toca el botón de lista, a la derecha de la barra de navegación. Se abre la lista “Running apps”.",
+          "Toca una aplicación para traerla al frente, o toca su X para cerrarla.",
+        ],
+      },
+      {
+        title: "Cerrar sesión",
+        steps: ["Toca el botón de lista, a la derecha de la barra de navegación, y después “Sign out”."],
+      },
+    ],
+    limits: [
+      "Se muestran como máximo 20 mosaicos y 8 aplicaciones en ejecución.",
+      "Las ventanas de las aplicaciones conservan su barra de título de escritorio.",
+      "Una aplicación que no se adapta al espacio que recibe, como el Terminal, solo ocupa una parte.",
+      "Girar el móvil requiere volver a conectarse.",
+      "Home y Back suelen responder en menos de un segundo, pero a veces tardan unos segundos.",
+      "Por ahora sus textos solo están en inglés.",
+    ],
+  },
+  {
     slug: "windows-and-clock",
     name: "Windows and clock",
     category: "Desktop",
@@ -169,10 +231,12 @@ export const desktopApps: App[] = [
       "Ventana emergente de reloj con las pestañas Calendar y World Clock",
       "World Clock: 241 capitales con hora local, fecha e indicación de si hoy es día laborable, en vista Map o List",
       "Define una capital como casa o una capital de visita; el reloj de la bandeja la sigue",
+      "Un modo móvil: en una sesión handheld cada ventana de aplicación ocupa el espacio entre la barra de estado y la barra de navegación y no se puede arrastrar",
+      "Las aplicaciones saben en qué pantalla se abren (ratón o táctil, escritorio o móvil, tamaño) y pueden elegir una disposición para ella; una aplicación sin ninguna muestra “<name> has no layout for this display.”",
     ],
     status: "working",
     statusNote:
-      "El reloj mundial usa solo desfases estándar (sin horario de verano), así que en verano las horas pueden estar desfasadas una hora. Alt+Tab, el ajuste de ventanas, los escritorios virtuales y la entrada táctil no están en el código fuente.",
+      "El reloj mundial usa solo desfases estándar (sin horario de verano), así que en verano las horas pueden estar desfasadas una hora. Alt+Tab, el ajuste de ventanas y los escritorios virtuales no están en el código fuente.",
     tasks: [
       {
         title: "Minimizar, maximizar o cerrar una ventana",
@@ -208,13 +272,13 @@ export const desktopApps: App[] = [
     slug: "control-panel",
     name: "Settings (Control Panel)",
     category: "Desktop",
-    tagline: "Usuarios, pantalla, rendimiento, red, idioma, temas, Elara y dispositivos seguros.",
+    tagline: "Usuarios, pantalla, rendimiento, red, idioma, temas, Elara, dispositivos seguros, actualizaciones, sonido y política.",
     summary:
-      "Una ventana con una lista de navegación a la izquierda y una página de ajustes a la derecha. Los paquetes instalados pueden añadir sus propias páginas, como la página Tunnels.",
+      "Una ventana con una lista de navegación a la izquierda y una página de ajustes a la derecha. Los paquetes instalados pueden añadir sus propias páginas, como la página Tunnels. En un móvil se abre con la lista de secciones, y cada página ocupa la pantalla en una sola columna.",
     launch: "Start › Settings",
     distribution: "bundled",
     features: [
-      "Users: buscar un usuario, cambiar una contraseña, definir Administrator o Standard",
+      "Users: buscar un usuario, cambiar una contraseña, definir Administrator o Standard; root también puede indicar qué registros guardan los inicios de sesión virtuales (“Virtual login mapping”)",
       "Display: elegir un modo de pantalla de la lista que publica el host",
       "Performance: Alpha renderer, Live previews, Mascot y Reduce motion",
       "Network: dirección IPv4 por DHCP o estática, prefijo y puerta de enlace",
@@ -222,33 +286,67 @@ export const desktopApps: App[] = [
       "Themes: nueve temas ya preparados, un personalizador por partes e importación/exportación",
       "Elara: iniciar sesión y elegir el modelo del asistente",
       "Secure devices: recordar dispositivos USB con una clave de 128 bits para un canal cifrado",
-      "Páginas de plugin añadidas por los paquetes instalados (hasta cuatro)",
+      "Updates: ver qué servidor de paquetes usa el equipo, poner uno nuevo o volver al predeterminado del sistema (solo administradores)",
+      "Sound: volumen, silencio, una prueba de altavoces y una prueba de micrófono para el dispositivo de una sesión remota",
+      "Policy: qué funciones multimedia (salida de sonido, micrófono, cámara, vídeo, compresión de audio) pueden usar las sesiones; root la cambia y los demás ven lo que se aplica",
+      "Hasta dos páginas más añadidas por los paquetes instalados",
+      "Disposición para móvil: la lista de secciones a lo ancho de la pantalla y un botón “‹ Control Panel” para volver desde una página",
     ],
     status: "working",
     statusNote:
-      "Los temas se guardan como borradores y solo se aplican tras el siguiente inicio de sesión; aplicarlos en directo está en la lista de tareas pendientes. Las páginas integradas están fijadas en el código.",
+      "Los temas se guardan como borradores y solo se aplican tras el siguiente inicio de sesión; aplicarlos en directo está en la lista de tareas pendientes. La disposición para móvil se comprobó sección por sección en un móvil Android. Las páginas integradas están fijadas en el código.",
     tasks: [
       {
         title: "Abrir el Control Panel",
         steps: ["Start › “Settings”, o el botón C de la franja izquierda del menú Start."],
       },
+      {
+        title: "Cambiar el servidor de paquetes",
+        steps: [
+          "Abre el Control Panel y selecciona “Updates”. “Server in use” muestra el servidor actual.",
+          "Escribe la dirección en “New address” (http:// o https://, host y puerto, como máximo 32 caracteres) y haz clic en “Apply”.",
+          "El estado dice “Server saved”, o “Saved, but it does not answer” si no se puede llegar al servidor. “Use default” vuelve al servidor del sistema.",
+        ],
+        note: "Solo los administradores pueden cambiarlo; los demás ven “Administrators only”.",
+      },
+      {
+        title: "Probar los altavoces y el micrófono",
+        steps: [
+          "En una sesión remota, abre el Control Panel y selecciona “Sound”.",
+          "Ajusta el volumen o silencia, y después usa la prueba de altavoces para reproducir un tono a la izquierda, a la derecha o en cada altavoz por turnos.",
+          "Usa la prueba de micrófono. La línea de estado muestra el nivel más alto que ha oído, por ejemplo “Microphone peak 36%”.",
+        ],
+        note: "El sonido se reproduce en el dispositivo desde el que te conectas. En la pantalla del propio equipo la página dice que no hay ningún cliente remoto conectado.",
+      },
+      {
+        title: "Usar el Control Panel en un móvil",
+        steps: [
+          "Toca Settings en la pantalla de inicio. La lista de secciones ocupa la pantalla.",
+          "Toca una sección para abrir su página.",
+          "Toca “‹ Control Panel” para volver a la lista.",
+        ],
+      },
     ],
-    limits: ["La ventana es de 780 × 460 y la lista de páginas está fijada en la compilación."],
+    limits: [
+      "La ventana es de 780 × 540 en el escritorio, y las páginas integradas están fijadas en la compilación.",
+      "La página Sound no tiene tiempo de espera: una prueba a la que el cliente nunca responde se queda esperando hasta que pulses Stop.",
+    ],
   },
   {
     slug: "desktop-mascot",
     name: "Desktop Mascot",
     category: "Desktop",
-    tagline: "Elara, una figura de matriz de puntos que flota sobre tus ventanas y abre el chat.",
+    tagline: "Elara, una figura de puntos luminosos que flota sobre tus ventanas y abre el chat.",
     summary:
-      "Una ventana con forma, que los clics atraviesan, situada por encima de las ventanas de las aplicaciones y por debajo de la barra de tareas. Flota y parpadea, da saltitos cuando habla, y su bocadillo de texto dice lo que está haciendo el asistente. Haz clic en ella para abrir el chat de Elara.",
+      "Una ventana con forma, que los clics atraviesan, situada por encima de las ventanas de las aplicaciones y por debajo de la barra de tareas. Está dibujada a partir de su retrato como un perfil de puntos luminosos, flota y parpadea, y reacciona a lo que hace el asistente, con un bocadillo de texto que lo dice. Haz clic en ella para abrir el chat de Elara.",
     launch: "Start › Accessories › Desktop Mascot, o Settings › Performance › Mascot",
     distribution: "bundled",
     features: [
-      "Animación suave de flotar y parpadear; arrástrala para moverla",
+      "Ocho animaciones: se forma a partir de puntos al aparecer, centellea y parpadea en reposo, habla cuando haces clic, reluce mientras el asistente piensa, se ilumina con una respuesta, se apaga un poco cuando algo falla, chisporrotea mientras la arrastras y se dispersa al despedirse",
+      "Arrástrala para moverla",
       "Bocadillo de texto que sigue el estado del asistente: pensando, respondido, requiere iniciar sesión, fallido",
       "Nunca toma el foco del teclado; los clics la atraviesan salvo en su figura y su bocadillo",
-      "Respeta “Reduce motion”",
+      "Respeta “Reduce motion”: entonces se queda quieta, pero sigue parpadeando y hablando",
       "Desactivada de forma predeterminada",
     ],
     status: "working",

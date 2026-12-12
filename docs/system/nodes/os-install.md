@@ -7,7 +7,7 @@ summary: Makes file changes on behalf of eos in places that even root cannot wri
 summary_es: Hace cambios en archivos por encargo de eos en lugares donde ni siquiera root puede escribir.
 summary_de: Ändert im Auftrag von eos Dateien an Stellen, an die selbst root nicht schreiben darf.
 related: bin-eos, os-filesystem, os-process, lib-install
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

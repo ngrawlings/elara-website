@@ -7,7 +7,7 @@ summary: Send a prompt to the Claude Messages API over HTTPS.
 summary_es: Envía un prompt a la API Messages de Claude por HTTPS.
 summary_de: Einen Prompt über HTTPS an die Claude Messages API senden.
 related: command-model
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

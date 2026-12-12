@@ -5,7 +5,7 @@
  "files": [
   {
    "file": "elara-os/epa/lib/gif/gif_decode.em",
-   "lines": 331,
+   "lines": 342,
    "functions": [
     {
      "name": "gifd_u8",
@@ -51,7 +51,7 @@
     },
     {
      "name": "gifd_decode",
-     "line": 245,
+     "line": 248,
      "params": "int si, int sg, int slen, int max_pixels, local_ref result",
      "returns": "int"
     }

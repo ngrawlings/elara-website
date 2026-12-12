@@ -7,7 +7,7 @@ summary: Developer test that sends small calculations to a chain of two co-proce
 summary_es: Prueba para desarrolladores que envía pequeños cálculos a una cadena de dos coprocesadores.
 summary_de: Entwicklertest, der kleine Rechnungen an eine Kette aus zwei Koprozessoren schickt.
 related: command-model, vm
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

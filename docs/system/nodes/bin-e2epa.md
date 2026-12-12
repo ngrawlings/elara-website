@@ -7,7 +7,7 @@ summary: The E compiler inside Elara OS: turns one E source file into EPA assemb
 summary_es: El compilador de E dentro de Elara OS: convierte un archivo fuente de E en ensamblador EPA.
 summary_de: Der E-Compiler innerhalb von Elara OS: übersetzt eine E-Quelldatei in EPA-Assembler.
 related: command-model, native-compiler, e-compiler, bin-e2epabin
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

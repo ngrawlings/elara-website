@@ -10,7 +10,7 @@ summary: The Tunnels page in Settings: shows every tunnel and lets you switch an
 summary_es: La página Tunnels de Settings: muestra cada túnel y permite activarlo y ajustarlo.
 summary_de: Die Seite „Tunnels“ in Settings: zeigt jeden Tunnel und lässt dich ihn schalten und anpassen.
 related: tunnels-service, app-control-panel, tor-service
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

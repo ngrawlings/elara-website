@@ -9,7 +9,7 @@ summary: Owns the screen's video frames and display modes, and draws the boot sp
 summary_es: Es dueña de los fotogramas de vídeo y los modos de pantalla, y dibuja la imagen de arranque.
 summary_de: Besitzt die Videobilder und Anzeigemodi des Bildschirms und zeichnet das Startbild.
 related: os-display-dispatcher, os-window-manager, app-control-panel, host
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

@@ -8,7 +8,7 @@ summary_es: La ventana de la tienda: compara el repositorio local de paquetes co
 summary_de: Das Store-Fenster: Es vergleicht das lokale Paketarchiv mit dem Installierten und führt die Installationsbefehle für dich aus.
 related: app-model, bin-eos, service-update, bin-sudo, lib-install, service-provisioning
 app: software-centre
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

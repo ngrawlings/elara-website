@@ -9,7 +9,7 @@ summary: Receives every key press and pointer event from the host and passes it 
 summary_es: Recibe del host cada pulsación y cada evento del puntero y lo introduce en el sistema.
 summary_de: Nimmt jeden Tastendruck und jedes Zeigerereignis vom Host entgegen und reicht es ins System weiter.
 related: host, os-display-dispatcher, os-window-manager, os-io-chipset-timer
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 
@@ -21,7 +21,7 @@ The [[host]] puts a `HidInputEvent` straight into worker 1. The worker accepts o
 
 Nearly everything then goes to [[os-display-dispatcher]], which knows which session has the screen. The message is handed on without copying it, and the scheduler is asked to run the receiver next. This keeps the pointer quick.
 
-There is one shortcut. A primary-button press within the taskbar's height goes directly to the shell router ([[os-shell]]) as a `ShellInputEvent`, with coordinates relative to the bar.
+There is one shortcut. A primary-button press within the taskbar's height goes directly to the shell router ([[os-shell]]) as a `ShellInputEvent`, with coordinates relative to the bar. A console session that runs a single-app login/desktop pair has no taskbar (see [[service-desktop-manager-registry]]), so there the press goes to the display dispatcher like any other.
 
 One message type serves all devices. `kind` says how to read the other fields: a raw key, a key symbol, a pointer position, a button or the wheel.
 

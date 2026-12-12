@@ -7,7 +7,7 @@
  ],
  "images": [],
  "files": 25,
- "lines": 23913,
+ "lines": 24439,
  "builtFrom": [
   "lib/browser",
   "lib/css",
@@ -65,7 +65,7 @@
     "RemoteSessionFree",
     "RemoteSessionIterNext"
    ],
-   "at": "elara-os/epa/app/shell/persistent_values.em:1545"
+   "at": "elara-os/epa/app/shell/persistent_values.em:1550"
   },
   {
    "name": "session_persistent_values",
@@ -136,6 +136,7 @@
     "ShellKeyboardSubscription",
     "ShellOsRouteRegistration",
     "ShellLoginSubmit",
+    "ShellLoginPairSelect",
     "ShellBackgroundLoadRequest",
     "ShellPowerRequest",
     "ProcessAuthResult",
@@ -148,12 +149,14 @@
     "ShellDesktopFrame",
     "ShellDesktopWorkingAreaReport",
     "ShellDesktopLogoutRequest",
+    "ShellSessionEndRequest",
     "ShellAppRouteRegistration",
     "ShellAppLaunchRequest",
     "ShellAppKeyLaunchRequest",
     "ShellAppPaintRequest",
     "ElaraDisplayModeChangeEventV1",
     "ShellAppWindowClosed",
+    "ShellAppDisplayUnsupported",
     "AppWidgetActivated",
     "AppWidgetMoved",
     "AppWindowAction",
@@ -173,7 +176,7 @@
     "ShellAppCloseRequest",
     "ShellDesktopPrefsRequest"
    ],
-   "at": "elara-os/epa/app/shell/entry.e:1644",
+   "at": "elara-os/epa/app/shell/entry.e:1649",
    "mailbox": 4096
   },
   {
@@ -183,7 +186,7 @@
     "ShellAppRouteRegistration",
     "IoChipsetTimerEvent"
    ],
-   "at": "elara-os/epa/app/shell/entry.e:1705",
+   "at": "elara-os/epa/app/shell/entry.e:1713",
    "mailbox": 1024
   },
   {
@@ -192,7 +195,7 @@
    "accepts": [
     "FileSystemShutdownResult"
    ],
-   "at": "elara-os/epa/app/shell/entry.e:1870",
+   "at": "elara-os/epa/app/shell/entry.e:1878",
    "mailbox": 256
   },
   {
@@ -207,7 +210,7 @@
     "CommandStdoutEvent",
     "CommandExitEvent"
    ],
-   "at": "elara-os/epa/app/shell/entry.e:1917",
+   "at": "elara-os/epa/app/shell/entry.e:1925",
    "mailbox": 8192
   },
   {
@@ -216,7 +219,7 @@
    "accepts": [
     "ShellLoginWidgetFrame"
    ],
-   "at": "elara-os/epa/app/shell/entry.e:1929"
+   "at": "elara-os/epa/app/shell/entry.e:1937"
   },
   {
    "name": "shell_boot_login_check_ingress",
@@ -224,7 +227,7 @@
    "accepts": [
     "ShellBootLoginRequest"
    ],
-   "at": "elara-os/epa/app/shell/entry.e:1938"
+   "at": "elara-os/epa/app/shell/entry.e:1946"
   },
   {
    "name": "shell_fault_handler",
@@ -232,7 +235,7 @@
    "accepts": [
     "EpaFaultEvent"
    ],
-   "at": "elara-os/epa/app/shell/entry.e:1999",
+   "at": "elara-os/epa/app/shell/entry.e:2007",
    "mailbox": 512
   },
   {
@@ -241,7 +244,7 @@
    "accepts": [
     "ShellLocaleUserRequest"
    ],
-   "at": "elara-os/epa/app/shell/entry.e:2043",
+   "at": "elara-os/epa/app/shell/entry.e:2051",
    "mailbox": 1024
   },
   {
@@ -252,7 +255,7 @@
     "FileIoResponse",
     "FileIoDataResponse"
    ],
-   "at": "elara-os/epa/app/shell/entry.e:2109",
+   "at": "elara-os/epa/app/shell/entry.e:2117",
    "mailbox": 1024
   },
   {
@@ -272,7 +275,7 @@
    "accepts": [
     "ProcessLifecycleEvent"
    ],
-   "at": "elara-os/epa/app/shell/entry.e:2260",
+   "at": "elara-os/epa/app/shell/entry.e:2268",
    "mailbox": 1024
   },
   {
@@ -323,7 +326,7 @@
    "accepts": [
     "WindowManagerView"
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_view_client.em:101",
+   "at": "elara-os/epa/io/frame/window/window_manager_view_client.em:102",
    "mailbox": 256
   },
   {
@@ -431,7 +434,7 @@
      "name": "action",
      "type": "int",
      "min": 1,
-     "max": 3
+     "max": 5
     },
     {
      "name": "is_main",
@@ -440,7 +443,7 @@
      "max": 1
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1058"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1129"
   },
   "AppWindowResized": {
    "fields": [
@@ -467,7 +470,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1125"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1196"
   },
   "CalendarEditRequest": {
    "fields": [
@@ -836,7 +839,7 @@
      "max": 0
     }
    ],
-   "at": "elara-os/epa/io/frame/frame_io_protocol.em:1081"
+   "at": "elara-os/epa/io/frame/frame_io_protocol.em:1122"
   },
   "EntropyResponse": {
    "fields": [
@@ -1369,10 +1372,32 @@
      "name": "flags",
      "type": "int",
      "min": 0,
-     "max": 0
+     "max": 458752
+    },
+    {
+     "name": "vname_len",
+     "type": "int",
+     "min": 0,
+     "max": 16
+    },
+    {
+     "name": "vname_ic0",
+     "type": "int"
+    },
+    {
+     "name": "vname_ic1",
+     "type": "int"
+    },
+    {
+     "name": "vname_ic2",
+     "type": "int"
+    },
+    {
+     "name": "vname_ic3",
+     "type": "int"
     }
    ],
-   "at": "elara-os/epa/registry/process/process_protocol.em:1271"
+   "at": "elara-os/epa/registry/process/process_protocol.em:1277"
   },
   "ProcessLifecycleEvent": {
    "fields": [
@@ -1800,7 +1825,7 @@
      "max": 30000000
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1221"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1331"
   },
   "ShellAppCloseResult": {
    "fields": [
@@ -1819,7 +1844,40 @@
      "max": 4
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1273"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1383"
+  },
+  "ShellAppDisplayUnsupported": {
+   "fields": [
+    {
+     "name": "pid",
+     "type": "int",
+     "min": 0,
+     "max": 30000000
+    },
+    {
+     "name": "name_len",
+     "type": "int",
+     "min": 0,
+     "max": 16
+    },
+    {
+     "name": "name_w0",
+     "type": "int"
+    },
+    {
+     "name": "name_w1",
+     "type": "int"
+    },
+    {
+     "name": "name_w2",
+     "type": "int"
+    },
+    {
+     "name": "name_w3",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1241"
   },
   "ShellAppKeyLaunchRequest": {
    "fields": [
@@ -1858,7 +1916,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1595"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1705"
   },
   "ShellAppLaunchRequest": {
    "fields": [
@@ -1879,7 +1937,7 @@
      "max": 1
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1553"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1663"
   },
   "ShellAppPaintRequest": {
    "fields": [
@@ -1906,7 +1964,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1663"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1773"
   },
   "ShellAppRouteRegistration": {
    "fields": [
@@ -1951,7 +2009,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1310"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1420"
   },
   "ShellAppWindowClosed": {
    "fields": [
@@ -1970,7 +2028,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1167"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1277"
   },
   "ShellBackgroundLoadRequest": {
    "fields": [
@@ -1997,7 +2055,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:742"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:783"
   },
   "ShellBootLoginRequest": {
    "fields": [
@@ -2094,7 +2152,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_environment_protocol.em:159"
+   "at": "elara-os/epa/app/shell/shell_environment_protocol.em:194"
   },
   "ShellCrashControl": {
    "fields": [
@@ -2207,7 +2265,7 @@
      "type": "int[17]"
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:797"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:838"
   },
   "ShellDesktopLaunchPending": {
    "fields": [
@@ -2238,7 +2296,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:2094"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:2204"
   },
   "ShellDesktopLogoutRequest": {
    "fields": [
@@ -2249,7 +2307,7 @@
      "max": 30000000
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:887"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:928"
   },
   "ShellDesktopPrefsRequest": {
    "fields": [
@@ -2303,7 +2361,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:840"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:881"
   },
   "ShellInputEvent": {
    "fields": [
@@ -2394,7 +2452,7 @@
      "max": 3
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1955"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:2065"
   },
   "ShellLocalSessionStartRequest": {
    "fields": [
@@ -2437,7 +2495,7 @@
      "max": 30000000
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1872"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1982"
   },
   "ShellLocaleUserRequest": {
    "fields": [
@@ -2569,6 +2627,23 @@
    ],
    "at": "elara-os/epa/app/shell/shell_locale_protocol.em:165"
   },
+  "ShellLoginPairSelect": {
+   "fields": [
+    {
+     "name": "opcode",
+     "type": "int"
+    },
+    {
+     "name": "pid",
+     "type": "int"
+    },
+    {
+     "name": "row",
+     "type": "int"
+    }
+   ],
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:615"
+  },
   "ShellLoginSubmit": {
    "fields": [
     {
@@ -2693,7 +2768,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:651"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:692"
   },
   "ShellOsRouteRegistration": {
    "fields": [
@@ -2749,7 +2824,7 @@
      "max": 2
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:937"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1004"
   },
   "ShellRecallControl": {
    "fields": [
@@ -2821,7 +2896,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:2018"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:2128"
   },
   "ShellSessionClientClosed": {
    "fields": [
@@ -2927,7 +3002,18 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1837"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1947"
+  },
+  "ShellSessionEndRequest": {
+   "fields": [
+    {
+     "name": "reason",
+     "type": "int",
+     "min": 1,
+     "max": 1
+    }
+   ],
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:954"
   },
   "ShellSessionExit": {
    "fields": [
@@ -3212,7 +3298,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1389"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1499"
   },
   "UpdateServiceAdvisoryResult": {
    "fields": [
@@ -3263,7 +3349,7 @@
      "max": 2147483647
     }
    ],
-   "at": "elara-os/epa/app/service/update_service/update_service_protocol.em:909"
+   "at": "elara-os/epa/app/service/update_service/update_service_protocol.em:913"
   },
   "UpdateServiceRecallApplyResult": {
    "fields": [
@@ -3288,7 +3374,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/app/service/update_service/update_service_protocol.em:1026"
+   "at": "elara-os/epa/app/service/update_service/update_service_protocol.em:1030"
   },
   "WidgetCompactMenuBegin": {
    "fields": [
@@ -3702,7 +3788,7 @@
      "name": "kind",
      "type": "int",
      "min": 0,
-     "max": 4
+     "max": 5
     },
     {
      "name": "status",
@@ -3721,7 +3807,7 @@
      "max": 255
     }
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:2649"
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:2681"
   },
   "WindowManagerView": {
    "fields": [
@@ -3762,9 +3848,37 @@
     {
      "name": "active_sequence",
      "type": "int"
+    },
+    {
+     "name": "input_kind",
+     "type": "int"
+    },
+    {
+     "name": "form",
+     "type": "int"
+    },
+    {
+     "name": "area_x",
+     "type": "int"
+    },
+    {
+     "name": "area_y",
+     "type": "int"
+    },
+    {
+     "name": "area_width",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
+    },
+    {
+     "name": "area_height",
+     "type": "int",
+     "min": 0,
+     "max": 2147483647
     }
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:3342"
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:3412"
   },
   "WindowManagerViewSubscribe": {
    "fields": [
@@ -3785,7 +3899,7 @@
      "max": 255
     }
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:3312"
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:3344"
   },
   "WindowManagerWallpaperLoaded": {
    "fields": [
@@ -3800,7 +3914,7 @@
      "max": 2
     }
    ],
-   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:1231"
+   "at": "elara-os/epa/io/frame/window/window_manager_protocol.em:1252"
   }
  },
  "acl": [
@@ -4032,6 +4146,16 @@
    "mode": "rw"
   },
   {
+   "key": "elara.os.shell.console_pair",
+   "who": "elara.os.shell.*",
+   "mode": "rw"
+  },
+  {
+   "key": "elara.os.shell.console_pair",
+   "who": "*.*",
+   "mode": "r"
+  },
+  {
    "key": "elara.os.shell.config.theme_loaded",
    "who": "*.*",
    "mode": "rw",
@@ -4097,6 +4221,7 @@
  ],
  "gsmReads": [
   "elara.os.desktop_manager_registry.active_pair",
+  "elara.os.desktop_manager_registry.pairs",
   "elara.os.exlog.config",
   "elara.os.exlog.levels",
   "elara.os.session.assistant_state",
@@ -4119,6 +4244,7 @@
   "elara.os.shell.user_locales",
   "elara.os.theme.load_scratch",
   "elara.os.window_manager.screen_mode",
+  "elara.service.remote_desktop.pair_slot",
   "elara.service.update.recalls",
   "elara.service.update.status"
  ],
@@ -4131,17 +4257,6 @@
     "at": [
      "elara-os/epa/app/shell/calendar_store.em:744",
      "elara-os/epa/app/shell/calendar_store.em:789"
-    ]
-   }
-  ],
-  "elara.app.desktop_standard": [
-   {
-    "worker": "desktop_os_message_dispatch_ingress",
-    "workerId": 1,
-    "type": "ShellInputEvent",
-    "at": [
-     "elara-os/epa/app/shell/routines.em:792",
-     "elara-os/epa/app/shell/routines.em:898"
     ]
    }
   ],
@@ -4182,7 +4297,7 @@
     "worker": "window_manager_display_lease_ingress",
     "type": "WindowManagerDisplayLease",
     "at": [
-     "elara-os/epa/app/shell/routines.em:2237"
+     "elara-os/epa/app/shell/routines.em:2402"
     ]
    }
   ],
@@ -4229,7 +4344,7 @@
     "type": "FileIoRequest",
     "at": [
      "elara-os/epa/app/shell/background_loader.em:429",
-     "elara-os/epa/app/shell/entry.e:2187",
+     "elara-os/epa/app/shell/entry.e:2195",
      "elara-os/epa/app/shell/system_config_loader.em:116",
      "elara-os/epa/lib/fs/app_file.em:311"
     ]
@@ -4258,7 +4373,7 @@
     "type": "FileIoRequest",
     "at": [
      "elara-os/epa/app/shell/background_loader.em:413",
-     "elara-os/epa/app/shell/entry.e:2143",
+     "elara-os/epa/app/shell/entry.e:2151",
      "elara-os/epa/app/shell/system_config_loader.em:101",
      "elara-os/epa/lib/fs/app_file.em:309"
     ]
@@ -4318,7 +4433,7 @@
     "workerId": 5,
     "type": "FileSystemShutdownRequest",
     "at": [
-     "elara-os/epa/app/shell/routines.em:1906"
+     "elara-os/epa/app/shell/routines.em:2064"
     ]
    }
   ],
@@ -4338,7 +4453,7 @@
     "worker": "key_launch_worker",
     "type": "ProcessKeyLaunchRequest",
     "at": [
-     "elara-os/epa/app/shell/routines.em:3559"
+     "elara-os/epa/app/shell/routines.em:3792"
     ]
    },
    {
@@ -4346,7 +4461,7 @@
     "workerId": 2,
     "type": "ProcessAuthRequest",
     "at": [
-     "elara-os/epa/app/shell/routines.em:1706"
+     "elara-os/epa/app/shell/routines.em:1785"
     ]
    },
    {
@@ -4354,11 +4469,12 @@
     "workerId": 2,
     "type": "ProcessLaunchRequest",
     "at": [
-     "elara-os/epa/app/shell/routines.em:377",
-     "elara-os/epa/app/shell/routines.em:1621",
-     "elara-os/epa/app/shell/routines.em:1633",
-     "elara-os/epa/app/shell/routines.em:2474",
-     "elara-os/epa/app/shell/routines.em:3734"
+     "elara-os/epa/app/shell/routines.em:438",
+     "elara-os/epa/app/shell/routines.em:1697",
+     "elara-os/epa/app/shell/routines.em:1709",
+     "elara-os/epa/app/shell/routines.em:1887",
+     "elara-os/epa/app/shell/routines.em:2639",
+     "elara-os/epa/app/shell/routines.em:3967"
     ]
    },
    {
@@ -4366,9 +4482,9 @@
     "workerId": 2,
     "type": "ProcessPathLaunchInternalRequest",
     "at": [
-     "elara-os/epa/app/shell/routines.em:294",
-     "elara-os/epa/app/shell/routines.em:2635",
-     "elara-os/epa/app/shell/routines.em:5976"
+     "elara-os/epa/app/shell/routines.em:355",
+     "elara-os/epa/app/shell/routines.em:2800",
+     "elara-os/epa/app/shell/routines.em:6273"
     ]
    },
    {
@@ -4384,14 +4500,15 @@
     "workerId": 2,
     "type": "ProcessTerminateRequest",
     "at": [
-     "elara-os/epa/app/shell/routines.em:653",
-     "elara-os/epa/app/shell/routines.em:2695",
-     "elara-os/epa/app/shell/routines.em:2952",
-     "elara-os/epa/app/shell/routines.em:2975",
-     "elara-os/epa/app/shell/routines.em:4164",
-     "elara-os/epa/app/shell/routines.em:6194",
-     "elara-os/epa/app/shell/routines.em:6553",
-     "elara-os/epa/app/shell/routines.em:6635"
+     "elara-os/epa/app/shell/routines.em:715",
+     "elara-os/epa/app/shell/routines.em:1880",
+     "elara-os/epa/app/shell/routines.em:2860",
+     "elara-os/epa/app/shell/routines.em:3164",
+     "elara-os/epa/app/shell/routines.em:3187",
+     "elara-os/epa/app/shell/routines.em:4450",
+     "elara-os/epa/app/shell/routines.em:6491",
+     "elara-os/epa/app/shell/routines.em:6850",
+     "elara-os/epa/app/shell/routines.em:6932"
     ]
    },
    {
@@ -4399,7 +4516,7 @@
     "workerId": 6,
     "type": "ProcessContextChangeRequest",
     "at": [
-     "elara-os/epa/registry/process/process_protocol.em:1785"
+     "elara-os/epa/registry/process/process_protocol.em:1822"
     ]
    },
    {
@@ -4416,17 +4533,17 @@
     "worker": "process_lifecycle_ingress",
     "type": "ProcessLifecycleEvent",
     "at": [
-     "elara-os/epa/app/shell/entry.e:2274"
+     "elara-os/epa/app/shell/entry.e:2282"
     ]
    },
    {
     "worker": "shell_app_registration_retry_ingress",
     "type": "ShellAppRouteRegistration",
     "at": [
-     "elara-os/epa/app/shell/routines.em:3141",
-     "elara-os/epa/app/shell/routines.em:3165",
-     "elara-os/epa/app/shell/routines.em:3186",
-     "elara-os/epa/app/shell/routines.em:3200"
+     "elara-os/epa/app/shell/routines.em:3374",
+     "elara-os/epa/app/shell/routines.em:3398",
+     "elara-os/epa/app/shell/routines.em:3419",
+     "elara-os/epa/app/shell/routines.em:3433"
     ]
    },
    {
@@ -4442,8 +4559,8 @@
     "workerId": 11,
     "type": "AppWidgetActivated",
     "at": [
-     "elara-os/epa/app/shell/routines.em:4485",
-     "elara-os/epa/app/shell/routines.em:4499"
+     "elara-os/epa/app/shell/routines.em:4793",
+     "elara-os/epa/app/shell/routines.em:4807"
     ]
    },
    {
@@ -4451,7 +4568,7 @@
     "workerId": 11,
     "type": "AppWindowAction",
     "at": [
-     "elara-os/epa/app/shell/routines.em:4212"
+     "elara-os/epa/app/shell/routines.em:4520"
     ]
    },
    {
@@ -4459,7 +4576,7 @@
     "workerId": 11,
     "type": "AppWindowResized",
     "at": [
-     "elara-os/epa/app/shell/routines.em:4371"
+     "elara-os/epa/app/shell/routines.em:4679"
     ]
    },
    {
@@ -4467,7 +4584,7 @@
     "workerId": 11,
     "type": "ShellAppCloseRequest",
     "at": [
-     "elara-os/epa/app/shell/routines.em:4321"
+     "elara-os/epa/app/shell/routines.em:4629"
     ]
    },
    {
@@ -4475,7 +4592,7 @@
     "workerId": 11,
     "type": "ShellAppKeyLaunchRequest",
     "at": [
-     "elara-os/epa/app/shell/routines.em:3600"
+     "elara-os/epa/app/shell/routines.em:3833"
     ]
    },
    {
@@ -4483,7 +4600,7 @@
     "workerId": 11,
     "type": "ShellAppLaunchRequest",
     "at": [
-     "elara-os/epa/app/shell/routines.em:3669"
+     "elara-os/epa/app/shell/routines.em:3902"
     ]
    },
    {
@@ -4491,10 +4608,10 @@
     "workerId": 11,
     "type": "ShellAppRouteRegistration",
     "at": [
-     "elara-os/epa/app/shell/entry.e:1798",
-     "elara-os/epa/app/shell/entry.e:1830",
-     "elara-os/epa/app/shell/routines.em:3125",
-     "elara-os/epa/app/shell/routines.em:3218"
+     "elara-os/epa/app/shell/entry.e:1806",
+     "elara-os/epa/app/shell/entry.e:1838",
+     "elara-os/epa/app/shell/routines.em:3358",
+     "elara-os/epa/app/shell/routines.em:3451"
     ]
    },
    {
@@ -4502,8 +4619,8 @@
     "workerId": 11,
     "type": "ShellAppWindowClosed",
     "at": [
-     "elara-os/epa/app/shell/routines.em:4110",
-     "elara-os/epa/app/shell/routines.em:4124"
+     "elara-os/epa/app/shell/routines.em:4396",
+     "elara-os/epa/app/shell/routines.em:4410"
     ]
    },
    {
@@ -4511,7 +4628,7 @@
     "workerId": 11,
     "type": "ShellBootLoginRequest",
     "at": [
-     "elara-os/epa/app/shell/routines.em:2306"
+     "elara-os/epa/app/shell/routines.em:2471"
     ]
    },
    {
@@ -4524,9 +4641,9 @@
      "elara-os/epa/app/shell/entry.e:793",
      "elara-os/epa/app/shell/entry.e:834",
      "elara-os/epa/app/shell/entry.e:860",
-     "elara-os/epa/app/shell/routines.em:2390",
-     "elara-os/epa/app/shell/routines.em:5726",
-     "elara-os/epa/app/shell/routines.em:5736"
+     "elara-os/epa/app/shell/routines.em:2555",
+     "elara-os/epa/app/shell/routines.em:6023",
+     "elara-os/epa/app/shell/routines.em:6033"
     ]
    },
    {
@@ -4534,7 +4651,7 @@
     "workerId": 11,
     "type": "ShellDesktopFrame",
     "at": [
-     "elara-os/epa/app/shell/routines.em:2836"
+     "elara-os/epa/app/shell/routines.em:3040"
     ]
    },
    {
@@ -4542,7 +4659,8 @@
     "workerId": 11,
     "type": "ShellDesktopLaunchPending",
     "at": [
-     "elara-os/epa/app/shell/routines.em:2472"
+     "elara-os/epa/app/shell/routines.em:1631",
+     "elara-os/epa/app/shell/routines.em:2637"
     ]
    },
    {
@@ -4550,7 +4668,7 @@
     "workerId": 11,
     "type": "ShellDesktopWorkingAreaReport",
     "at": [
-     "elara-os/epa/app/shell/routines.em:2883"
+     "elara-os/epa/app/shell/routines.em:3087"
     ]
    },
    {
@@ -4558,9 +4676,9 @@
     "workerId": 11,
     "type": "ShellInputEvent",
     "at": [
-     "elara-os/epa/app/shell/routines.em:443",
-     "elara-os/epa/app/shell/routines.em:556",
-     "elara-os/epa/app/shell/routines.em:578"
+     "elara-os/epa/app/shell/routines.em:505",
+     "elara-os/epa/app/shell/routines.em:618",
+     "elara-os/epa/app/shell/routines.em:640"
     ]
    },
    {
@@ -4568,7 +4686,7 @@
     "workerId": 11,
     "type": "ShellKeyboardSubscription",
     "at": [
-     "elara-os/epa/app/shell/routines.em:938"
+     "elara-os/epa/app/shell/routines.em:1000"
     ]
    },
    {
@@ -4576,7 +4694,7 @@
     "workerId": 11,
     "type": "ShellLocalSessionEnd",
     "at": [
-     "elara-os/epa/app/shell/routines.em:2728"
+     "elara-os/epa/app/shell/routines.em:2893"
     ]
    },
    {
@@ -4584,10 +4702,10 @@
     "workerId": 11,
     "type": "ShellOsRouteRegistration",
     "at": [
-     "elara-os/epa/app/shell/routines.em:1232",
      "elara-os/epa/app/shell/routines.em:1294",
-     "elara-os/epa/app/shell/routines.em:1393",
-     "elara-os/epa/app/shell/routines.em:1480"
+     "elara-os/epa/app/shell/routines.em:1356",
+     "elara-os/epa/app/shell/routines.em:1455",
+     "elara-os/epa/app/shell/routines.em:1542"
     ]
    },
    {
@@ -4595,7 +4713,7 @@
     "workerId": 11,
     "type": "WidgetCompactMenuBegin",
     "at": [
-     "elara-os/epa/app/shell/routines.em:4961"
+     "elara-os/epa/app/shell/routines.em:5265"
     ]
    },
    {
@@ -4603,7 +4721,7 @@
     "workerId": 11,
     "type": "WidgetCompactMenuItem",
     "at": [
-     "elara-os/epa/app/shell/routines.em:5049"
+     "elara-os/epa/app/shell/routines.em:5353"
     ]
    },
    {
@@ -4611,7 +4729,7 @@
     "workerId": 11,
     "type": "WidgetFrameBegin",
     "at": [
-     "elara-os/epa/app/shell/routines.em:4664"
+     "elara-os/epa/app/shell/routines.em:4972"
     ]
    },
    {
@@ -4619,7 +4737,7 @@
     "workerId": 11,
     "type": "WidgetFrameCommit",
     "at": [
-     "elara-os/epa/app/shell/routines.em:5412"
+     "elara-os/epa/app/shell/routines.em:5712"
     ]
    },
    {
@@ -4627,7 +4745,7 @@
     "workerId": 11,
     "type": "WidgetNode",
     "at": [
-     "elara-os/epa/app/shell/routines.em:5227"
+     "elara-os/epa/app/shell/routines.em:5531"
     ]
    },
    {
@@ -4635,14 +4753,14 @@
     "workerId": 11,
     "type": "WidgetWindowStylesheet",
     "at": [
-     "elara-os/epa/app/shell/routines.em:4829"
+     "elara-os/epa/app/shell/routines.em:5133"
     ]
    },
    {
     "worker": "shell_session_router_ingress",
     "type": "ShellSessionClientClosed",
     "at": [
-     "elara-os/epa/app/shell/routines.em:4037"
+     "elara-os/epa/app/shell/routines.em:4281"
     ]
    },
    {
@@ -4665,8 +4783,8 @@
     "type": "ShellBackgroundLoadRequest",
     "at": [
      "elara-os/epa/app/shell/background_loader.em:944",
-     "elara-os/epa/app/shell/routines.em:1763",
-     "elara-os/epa/app/shell/routines.em:3854"
+     "elara-os/epa/app/shell/routines.em:1921",
+     "elara-os/epa/app/shell/routines.em:4087"
     ]
    },
    {
@@ -4681,7 +4799,7 @@
     "type": "ShellCalendarControl",
     "at": [
      "elara-os/epa/app/shell/calendar_store.em:1372",
-     "elara-os/epa/app/shell/routines.em:1016"
+     "elara-os/epa/app/shell/routines.em:1078"
     ]
    },
    {
@@ -4696,7 +4814,7 @@
     "type": "ShellDesktopPrefsRequest",
     "at": [
      "elara-os/epa/app/shell/desktop_prefs.em:304",
-     "elara-os/epa/app/shell/routines.em:991"
+     "elara-os/epa/app/shell/routines.em:1053"
     ]
    },
    {
@@ -4744,7 +4862,7 @@
     "worker": "window_manager_ingress",
     "workerId": 8,
     "at": [
-     "elara-os/epa/app/shell/routines.em:4915"
+     "elara-os/epa/app/shell/routines.em:5219"
     ]
    },
    {
@@ -4776,8 +4894,8 @@
     "workerId": 8,
     "type": "WindowManagerDestroyWindow",
     "at": [
-     "elara-os/epa/app/shell/routines.em:4033",
-     "elara-os/epa/app/shell/routines.em:4154"
+     "elara-os/epa/app/shell/routines.em:4277",
+     "elara-os/epa/app/shell/routines.em:4440"
     ]
    },
    {
@@ -4801,7 +4919,7 @@
     "workerId": 8,
     "type": "WindowManagerSessionContext",
     "at": [
-     "elara-os/epa/app/shell/routines.em:2278"
+     "elara-os/epa/app/shell/routines.em:2443"
     ]
    },
    {
@@ -4817,8 +4935,9 @@
     "workerId": 8,
     "type": "WindowManagerSystemMessage",
     "at": [
-     "elara-os/epa/app/shell/routines.em:2203",
-     "elara-os/epa/app/shell/routines.em:3978",
+     "elara-os/epa/app/shell/routines.em:2368",
+     "elara-os/epa/app/shell/routines.em:4222",
+     "elara-os/epa/app/shell/routines.em:4351",
      "elara-os/epa/app/shell/shell_crash.em:252",
      "elara-os/epa/app/shell/shell_recall.em:181"
     ]
@@ -4868,8 +4987,8 @@
     "workerId": 11,
     "type": "WindowManagerLoginWidgetRenderRequest",
     "at": [
-     "elara-os/epa/app/shell/routines.em:5470",
-     "elara-os/epa/app/shell/routines.em:5472"
+     "elara-os/epa/app/shell/routines.em:5771",
+     "elara-os/epa/app/shell/routines.em:5773"
     ]
    },
    {
@@ -4892,7 +5011,7 @@
     "worker": "end_reply_worker",
     "type": "ShellLocalSessionEnd",
     "at": [
-     "elara-os/epa/app/shell/routines.em:2731"
+     "elara-os/epa/app/shell/routines.em:2896"
     ]
    }
   ],
@@ -4915,7 +5034,7 @@
    }
   ]
  },
- "dynamicSends": 37,
+ "dynamicSends": 41,
  "replies": [
   {
    "type": "AppWidgetActivated",
@@ -4944,14 +5063,14 @@
   {
    "type": "CommandStartRequest",
    "at": [
-    "elara-os/epa/app/shell/routines.em:6142",
+    "elara-os/epa/app/shell/routines.em:6439",
     "elara-os/epa/app/shell/shell_crash.em:502"
    ]
   },
   {
    "type": "CommandStdinEvent",
    "at": [
-    "elara-os/epa/app/shell/routines.em:6296"
+    "elara-os/epa/app/shell/routines.em:6593"
    ]
   },
   {
@@ -4990,7 +5109,7 @@
   {
    "type": "ShellAppCloseResult",
    "at": [
-    "elara-os/epa/app/shell/routines.em:4264"
+    "elara-os/epa/app/shell/routines.em:4572"
    ]
   },
   {
@@ -5002,65 +5121,69 @@
   {
    "type": "ShellBootLoginRequest",
    "at": [
-    "elara-os/epa/app/shell/entry.e:1960"
+    "elara-os/epa/app/shell/entry.e:1968"
    ]
   },
   {
    "type": "ShellInputEvent",
    "at": [
-    "elara-os/epa/app/shell/entry.e:577"
+    "elara-os/epa/app/shell/entry.e:577",
+    "elara-os/epa/app/shell/routines.em:854",
+    "elara-os/epa/app/shell/routines.em:960"
    ]
   },
   {
    "type": "ShellLocalSessionStartRequest",
    "at": [
-    "elara-os/epa/app/shell/routines.em:2246"
+    "elara-os/epa/app/shell/routines.em:2411"
    ]
   },
   {
    "type": "ShellLocaleUserResult",
    "at": [
-    "elara-os/epa/app/shell/entry.e:2084"
+    "elara-os/epa/app/shell/entry.e:2092"
    ]
   },
   {
    "type": "ShellRemoteDesktopSessionReady",
    "at": [
-    "elara-os/epa/app/shell/routines.em:1177",
-    "elara-os/epa/app/shell/routines.em:1213",
-    "elara-os/epa/app/shell/routines.em:1309",
-    "elara-os/epa/app/shell/routines.em:1408",
-    "elara-os/epa/app/shell/routines.em:2289",
-    "elara-os/epa/app/shell/routines.em:2314",
-    "elara-os/epa/app/shell/routines.em:2647"
+    "elara-os/epa/app/shell/routines.em:1239",
+    "elara-os/epa/app/shell/routines.em:1275",
+    "elara-os/epa/app/shell/routines.em:1371",
+    "elara-os/epa/app/shell/routines.em:1470",
+    "elara-os/epa/app/shell/routines.em:2454",
+    "elara-os/epa/app/shell/routines.em:2479",
+    "elara-os/epa/app/shell/routines.em:2812",
+    "elara-os/epa/app/shell/routines.em:2971"
    ]
   },
   {
    "type": "ShellSessionExit",
    "at": [
-    "elara-os/epa/app/shell/routines.em:6455"
+    "elara-os/epa/app/shell/routines.em:6752"
    ]
   },
   {
    "type": "ShellSessionOutput",
    "at": [
-    "elara-os/epa/app/shell/routines.em:6397"
+    "elara-os/epa/app/shell/routines.em:6694"
    ]
   },
   {
    "type": "ShellSessionReady",
    "at": [
-    "elara-os/epa/app/shell/routines.em:5915",
-    "elara-os/epa/app/shell/routines.em:5984",
-    "elara-os/epa/app/shell/routines.em:6006",
-    "elara-os/epa/app/shell/routines.em:6105",
-    "elara-os/epa/app/shell/routines.em:6174"
+    "elara-os/epa/app/shell/routines.em:6212",
+    "elara-os/epa/app/shell/routines.em:6281",
+    "elara-os/epa/app/shell/routines.em:6303",
+    "elara-os/epa/app/shell/routines.em:6402",
+    "elara-os/epa/app/shell/routines.em:6471"
    ]
   },
   {
    "type": "ShellTaskbarAppListUpdate",
    "at": [
-    "elara-os/epa/app/shell/routines.em:3956"
+    "elara-os/epa/app/shell/routines.em:4197",
+    "elara-os/epa/app/shell/routines.em:4200"
    ]
   },
   {

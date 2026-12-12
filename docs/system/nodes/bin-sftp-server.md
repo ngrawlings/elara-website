@@ -7,7 +7,7 @@ summary: Serves file transfers for scp and sftp over an SSH connection.
 summary_es: Atiende las transferencias de archivos de scp y sftp por una conexión SSH.
 summary_de: Bedient Dateiübertragungen von scp und sftp über eine SSH-Verbindung.
 related: command-model, service-sshd, lib-ssh, os-filesystem
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

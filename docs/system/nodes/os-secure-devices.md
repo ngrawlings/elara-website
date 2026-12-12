@@ -9,7 +9,7 @@ summary: Talks to remembered USB devices over an encrypted connection and offers
 summary_es: Habla con los dispositivos USB recordados por una conexión cifrada y la ofrece a los programas.
 summary_de: Spricht mit gemerkten USB-Geräten über eine verschlüsselte Verbindung und stellt sie Programmen bereit.
 related: os-io-chipset-usb, app-control-panel, bin-securedev, os-entropy, os-entry
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 
@@ -31,7 +31,7 @@ Send `SecureDeviceRequest` to `secure_device_request_ingress` with your reply wo
 - **send** up to 4064 bytes; the reply comes when the sealed frame has gone out;
 - **close** it.
 
-Answers, data and state changes arrive as `SecureDeviceEvent`. The shared record `elara.os.secure_devices.status` lists the entries and their state, without keys. [[bin-securedev]] is a small client.
+Answers, data and state changes arrive as `SecureDeviceEvent`, delivered only to your kernel in the process that sent the request. The shared record `elara.os.secure_devices.status` lists the entries and their state, without keys. [[bin-securedev]] is a small client.
 
 ## Good to know
 

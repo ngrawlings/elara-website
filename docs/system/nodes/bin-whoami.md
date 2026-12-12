@@ -7,7 +7,7 @@ summary: Prints the name of the user running it.
 summary_es: Muestra el nombre del usuario que la ejecuta.
 summary_de: Gibt den Namen des ausführenden Benutzers aus.
 related: command-model, os-user, bin-sudo
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

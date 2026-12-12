@@ -10,7 +10,7 @@ summary: Asks for the user name and password and hands them to the session shell
 summary_es: Pide el nombre de usuario y la contraseña y los entrega al shell de la sesión.
 summary_de: Fragt Benutzernamen und Passwort ab und übergibt sie der Sitzungs-Shell.
 related: os-shell, os-process, os-user, service-desktop-manager-registry
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 
@@ -25,14 +25,18 @@ Each key changes the text in the app's state worker and causes a new frame. Ente
 The answer is again a `ShellLoginControl`:
 
 - **show loading** after a successful sign-in, while the theme and Start menu load;
-- **reset** to start over, with a flag that shows the failure message.
+- **reset** to start over, with a flag that shows the failure message, or one that says the session was ended for a system update and asks to log in again (sent after [[bin-logoutall]]).
 
 The window manager draws the form and the wallpaper. It also publishes the position of each character, because this app cannot measure text and needs to turn a click into a caret position.
+
+**Pair button.** On the console, when more than one login/desktop pair may run there, the window manager also draws a button with the current pair's name in the top right corner. A click opens a list of up to eight pairs; a click on a row sends `ShellLoginPairSelect` with that row to the shell, which decides whether to switch (see [[os-shell]] and [[service-desktop-manager-registry]]). The app only keeps the list open or closed and hit-tests the same rectangles the window manager paints; typing closes the list. A remote session never shows the button.
+
+**Other screen sizes.** The layout was made for a 1280-wide screen. It now follows the session's width: the card is centred on wider and narrower screens and gets narrower on a phone-sized one.
 
 ## Good to know
 
 - The user name is sent with at most 16 bytes, the password with at most 128.
-- A selector between the full desktop and a console session exists in the messages, but it is not shown.
+- An older selector between the full desktop and a console session still exists in the messages, but it is not shown; choosing what runs after sign-in is the pair button's job.
 - The text follows the system language, since no user is known yet.
 - Keyboard copies are accepted as messages but do not edit the form; only `ShellInputEvent` does.
 - The shutdown area in the corner works even while the loading card is shown.
@@ -41,4 +45,5 @@ The window manager draws the form and the wallpaper. It also publishes the posit
 
 - `elara-os/epa/app/desktop_managers/login_standard/entry.e@login_os_message_state_ingress`: layout, states and messages.
 - `elara-os/epa/app/desktop_managers/login_standard/login_textbox.em@LoginTextboxBuffer`: the text field.
+- `elara-os/epa/app/desktop_managers/login_standard/entry.e@login_pair_hit_test`: where a click lands on the pair button and its list.
 - `elara-os/epa/io/frame/window/login_form_state.em@LoginFormState`: the window manager's side of the form.

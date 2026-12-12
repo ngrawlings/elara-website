@@ -7,7 +7,7 @@ summary: Decodes Windows and OS/2 bitmap files into RGBA pixels.
 summary_es: Decodifica archivos de mapa de bits de Windows y OS/2 a píxeles RGBA.
 summary_de: Dekodiert Windows- und OS/2-Bitmaps zu RGBA-Pixeln.
 related: lib-png, lib-jpeg, modules-bmp, lib-browser
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

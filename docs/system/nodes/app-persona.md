@@ -10,7 +10,7 @@ summary: Draws Elara as a small animated figure above the windows; a click opens
 summary_es: Dibuja a Elara como una pequeña figura animada sobre las ventanas; un clic abre el chat.
 summary_de: Zeichnet Elara als kleine animierte Figur über den Fenstern; ein Klick öffnet den Chat.
 related: app-assistant, os-window-manager, os-io-chipset-timer, os-shell
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

@@ -7,7 +7,7 @@ summary: Look up an A record.
 summary_es: Consulta un registro A.
 summary_de: Einen A-Eintrag nachschlagen.
 related: command-model
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

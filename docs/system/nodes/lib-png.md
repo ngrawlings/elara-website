@@ -7,7 +7,7 @@ summary: Decodes every standard kind of PNG file into RGBA pixels.
 summary_es: Decodifica cualquier tipo estándar de archivo PNG a píxeles RGBA.
 summary_de: Dekodiert alle üblichen Arten von PNG-Dateien zu RGBA-Pixeln.
 related: lib-jpeg, lib-git, modules-png, local-client
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

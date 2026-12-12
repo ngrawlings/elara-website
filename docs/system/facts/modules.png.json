@@ -4,7 +4,7 @@
  "kernelAt": "elara-os/epa/lib/png/png_lib.e:25",
  "images": [],
  "files": 4,
- "lines": 3088,
+ "lines": 3109,
  "builtFrom": [
   "lib/git",
   "lib/png",
@@ -26,7 +26,7 @@
    "accepts": [
     "PngImageDecodeRequestWire"
    ],
-   "at": "elara-os/epa/lib/png/png_lib.e:1564",
+   "at": "elara-os/epa/lib/png/png_lib.e:1581",
    "mailbox": 4096
   }
  ],
@@ -315,7 +315,7 @@
   {
    "type": "PngRasterGhsResult",
    "at": [
-    "elara-os/epa/lib/png/png_lib.e:1862"
+    "elara-os/epa/lib/png/png_lib.e:1885"
    ]
   }
  ]

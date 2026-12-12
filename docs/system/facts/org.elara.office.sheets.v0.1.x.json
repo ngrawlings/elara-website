@@ -152,7 +152,7 @@
      "name": "action",
      "type": "int",
      "min": 1,
-     "max": 3
+     "max": 5
     },
     {
      "name": "is_main",
@@ -161,7 +161,7 @@
      "max": 1
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1058"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1129"
   },
   "EpaFaultEvent": {
    "fields": [
@@ -581,7 +581,7 @@
      "type": "int"
     }
    ],
-   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1663"
+   "at": "elara-os/epa/app/shell/shell_input_protocol.em:1773"
   },
   "ShellInputEvent": {
    "fields": [
@@ -727,10 +727,10 @@
      "max": 23
     },
     {
-     "name": "px",
+     "name": "px16",
      "type": "int",
      "min": 1,
-     "max": 256
+     "max": 4096
     },
     {
      "name": "text_len",
@@ -783,7 +783,7 @@
      "type": "int[256]"
     }
    ],
-   "at": "elara-os/epa/io/frame/window/rich_text_protocol.em:584"
+   "at": "elara-os/epa/io/frame/window/rich_text_protocol.em:592"
   }
  },
  "acl": [
@@ -912,7 +912,7 @@
     "workerId": 11,
     "type": "ShellAppRouteRegistration",
     "at": [
-     "elara-os/epa/lib/ui/ui_runtime.em:761"
+     "elara-os/epa/lib/ui/ui_runtime.em:766"
     ]
    },
    {
@@ -920,7 +920,7 @@
     "workerId": 11,
     "type": "ShellAppWindowClosed",
     "at": [
-     "elara-os/epa/app/shell/shell_input_protocol.em:1774"
+     "elara-os/epa/app/shell/shell_input_protocol.em:1884"
     ]
    },
    {
@@ -928,7 +928,7 @@
     "workerId": 11,
     "type": "WidgetCompactMenuBegin",
     "at": [
-     "elara-os/epa/lib/ui/ui_runtime.em:627"
+     "elara-os/epa/lib/ui/ui_runtime.em:632"
     ]
    },
    {
@@ -936,7 +936,7 @@
     "workerId": 11,
     "type": "WidgetCompactMenuItem",
     "at": [
-     "elara-os/epa/lib/ui/ui_runtime.em:523"
+     "elara-os/epa/lib/ui/ui_runtime.em:528"
     ]
    },
    {
@@ -945,7 +945,7 @@
     "type": "WidgetFrameBegin",
     "at": [
      "elara-os/epa/lib/i18n/i18n_picker.em:108",
-     "elara-os/epa/lib/ui/ui_runtime.em:670"
+     "elara-os/epa/lib/ui/ui_runtime.em:675"
     ]
    },
    {
@@ -954,7 +954,7 @@
     "type": "WidgetFrameCommit",
     "at": [
      "elara-os/epa/lib/i18n/i18n_picker.em:149",
-     "elara-os/epa/lib/ui/ui_runtime.em:695"
+     "elara-os/epa/lib/ui/ui_runtime.em:700"
     ]
    },
    {
@@ -963,7 +963,7 @@
     "type": "WidgetNode",
     "at": [
      "elara-os/epa/lib/i18n/i18n_picker.em:64",
-     "elara-os/epa/lib/ui/ui_runtime.em:404",
+     "elara-os/epa/lib/ui/ui_runtime.em:409",
      "elara-os/epa/lib/ui/ui_textarea.em:654"
     ]
    }
@@ -1002,7 +1002,7 @@
     "workerId": 23,
     "type": "WindowManagerTextMeasureRequest",
     "at": [
-     "elara-os/epa/lib/ui/rich_text_client.em:628"
+     "elara-os/epa/lib/ui/rich_text_client.em:687"
     ]
    }
   ],

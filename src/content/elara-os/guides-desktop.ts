@@ -19,7 +19,8 @@ export const desktopGuides: Guide[] = [
       {
         heading: "How it runs today",
         paragraphs: [
-          "Elara OS currently runs in a virtual machine on a Linux host. There is no shipping bare-metal Elara silicon yet. The screen is 1280 × 720 and the display is presented to the host as a final RGB24 frame.",
+          "Elara OS currently runs in a virtual machine on a Linux host. There is no shipping bare-metal Elara silicon yet. The console screen is 1280 × 720 and the display is presented to the host as a final RGB24 frame.",
+          "You can also reach a running Elara machine from another computer or a phone with the remote desktop client. A phone gets a mobile desktop made for its screen.",
         ],
         callout: {
           title: "A pre-release system",
@@ -30,7 +31,7 @@ export const desktopGuides: Guide[] = [
         heading: "How this guide is organised",
         bullets: [
           "Getting started: signing in, a tour of the desktop.",
-          "Desktop: windows, the Start menu, files, themes, language and the clock.",
+          "Desktop: windows, the Start menu, files, themes, language, the clock and the mobile desktop.",
           "Command line: the Terminal and the built-in commands.",
           "Software & updates: installing, updating and removing apps.",
           "Security & networking: accounts, the firewall, network setup and remote access.",
@@ -54,9 +55,12 @@ export const desktopGuides: Guide[] = [
           "When the prompt changes to password:, type your password and press Enter.",
           "A loading card (“Elara OS - v. Genesis”) appears while the OS checks your credentials, then the desktop opens.",
         ],
+        paragraphs: [
+          "If more than one login and desktop pair is installed, a button in the top right corner of the login screen names the current one. Click it to pick another before you sign in.",
+        ],
         callout: {
           title: "Wrong password?",
-          body: "You will see “Incorrect username or password”. Type your user name again and retry. User names and passwords are limited to 16 bytes.",
+          body: "You will see “Incorrect username or password”. Type your user name again and retry. User names are limited to 16 bytes and passwords to 128.",
         },
       },
       {
@@ -64,17 +68,17 @@ export const desktopGuides: Guide[] = [
         paragraphs: ["There are two ways to end your session and return to the login screen."],
         steps: [
           "Press Ctrl+Alt+Esc while working in the desktop, or",
-          "Click the Start button, click the Power button (P) in the left strip, and choose the log-out button (L) in the Power dialog.",
+          "Click the Start button, click the Power button (P) in the left strip, and choose “Log out” in the Power dialog.",
         ],
       },
       {
         heading: "Restart or shut down",
         steps: [
           "Click the Start button and then the Power button (P).",
-          "In the “Power” dialog press S to shut down or R to restart.",
+          "In the “Power” dialog click “Shut down” or “Restart”.",
         ],
         paragraphs: [
-          "From the Terminal, the shutdown and reboot commands do the same but require administrator rights by default. On the login screen you can also click the shutdown area in the bottom-left corner.",
+          "From the Terminal, the shutdown and reboot commands do the same. By default any user may run them; an administrator can change that in /etc/elara/privileged-ops. On the login screen you can also click the shutdown area in the bottom-left corner.",
         ],
       },
     ],
@@ -347,6 +351,49 @@ export const desktopGuides: Guide[] = [
           title: "Good to know",
           body: "Settings are saved in ~/.config/locale.json. The login screen follows the system default because nobody has signed in yet. Right-to-left languages are not shipped.",
         },
+      },
+    ],
+  },
+  {
+    slug: "mobile-desktop",
+    title: "The mobile desktop",
+    group: "Desktop",
+    summary: "Use Elara from a phone: home screen, Back, Home and Recents.",
+    sections: [
+      {
+        heading: "What it is",
+        paragraphs: [
+          "A phone signs in to the same Elara machine and account as a computer, so your apps and files are the same. Only the desktop differs: a home screen with one tile per app, and each app you open fills the screen between a status bar and a navigation bar.",
+        ],
+      },
+      {
+        heading: "Connect from a phone",
+        steps: [
+          "Make sure the Elara machine has an Elara Tunnels entry for the remote desktop, with TLS.",
+          "Open the Elara Remote app, enter the server address and port, and turn TLS on.",
+          "Connect. A phone-sized screen does not fit the standard desktop, so the app is offered the mobile desktop and connects again with it.",
+          "Sign in on the login card as usual.",
+        ],
+        callout: {
+          title: "Still in testing",
+          body: "The Android app has so far been run on an emulator. It does not play video streams yet.",
+        },
+      },
+      {
+        heading: "Find your way",
+        bullets: [
+          "Tap a tile on the home screen to start the app. Up to 20 tiles are shown.",
+          "Home puts every app away and shows the tiles. The apps keep running.",
+          "Back puts away the app in front and shows the one under it, or the home screen.",
+          "Recents lists the running apps. Tap one to bring it forward, or its X to end it. Sign out is here too.",
+          "The Keyboard button in the top right corner opens the on-screen keyboard. A long press is a right-click.",
+        ],
+      },
+      {
+        heading: "Current limits",
+        paragraphs: [
+          "Some apps keep their desktop layout and are cut off at the edge, and an app with no layout for a phone says so and does not open. Turning the phone needs a reconnect.",
+        ],
       },
     ],
   },

@@ -3,12 +3,12 @@ kernel: elara.control_panel.users
 title: Users tool
 group: apps
 status: working
-summary: The process behind the Users page in Settings: looks up accounts, changes passwords and switches administrator rights.
-summary_es: El proceso tras la página Users de Settings: busca cuentas, cambia contraseñas y activa o quita los permisos de administrador.
-summary_de: Der Prozess hinter der Seite Users in Settings: Er sucht Konten, ändert Passwörter und schaltet Administratorrechte um.
-related: app-model, app-control-panel, os-user
+summary: The process behind the Users page in Settings: looks up accounts, changes passwords, switches administrator rights and edits the virtual login mapping.
+summary_es: El proceso tras la página Users de Settings: busca cuentas, cambia contraseñas, activa o quita los permisos de administrador y edita la asignación de inicios de sesión virtuales.
+summary_de: Der Prozess hinter der Seite Users in Settings: Er sucht Konten, ändert Passwörter, schaltet Administratorrechte um und bearbeitet die Zuordnung virtueller Anmeldungen.
+related: app-model, app-control-panel, os-user, bin-vaccount, service-indexed-records
 app: control-panel
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 
@@ -22,6 +22,8 @@ Every command starts with a lookup of the typed name at [[os-user]], so the acti
 
 After each step it sends `ControlPanelToolFrame` back: a status, the selected user and the role. Replies are matched to the command they belong to, so a late one cannot change the target.
 
+**Virtual login mapping.** The page also has a section for the virtual accounts of [[bin-vaccount]]: which table of the records store holds the login rows, and what the account, password, pair and disabled fields of a row are called. The host sends `ControlPanelVirtualLoginConfig` to load or save; the tool reads or writes the mapping row through [[service-indexed-records]] and answers with a status and the names as stored. It validates the names itself, whatever the page sent. Only a root-owned process may use that part of the records store, so a tool not running as root answers "denied" without asking.
+
 ## Good to know
 
 - One command runs at a time.
@@ -33,3 +35,5 @@ After each step it sends `ControlPanelToolFrame` back: a status, the selected us
 
 - `elara-os/epa/app/control_panel/tools/users/entry.e@kernel`: the whole tool.
 - `elara-os/epa/app/control_panel/control_panel_protocol.em@ControlPanelToolHostAttach`: the messages shared with the host.
+- `elara-os/epa/app/control_panel/tools/users/entry.e@control_panel_users_vl_put`: saving the mapping row.
+- `elara-os/VIRTUAL_ACCOUNTS.md`: what virtual accounts and pair locks are.

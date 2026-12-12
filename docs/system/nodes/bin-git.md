@@ -7,7 +7,7 @@ summary: A built-in Git client with HTTPS and SSH transports. There is no git in
 summary_es: Un cliente Git integrado con transportes HTTPS y SSH. No hay git init.
 summary_de: Ein eingebauter Git-Client mit HTTPS- und SSH-Transport. Es gibt kein git init.
 related: command-model
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

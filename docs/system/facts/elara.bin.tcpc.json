@@ -7,7 +7,7 @@
  ],
  "images": [],
  "files": 1,
- "lines": 406,
+ "lines": 409,
  "builtFrom": [
   "lib/crypto",
   "lib/net",
@@ -409,7 +409,7 @@
      "max": 5
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1805"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1903"
   },
   "TcpConnectResult": {
    "fields": [
@@ -430,7 +430,7 @@
      "max": 1990000000
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1393"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1400"
   },
   "TcpRecvEvent": {
    "fields": [
@@ -451,7 +451,7 @@
      "type": "fixed byte[]"
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1769"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1867"
   },
   "TcpSendResult": {
    "fields": [
@@ -488,7 +488,7 @@
      "max": 65536
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1533"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1540"
   }
  },
  "acl": [
@@ -545,7 +545,7 @@
     "workerId": 2,
     "type": "IoChipsetTimerRequest",
     "at": [
-     "elara-os/epa/app/cli/tcpc/entry.e:336"
+     "elara-os/epa/app/cli/tcpc/entry.e:339"
     ]
    }
   ],

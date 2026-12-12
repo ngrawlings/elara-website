@@ -4,7 +4,7 @@
  "kernelAt": "standalone-apps/elara-tunnels/service/entry.e:87",
  "images": [],
  "files": 7,
- "lines": 4188,
+ "lines": 4229,
  "builtFrom": [
   "lib/crypto",
   "lib/json",
@@ -650,7 +650,7 @@
      "max": 65535
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1232"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1239"
   },
   "TcpCloseResult": {
    "fields": [
@@ -665,7 +665,7 @@
      "max": 5
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1726"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1824"
   },
   "TcpClosedEvent": {
    "fields": [
@@ -682,7 +682,7 @@
      "max": 5
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1805"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1903"
   },
   "TcpConnectResult": {
    "fields": [
@@ -703,7 +703,7 @@
      "max": 1990000000
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1393"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1400"
   },
   "TcpListenResult": {
    "fields": [
@@ -760,7 +760,7 @@
      "max": 2
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1069"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1076"
   },
   "TcpRecvEvent": {
    "fields": [
@@ -781,7 +781,7 @@
      "type": "fixed byte[]"
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1769"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1867"
   },
   "TcpSendResult": {
    "fields": [
@@ -818,7 +818,7 @@
      "max": 65536
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1533"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1540"
   },
   "TcpUnlistenResult": {
    "fields": [
@@ -833,7 +833,7 @@
      "max": 5
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1205"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1212"
   },
   "TunnelsControlRequest": {
    "fields": [
@@ -1056,7 +1056,7 @@
     "workerId": 1,
     "type": "DnsResolveARequest",
     "at": [
-     "standalone-apps/elara-tunnels/service/tn_session.em:556"
+     "standalone-apps/elara-tunnels/service/tn_session.em:559"
     ]
    }
   ],
@@ -1083,7 +1083,7 @@
     "workerId": 23,
     "type": "FileIoCreateRequest",
     "at": [
-     "standalone-apps/elara-tunnels/service/tn_service.em:253"
+     "standalone-apps/elara-tunnels/service/tn_service.em:255"
     ]
    },
    {
@@ -1091,7 +1091,7 @@
     "workerId": 6,
     "type": "FileIoOpenRequest",
     "at": [
-     "standalone-apps/elara-tunnels/service/tn_service.em:165"
+     "standalone-apps/elara-tunnels/service/tn_service.em:167"
     ]
    },
    {
@@ -1099,7 +1099,7 @@
     "workerId": 10,
     "type": "FileIoTruncateRequest",
     "at": [
-     "standalone-apps/elara-tunnels/service/tn_service.em:212"
+     "standalone-apps/elara-tunnels/service/tn_service.em:214"
     ]
    },
    {
@@ -1107,14 +1107,14 @@
     "workerId": 9,
     "type": "FileIoWriteRequest",
     "at": [
-     "standalone-apps/elara-tunnels/service/tn_service.em:228"
+     "standalone-apps/elara-tunnels/service/tn_service.em:230"
     ]
    },
    {
     "worker": "fs_worker",
     "type": "FileIoRequest",
     "at": [
-     "standalone-apps/elara-tunnels/service/tn_service.em:182"
+     "standalone-apps/elara-tunnels/service/tn_service.em:184"
     ]
    }
   ],
@@ -1124,7 +1124,7 @@
     "workerId": 2,
     "type": "IoChipsetTimerRequest",
     "at": [
-     "standalone-apps/elara-tunnels/service/tn_service.em:461"
+     "standalone-apps/elara-tunnels/service/tn_service.em:463"
     ]
    }
   ],
@@ -1171,7 +1171,7 @@
     "workerId": 1,
     "type": "TcpListenRequest",
     "at": [
-     "standalone-apps/elara-tunnels/service/tn_service.em:328"
+     "standalone-apps/elara-tunnels/service/tn_service.em:330"
     ]
    },
    {
@@ -1196,7 +1196,7 @@
     "workerId": 1,
     "type": "TcpUnlistenRequest",
     "at": [
-     "standalone-apps/elara-tunnels/service/tn_service.em:344"
+     "standalone-apps/elara-tunnels/service/tn_service.em:346"
     ]
    }
   ]
@@ -1208,7 +1208,7 @@
    "at": [
     "standalone-apps/elara-tunnels/service/entry.e:177",
     "standalone-apps/elara-tunnels/service/entry.e:201",
-    "standalone-apps/elara-tunnels/service/tn_service.em:440"
+    "standalone-apps/elara-tunnels/service/tn_service.em:442"
    ]
   },
   {
@@ -1220,7 +1220,7 @@
   {
    "type": "TunnelsControlResult",
    "at": [
-    "standalone-apps/elara-tunnels/service/tn_service.em:768"
+    "standalone-apps/elara-tunnels/service/tn_service.em:770"
    ]
   }
  ]

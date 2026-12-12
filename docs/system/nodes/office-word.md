@@ -8,7 +8,7 @@ summary_es: El procesador de textos: modelo de documento, maquetación de págin
 summary_de: Die Textverarbeitung: eigenes Dokumentmodell, Seitenlayout, DOCX lesen und schreiben sowie PDF-Export, gezeichnet als Rich Text.
 related: app-model, office-sheets, lib-pdf, lib-xml, lib-archive, lib-font, app-software-centre
 app: elara-word
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

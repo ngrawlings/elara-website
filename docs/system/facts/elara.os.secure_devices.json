@@ -7,7 +7,7 @@
   "kernel"
  ],
  "files": 2,
- "lines": 1793,
+ "lines": 1799,
  "builtFrom": [
   "lib/crypto",
   "std/common"
@@ -23,7 +23,7 @@
     "IoChipsetTimerEvent",
     "SecureDeviceStamped"
    ],
-   "at": "elara-os/epa/io/usb/secure/secure_device_service.e:783",
+   "at": "elara-os/epa/io/usb/secure/secure_device_service.e:785",
    "mailbox": 16384
   },
   {
@@ -32,7 +32,7 @@
    "accepts": [
     "SecureDeviceRequestWire"
    ],
-   "at": "elara-os/epa/io/usb/secure/secure_device_service.e:1345"
+   "at": "elara-os/epa/io/usb/secure/secure_device_service.e:1351"
   },
   {
    "name": "secure_device_config_ingress",
@@ -40,7 +40,7 @@
    "accepts": [
     "SecureDeviceConfigWire"
    ],
-   "at": "elara-os/epa/io/usb/secure/secure_device_service.e:1454"
+   "at": "elara-os/epa/io/usb/secure/secure_device_service.e:1460"
   },
   {
    "name": "secure_device_bootstrap_ingress",
@@ -48,7 +48,7 @@
    "accepts": [
     "SecureDeviceBootstrap"
    ],
-   "at": "elara-os/epa/io/usb/secure/secure_device_service.e:1493"
+   "at": "elara-os/epa/io/usb/secure/secure_device_service.e:1499"
   }
  ],
  "types": {
@@ -489,7 +489,7 @@
     "workerId": 2,
     "type": "IoChipsetTimerRequest",
     "at": [
-     "elara-os/epa/io/usb/secure/secure_device_service.e:338"
+     "elara-os/epa/io/usb/secure/secure_device_service.e:340"
     ]
    }
   ],
@@ -515,8 +515,8 @@
     "worker": "secure_device_state_ingress",
     "type": "SecureDeviceStamped",
     "at": [
-     "elara-os/epa/io/usb/secure/secure_device_service.e:1448",
-     "elara-os/epa/io/usb/secure/secure_device_service.e:1485"
+     "elara-os/epa/io/usb/secure/secure_device_service.e:1454",
+     "elara-os/epa/io/usb/secure/secure_device_service.e:1491"
     ]
    }
   ],

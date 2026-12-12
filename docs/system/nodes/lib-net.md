@@ -7,7 +7,7 @@ summary: A TCP client socket that can go through an Elara tunnel, and a check fo
 summary_es: Un socket TCP de cliente que puede pasar por un túnel de Elara, y una comprobación de Tor.
 summary_de: Ein TCP-Client-Socket, der durch einen Elara-Tunnel laufen kann, und eine Prüfung auf Tor.
 related: os-tcp, tunnels-service, tor-service, bin-tcpc
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

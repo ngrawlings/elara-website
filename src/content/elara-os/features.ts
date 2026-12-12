@@ -1,13 +1,13 @@
 import type { FeatureGroup } from "./types";
 
-/** Every item's status is judged from the Elara OS source and its design docs, snapshot Nov 2026. */
+/** Every item's status is judged from the Elara OS source and its design docs, snapshot 12 Dec 2026. */
 export const featureGroups: FeatureGroup[] = [
   {
     slug: "desktop",
     title: "Desktop and windowing",
     summary: "A native glass-style desktop drawn by the OS itself: login, taskbar, Start menu and a window manager.",
     items: [
-      { name: "Login screen", description: "Full-screen two-stage sign-in with a masked password field, a loading card and translated text.", status: "working" },
+      { name: "Login screen", description: "Full-screen two-stage sign-in with a masked password field, a loading card and translated text. When several login and desktop pairs are installed, a button picks one.", status: "working" },
       { name: "Taskbar", description: "Start button, grouped running-app tiles with hover window lists and previews, a tray and a clock.", status: "working" },
       { name: "Start menu with search", description: "Categorised, JSON-driven menu that packages can extend, with type-to-search.", status: "working" },
       { name: "Window manager", description: "Title bars, drag and resize, collapsing menus, rounded corners, shadows and 40 vector cursors.", status: "working" },
@@ -15,6 +15,8 @@ export const featureGroups: FeatureGroup[] = [
       { name: "Clock popup and World Clock", description: "Calendar plus 241 capitals with local time and working-day information. Standard time only, no DST.", status: "working" },
       { name: "Themes", description: "Nine ready-made themes, a part-by-part customiser and import/export. Applies at next sign-in; live apply is planned.", status: "partial" },
       { name: "Glass effect", description: "Translucent surfaces with 0 to 255 alpha. An Alpha renderer toggle exists; the per-user diffusion setting is not built.", status: "partial" },
+      { name: "Mobile desktop", description: "A phone-style home screen with app tiles, a status bar and Back, Home and Recents. A remote client with a phone-sized screen gets it automatically.", status: "partial" },
+      { name: "Login and desktop pairs", description: "A session runs a named pair of login and desktop programs, so a single app can be a session’s whole interface. Installing a pair from a package is not built yet.", status: "partial" },
       { name: "Desktop icons", description: "A single draggable Files icon today; an icon grid and desktop widgets are follow-up work.", status: "partial" },
       { name: "Window snapping, virtual desktops, Alt+Tab", description: "Not present in the source.", status: "planned" },
     ],
@@ -28,8 +30,12 @@ export const featureGroups: FeatureGroup[] = [
       { name: "VM-stamped sender identity", description: "The VM stamps every message with the real sender; a process cannot claim another user’s identity in a payload.", status: "working" },
       { name: "Kernel-owned system files", description: "App homes and system folders are owned above root, so root changes software only through the installer.", status: "working" },
       { name: "sudo and graphical Run as root", description: "Explicit elevation, checked against sudoers and the user’s password, with single-use launch tokens.", status: "working" },
+      { name: "Privileged operations service", description: "Lets users who are not root shut down, restart, change the package server or start and stop services, each allowed by a root-owned policy file.", status: "working" },
+      { name: "Network services on loopback", description: "Services listen only on the machine itself. The network kernel lets only whitelisted programs, by default just Elara Tunnels, listen on the network.", status: "working" },
+      { name: "Virtual accounts and pair locks", description: "Many login names mapped to one real account, and an account locked to one login and desktop pair. Some paths are not yet tested live.", status: "partial" },
+      { name: "Installation media policy", description: "An administrator can deny sound, microphone, camera, video streams or audio compression for every remote session.", status: "working" },
       { name: "Firewall", description: "An iptables-style packet filter inside the network kernel, with a GUI and a command-line twin.", status: "working" },
-      { name: "Security Test Centre", description: "About 75 live probes of memory safety, privilege and sender identity, with PASS and FAIL evidence.", status: "partial" },
+      { name: "Security Test Centre", description: "About 80 live probes of memory safety, privilege and sender identity, with PASS and FAIL evidence.", status: "partial" },
       { name: "Signed packages and executables", description: "Ed25519 signatures, optional post-quantum signatures and a recall pipeline. Trust roots are mock today.", status: "partial" },
       { name: "Software entropy authority", description: "Mixes host, clock, jitter and a persistent seed; refuses to serve if unseeded. There is no hardware random source yet.", status: "working" },
       { name: "Secure USB devices", description: "A remembered device shares a TPM-held 128-bit key; every frame is sealed with AES-128-GCM.", status: "working" },
@@ -40,13 +46,14 @@ export const featureGroups: FeatureGroup[] = [
   {
     slug: "storage",
     title: "Storage and filesystem",
-    summary: "A single filesystem authority over block and partition IO, with an ext4 driver.",
+    summary: "A single filesystem authority over block and partition IO, with an ext4 driver and its journal.",
     items: [
       { name: "Block and partition IO", description: "Only the block authority speaks in raw blocks; partition IO reads the GPT above it.", status: "working" },
       { name: "ext4 filesystem authority", description: "Path lookup, inode and extent decoding, metadata checksums and POSIX-style file helpers.", status: "working" },
       { name: "Per-user home folders", description: "/root for the administrator and /home/<name> for everyone else, with ownership and permissions.", status: "working" },
-      { name: "Persistent record store", description: "A durable key-value journal with CRC-checked frames and crash recovery.", status: "working" },
-      { name: "Write throughput and journalling", description: "Writes are 512 bytes per request with no fsync or ext4 journal yet; performance work is planned.", status: "planned" },
+      { name: "Persistent record store", description: "A durable key-value journal with CRC-checked frames, crash recovery and an on-disk B-tree index sized for two million records. No delete yet.", status: "working" },
+      { name: "ext4 journal", description: "Metadata changes are journalled in the Linux jbd2 format and replayed at mount. Crash testing is still under way.", status: "partial" },
+      { name: "Write speed", description: "Writes travel in requests of up to 4096 bytes. There is no flush request yet, and file IO in the VM is still slow.", status: "partial" },
     ],
   },
   {
@@ -57,12 +64,14 @@ export const featureGroups: FeatureGroup[] = [
       { name: "Ethernet, ARP and IPv4", description: "A network controller over the host’s packet stream, configured by DHCP or a static address.", status: "working" },
       { name: "TCP", description: "Client and listeners with retransmission, congestion control, SACK and a 64 KiB receive window.", status: "working" },
       { name: "UDP and DNS", description: "Datagram sockets up to 1472 bytes and a system resolver for A records, including internationalised names.", status: "working" },
-      { name: "SSH server and SFTP", description: "Ed25519 SSH with interactive shell, command execution and SFTP, on port 22 by default.", status: "working" },
-      { name: "Web server", description: "A basic HTTP/1.0 server with virtual hosts, static files and dynamic routes. Not started at boot; no HTTPS.", status: "partial" },
-      { name: "Remote desktop", description: "Each client gets its own desktop session. A prototype whose transport is not encrypted.", status: "partial" },
-      { name: "Encrypted tunnels", description: "Elara Tunnels: persistent TCP tunnels with a layered cipher stack and optional Tor routing.", status: "working" },
+      { name: "SSH server and SFTP", description: "Ed25519 SSH with interactive shell, command execution and SFTP, on port 22 of the loopback address; reach it from the network through Elara Tunnels.", status: "working" },
+      { name: "Web server", description: "A basic HTTP/1.0 server with virtual hosts, static files and dynamic routes. Not started at boot; HTTPS comes from an Elara Tunnels entry in front.", status: "partial" },
+      { name: "Remote desktop", description: "Each client gets its own desktop session, through an Elara TLS tunnel. Sound, microphone, camera and video streams travel with it; some media paths are still being tested.", status: "partial" },
+      { name: "Remote desktop clients", description: "A Linux client packaged for amd64 and arm64, and an Android app that is still in testing.", status: "partial" },
+      { name: "Encrypted tunnels", description: "Elara Tunnels: persistent TCP tunnels with a layered cipher stack, TLS 1.3 entries for ordinary clients and optional Tor routing.", status: "working" },
+      { name: "TLS", description: "A TLS 1.3 server in Elara Tunnels, and a client that speaks TLS 1.3 with a TLS 1.2 fallback.", status: "working" },
       { name: "Tor client", description: "SOCKS5 and onion services, verified on a private test network; the public network is untried.", status: "partial" },
-      { name: "IPv6, Wi-Fi and a TLS server", description: "Not present; the stack is IPv4 and the TLS client is TLS 1.2.", status: "planned" },
+      { name: "IPv6 and Wi-Fi", description: "Not present; the stack is IPv4 over Ethernet.", status: "planned" },
     ],
   },
   {
@@ -74,8 +83,9 @@ export const featureGroups: FeatureGroup[] = [
       { name: "Sealed app homes and dependency ranges", description: "Each app lives in its own kernel-owned home; incompatible dependency versions get private copies.", status: "working" },
       { name: "Software Centre", description: "Discover, Installed and Updates pages with rollback on a failed update.", status: "partial" },
       { name: "Provisioning server", description: "Stores every published version, plans updates and serves system-release channels.", status: "partial" },
+      { name: "Default package server", description: "Every release names a default server. An administrator can choose another or go back to the default in Settings › Updates.", status: "working" },
       { name: "System updates and recalls", description: "Signed releases with anti-rollback and an A/B kernel slot, plus signed security recalls. Full-size releases are still too slow.", status: "partial" },
-      { name: "Install by package id from a server", description: "eos install <id> straight from a repository, per-user installs and developer scores.", status: "planned" },
+      { name: "Install by package id from a server", description: "The elara-get script installs, updates and removes apps by id from the server. Dependencies from the server, per-user installs and developer scores are not built yet.", status: "partial" },
     ],
   },
   {
@@ -92,12 +102,13 @@ export const featureGroups: FeatureGroup[] = [
       { name: "Elara Word and Elara Sheets", description: "A DOCX and PDF word processor and a spreadsheet with charts. Sheets has no formulas yet.", status: "partial" },
       { name: "Elara Studio 3D and 3D Viewport", description: "A stage-1 3D studio and a 3D foundation demo.", status: "partial" },
       { name: "Local", description: "Per-machine chat and project boards, built but not yet run on a booted OS.", status: "partial" },
+      { name: "Team apps", description: "A shared full-screen app for a whole team, written as one definition file with no code. Every member can change every record for now.", status: "partial" },
     ],
   },
   {
     slug: "cli",
     title: "Command line and developer tools",
-    summary: "Around fifty commands, a built-in Git client and an in-guest toolchain.",
+    summary: "More than fifty commands, a built-in Git client and an in-guest toolchain.",
     items: [
       { name: "Shell and coreutils", description: "bash-style shell with a POSIX sh behind it, plus ls, cat, cp, grep, find, sed, sort and friends.", status: "working" },
       { name: "Git client", description: "HTTPS and SSH clone, fetch, push, branching, merge, stash and more. No git init.", status: "working" },
@@ -128,7 +139,7 @@ export const featureGroups: FeatureGroup[] = [
       { name: "Widget catalogue", description: "71 widget kinds in 11 categories, from buttons to data grids, drawn by the window manager.", status: "working" },
       { name: "Declarative forms", description: "JSON form files generate the E code for windows. The graphical designer is in progress.", status: "partial" },
       { name: "Rich text and fonts", description: "Six font families at sizes up to 256 px, with identical measure and raster numbers.", status: "working" },
-      { name: "Images and documents", description: "PNG, JPEG header and BMP decoding, a PDF 1.4 writer and a chart engine.", status: "working" },
+      { name: "Images and documents", description: "PNG, GIF, JPEG header and BMP decoding, a PDF 1.4 writer and a chart engine.", status: "working" },
       { name: "3D foundation", description: "Scene, camera, culling and slicing in E, executed as a 2D draw list by the window manager.", status: "partial" },
     ],
   },

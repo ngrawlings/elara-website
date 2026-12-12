@@ -1,10 +1,10 @@
 {
  "kernel": "elara.service.provisioning",
  "entry": "standalone-apps/provisioning/service/entry.e",
- "kernelAt": "standalone-apps/provisioning/service/entry.e:667",
+ "kernelAt": "standalone-apps/provisioning/service/entry.e:736",
  "images": [],
  "files": 12,
- "lines": 13725,
+ "lines": 14241,
  "builtFrom": [
   "lib/archive",
   "lib/crypto",
@@ -39,7 +39,7 @@
     "HvFuzzEvent",
     "IoChipsetTimerEvent"
    ],
-   "at": "standalone-apps/provisioning/service/entry.e:703",
+   "at": "standalone-apps/provisioning/service/entry.e:772",
    "mailbox": 2048
   },
   {
@@ -718,7 +718,7 @@
      "max": 65535
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1232"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1239"
   },
   "TcpClosedEvent": {
    "fields": [
@@ -735,7 +735,7 @@
      "max": 5
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1805"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1903"
   },
   "TcpListenResult": {
    "fields": [
@@ -792,7 +792,7 @@
      "max": 2
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1069"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1076"
   },
   "TcpRecvEvent": {
    "fields": [
@@ -813,7 +813,7 @@
      "type": "fixed byte[]"
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1769"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1867"
   },
   "TcpSendResult": {
    "fields": [
@@ -850,7 +850,7 @@
      "max": 65536
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1533"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1540"
   },
   "TcpUnlistenResult": {
    "fields": [
@@ -865,7 +865,7 @@
      "max": 5
     }
    ],
-   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1205"
+   "at": "elara-os/epa/io/stream/network/tcp_protocol.em:1212"
   }
  },
  "acl": [
@@ -973,7 +973,7 @@
     "workerId": 1,
     "type": "HvFuzzInject",
     "at": [
-     "standalone-apps/provisioning/service/prov_recall.em:2051"
+     "standalone-apps/provisioning/service/prov_recall.em:2204"
     ]
    },
    {
@@ -981,7 +981,7 @@
     "workerId": 1,
     "type": "HvFuzzStop",
     "at": [
-     "standalone-apps/provisioning/service/prov_recall.em:1988"
+     "standalone-apps/provisioning/service/prov_recall.em:2141"
     ]
    },
    {
@@ -989,7 +989,7 @@
     "workerId": 1,
     "type": "HvLaunchRequest",
     "at": [
-     "standalone-apps/provisioning/service/prov_recall.em:2012"
+     "standalone-apps/provisioning/service/prov_recall.em:2165"
     ]
    }
   ],
@@ -999,7 +999,7 @@
     "workerId": 2,
     "type": "IoChipsetTimerRequest",
     "at": [
-     "standalone-apps/provisioning/service/entry.e:350"
+     "standalone-apps/provisioning/service/entry.e:399"
     ]
    }
   ],
@@ -1009,7 +1009,7 @@
     "workerId": 2,
     "type": "ProcessTerminateRequest",
     "at": [
-     "standalone-apps/provisioning/service/entry.e:653"
+     "standalone-apps/provisioning/service/entry.e:722"
     ]
    }
   ],
@@ -1029,7 +1029,7 @@
     "workerId": 1,
     "type": "TcpCloseRequest",
     "at": [
-     "standalone-apps/provisioning/service/entry.e:362"
+     "standalone-apps/provisioning/service/entry.e:411"
     ]
    },
    {
@@ -1037,7 +1037,7 @@
     "workerId": 1,
     "type": "TcpListenRequest",
     "at": [
-     "standalone-apps/provisioning/service/entry.e:380"
+     "standalone-apps/provisioning/service/entry.e:429"
     ]
    },
    {
@@ -1045,7 +1045,7 @@
     "workerId": 1,
     "type": "TcpSendRequest",
     "at": [
-     "standalone-apps/provisioning/service/entry.e:289"
+     "standalone-apps/provisioning/service/entry.e:307"
     ]
    },
    {
@@ -1053,7 +1053,7 @@
     "workerId": 1,
     "type": "TcpUnlistenRequest",
     "at": [
-     "standalone-apps/provisioning/service/entry.e:390"
+     "standalone-apps/provisioning/service/entry.e:439"
     ]
    }
   ]
@@ -1063,14 +1063,14 @@
   {
    "type": "ServiceStartResult",
    "at": [
-    "standalone-apps/provisioning/service/entry.e:166",
-    "standalone-apps/provisioning/service/entry.e:482"
+    "standalone-apps/provisioning/service/entry.e:182",
+    "standalone-apps/provisioning/service/entry.e:551"
    ]
   },
   {
    "type": "ServiceStopResult",
    "at": [
-    "standalone-apps/provisioning/service/entry.e:179"
+    "standalone-apps/provisioning/service/entry.e:195"
    ]
   }
  ]

@@ -7,7 +7,7 @@ summary: Placeholder for rights on individual objects. It serves no request yet,
 summary_es: Marcador de posición para los permisos sobre objetos concretos. Aún no atiende ninguna petición y nadie se las envía.
 summary_de: Platzhalter für Rechte an einzelnen Objekten. Bearbeitet noch keine Anfrage, und niemand schickt ihm eine.
 related: os-entry, os-user, os-process, os-filesystem
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

@@ -7,7 +7,7 @@ summary: Compiles E kernels inside Elara OS and packs them into a signed executa
 summary_es: Compila núcleos de E dentro de Elara OS y los empaqueta en un ejecutable firmado.
 summary_de: Übersetzt E-Kernel innerhalb von Elara OS und packt sie in eine signierte ausführbare Datei.
 related: command-model, native-compiler, bin-e2epa, bin-epa-builder
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 

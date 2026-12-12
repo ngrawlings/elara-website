@@ -8,7 +8,7 @@ summary_es: Una demostración de listas y navegación: pestañas, tablas, árbol
 summary_de: Eine Widget-Demo für Listen und Navigation: Tabs, Tabellen, Bäume, Auswahllisten, Brotkrumen und Seitenzahlen, mit Beispieldaten.
 related: app-model, app-gallery, app-chrome, app-file-manager, lib-ui
 app: lists-and-nav
-commit: 40117c5d4
+commit: 36742b3a8
 ---
 ## What it does
 
