@@ -1,0 +1,78 @@
+{
+  "_comment": "Restricted Jurisdictions under the Elara Territorial Distribution Policy (EULA section 6): places that have enacted laws putting age-verification or age-signal duties on operating system providers (the user's rule, 2026-12-13), plus places the user restricted by decision (Switzerland, 2026-12-13; no such Swiss law found). Entries without 'law' are listed without a reason. 'country' is ISO 3166-1 alpha-2; 'region' is the state name exactly as DB-IP writes it (stateprov), for sub-national entries. After editing, run scripts/update-geoip.mjs (deploy.sh does it on the server).",
+  "updated": "2026-12-13",
+  "entries": [
+    {
+      "code": "BR",
+      "country": "BR",
+      "name": {
+        "en": "Brazil",
+        "es": "Brasil",
+        "de": "Brasilien"
+      },
+      "law": "Lei 15.211/2025 (ECA Digital)",
+      "effective": {
+        "en": "in force since 17 March 2026",
+        "es": "en vigor desde el 17 de marzo de 2026",
+        "de": "in Kraft seit 17. März 2026"
+      }
+    },
+    {
+      "code": "CH",
+      "country": "CH",
+      "name": {
+        "en": "Switzerland",
+        "es": "Suiza",
+        "de": "Schweiz"
+      }
+    },
+    {
+      "code": "US-CA",
+      "country": "US",
+      "region": "California",
+      "name": {
+        "en": "California (United States)",
+        "es": "California (Estados Unidos)",
+        "de": "Kalifornien (Vereinigte Staaten)"
+      },
+      "law": "AB 1043, Digital Age Assurance Act",
+      "effective": {
+        "en": "signed 13 October 2025, takes effect 1 January 2027",
+        "es": "firmada el 13 de octubre de 2025, en vigor desde el 1 de enero de 2027",
+        "de": "unterzeichnet am 13. Oktober 2025, wirksam ab 1. Januar 2027"
+      }
+    },
+    {
+      "code": "US-CO",
+      "country": "US",
+      "region": "Colorado",
+      "name": {
+        "en": "Colorado (United States)",
+        "es": "Colorado (Estados Unidos)",
+        "de": "Colorado (Vereinigte Staaten)"
+      },
+      "law": "SB26-051, Age Attestation on Computing Devices",
+      "effective": {
+        "en": "signed June 2026, takes effect 1 July 2028",
+        "es": "firmada en junio de 2026, en vigor desde el 1 de julio de 2028",
+        "de": "unterzeichnet im Juni 2026, wirksam ab 1. Juli 2028"
+      }
+    },
+    {
+      "code": "US-IL",
+      "country": "US",
+      "region": "Illinois",
+      "name": {
+        "en": "Illinois (United States)",
+        "es": "Illinois (Estados Unidos)",
+        "de": "Illinois (Vereinigte Staaten)"
+      },
+      "law": "HB 5511 (Public Act 104-0664)",
+      "effective": {
+        "en": "signed 31 July 2026, takes effect 1 January 2028",
+        "es": "firmada el 31 de julio de 2026, en vigor desde el 1 de enero de 2028",
+        "de": "unterzeichnet am 31. Juli 2026, wirksam ab 1. Januar 2028"
+      }
+    }
+  ]
+}

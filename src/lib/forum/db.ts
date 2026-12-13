@@ -184,6 +184,21 @@ CREATE TABLE IF NOT EXISTS poll_votes (
   PRIMARY KEY (poll_id, option_id, user_id)
 );
 CREATE INDEX IF NOT EXISTS poll_votes_user ON poll_votes(poll_id, user_id);
+
+-- Elara OS downloads: a browser's acceptance of the end user licence agreement (no IP address is kept),
+-- and each download made under it.
+CREATE TABLE IF NOT EXISTS eula_acceptances (
+  token_hash   TEXT PRIMARY KEY,
+  eula_version TEXT NOT NULL,
+  lang         TEXT NOT NULL,
+  accepted_at  INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS eula_downloads (
+  id         INTEGER PRIMARY KEY,
+  token_hash TEXT NOT NULL REFERENCES eula_acceptances(token_hash) ON DELETE CASCADE,
+  file       TEXT NOT NULL,
+  created_at INTEGER NOT NULL
+);
 `;
 
 /** Changes to tables that already existed before a column was added. Each runs once. */

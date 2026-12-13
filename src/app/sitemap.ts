@@ -35,6 +35,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...system.flows.map((f) => `${SYSTEM_PATH}/flows/${f.id}`),
     ...system.nodes.map((n) => `${SYSTEM_PATH}/${n.id}`),
     "/elara-os/community",
+    "/elara-os/download",
+    "/elara-os/download/licence",
+    "/elara-os/download/restricted-jurisdictions",
     "/privacy",
     "/terms",
   ];

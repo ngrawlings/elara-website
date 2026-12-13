@@ -326,6 +326,25 @@ html[lang="es"] .hero-copy h1, html[lang="de"] .hero-copy h1 { font-size: clamp(
 .topic-card .analogy { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.08); color: var(--faint); font-size: 13px; font-style: italic; }
 .topic-card .bullets li { padding-top: 10px; padding-bottom: 10px; font-size: 13px; }
 
+/* Elara OS download page */
+.download-heading { margin: 8px 0 16px; font-size: 24px; }
+.download-editions { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-bottom: 28px; }
+.download-edition { display: flex; flex-direction: column; }
+.download-edition .button { margin-top: auto; align-self: flex-start; }
+.download-status { margin-top: auto; color: var(--faint); font-size: 13px; }
+.download-note { color: var(--faint) !important; font-size: 13px !important; }
+.download-note a { color: inherit; text-decoration: underline; }
+.download-warning { color: #b3261e !important; font-weight: 600; }
+.download-licence { scroll-margin-top: 110px; }
+.download-licence > p a { text-decoration: underline; }
+.download-eula-text { max-height: 440px; overflow-y: auto; margin: 4px 0 20px; padding: 14px; border: 1px solid rgba(20,30,80,.14); border-radius: 14px; background: rgba(255,255,255,.35); box-shadow: inset 0 1px 6px rgba(20,30,80,.12); }
+.download-eula-text .topic-card { padding: 18px; }
+.download-eula-text .topic-card h3 { font-size: 17px; }
+.download-check { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 14px; color: var(--muted); font-size: 14px; line-height: 1.55; cursor: pointer; }
+.download-check input { margin-top: 3px; width: 18px; height: 18px; flex: none; accent-color: #7aa2ff; }
+.download-licence .button { margin: 6px 0 14px; border: 0; cursor: pointer; }
+.download-licence .button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+
 @media (max-width: 980px) {
   .nav-links { display: none; }
   .mobile-menu { display: block; }

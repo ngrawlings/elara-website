@@ -20,7 +20,7 @@ const en: Privacy = {
   eyebrow: "ELARA · PRIVACY",
   title: "Privacy policy",
   lede: "What this website collects about you, why, how long it keeps it and what you can ask us to do with it. In short: reading the site needs no account and no tracking; only the community forum keeps personal data.",
-  updated: "Last updated: 12 December 2026",
+  updated: "Last updated: 13 December 2026",
   sections: [
     {
       id: "who",
@@ -59,15 +59,25 @@ const en: Privacy = {
       id: "cookies",
       title: "Cookies",
       paras: [
-        "We only set cookies that are needed for a feature you use. If you never sign in, the site sets none. The cookies are:",
+        "We only set cookies that are needed for a feature you use. If you never sign in and never accept the Elara OS licence agreement, the site sets none. The cookies are:",
       ],
       bullets: [
         "elara_forum: keeps you signed in to the community forum. It is set when you sign in and lasts 30 days, or until you sign out.",
         "elara_oauth_state and elara_oauth_lang: protect a Google sign-in while it is in progress and remember your language. They last 10 minutes.",
         "elara_signup: holds a Google sign-up while you choose a username. It lasts 30 minutes.",
+        "elara_eula: remembers that this browser accepted the Elara OS licence agreement, so you can download it. It lasts 12 months.",
       ],
       after: [
         "Because these cookies are strictly necessary for a service you asked for, they do not need your consent.",
+      ],
+    },
+    {
+      id: "downloads",
+      title: "Downloading Elara OS",
+      paras: [
+        "Before you can download Elara OS you must accept its end user licence agreement. When you do, we store a random identifier (kept in the elara_eula cookie), the version of the agreement, the language and the time; for each download, which file and when. We do not store your IP address or name with these records.",
+        "Because Elara OS may not be downloaded in some places (see the list of Restricted Jurisdictions), the download page and each download check your IP address against a list of address ranges for those places, using IP geolocation data by DB-IP. The check happens in the server's memory at the moment of the request; its result is not stored.",
+        "We keep them as proof that the agreement was accepted, for up to three years after the last download. The legal basis is the licence agreement itself (Art. 6(1)(b) GDPR) and our legitimate interest in being able to show that it was accepted (Art. 6(1)(f) GDPR).",
       ],
     },
     {
@@ -131,7 +141,7 @@ const es: Privacy = {
   eyebrow: "ELARA · PRIVACIDAD",
   title: "Política de privacidad",
   lede: "Qué datos recoge este sitio web sobre ti, para qué, cuánto tiempo los conserva y qué puedes pedirnos que hagamos con ellos. En resumen: para leer el sitio no hace falta cuenta ni hay seguimiento; solo el foro de la comunidad guarda datos personales.",
-  updated: "Última actualización: 12 de diciembre de 2026",
+  updated: "Última actualización: 13 de diciembre de 2026",
   sections: [
     {
       id: "who",
@@ -170,15 +180,25 @@ const es: Privacy = {
       id: "cookies",
       title: "Cookies",
       paras: [
-        "Solo usamos cookies necesarias para una función que tú utilizas. Si nunca inicias sesión, el sitio no instala ninguna. Son estas:",
+        "Solo usamos cookies necesarias para una función que tú utilizas. Si nunca inicias sesión ni aceptas el contrato de licencia de Elara OS, el sitio no instala ninguna. Son estas:",
       ],
       bullets: [
         "elara_forum: mantiene tu sesión iniciada en el foro de la comunidad. Se crea al iniciar sesión y dura 30 días, o hasta que cierres la sesión.",
         "elara_oauth_state y elara_oauth_lang: protegen un inicio de sesión con Google mientras está en curso y recuerdan tu idioma. Duran 10 minutos.",
         "elara_signup: guarda un registro con Google mientras eliges tu nombre de usuario. Dura 30 minutos.",
+        "elara_eula: recuerda que este navegador aceptó el contrato de licencia de Elara OS, para que puedas descargarlo. Dura 12 meses.",
       ],
       after: [
         "Como estas cookies son estrictamente necesarias para un servicio que has solicitado, no requieren tu consentimiento.",
+      ],
+    },
+    {
+      id: "downloads",
+      title: "Descargar Elara OS",
+      paras: [
+        "Antes de descargar Elara OS tienes que aceptar su contrato de licencia de usuario final. Cuando lo haces, guardamos un identificador aleatorio (en la cookie elara_eula), la versión del contrato, el idioma y la hora; y, por cada descarga, qué archivo y cuándo. No guardamos tu dirección IP ni tu nombre con estos registros.",
+        "Como Elara OS no puede descargarse en algunos lugares (consulta la lista de Jurisdicciones Restringidas), la página de descarga y cada descarga comprueban tu dirección IP contra una lista de rangos de direcciones de esos lugares, con datos de geolocalización de DB-IP. La comprobación se hace en la memoria del servidor en el momento de la solicitud; su resultado no se guarda.",
+        "Los conservamos como prueba de que se aceptó el contrato, hasta tres años después de la última descarga. La base jurídica es el propio contrato de licencia (art. 6.1.b RGPD) y nuestro interés legítimo en poder demostrar que se aceptó (art. 6.1.f RGPD).",
       ],
     },
     {
@@ -242,7 +262,7 @@ const de: Privacy = {
   eyebrow: "ELARA · DATENSCHUTZ",
   title: "Datenschutzerklärung",
   lede: "Welche Daten diese Website über dich erhebt, wozu, wie lange sie gespeichert werden und was du von uns verlangen kannst. Kurz gesagt: Zum Lesen der Website brauchst du kein Konto und wirst nicht verfolgt; nur das Community-Forum speichert personenbezogene Daten.",
-  updated: "Stand: 12. Dezember 2026",
+  updated: "Stand: 13. Dezember 2026",
   sections: [
     {
       id: "who",
@@ -281,15 +301,25 @@ const de: Privacy = {
       id: "cookies",
       title: "Cookies",
       paras: [
-        "Wir setzen nur Cookies, die für eine Funktion nötig sind, die du nutzt. Wenn du dich nie anmeldest, setzt die Website keine. Es sind diese:",
+        "Wir setzen nur Cookies, die für eine Funktion nötig sind, die du nutzt. Wenn du dich nie anmeldest und nie den Lizenzvertrag von Elara OS akzeptierst, setzt die Website keine. Es sind diese:",
       ],
       bullets: [
         "elara_forum: hält dich im Community-Forum angemeldet. Wird bei der Anmeldung gesetzt und gilt 30 Tage oder bis du dich abmeldest.",
         "elara_oauth_state und elara_oauth_lang: schützen eine laufende Anmeldung mit Google und merken sich deine Sprache. Gültig für 10 Minuten.",
         "elara_signup: hält eine Registrierung mit Google fest, während du einen Benutzernamen wählst. Gültig für 30 Minuten.",
+        "elara_eula: merkt sich, dass dieser Browser den Lizenzvertrag von Elara OS akzeptiert hat, damit du es herunterladen kannst. Gültig für 12 Monate.",
       ],
       after: [
         "Da diese Cookies für einen von dir gewünschten Dienst unbedingt erforderlich sind, brauchen sie keine Einwilligung (§ 25 Abs. 2 TDDDG).",
+      ],
+    },
+    {
+      id: "downloads",
+      title: "Elara OS herunterladen",
+      paras: [
+        "Bevor du Elara OS herunterladen kannst, musst du den Endbenutzer-Lizenzvertrag akzeptieren. Dann speichern wir eine zufällige Kennung (im Cookie elara_eula), die Fassung des Vertrags, die Sprache und die Uhrzeit, und bei jedem Download, welche Datei wann geladen wurde. Deine IP-Adresse oder deinen Namen speichern wir dazu nicht.",
+        "Weil Elara OS an manchen Orten nicht heruntergeladen werden darf (siehe die Liste der Gesperrten Gebiete), prüfen die Download-Seite und jeder Download deine IP-Adresse anhand einer Liste von Adressbereichen dieser Orte, mit Geolokalisierungsdaten von DB-IP. Die Prüfung findet im Arbeitsspeicher des Servers im Moment der Anfrage statt; ihr Ergebnis wird nicht gespeichert.",
+        "Wir bewahren diese Daten als Nachweis der Zustimmung bis zu drei Jahre nach dem letzten Download auf. Rechtsgrundlage ist der Lizenzvertrag selbst (Art. 6 Abs. 1 lit. b DSGVO) und unser berechtigtes Interesse, die Zustimmung nachweisen zu können (Art. 6 Abs. 1 lit. f DSGVO).",
       ],
     },
     {

@@ -15,6 +15,7 @@ const en = {
   platform: "Platform",
   developers: "Developers",
   community: "Community",
+  download: "Download",
 };
 
 const copy = {
@@ -30,6 +31,7 @@ const copy = {
     platform: "Plataforma",
     developers: "Desarrolladores",
     community: "Comunidad",
+    download: "Descargar",
   },
   de: {
     aria: "Bereiche von Elara OS",
@@ -42,6 +44,7 @@ const copy = {
     platform: "Plattform",
     developers: "Entwickler",
     community: "Community",
+    download: "Download",
   },
 } satisfies Record<Lang, typeof en>;
 
@@ -57,6 +60,7 @@ export function OsSubNav({ lang }: { lang: Lang }) {
     { label: c.platform, href: "/elara-os/platform" },
     { label: c.developers, href: "/elara-os/developer" },
     { label: c.community, href: "/elara-os/community" },
+    { label: c.download, href: "/elara-os/download" },
   ];
   return (
     <nav className="os-subnav" aria-label={c.aria}>
