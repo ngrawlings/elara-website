@@ -27,7 +27,7 @@ G=/srv/elara-silicon/data/geoip-restricted.json
 if [ ! -f \$G ] || [ -n \"\$(find \$G -mtime +30)\" ] || [ $DEST/src/content/restricted-jurisdictions.json -nt \$G ]; then
   runuser -u web -- bash -c \"cd $DEST && node scripts/update-geoip.mjs --out \$G\"
 fi
-printf 'PATH=/usr/local/bin:/usr/bin:/bin\\n17 4 3 * * web cd $DEST && node scripts/update-geoip.mjs --out \$G >/dev/null 2>&1\\n' > /etc/cron.d/elara-geoip
+printf 'PATH=/usr/local/bin:/usr/bin:/bin\\n17 4 3 * * web cd $DEST && node scripts/update-geoip.mjs --out /srv/elara-silicon/data/geoip-restricted.json >/dev/null 2>&1\\n' > /etc/cron.d/elara-geoip
 systemctl enable --now elara-silicon >/dev/null 2>&1
 systemctl restart elara-silicon
 sleep 2
