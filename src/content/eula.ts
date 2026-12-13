@@ -8,7 +8,7 @@
 import type { Lang } from "@/i18n/config";
 import type { Privacy as LegalPage } from "./privacy";
 
-export const EULA_VERSION = "2026-12-13";
+export const EULA_VERSION = "2026-12-13.2"; // .2: free download limited to private, non-commercial use
 export const EULA_PATH = "/elara-os/download/licence";
 export const RESTRICTED_PATH = "/elara-os/download/restricted-jurisdictions";
 
@@ -18,15 +18,15 @@ const LIST_URL = `elaracore.eu${RESTRICTED_PATH}`;
 const en: LegalPage = {
   eyebrow: "ELARA OS · LICENCE",
   title: "End user licence agreement",
-  lede: "The terms under which you may download, install and use Elara OS. You have to accept them before you can download it; if you do not agree, do not download, install or use Elara OS.",
+  lede: "The terms under which you may download, install and use Elara OS. The free download is for private, non-commercial use only; companies that wish to use Elara OS should contact info@elaracore.eu. You have to accept these terms before you can download it; if you do not agree, do not download, install or use Elara OS.",
   updated: "Version of 13 December 2026",
   sections: [
     {
       id: "about",
       title: "1. About this agreement",
       paras: [
-        `This agreement is between Elara ("we", "us") and you, the person or organisation downloading, installing or using Elara OS (the "End User"). You accept it by ticking the boxes on the download page and confirming. Questions go to ${EMAIL}.`,
-        "If you accept on behalf of an organisation, you confirm that you are authorised to bind it, and \"you\" then means that organisation.",
+        `This agreement is between Elara ("we", "us") and you, the person downloading, installing or using Elara OS (the "End User"). You accept it by ticking the boxes on the download page and confirming. Questions go to ${EMAIL}.`,
+        `This free download is for private, non-commercial use only. Companies and other organisations that wish to use Elara OS, and anyone who wants to use it commercially, should contact us at ${EMAIL} about a separate licence.`,
       ],
     },
     {
@@ -43,7 +43,8 @@ const en: LegalPage = {
       id: "licence",
       title: "3. Your licence",
       paras: [
-        "Subject to this agreement, we grant you a non-exclusive, non-transferable, revocable licence to install and use Elara OS on computers and virtual machines that you own or control, for your own personal use or your organisation's internal use.",
+        "Subject to this agreement, we grant you a non-exclusive, non-transferable, revocable licence to install and use Elara OS on computers and virtual machines that you own or control, for your own private, non-commercial use only.",
+        `Commercial use is not covered by this licence. That includes any use by or for a company or other organisation, use in the course of a trade, business or profession, and use to provide services to others. For such use, contact ${EMAIL}.`,
         "You may make the copies that installing and running Elara OS needs, and one backup copy.",
       ],
     },
@@ -147,15 +148,15 @@ const en: LegalPage = {
 const es: LegalPage = {
   eyebrow: "ELARA OS · LICENCIA",
   title: "Contrato de licencia de usuario final",
-  lede: "Las condiciones con las que puedes descargar, instalar y usar Elara OS. Tienes que aceptarlas antes de descargarlo; si no estás de acuerdo, no descargues, instales ni uses Elara OS.",
+  lede: "Las condiciones con las que puedes descargar, instalar y usar Elara OS. La descarga gratuita es solo para uso privado y no comercial; las empresas que quieran usar Elara OS deben escribir a info@elaracore.eu. Tienes que aceptar estas condiciones antes de descargarlo; si no estás de acuerdo, no descargues, instales ni uses Elara OS.",
   updated: "Versión del 13 de diciembre de 2026",
   sections: [
     {
       id: "about",
       title: "1. Sobre este contrato",
       paras: [
-        `Este contrato se celebra entre Elara («nosotros») y tú, la persona u organización que descarga, instala o usa Elara OS (el «Usuario Final»). Lo aceptas marcando las casillas de la página de descarga y confirmando. Las preguntas, a ${EMAIL}.`,
-        "Si lo aceptas en nombre de una organización, confirmas que tienes autoridad para obligarla, y entonces «tú» se refiere a esa organización.",
+        `Este contrato se celebra entre Elara («nosotros») y tú, la persona que descarga, instala o usa Elara OS (el «Usuario Final»). Lo aceptas marcando las casillas de la página de descarga y confirmando. Las preguntas, a ${EMAIL}.`,
+        `Esta descarga gratuita es solo para uso privado y no comercial. Las empresas y otras organizaciones que quieran usar Elara OS, y cualquiera que quiera usarlo con fines comerciales, deben escribirnos a ${EMAIL} para obtener una licencia aparte.`,
       ],
     },
     {
@@ -172,7 +173,8 @@ const es: LegalPage = {
       id: "licence",
       title: "3. Tu licencia",
       paras: [
-        "Con sujeción a este contrato, te concedemos una licencia no exclusiva, intransferible y revocable para instalar y usar Elara OS en ordenadores y máquinas virtuales de tu propiedad o bajo tu control, para tu uso personal o el uso interno de tu organización.",
+        "Con sujeción a este contrato, te concedemos una licencia no exclusiva, intransferible y revocable para instalar y usar Elara OS en ordenadores y máquinas virtuales de tu propiedad o bajo tu control, solo para tu uso privado y no comercial.",
+        `El uso comercial no está cubierto por esta licencia. Eso incluye cualquier uso por parte de una empresa u otra organización o para ella, el uso en el ejercicio de una actividad comercial, empresarial o profesional y el uso para prestar servicios a terceros. Para ese uso, escribe a ${EMAIL}.`,
         "Puedes hacer las copias que requieran la instalación y la ejecución de Elara OS, y una copia de seguridad.",
       ],
     },
@@ -276,15 +278,15 @@ const es: LegalPage = {
 const de: LegalPage = {
   eyebrow: "ELARA OS · LIZENZ",
   title: "Endbenutzer-Lizenzvertrag",
-  lede: "Die Bedingungen, unter denen du Elara OS herunterladen, installieren und nutzen darfst. Du musst sie akzeptieren, bevor du es herunterladen kannst; wenn du nicht einverstanden bist, lade Elara OS nicht herunter, installiere es nicht und nutze es nicht.",
+  lede: "Die Bedingungen, unter denen du Elara OS herunterladen, installieren und nutzen darfst. Der kostenlose Download ist nur für die private, nicht kommerzielle Nutzung bestimmt; Unternehmen, die Elara OS nutzen möchten, wenden sich bitte an info@elaracore.eu. Du musst diese Bedingungen akzeptieren, bevor du es herunterladen kannst; wenn du nicht einverstanden bist, lade Elara OS nicht herunter, installiere es nicht und nutze es nicht.",
   updated: "Fassung vom 13. Dezember 2026",
   sections: [
     {
       id: "about",
       title: "1. Über diesen Vertrag",
       paras: [
-        `Dieser Vertrag besteht zwischen Elara („wir“, „uns“) und dir, der Person oder Organisation, die Elara OS herunterlädt, installiert oder nutzt (der „Endbenutzer“). Du akzeptierst ihn, indem du auf der Download-Seite die Kästchen ankreuzt und bestätigst. Fragen bitte an ${EMAIL}.`,
-        "Wenn du im Namen einer Organisation akzeptierst, bestätigst du, dass du sie vertreten darfst; „du“ meint dann diese Organisation.",
+        `Dieser Vertrag besteht zwischen Elara („wir“, „uns“) und dir, der Person, die Elara OS herunterlädt, installiert oder nutzt (der „Endbenutzer“). Du akzeptierst ihn, indem du auf der Download-Seite die Kästchen ankreuzt und bestätigst. Fragen bitte an ${EMAIL}.`,
+        `Dieser kostenlose Download ist nur für die private, nicht kommerzielle Nutzung bestimmt. Unternehmen und andere Organisationen, die Elara OS nutzen möchten, und alle, die es kommerziell nutzen wollen, wenden sich bitte wegen einer gesonderten Lizenz an ${EMAIL}.`,
       ],
     },
     {
@@ -301,7 +303,8 @@ const de: LegalPage = {
       id: "licence",
       title: "3. Deine Lizenz",
       paras: [
-        "Nach Maßgabe dieses Vertrags räumen wir dir eine nicht ausschließliche, nicht übertragbare, widerrufliche Lizenz ein, Elara OS auf Computern und virtuellen Maschinen, die dir gehören oder die du kontrollierst, zu installieren und zu nutzen – für deine persönliche Nutzung oder die interne Nutzung deiner Organisation.",
+        "Nach Maßgabe dieses Vertrags räumen wir dir eine nicht ausschließliche, nicht übertragbare, widerrufliche Lizenz ein, Elara OS auf Computern und virtuellen Maschinen, die dir gehören oder die du kontrollierst, zu installieren und zu nutzen – ausschließlich für deine private, nicht kommerzielle Nutzung.",
+        `Kommerzielle Nutzung ist von dieser Lizenz nicht gedeckt. Dazu gehört jede Nutzung durch oder für ein Unternehmen oder eine andere Organisation, die Nutzung im Rahmen einer gewerblichen, geschäftlichen oder beruflichen Tätigkeit und die Nutzung, um Dienste für andere zu erbringen. Für eine solche Nutzung wende dich an ${EMAIL}.`,
         "Du darfst die Kopien anfertigen, die für Installation und Betrieb von Elara OS nötig sind, und eine Sicherungskopie.",
       ],
     },
