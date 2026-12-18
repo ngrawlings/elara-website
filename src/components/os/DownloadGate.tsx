@@ -39,6 +39,7 @@ export function DownloadGate(p: Props) {
   const [territory, setTerritory] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
+  const [pending, setPending] = useState<Edition | null>(null);
 
   async function accept() {
     setBusy(true);
@@ -74,6 +75,35 @@ export function DownloadGate(p: Props) {
 
   return (
     <>
+      <div className="download-prealpha" role="note">
+        <strong>{c.noticeTitle}</strong>
+        {c.noticeBody.map((t, i) => <p key={i}>{t}</p>)}
+      </div>
+
+      {pending ? (
+        <div className="download-modal-backdrop" onClick={() => setPending(null)}>
+          <div
+            className="glass-panel glass-panel--strong download-modal"
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="download-notice-title"
+            onClick={(ev) => ev.stopPropagation()}
+          >
+            <h2 id="download-notice-title">{c.noticeTitle}</h2>
+            <p className="download-modal-edition">{pending.name}</p>
+            {c.noticeBody.map((t, i) => <p key={i}>{t}</p>)}
+            <div className="download-modal-actions">
+              <a className="button button--primary" href={pending.href} download onClick={() => setPending(null)}>
+                {c.noticeConfirm}
+              </a>
+              <button type="button" className="button button--secondary" onClick={() => setPending(null)} autoFocus>
+                {c.noticeCancel}
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
       <h2 className="section-title download-heading">{c.editionsTitle}</h2>
       <div className="download-editions">
         {p.editions.map((e) => (
@@ -86,9 +116,9 @@ export function DownloadGate(p: Props) {
             {e.size === null ? (
               <p className="download-status">{c.unavailable}</p>
             ) : accepted ? (
-              <a className="button button--primary" href={e.href} download>
+              <button type="button" className="button button--primary" onClick={() => setPending(e)}>
                 {c.download} · {formatSize(e.size, p.lang)}
-              </a>
+              </button>
             ) : (
               <a className="button button--secondary" href="#licence">
                 {c.locked}

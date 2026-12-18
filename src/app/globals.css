@@ -344,6 +344,17 @@ html[lang="es"] .hero-copy h1, html[lang="de"] .hero-copy h1 { font-size: clamp(
 .download-check input { margin-top: 3px; width: 18px; height: 18px; flex: none; accent-color: #7aa2ff; }
 .download-licence .button { margin: 6px 0 14px; border: 0; cursor: pointer; }
 .download-licence .button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.download-prealpha { margin: 0 0 26px; padding: 18px 22px; border: 1px solid rgba(255,190,90,.45); border-radius: 16px; background: rgba(255,170,60,.10); color: rgba(255,255,255,.88); font-size: 14px; line-height: 1.6; }
+.download-prealpha strong { display: block; margin-bottom: 6px; color: #ffd08a; font-size: 15px; letter-spacing: .01em; }
+.download-prealpha p { margin: 0 0 6px; }
+.download-edition button.button { border: 0; cursor: pointer; }
+.download-modal-backdrop { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 20px; background: rgba(5,8,25,.66); backdrop-filter: blur(6px); }
+.download-modal { max-width: 560px; width: 100%; padding: 28px; border-radius: 20px; }
+.download-modal h2 { margin: 0 0 6px; font-size: 22px; font-weight: 560; letter-spacing: -.02em; color: #8a4b00; }
+.download-modal-edition { margin: 0 0 14px; color: var(--faint); font-size: 13px; }
+.download-modal p { color: var(--muted); font-size: 14px; line-height: 1.65; margin: 0 0 12px; }
+.download-modal-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.download-modal-actions .button { border: 0; cursor: pointer; }
 
 @media (max-width: 980px) {
   .nav-links { display: none; }

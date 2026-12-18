@@ -8,7 +8,7 @@
 import type { Lang } from "@/i18n/config";
 import type { Privacy as LegalPage } from "./privacy";
 
-export const EULA_VERSION = "2026-12-13.2"; // .2: free download limited to private, non-commercial use
+export const EULA_VERSION = "2026-12-13.3"; // .2: private, non-commercial use only; .3: pre-alpha, mock signing keys
 export const EULA_PATH = "/elara-os/download/licence";
 export const RESTRICTED_PATH = "/elara-os/download/restricted-jurisdictions";
 
@@ -93,6 +93,7 @@ const en: LegalPage = {
       title: "7. Software in development",
       paras: [
         "Elara OS is still in development. It may contain faults, may lose data and does not yet have every feature or protection described on this website. Its update and signing services are early versions as well.",
+        "The current release is pre-alpha and is provided for demonstration only. At this time it uses only mock code-signing keys, so signatures on Elara OS and its updates do not yet prove where the software came from. It is not yet ready for secure systems.",
         "Do not use it for systems whose failure could cause injury, damage or serious loss, or to keep data you cannot afford to lose. Keep backups.",
       ],
     },
@@ -223,6 +224,7 @@ const es: LegalPage = {
       title: "7. Software en desarrollo",
       paras: [
         "Elara OS sigue en desarrollo. Puede contener errores, puede perder datos y todavía no tiene todas las funciones ni todas las protecciones que se describen en este sitio web. Sus servicios de actualización y de firma también son versiones tempranas.",
+        "La versión actual es prealfa y se proporciona solo para demostración. Por ahora solo usa claves de firma de código de prueba (simuladas), así que las firmas de Elara OS y de sus actualizaciones todavía no demuestran de dónde procede el software. Todavía no está preparada para sistemas seguros.",
         "No lo uses en sistemas cuyo fallo pueda causar lesiones, daños o pérdidas graves, ni para guardar datos que no te puedas permitir perder. Haz copias de seguridad.",
       ],
     },
@@ -353,6 +355,7 @@ const de: LegalPage = {
       title: "7. Software in Entwicklung",
       paras: [
         "Elara OS ist noch in Entwicklung. Es kann Fehler enthalten, kann Daten verlieren und hat noch nicht alle Funktionen und Schutzmechanismen, die auf dieser Website beschrieben sind. Auch die Update- und Signaturdienste sind frühe Versionen.",
+        "Die aktuelle Version ist eine Pre-Alpha und wird nur zur Demonstration bereitgestellt. Derzeit verwendet sie nur Test-Schlüssel (Mock-Schlüssel) für die Code-Signatur; die Signaturen von Elara OS und seinen Updates belegen also noch nicht, woher die Software stammt. Sie ist noch nicht für sichere Systeme geeignet.",
         "Nutze es nicht für Systeme, deren Ausfall Verletzungen, Schäden oder schwere Verluste verursachen könnte, und nicht für Daten, deren Verlust du dir nicht leisten kannst. Lege Sicherungskopien an.",
       ],
     },
