@@ -23,7 +23,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
   const stream = Readable.toWeb(fs.createReadStream(p)) as ReadableStream;
   return new Response(stream, {
     headers: {
-      "content-type": "application/octet-stream",
+      "content-type": file.endsWith(".apk") ? "application/vnd.android.package-archive" : "application/octet-stream",
       "content-length": String(size),
       "content-disposition": `attachment; filename="${file}"`,
       "cache-control": "private, no-store",

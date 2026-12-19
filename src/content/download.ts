@@ -42,6 +42,21 @@ export const EDITIONS: Edition[] = [
       de: "Experimentell: bisher nur in QEMU getestet, nicht auf dem Board selbst.",
     },
   },
+  {
+    id: "android",
+    file: "elara-remote-android.apk",
+    name: { en: "Elara Remote for Android", es: "Elara Remote para Android", de: "Elara Remote für Android" },
+    body: {
+      en: "The mobile version of the Elara remote desktop client. It connects to an Elara OS computer through an Elara TLS tunnel and shows its desktop on your phone, with the mobile desktop on small screens. Android 8.0 or newer.",
+      es: "La versión móvil del cliente de escritorio remoto de Elara. Se conecta a un ordenador con Elara OS a través de un túnel TLS de Elara y muestra su escritorio en tu móvil, con el escritorio móvil en pantallas pequeñas. Android 8.0 o posterior.",
+      de: "Die mobile Version des Elara-Remote-Desktop-Clients. Sie verbindet sich über einen Elara-TLS-Tunnel mit einem Rechner mit Elara OS und zeigt dessen Desktop auf deinem Smartphone, auf kleinen Bildschirmen den mobilen Desktop. Android 8.0 oder neuer.",
+    },
+    note: {
+      en: "Version 0.1.0, a debug build, so far tested on the Android emulator. To install it, allow your browser or file manager to install apps from unknown sources.",
+      es: "Versión 0.1.0, una compilación de depuración, de momento probada en el emulador de Android. Para instalarla, permite que tu navegador o gestor de archivos instale aplicaciones de origen desconocido.",
+      de: "Version 0.1.0, ein Debug-Build, bisher im Android-Emulator getestet. Zum Installieren erlaube deinem Browser oder Dateimanager, Apps aus unbekannten Quellen zu installieren.",
+    },
+  },
 ];
 
 export const editionByFile = (file: string) => EDITIONS.find((e) => e.file === file);
@@ -64,7 +79,7 @@ export const RESTRICTED_UPDATED = restricted.updated;
 const en = {
   eyebrow: "ELARA OS · DOWNLOAD",
   title: "Download Elara OS",
-  lede: "Disk images of Elara OS for PCs, virtual machines and the Raspberry Pi 5. Free for private, non-commercial use; companies that wish to use Elara OS, please contact info@elaracore.eu. Before you download, read and accept the end user licence agreement.",
+  lede: "Disk images of Elara OS for PCs, virtual machines and the Raspberry Pi 5, and the Elara Remote app for Android. Free for private, non-commercial use; companies that wish to use Elara OS, please contact info@elaracore.eu. Before you download, read and accept the end user licence agreement.",
   editionsTitle: "Editions",
   noticeTitle: "Pre-alpha release: for demonstration only",
   noticeBody: [
@@ -106,7 +121,7 @@ export type DownloadCopy = typeof en;
 const es: DownloadCopy = {
   eyebrow: "ELARA OS · DESCARGA",
   title: "Descargar Elara OS",
-  lede: "Imágenes de disco de Elara OS para PC, máquinas virtuales y la Raspberry Pi 5. Gratis para uso privado y no comercial; las empresas que quieran usar Elara OS deben escribir a info@elaracore.eu. Antes de descargar, lee y acepta el contrato de licencia de usuario final.",
+  lede: "Imágenes de disco de Elara OS para PC, máquinas virtuales y la Raspberry Pi 5, y la aplicación Elara Remote para Android. Gratis para uso privado y no comercial; las empresas que quieran usar Elara OS deben escribir a info@elaracore.eu. Antes de descargar, lee y acepta el contrato de licencia de usuario final.",
   editionsTitle: "Ediciones",
   noticeTitle: "Versión prealfa: solo para demostración",
   noticeBody: [
@@ -146,7 +161,7 @@ const es: DownloadCopy = {
 const de: DownloadCopy = {
   eyebrow: "ELARA OS · DOWNLOAD",
   title: "Elara OS herunterladen",
-  lede: "Datenträgerabbilder von Elara OS für PCs, virtuelle Maschinen und den Raspberry Pi 5. Kostenlos für die private, nicht kommerzielle Nutzung; Unternehmen, die Elara OS nutzen möchten, wenden sich bitte an info@elaracore.eu. Lies und akzeptiere vor dem Download den Endbenutzer-Lizenzvertrag.",
+  lede: "Datenträgerabbilder von Elara OS für PCs, virtuelle Maschinen und den Raspberry Pi 5 sowie die App Elara Remote für Android. Kostenlos für die private, nicht kommerzielle Nutzung; Unternehmen, die Elara OS nutzen möchten, wenden sich bitte an info@elaracore.eu. Lies und akzeptiere vor dem Download den Endbenutzer-Lizenzvertrag.",
   editionsTitle: "Ausgaben",
   noticeTitle: "Pre-Alpha-Version: nur zur Demonstration",
   noticeBody: [

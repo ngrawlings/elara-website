@@ -8,7 +8,7 @@
 import type { Lang } from "@/i18n/config";
 import type { Privacy as LegalPage } from "./privacy";
 
-export const EULA_VERSION = "2026-12-13.3"; // .2: private, non-commercial use only; .3: pre-alpha, mock signing keys
+export const EULA_VERSION = "2026-12-13.4"; // .2: private, non-commercial use only; .3: pre-alpha, mock signing keys; .4: covers Elara Remote
 export const EULA_PATH = "/elara-os/download/licence";
 export const RESTRICTED_PATH = "/elara-os/download/restricted-jurisdictions";
 
@@ -34,7 +34,7 @@ const en: LegalPage = {
       title: "2. Definitions",
       paras: ["In this agreement:"],
       bullets: [
-        "\"Elara OS\" means the Elara operating system as we make it available: the installation and disk images, the software they contain, updates we supply for it and its documentation.",
+        "\"Elara OS\" means the Elara operating system as we make it available: the installation and disk images, the software they contain, the Elara Remote client apps, updates we supply for them and their documentation.",
         "\"Restricted Jurisdiction\" means any country or territory designated as such under the Elara Territorial Distribution Policy.",
         `"Elara Territorial Distribution Policy" means our policy on where Elara OS may be distributed and used, including the list of Restricted Jurisdictions published at ${LIST_URL}.`,
       ],
@@ -43,7 +43,7 @@ const en: LegalPage = {
       id: "licence",
       title: "3. Your licence",
       paras: [
-        "Subject to this agreement, we grant you a non-exclusive, non-transferable, revocable licence to install and use Elara OS on computers and virtual machines that you own or control, for your own private, non-commercial use only.",
+        "Subject to this agreement, we grant you a non-exclusive, non-transferable, revocable licence to install and use Elara OS on computers, phones, tablets and virtual machines that you own or control, for your own private, non-commercial use only.",
         `Commercial use is not covered by this licence. That includes any use by or for a company or other organisation, use in the course of a trade, business or profession, and use to provide services to others. For such use, contact ${EMAIL}.`,
         "You may make the copies that installing and running Elara OS needs, and one backup copy.",
       ],
@@ -165,7 +165,7 @@ const es: LegalPage = {
       title: "2. Definiciones",
       paras: ["En este contrato:"],
       bullets: [
-        "«Elara OS» es el sistema operativo Elara tal como lo ponemos a disposición: las imágenes de instalación y de disco, el software que contienen, las actualizaciones que proporcionemos y su documentación.",
+        "«Elara OS» es el sistema operativo Elara tal como lo ponemos a disposición: las imágenes de instalación y de disco, el software que contienen, las aplicaciones cliente Elara Remote, las actualizaciones que proporcionemos y su documentación.",
         "«Jurisdicción Restringida» es cualquier país o territorio designado como tal en la Política de Distribución Territorial de Elara.",
         `«Política de Distribución Territorial de Elara» es nuestra política sobre dónde puede distribuirse y usarse Elara OS, incluida la lista de Jurisdicciones Restringidas publicada en ${LIST_URL}.`,
       ],
@@ -174,7 +174,7 @@ const es: LegalPage = {
       id: "licence",
       title: "3. Tu licencia",
       paras: [
-        "Con sujeción a este contrato, te concedemos una licencia no exclusiva, intransferible y revocable para instalar y usar Elara OS en ordenadores y máquinas virtuales de tu propiedad o bajo tu control, solo para tu uso privado y no comercial.",
+        "Con sujeción a este contrato, te concedemos una licencia no exclusiva, intransferible y revocable para instalar y usar Elara OS en ordenadores, móviles, tabletas y máquinas virtuales de tu propiedad o bajo tu control, solo para tu uso privado y no comercial.",
         `El uso comercial no está cubierto por esta licencia. Eso incluye cualquier uso por parte de una empresa u otra organización o para ella, el uso en el ejercicio de una actividad comercial, empresarial o profesional y el uso para prestar servicios a terceros. Para ese uso, escribe a ${EMAIL}.`,
         "Puedes hacer las copias que requieran la instalación y la ejecución de Elara OS, y una copia de seguridad.",
       ],
@@ -296,7 +296,7 @@ const de: LegalPage = {
       title: "2. Begriffe",
       paras: ["In diesem Vertrag bedeutet:"],
       bullets: [
-        "„Elara OS“: das Betriebssystem Elara, so wie wir es bereitstellen – die Installations- und Datenträgerabbilder, die darin enthaltene Software, die Updates, die wir dafür liefern, und die Dokumentation.",
+        "„Elara OS“: das Betriebssystem Elara, so wie wir es bereitstellen – die Installations- und Datenträgerabbilder, die darin enthaltene Software, die Client-Apps Elara Remote, die Updates, die wir dafür liefern, und die Dokumentation.",
         "„Gesperrtes Gebiet“: jedes Land und jedes Gebiet, das nach der Territorialen Vertriebsrichtlinie von Elara als solches bestimmt ist.",
         `„Territoriale Vertriebsrichtlinie von Elara“: unsere Richtlinie dazu, wo Elara OS vertrieben und genutzt werden darf, einschließlich der Liste der Gesperrten Gebiete unter ${LIST_URL}.`,
       ],
@@ -305,7 +305,7 @@ const de: LegalPage = {
       id: "licence",
       title: "3. Deine Lizenz",
       paras: [
-        "Nach Maßgabe dieses Vertrags räumen wir dir eine nicht ausschließliche, nicht übertragbare, widerrufliche Lizenz ein, Elara OS auf Computern und virtuellen Maschinen, die dir gehören oder die du kontrollierst, zu installieren und zu nutzen – ausschließlich für deine private, nicht kommerzielle Nutzung.",
+        "Nach Maßgabe dieses Vertrags räumen wir dir eine nicht ausschließliche, nicht übertragbare, widerrufliche Lizenz ein, Elara OS auf Computern, Smartphones, Tablets und virtuellen Maschinen, die dir gehören oder die du kontrollierst, zu installieren und zu nutzen – ausschließlich für deine private, nicht kommerzielle Nutzung.",
         `Kommerzielle Nutzung ist von dieser Lizenz nicht gedeckt. Dazu gehört jede Nutzung durch oder für ein Unternehmen oder eine andere Organisation, die Nutzung im Rahmen einer gewerblichen, geschäftlichen oder beruflichen Tätigkeit und die Nutzung, um Dienste für andere zu erbringen. Für eine solche Nutzung wende dich an ${EMAIL}.`,
         "Du darfst die Kopien anfertigen, die für Installation und Betrieb von Elara OS nötig sind, und eine Sicherungskopie.",
       ],
