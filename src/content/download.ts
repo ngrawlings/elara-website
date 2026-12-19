@@ -22,9 +22,14 @@ export const EDITIONS: Edition[] = [
     file: "elara-os-x86_64.iso",
     name: { en: "PC and virtual machines (x86-64)", es: "PC y máquinas virtuales (x86-64)", de: "PC und virtuelle Maschinen (x86-64)" },
     body: {
-      en: "A bootable ISO image that starts straight into the Elara launcher. Tested in QEMU and VirtualBox.",
-      es: "Una imagen ISO de arranque que entra directamente en el lanzador de Elara. Probada en QEMU y VirtualBox.",
-      de: "Ein bootfähiges ISO-Abbild, das direkt in den Elara-Launcher startet. Getestet in QEMU und VirtualBox.",
+      en: "The installer ISO. Boot it in a virtual machine, or write it to a USB stick (it is a hybrid image); its setup wizard downloads the newest signed release from elaracore.eu and installs Elara OS. Tested in QEMU and VirtualBox.",
+      es: "La ISO de instalación. Arráncala en una máquina virtual o grábala en una memoria USB (es una imagen híbrida); su asistente de instalación descarga la versión firmada más reciente desde elaracore.eu e instala Elara OS. Probada en QEMU y VirtualBox.",
+      de: "Das Installations-ISO. Starte es in einer virtuellen Maschine oder schreib es auf einen USB-Stick (es ist ein Hybrid-Abbild); sein Einrichtungsassistent lädt die neueste signierte Version von elaracore.eu herunter und installiert Elara OS. Getestet in QEMU und VirtualBox.",
+    },
+    note: {
+      en: "Installing needs an internet connection and replaces what is on the chosen disk: use a virtual disk, or a disk you can wipe.",
+      es: "La instalación necesita conexión a internet y sustituye lo que haya en el disco elegido: usa un disco virtual o un disco que puedas borrar.",
+      de: "Die Installation braucht eine Internetverbindung und ersetzt, was auf dem gewählten Datenträger ist: Nimm einen virtuellen Datenträger oder einen, den du löschen kannst.",
     },
   },
   {
