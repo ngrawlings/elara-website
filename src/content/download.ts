@@ -62,6 +62,36 @@ export const EDITIONS: Edition[] = [
       de: "Version 0.1.0, ein Debug-Build, bisher im Android-Emulator getestet. Zum Installieren erlaube deinem Browser oder Dateimanager, Apps aus unbekannten Quellen zu installieren.",
     },
   },
+  {
+    id: "linux-amd64",
+    file: "elara-remote-desktop_amd64.deb",
+    name: { en: "Elara Remote for Linux (x86-64)", es: "Elara Remote para Linux (x86-64)", de: "Elara Remote für Linux (x86-64)" },
+    body: {
+      en: "The Elara remote desktop client for Debian and Ubuntu, as a .deb package. It shows the desktop of an Elara OS computer through an Elara TLS tunnel: the computer sends drawing instructions rather than pixels, and the client draws them itself, using Vulkan when a driver is present.",
+      es: "El cliente de escritorio remoto de Elara para Debian y Ubuntu, como paquete .deb. Muestra el escritorio de un ordenador con Elara OS a través de un túnel TLS de Elara: el ordenador envía instrucciones de dibujo en lugar de píxeles y el cliente las dibuja él mismo, con Vulkan cuando hay un controlador.",
+      de: "Der Elara-Remote-Desktop-Client für Debian und Ubuntu als .deb-Paket. Er zeigt den Desktop eines Rechners mit Elara OS über einen Elara-TLS-Tunnel: Der Rechner schickt Zeichenanweisungen statt Pixeln, und der Client zeichnet sie selbst, mit Vulkan, wenn ein Treiber vorhanden ist.",
+    },
+    note: {
+      en: "Version 0.1.0, build of 20 December 2026. Needs a release with OpenSSL 3, such as Debian 12 or Ubuntu 22.04 or newer. Install with: sudo apt install ./elara-remote-desktop_amd64.deb",
+      es: "Versión 0.1.0, compilación del 20 de diciembre de 2026. Necesita una versión con OpenSSL 3, como Debian 12 o Ubuntu 22.04 o posterior. Instálalo con: sudo apt install ./elara-remote-desktop_amd64.deb",
+      de: "Version 0.1.0, Build vom 20. Dezember 2026. Braucht eine Version mit OpenSSL 3, etwa Debian 12 oder Ubuntu 22.04 oder neuer. Installieren mit: sudo apt install ./elara-remote-desktop_amd64.deb",
+    },
+  },
+  {
+    id: "linux-arm64",
+    file: "elara-remote-desktop_arm64.deb",
+    name: { en: "Elara Remote for Linux (64-bit ARM)", es: "Elara Remote para Linux (ARM de 64 bits)", de: "Elara Remote für Linux (64-Bit-ARM)" },
+    body: {
+      en: "The Elara remote desktop client for Debian and Ubuntu, as a .deb package. It shows the desktop of an Elara OS computer through an Elara TLS tunnel: the computer sends drawing instructions rather than pixels, and the client draws them itself, using Vulkan when a driver is present.",
+      es: "El cliente de escritorio remoto de Elara para Debian y Ubuntu, como paquete .deb. Muestra el escritorio de un ordenador con Elara OS a través de un túnel TLS de Elara: el ordenador envía instrucciones de dibujo en lugar de píxeles y el cliente las dibuja él mismo, con Vulkan cuando hay un controlador.",
+      de: "Der Elara-Remote-Desktop-Client für Debian und Ubuntu als .deb-Paket. Er zeigt den Desktop eines Rechners mit Elara OS über einen Elara-TLS-Tunnel: Der Rechner schickt Zeichenanweisungen statt Pixeln, und der Client zeichnet sie selbst, mit Vulkan, wenn ein Treiber vorhanden ist.",
+    },
+    note: {
+      en: "Version 0.1.0, build of 20 December 2026. Needs a release with OpenSSL 3, such as Debian 12 or Ubuntu 22.04 or newer. Install with: sudo apt install ./elara-remote-desktop_arm64.deb",
+      es: "Versión 0.1.0, compilación del 20 de diciembre de 2026. Necesita una versión con OpenSSL 3, como Debian 12 o Ubuntu 22.04 o posterior. Instálalo con: sudo apt install ./elara-remote-desktop_arm64.deb",
+      de: "Version 0.1.0, Build vom 20. Dezember 2026. Braucht eine Version mit OpenSSL 3, etwa Debian 12 oder Ubuntu 22.04 oder neuer. Installieren mit: sudo apt install ./elara-remote-desktop_arm64.deb",
+    },
+  },
 ];
 
 export const editionByFile = (file: string) => EDITIONS.find((e) => e.file === file);
@@ -84,7 +114,7 @@ export const RESTRICTED_UPDATED = restricted.updated;
 const en = {
   eyebrow: "ELARA OS · DOWNLOAD",
   title: "Download Elara OS",
-  lede: "Disk images of Elara OS for PCs, virtual machines and the Raspberry Pi 5, and the Elara Remote app for Android. Free for private, non-commercial use; companies that wish to use Elara OS, please contact info@elaracore.eu. Before you download, read and accept the end user licence agreement.",
+  lede: "Disk images of Elara OS for PCs, virtual machines and the Raspberry Pi 5, and the Elara Remote client for Android and Linux. Free for private, non-commercial use; companies that wish to use Elara OS, please contact info@elaracore.eu. Before you download, read and accept the end user licence agreement.",
   editionsTitle: "Editions",
   noticeTitle: "Pre-alpha release: for demonstration only",
   noticeBody: [
@@ -126,7 +156,7 @@ export type DownloadCopy = typeof en;
 const es: DownloadCopy = {
   eyebrow: "ELARA OS · DESCARGA",
   title: "Descargar Elara OS",
-  lede: "Imágenes de disco de Elara OS para PC, máquinas virtuales y la Raspberry Pi 5, y la aplicación Elara Remote para Android. Gratis para uso privado y no comercial; las empresas que quieran usar Elara OS deben escribir a info@elaracore.eu. Antes de descargar, lee y acepta el contrato de licencia de usuario final.",
+  lede: "Imágenes de disco de Elara OS para PC, máquinas virtuales y la Raspberry Pi 5, y el cliente Elara Remote para Android y Linux. Gratis para uso privado y no comercial; las empresas que quieran usar Elara OS deben escribir a info@elaracore.eu. Antes de descargar, lee y acepta el contrato de licencia de usuario final.",
   editionsTitle: "Ediciones",
   noticeTitle: "Versión prealfa: solo para demostración",
   noticeBody: [
@@ -166,7 +196,7 @@ const es: DownloadCopy = {
 const de: DownloadCopy = {
   eyebrow: "ELARA OS · DOWNLOAD",
   title: "Elara OS herunterladen",
-  lede: "Datenträgerabbilder von Elara OS für PCs, virtuelle Maschinen und den Raspberry Pi 5 sowie die App Elara Remote für Android. Kostenlos für die private, nicht kommerzielle Nutzung; Unternehmen, die Elara OS nutzen möchten, wenden sich bitte an info@elaracore.eu. Lies und akzeptiere vor dem Download den Endbenutzer-Lizenzvertrag.",
+  lede: "Datenträgerabbilder von Elara OS für PCs, virtuelle Maschinen und den Raspberry Pi 5 sowie den Client Elara Remote für Android und Linux. Kostenlos für die private, nicht kommerzielle Nutzung; Unternehmen, die Elara OS nutzen möchten, wenden sich bitte an info@elaracore.eu. Lies und akzeptiere vor dem Download den Endbenutzer-Lizenzvertrag.",
   editionsTitle: "Ausgaben",
   noticeTitle: "Pre-Alpha-Version: nur zur Demonstration",
   noticeBody: [
