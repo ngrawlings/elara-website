@@ -566,6 +566,7 @@ html[data-intro="play"] .hero-strip { animation: intro-rise 1s ease-out 4.1s bot
 .show-buttons button[aria-pressed="true"]:not(:last-of-type) { border-color: #9db8ff; color: #9db8ff; }
 .show-mode { margin-left: auto; margin-right: 6px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: rgba(238,242,251,.4); }
 .show-start, .show-end { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; padding: 0 8%; }
+.show-end-low { align-content: end; padding-bottom: clamp(70px, 14%, 130px); }
 .show-start h1 { margin: 0; font-size: clamp(2rem, 6vw, 4.6rem); letter-spacing: -.05em; font-weight: 500; max-width: none; }
 .show-start-sub { margin: 0; color: rgba(238,242,251,.55); font-size: 15px; }
 .show-start-note { margin: 6px 0 0; max-width: 560px; color: rgba(238,242,251,.42); font-size: 12.5px; line-height: 1.6; }
@@ -1182,3 +1183,35 @@ a.pm-row:hover { background: rgba(255,255,255,.035); }
   .demo-panel { padding: 20px 16px 22px; }
   .demo-video { grid-template-columns: 1fr; }
 }
+
+/* Elara Contract show: the slide text itself, drawn inside the 1600 x 900 stage (sizes are stage units). */
+.ct-stage { width: 1380px; height: 780px; display: flex; flex-direction: column; color: #eef2fb; font-family: Inter, ui-sans-serif, system-ui, sans-serif; }
+.ct-head { flex: none; margin-bottom: 26px; }
+.ct-head h2 { margin: 0; font-size: 46px; font-weight: 500; letter-spacing: -.02em; line-height: 1.15; }
+.ct-head p { margin: 8px 0 0; font-size: 24px; color: #9db8ff; }
+.ct-frames { position: relative; flex: 1; }
+.ct-frame { position: absolute; inset: 0; }
+.ct-inner { height: 100%; display: flex; flex-direction: column; gap: 16px; }
+.ct-h { margin: 0 0 4px; font-size: 21px; letter-spacing: .14em; text-transform: uppercase; color: #9db8ff; }
+.ct-p { margin: 0; max-width: 1240px; font-size: 31px; line-height: 1.42; color: rgba(238,242,251,.92); }
+.ct-list, .ct-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px 22px; }
+.ct-cols-2 { grid-template-columns: repeat(2, 1fr); }
+.ct-cols-3 { grid-template-columns: repeat(3, 1fr); }
+.ct-b { position: relative; padding: 13px 18px 13px 44px; border: 1px solid rgba(238,242,251,.16); border-radius: 14px; background: rgba(255,255,255,.035); font-size: 25px; line-height: 1.35; }
+.ct-cols-3 .ct-b { font-size: 21px; padding: 11px 14px 11px 38px; }
+.ct-b::before { content: ""; position: absolute; left: 19px; top: 24px; width: 9px; height: 9px; border-radius: 50%; background: #9db8ff; }
+.ct-cols-3 .ct-b::before { left: 16px; top: 20px; }
+.ct-steps { counter-reset: ct; }
+.ct-s { counter-increment: ct; position: relative; padding: 10px 14px 10px 66px; font-size: 25px; line-height: 1.38; color: rgba(238,242,251,.9); }
+.ct-s::before { content: counter(ct); position: absolute; left: 6px; top: 6px; width: 42px; height: 42px; border: 1px solid #9db8ff; border-radius: 50%; display: grid; place-items: center; font-size: 20px; color: #9db8ff; }
+.ct-s strong { color: #eef2fb; font-weight: 600; }
+.ct-dense { font-size: 22px; padding-top: 6px; padding-bottom: 6px; }
+.ct-dense::before { width: 36px; height: 36px; font-size: 17px; top: 4px; }
+.ct-table { display: grid; gap: 0; border-top: 1px solid rgba(238,242,251,.16); max-width: 1100px; }
+.ct-r { display: flex; justify-content: space-between; gap: 24px; padding: 10px 4px; border-bottom: 1px solid rgba(238,242,251,.16); font-size: 25px; }
+.ct-r span { color: rgba(238,242,251,.75); }
+.ct-r strong { font-weight: 600; color: #eef2fb; }
+.ct-hero { justify-content: center; align-items: center; text-align: center; }
+.ct-hero .ct-p { max-width: none; }
+.ct-hero .ct-p:first-child { font-size: 92px; font-weight: 500; letter-spacing: -.03em; line-height: 1.05; color: #eef2fb; }
+.ct-hero .ct-list { justify-items: center; }

@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/architecture",
     "/slideshow",
     "/slideshow/elara-introduction",
+    "/slideshow/elara-contract",
     "/slideshow/security",
     "/slideshow/hardware",
     "/slideshow/investors",

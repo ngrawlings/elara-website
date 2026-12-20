@@ -103,6 +103,10 @@ export type ShowConfig = {
   seconds: number;
   /** Hide the "N slides · about M minutes" line on the start card. */
   hideMeta?: boolean;
+  /** Start with captions off (for shows whose slides already show the spoken text). */
+  captionsOff?: boolean;
+  /** When the show ends, hold the last slide in its final state instead of replaying its animations. */
+  finalStill?: boolean;
   Scene: ComponentType<SceneProps>;
 };
 
@@ -142,7 +146,7 @@ export function Slideshow({ lang, show: given }: { lang: Lang; show?: ShowConfig
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [muted, setMuted] = useState(false);
-  const [captions, setCaptions] = useState(true);
+  const [captions, setCaptions] = useState(!show.captionsOff);
   const [progress, setProgress] = useState(0);
   const [mode, setMode] = useState<Mode>("audio");
   /* Per slide: the clip to play (own language first, then English), or null when neither exists. */
@@ -349,7 +353,7 @@ export function Slideshow({ lang, show: given }: { lang: Lang; show?: ShowConfig
     <div className={`show${paused ? " is-paused" : ""}${showUi ? " ui-on" : ""}`} onMouseMove={poke} onClick={poke}>
       <audio ref={audioRef} preload="auto" onTimeUpdate={onTimeUpdate} onEnded={onEnded} onLoadedMetadata={onMeta} onError={() => { setMode("timer"); setK(1); }} />
       <div className="show-stage" ref={stageRef}>
-        {phase !== "idle" && (k !== null || phase === "done") ? <Scene key={`${index}-${run}-${phase === "done" ? "d" : "p"}`} n={slide.n} lang={lang} warp={makeWarp(show, voice, index, k ?? 1)} /> : null}
+        {phase !== "idle" && (k !== null || phase === "done") ? <Scene key={`${index}-${run}-${phase === "done" ? "d" : "p"}`} n={slide.n} lang={lang} warp={phase === "done" && show.finalStill ? (d) => makeWarp(show, voice, index, k ?? 1)(d) - 1e4 : makeWarp(show, voice, index, k ?? 1)} /> : null}
 
         {phase !== "idle" ? (
           <>
@@ -395,7 +399,7 @@ export function Slideshow({ lang, show: given }: { lang: Lang; show?: ShowConfig
         ) : null}
 
         {phase === "done" ? (
-          <div className="show-end">
+          <div className={show.finalStill ? "show-end show-end-low" : "show-end"}>
             <button type="button" className="show-play" onClick={() => goTo(0)}>{t.replay}</button>
           </div>
         ) : null}
