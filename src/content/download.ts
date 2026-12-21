@@ -57,9 +57,9 @@ export const EDITIONS: Edition[] = [
       de: "Die mobile Version des Elara-Remote-Desktop-Clients. Sie verbindet sich über einen Elara-TLS-Tunnel mit einem Rechner mit Elara OS und zeigt dessen Desktop auf deinem Smartphone, auf kleinen Bildschirmen den mobilen Desktop. Android 8.0 oder neuer.",
     },
     note: {
-      en: "Version 0.1.0, a debug build, so far tested on the Android emulator. To install it, allow your browser or file manager to install apps from unknown sources.",
-      es: "Versión 0.1.0, una compilación de depuración, de momento probada en el emulador de Android. Para instalarla, permite que tu navegador o gestor de archivos instale aplicaciones de origen desconocido.",
-      de: "Version 0.1.0, ein Debug-Build, bisher im Android-Emulator getestet. Zum Installieren erlaube deinem Browser oder Dateimanager, Apps aus unbekannten Quellen zu installieren.",
+      en: "Version 0.1.2, a debug build, so far tested on the Android emulator. To install it, allow your browser or file manager to install apps from unknown sources.",
+      es: "Versión 0.1.2, una compilación de depuración, de momento probada en el emulador de Android. Para instalarla, permite que tu navegador o gestor de archivos instale aplicaciones de origen desconocido.",
+      de: "Version 0.1.2, ein Debug-Build, bisher im Android-Emulator getestet. Zum Installieren erlaube deinem Browser oder Dateimanager, Apps aus unbekannten Quellen zu installieren.",
     },
   },
   {
