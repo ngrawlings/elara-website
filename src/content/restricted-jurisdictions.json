@@ -1,5 +1,5 @@
 {
-  "_comment": "Restricted Jurisdictions under the Elara Territorial Distribution Policy (EULA section 6): places that have enacted laws putting age-verification or age-signal duties on operating system providers (the user's rule, 2026-12-13), Canada (2026-12-22, the user's decision) because Bill C-22, the Lawful Access Act, 2026, can require service providers to build access capabilities for the authorities, which Elara's provisioning service will not have; plus places the user restricted by decision (Switzerland, 2026-12-13; no such Swiss law found). 'reason' (optional) says why a law leads to the restriction when it is not an age-verification law. Entries without 'law' are listed without a reason. 'country' is ISO 3166-1 alpha-2; 'region' is the state name exactly as DB-IP writes it (stateprov), for sub-national entries. After editing, run scripts/update-geoip.mjs (deploy.sh does it on the server).",
+  "_comment": "Restricted Jurisdictions under the Elara Territorial Distribution Policy (EULA section 6). The user's rule (2026-12-22): any jurisdiction with a law incompatible with Elara's business model is listed, e.g. OS-level age-verification / age-signal laws (2026-12-13) and lawful-access laws that can force Elara to build access for the authorities into its services (Canada, Bill C-22, 2026-12-22); Switzerland is listed by business decision (2026-12-13; no law); its reason, per the user 2026-12-22: highest exposure to risk due to ongoing private legal issues. 'reason' says, per language, why the law is incompatible. 'country' is ISO 3166-1 alpha-2; 'region' is the state name exactly as DB-IP writes it (stateprov), for sub-national entries. After editing, run scripts/update-geoip.mjs (deploy.sh does it on the server).",
   "updated": "2026-12-22",
   "entries": [
     {
@@ -11,6 +11,11 @@
         "de": "Brasilien"
       },
       "law": "Lei 15.211/2025 (ECA Digital)",
+      "reason": {
+        "en": "age verification by the operating system",
+        "es": "verificación de edad por el sistema operativo",
+        "de": "Altersprüfung durch das Betriebssystem"
+      },
       "effective": {
         "en": "in force since 17 March 2026",
         "es": "en vigor desde el 17 de marzo de 2026",
@@ -44,6 +49,11 @@
         "en": "Switzerland",
         "es": "Suiza",
         "de": "Schweiz"
+      },
+      "reason": {
+        "en": "business decision: highest exposure to risk due to ongoing private legal issues",
+        "es": "decisión empresarial: la mayor exposición al riesgo, por asuntos legales privados en curso",
+        "de": "Geschäftsentscheidung: höchstes Risiko aufgrund laufender privater Rechtsangelegenheiten"
       }
     },
     {
@@ -56,6 +66,11 @@
         "de": "Kalifornien (Vereinigte Staaten)"
       },
       "law": "AB 1043, Digital Age Assurance Act",
+      "reason": {
+        "en": "age verification by the operating system",
+        "es": "verificación de edad por el sistema operativo",
+        "de": "Altersprüfung durch das Betriebssystem"
+      },
       "effective": {
         "en": "signed 13 October 2025, takes effect 1 January 2027",
         "es": "firmada el 13 de octubre de 2025, en vigor desde el 1 de enero de 2027",
@@ -72,6 +87,11 @@
         "de": "Colorado (Vereinigte Staaten)"
       },
       "law": "SB26-051, Age Attestation on Computing Devices",
+      "reason": {
+        "en": "age verification by the operating system",
+        "es": "verificación de edad por el sistema operativo",
+        "de": "Altersprüfung durch das Betriebssystem"
+      },
       "effective": {
         "en": "signed June 2026, takes effect 1 July 2028",
         "es": "firmada en junio de 2026, en vigor desde el 1 de julio de 2028",
@@ -88,6 +108,11 @@
         "de": "Illinois (Vereinigte Staaten)"
       },
       "law": "HB 5511 (Public Act 104-0664)",
+      "reason": {
+        "en": "age verification by the operating system",
+        "es": "verificación de edad por el sistema operativo",
+        "de": "Altersprüfung durch das Betriebssystem"
+      },
       "effective": {
         "en": "signed 31 July 2026, takes effect 1 January 2028",
         "es": "firmada el 31 de julio de 2026, en vigor desde el 1 de enero de 2028",
