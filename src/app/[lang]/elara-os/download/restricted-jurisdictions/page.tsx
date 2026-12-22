@@ -31,6 +31,7 @@ export default async function RestrictedPage({ params }: Props) {
             <li key={r.code}>
               <strong>{r.name[lang]}</strong> ({r.code})
               {r.law ? ` · ${r.law}` : null}
+              {r.reason ? ` · ${r.reason[lang]}` : null}
               {r.effective ? ` · ${r.effective[lang]}` : null}
             </li>
           ))}

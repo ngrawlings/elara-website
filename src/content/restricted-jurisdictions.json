@@ -1,6 +1,6 @@
 {
-  "_comment": "Restricted Jurisdictions under the Elara Territorial Distribution Policy (EULA section 6): places that have enacted laws putting age-verification or age-signal duties on operating system providers (the user's rule, 2026-12-13), plus places the user restricted by decision (Switzerland, 2026-12-13; no such Swiss law found). Entries without 'law' are listed without a reason. 'country' is ISO 3166-1 alpha-2; 'region' is the state name exactly as DB-IP writes it (stateprov), for sub-national entries. After editing, run scripts/update-geoip.mjs (deploy.sh does it on the server).",
-  "updated": "2026-12-13",
+  "_comment": "Restricted Jurisdictions under the Elara Territorial Distribution Policy (EULA section 6): places that have enacted laws putting age-verification or age-signal duties on operating system providers (the user's rule, 2026-12-13), Canada (2026-12-22, the user's decision) because Bill C-22, the Lawful Access Act, 2026, can require service providers to build access capabilities for the authorities, which Elara's provisioning service will not have; plus places the user restricted by decision (Switzerland, 2026-12-13; no such Swiss law found). 'reason' (optional) says why a law leads to the restriction when it is not an age-verification law. Entries without 'law' are listed without a reason. 'country' is ISO 3166-1 alpha-2; 'region' is the state name exactly as DB-IP writes it (stateprov), for sub-national entries. After editing, run scripts/update-geoip.mjs (deploy.sh does it on the server).",
+  "updated": "2026-12-22",
   "entries": [
     {
       "code": "BR",
@@ -15,6 +15,26 @@
         "en": "in force since 17 March 2026",
         "es": "en vigor desde el 17 de marzo de 2026",
         "de": "in Kraft seit 17. März 2026"
+      }
+    },
+    {
+      "code": "CA",
+      "country": "CA",
+      "name": {
+        "en": "Canada",
+        "es": "Canadá",
+        "de": "Kanada"
+      },
+      "law": "Bill C-22, Lawful Access Act, 2026 (S.C. 2026, c. 34)",
+      "reason": {
+        "en": "lawful access: service providers can be required to build in access for the authorities",
+        "es": "acceso legal: se puede obligar a los proveedores de servicios a incorporar acceso para las autoridades",
+        "de": "rechtmäßiger Zugriff: Diensteanbieter können verpflichtet werden, Zugriffsmöglichkeiten für Behörden einzubauen"
+      },
+      "effective": {
+        "en": "royal assent 16 December 2026, coming into force in stages",
+        "es": "sanción real el 16 de diciembre de 2026, entra en vigor por etapas",
+        "de": "königliche Zustimmung am 16. Dezember 2026, tritt schrittweise in Kraft"
       }
     },
     {

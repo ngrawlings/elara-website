@@ -107,6 +107,8 @@ export type Restricted = {
   name: Record<Lang, string>;
   law?: string;
   effective?: Record<Lang, string>;
+  /** Why the law leads to the restriction, when it is not an age-verification law. */
+  reason?: Record<Lang, string>;
 };
 export const RESTRICTED: Restricted[] = restricted.entries;
 export const RESTRICTED_UPDATED = restricted.updated;
@@ -141,7 +143,7 @@ const en = {
   privacyNote: "We store that this browser accepted the agreement, which version and when, but not your IP address. See the privacy policy.",
   listTitle: "Restricted Jurisdictions",
   listLede: "The list of Restricted Jurisdictions under the Elara Territorial Distribution Policy. It is part of the Elara OS end user licence agreement (section 6).",
-  listWhy: "Elara OS is not distributed in the jurisdictions below. Where a jurisdiction is listed with a law, it has adopted a law that requires operating systems to verify, collect or pass on their users' age; Elara OS does not take part in age verification, so it is restricted there from the date the law is adopted, even if it takes effect later.",
+  listWhy: "Elara OS is not distributed in the jurisdictions below. Where a jurisdiction is listed with a law, it has adopted either a law that requires operating systems to verify, collect or pass on their users' age, or a law that can require service providers to build in access for the authorities (the reason is given beside it). Elara OS does not take part in age verification, and Elara's services do not provide such access, so the jurisdiction is restricted from the date the law is adopted, even if it takes effect later.",
   listUpdated: "List of 13 December 2026",
   listIp: "Downloads are switched off for internet addresses located in these jurisdictions. The location is estimated from the IP address using IP geolocation data by DB-IP (db-ip.com, CC BY 4.0), so it can occasionally be wrong; the licence terms apply wherever you actually are.",
   blockedTitle: "Not available in your location",
@@ -183,7 +185,7 @@ const es: DownloadCopy = {
   privacyNote: "Guardamos que este navegador aceptó el contrato, qué versión y cuándo, pero no tu dirección IP. Consulta la política de privacidad.",
   listTitle: "Jurisdicciones Restringidas",
   listLede: "La lista de Jurisdicciones Restringidas según la Política de Distribución Territorial de Elara. Forma parte del contrato de licencia de usuario final de Elara OS (sección 6).",
-  listWhy: "Elara OS no se distribuye en las jurisdicciones siguientes. Cuando una jurisdicción figura con una ley, es porque ha adoptado una ley que obliga a los sistemas operativos a verificar, recoger o transmitir la edad de sus usuarios; Elara OS no participa en la verificación de edad, así que queda restringido allí desde la fecha en que se adopta la ley, aunque entre en vigor más tarde.",
+  listWhy: "Elara OS no se distribuye en las jurisdicciones siguientes. Cuando una jurisdicción figura con una ley, es porque ha adoptado una ley que obliga a los sistemas operativos a verificar, recoger o transmitir la edad de sus usuarios, o una ley que puede obligar a los proveedores de servicios a incorporar acceso para las autoridades (el motivo figura al lado). Elara OS no participa en la verificación de edad y los servicios de Elara no ofrecen ese acceso, así que la jurisdicción queda restringida desde la fecha en que se adopta la ley, aunque entre en vigor más tarde.",
   listUpdated: "Lista del 13 de diciembre de 2026",
   listIp: "Las descargas están desactivadas para las direcciones de internet situadas en estas jurisdicciones. La ubicación se estima a partir de la dirección IP con datos de geolocalización de DB-IP (db-ip.com, CC BY 4.0), así que alguna vez puede fallar; las condiciones de la licencia se aplican allí donde realmente estés.",
   blockedTitle: "No disponible en tu ubicación",
@@ -223,7 +225,7 @@ const de: DownloadCopy = {
   privacyNote: "Wir speichern, dass dieser Browser den Vertrag akzeptiert hat, welche Fassung und wann – aber nicht deine IP-Adresse. Mehr in der Datenschutzerklärung.",
   listTitle: "Gesperrte Gebiete",
   listLede: "Die Liste der Gesperrten Gebiete nach der Territorialen Vertriebsrichtlinie von Elara. Sie ist Bestandteil des Endbenutzer-Lizenzvertrags von Elara OS (Abschnitt 6).",
-  listWhy: "In den folgenden Gebieten wird Elara OS nicht vertrieben. Ist bei einem Gebiet ein Gesetz angegeben, hat es ein Gesetz beschlossen, das Betriebssysteme verpflichtet, das Alter ihrer Nutzer zu prüfen, zu erfassen oder weiterzugeben; Elara OS beteiligt sich nicht an Altersprüfungen und ist dort deshalb ab dem Beschluss des Gesetzes gesperrt, auch wenn es erst später wirksam wird.",
+  listWhy: "In den folgenden Gebieten wird Elara OS nicht vertrieben. Ist bei einem Gebiet ein Gesetz angegeben, hat es entweder ein Gesetz beschlossen, das Betriebssysteme verpflichtet, das Alter ihrer Nutzer zu prüfen, zu erfassen oder weiterzugeben, oder ein Gesetz, das Diensteanbieter verpflichten kann, Zugriffsmöglichkeiten für Behörden einzubauen (der Grund steht jeweils dabei). Elara OS beteiligt sich nicht an Altersprüfungen, und die Dienste von Elara bieten keinen solchen Zugriff; das Gebiet ist deshalb ab dem Beschluss des Gesetzes gesperrt, auch wenn das Gesetz erst später wirksam wird.",
   listUpdated: "Liste vom 13. Dezember 2026",
   listIp: "Für Internetadressen in diesen Gebieten sind Downloads abgeschaltet. Der Standort wird anhand der IP-Adresse mit Geolokalisierungsdaten von DB-IP (db-ip.com, CC BY 4.0) geschätzt und kann daher gelegentlich falsch sein; die Lizenzbedingungen gelten dort, wo du dich tatsächlich befindest.",
   blockedTitle: "An deinem Standort nicht verfügbar",
